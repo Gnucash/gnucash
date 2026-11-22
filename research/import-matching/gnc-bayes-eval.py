@@ -1127,8 +1127,10 @@ def main():
     print(f"Replayed: {len(transactions)} transactions to {len({tx.account for tx in transactions})} "
           f"target accounts, {transactions[0].date} to {transactions[-1].date}, "
           f"scored: {len(scored)} from {scored[0].date}")
-    if args.start_from:
-        print(f"Weekday tokens: {len(weekday_tokens)} of 7 found ({', '.join(weekday_names)})")
+    if args.start_from and not weekday_tokens:
+        # GnuCash 5.17 adds the weekday as a token; the "+tok" rows remove it from the stored data
+        print(f"Note: no weekday token found ({', '.join(weekday_names)}). If GnuCash stored them "
+              f"in another language, give --weekdays.")
     print()
 
     # Each row is a function (threshold, alpha) -> replay results, and whether
