@@ -2258,6 +2258,65 @@ test_xaccSplitComputeCapGains_unresolved_source (void)
  */
 
 
+/* xaccTransRecordPrice
+void
+xaccTransRecordPrice (Transaction *trans, PriceSource source)
+*/
+static void
+test_xaccTransRecordPrice_large_fraction (void)
+{
+    gnc_pricedb_register ();
+    auto book = qof_book_new ();
+    /* A currency with nine decimal places makes the price denominator
+     * 10^13, which doesn't fit in an int. */
+    auto btc = gnc_commodity_new (book, "Bitcoin", "CURRENCY", "BTC", "", 1000000000);
+    auto curr = gnc_commodity_new (book, "Gnu Rand", "CURRENCY", "GNR", "", 100);
+    auto wallet = xaccMallocAccount (book);
+    auto cash = xaccMallocAccount (book);
+    xaccAccountBeginEdit (wallet);
+    xaccAccountSetType (wallet, ACCT_TYPE_ASSET);
+    xaccAccountSetCommodity (wallet, btc);
+    xaccAccountCommitEdit (wallet);
+
+    xaccAccountBeginEdit (cash);
+    xaccAccountSetType (cash, ACCT_TYPE_CURRENCY);
+    xaccAccountSetCommodity (cash, curr);
+    xaccAccountCommitEdit (cash);
+
+    auto txn = xaccMallocTransaction (book);
+    auto split1 = xaccMallocSplit (book);
+    auto split2 = xaccMallocSplit (book);
+    xaccTransBeginEdit (txn);
+    {
+        xaccTransSetCurrency (txn, btc);
+        xaccTransSetDatePostedSecs (txn, gnc_dmy2time64 (1, 6, 2026));
+        xaccSplitSetParent (split1, txn);
+        xaccSplitSetAccount (split1, cash);
+        xaccSplitSetAmount (split1, gnc_numeric_create (700000, 100));
+        xaccSplitSetValue (split1, gnc_numeric_create (1000000000, 1000000000));
+        xaccSplitSetParent (split2, txn);
+        xaccSplitSetAccount (split2, wallet);
+        xaccSplitSetAmount (split2, gnc_numeric_create (-1000000000, 1000000000));
+        xaccSplitSetValue (split2, gnc_numeric_create (-1000000000, 1000000000));
+    }
+    xaccTransCommitEdit (txn);
+    xaccTransRecordPrice (txn, PRICE_SOURCE_SPLIT_REG);
+
+    auto price = gnc_pricedb_lookup_day_t64 (gnc_pricedb_get_db (book), curr, btc, xaccTransGetDate (txn));
+    g_assert_nonnull (price);
+
+    auto value = gnc_price_get_value (price);
+    g_assert_cmpint (value.num, ==, INT64_C(1428571429));
+    g_assert_cmpint (value.denom, ==, INT64_C(10000000000000));
+
+    test_destroy (txn);
+    test_destroy (wallet);
+    test_destroy (cash);
+    test_destroy (btc);
+    test_destroy (curr);
+    qof_book_destroy (book);
+}
+
 void
 test_suite_transaction (void)
 {
@@ -2313,5 +2372,6 @@ test_suite_transaction (void)
     GNC_TEST_ADD (suitename, "xaccTransScrubGainsDate_base_dirty", GainsFixture, NULL, setup_with_gains, test_xaccTransScrubGainsDate_base_dirty, teardown_with_gains);
     GNC_TEST_ADD (suitename, "xaccTransScrubGainsDate_gains_dirty", GainsFixture, NULL, setup_with_gains, test_xaccTransScrubGainsDate_gains_dirty, teardown_with_gains);
     GNC_TEST_ADD_FUNC (suitename, "xaccSplitComputeCapGains unresolved source", test_xaccSplitComputeCapGains_unresolved_source);
+    GNC_TEST_ADD_FUNC (suitename, "xaccTransRecordPrice large fraction", test_xaccTransRecordPrice_large_fraction);
 
 }
