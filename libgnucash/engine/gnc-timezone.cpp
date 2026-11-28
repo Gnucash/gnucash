@@ -30,6 +30,7 @@
 #if PLATFORM(WINDOWS)
 //We'd prefer to use std::codecvt, but it's not supported by gcc until 5.0.
 #include <boost/locale/encoding_utf.hpp>
+#include <cwchar>
 #endif
 #include "qoflog.h"
 static const QofLogModule log_module = "gnc-timezone";
@@ -86,26 +87,36 @@ to_string<int>(int num)
 }
 #endif
 
+/* Read a REG_SZ registry value and return it as UTF-8 using
+ * wide-character registry functions and doing the UTF8 recoding
+ * ourselves to avoid code page flakiness in Microsoft's libraries.
+ */
+static bool
+windows_reg_string (HKEY key, const wchar_t* subkey,
+                    const wchar_t* value_name, std::string& value)
+{
+    DWORD size {0};
+    if (RegGetValueW (key, subkey, value_name, RRF_RT_REG_SZ, nullptr,
+                      nullptr, &size) != ERROR_SUCCESS)
+        return false;
+    std::wstring buf (size / sizeof (wchar_t) + 1, L'\0');
+    size = static_cast<DWORD>(buf.size () * sizeof (wchar_t));
+    if (RegGetValueW (key, subkey, value_name, RRF_RT_REG_SZ, nullptr,
+                      &buf[0], &size) != ERROR_SUCCESS)
+        return false;
+    buf.resize (wcslen (buf.c_str ()));
+    value = boost::locale::conv::utf_to_utf<char> (buf);
+    return true;
+}
+
 static std::string
 windows_default_tzname (void)
 {
-  const char *subkey =
-    "SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation";
-  constexpr size_t keysize {128};
-  HKEY key;
-  char key_name[keysize] {};
-  unsigned long tz_keysize = keysize;
-  if (RegOpenKeyExA (HKEY_LOCAL_MACHINE, subkey, 0,
-                     KEY_QUERY_VALUE, &key) == ERROR_SUCCESS)
-    {
-	if (RegQueryValueExA (key, "TimeZoneKeyName", nullptr, nullptr,
-                                (LPBYTE)key_name, &tz_keysize) != ERROR_SUCCESS)
-	{
-	    memset (key_name, 0, tz_keysize);
-        }
-      RegCloseKey (key);
-    }
-  return std::string(key_name);
+    std::string key_name;
+    windows_reg_string (HKEY_LOCAL_MACHINE,
+                        L"SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation",
+                        L"TimeZoneKeyName", key_name);
+    return key_name;
 }
 
 typedef   struct
@@ -120,21 +131,12 @@ typedef   struct
 static time_zone_names
 windows_tz_names (HKEY key)
 {
-    /* The weird sizeof arg is because C++ won't find a type's
-     * element, just an object's.
-     */
-    constexpr auto s_size = sizeof (((TIME_ZONE_INFORMATION*)0)->StandardName);
-    char std_name[s_size];
-    unsigned long size = s_size;
-    if (RegQueryValueExA (key, "Std", NULL, NULL,
-			  (LPBYTE)&(std_name), &size) != ERROR_SUCCESS)
+    std::string std_name;
+    if (!windows_reg_string (key, nullptr, L"Std", std_name))
 	throw std::invalid_argument ("Registry contains no standard name.");
 
-    constexpr auto d_size = sizeof (((TIME_ZONE_INFORMATION*)0)->DaylightName);
-    char dlt_name[d_size];
-    size = d_size;
-    if (RegQueryValueExA (key, "Dlt", NULL, NULL,
-			  (LPBYTE)&(dlt_name), &size) != ERROR_SUCCESS)
+    std::string dlt_name;
+    if (!windows_reg_string (key, nullptr, L"Dlt", dlt_name))
 	throw std::invalid_argument ("Registry contains no daylight name.");
 
     return time_zone_names (std_name, std_name, dlt_name, dlt_name);
@@ -193,12 +195,12 @@ TimeZoneProvider::load_windows_dynamic_tz (HKEY key, time_zone_names names)
     try
     {
 	unsigned long size = sizeof first;
-	if (RegQueryValueExA (key, "FirstEntry", NULL, NULL,
+	if (RegQueryValueExW (key, L"FirstEntry", NULL, NULL,
 			      (LPBYTE) &first, &size) != ERROR_SUCCESS)
 	    throw std::invalid_argument ("No first entry.");
 
 	size = sizeof last;
-	if (RegQueryValueExA (key, "LastEntry", NULL, NULL,
+	if (RegQueryValueExW (key, L"LastEntry", NULL, NULL,
 			      (LPBYTE) &last, &size) != ERROR_SUCCESS)
 	    throw std::invalid_argument ("No last entry.");
 
@@ -206,10 +208,10 @@ TimeZoneProvider::load_windows_dynamic_tz (HKEY key, time_zone_names names)
 	for (unsigned int year = first; year <= last; year++)
 	{
 	    auto s = to_string(year);
-	    auto ystr = s.c_str();
+	    std::wstring ystr (s.begin(), s.end());
 	    RegTZI regtzi {};
 	    size = sizeof regtzi;
-	    auto err_val = RegQueryValueExA (key, ystr, NULL, NULL,
+	    auto err_val = RegQueryValueExW (key, ystr.c_str(), NULL, NULL,
 					     (LPBYTE) &regtzi, &size);
 	    if (err_val != ERROR_SUCCESS)
 	    {
@@ -242,7 +244,7 @@ TimeZoneProvider::load_windows_classic_tz (HKEY key, time_zone_names names)
     unsigned long size = sizeof regtzi;
     try
     {
-	if (RegQueryValueExA (key, "TZI", NULL, NULL,
+	if (RegQueryValueExW (key, L"TZI", NULL, NULL,
 			      (LPBYTE) &regtzi, &size) == ERROR_SUCCESS)
 	{
 	    m_zone_vector.push_back(
@@ -289,6 +291,7 @@ TimeZoneProvider::TimeZoneProvider (const std::string& identifier) :
         return;
     }
     std::string subkey = reg_key + key_name;
+// Time Zone names are always ASCII so narrow-char access is safe.
     if (RegOpenKeyExA (HKEY_LOCAL_MACHINE, subkey.c_str(), 0,
 		       KEY_QUERY_VALUE, &key) != ERROR_SUCCESS)
 	throw std::invalid_argument ("No TZ in registry named " + key_name);
