@@ -3586,6 +3586,28 @@ gnc_main_window_open_page (GncMainWindow *window,
 }
 
 
+static GncMainWindow *book_switch_owner;
+
+void
+gnc_main_window_set_book_switch_owner (GncMainWindow *window)
+{
+    book_switch_owner = window;
+}
+
+gboolean
+gnc_main_window_has_book_switch_survivor (void)
+{
+    for (auto node = active_windows; node; node = node->next)
+    {
+        auto window = GNC_MAIN_WINDOW (node->data);
+        if (gtk_widget_get_mapped (GTK_WIDGET (window)) &&
+            !gtk_widget_in_destruction (GTK_WIDGET (window)) &&
+            !gnc_main_window_is_quitting (window))
+            return TRUE;
+    }
+    return FALSE;
+}
+
 /*  Remove a data plugin page from a window and display the previous
  *  page.  If the page removed was the last page in the window, and
  *  there is more than one window open, then the entire window will be
@@ -3635,7 +3657,7 @@ gnc_main_window_close_page (GncPluginPage *page)
             /* remove the preference callbacks from the main window */
             gnc_main_window_remove_prefs (window);
         }
-        if (window && (gnc_list_length_cmp (active_windows, 1) > 0))
+        if (window != book_switch_owner && gnc_list_length_cmp (active_windows, 1) > 0)
             gtk_widget_destroy (GTK_WIDGET(window));
     }
 }

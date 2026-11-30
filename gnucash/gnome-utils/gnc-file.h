@@ -198,6 +198,10 @@ void gnc_file_open_request_end (void);
 gboolean gnc_file_open_file_in_request (GtkWindow *parent, const char *filename,
                                         gboolean open_readonly);
 
+/** Open the selected Recent item from a live main window. Missing remote
+ * credentials are requested before pending edits or the save gate. */
+void gnc_file_open_recent (GtkWindow *owner, const char *filename);
+
 /** The full Save/Save As lifetime, including pending edits, dialogs and hooks. */
 gboolean gnc_file_save_request_active (void);
 /** Extend the Save scope around a caller's pending-edit check or chooser. */

@@ -29,6 +29,7 @@
 
 #include "dialog-utils.h"
 #include "assistant-xml-encoding.h"
+#include "assistant-xml-encoding-private.h"
 #include "gnc-commodity.h"
 #include "gnc-component-manager.h"
 #include "gnc-engine.h"
@@ -40,6 +41,7 @@
 #include "gnc-gui-query.h"
 #include "gnc-hooks.h"
 #include "gnc-keyring.h"
+#include "dialog-userpass-private.h"
 #include "gnc-splash.h"
 #include "gnc-ui.h"
 #include "gnc-ui-balances.h"
@@ -68,6 +70,10 @@ static guint save_requests;
 static gboolean native_save_as_active;
 static gboolean native_open_responding;
 static gboolean open_request_active;
+static gboolean recent_credentials_active;
+
+typedef struct RecentCredentials RecentCredentials;
+static gboolean recent_credentials_current (gpointer data);
 
 void
 gnc_file_save_request_enter (void)
@@ -373,7 +379,8 @@ show_session_error_internal (GtkWindow *parent,
                              QofBackendError io_error,
                              const char *newfile,
                              GNCFileDialogType type,
-                             gboolean native_save_as)
+                             gboolean native_save_as,
+                             RecentCredentials *request)
 {
     GtkWidget *dialog;
     gboolean uh_oh = TRUE;
@@ -560,7 +567,10 @@ show_session_error_internal (GtkWindow *parent,
             if (gnc_history_test_for_file (displayname))
             {
                 fmt = _("The file/URI %s could not be found.\n\nThe file is in the history list, do you want to remove it?");
-                if (gnc_verify_dialog (parent, FALSE, fmt, displayname))
+                /* The dialog destroys its widgets before returning. Teardown
+                 * can itself replace the session or destroy the owner. */
+                if (gnc_verify_dialog (parent, FALSE, fmt, displayname) &&
+                    recent_credentials_current (request))
                     gnc_history_remove_file (displayname);
             }
             else
@@ -686,7 +696,7 @@ gboolean
 show_session_error (GtkWindow *parent, QofBackendError io_error,
                     const char *newfile, GNCFileDialogType type)
 {
-    return show_session_error_internal (parent, io_error, newfile, type, FALSE);
+    return show_session_error_internal (parent, io_error, newfile, type, FALSE, NULL);
 }
 
 static void
@@ -773,6 +783,7 @@ typedef struct
     /* Only delayed native Save As must still refer to its original session. */
     QofSession *native_session;
     guint64 native_generation;
+    guint64 *open_generation;
 } SaveQuery;
 
 static gboolean save_query_active;
@@ -829,9 +840,11 @@ save_query_session_is_current (SaveQuery *query, const QofSession *session)
 {
     return !query || (query_book_is_current (&query->book) &&
                      (!session || gnc_get_current_session () == session) &&
-                     (!query->native_session ||
-                      (query->native_generation == gnc_get_current_session_generation () &&
-                       query->native_session == gnc_get_current_session ())));
+                      (!query->native_session ||
+                       (query->native_generation == gnc_get_current_session_generation () &&
+                        query->native_session == gnc_get_current_session ())) &&
+                      (!query->open_generation ||
+                       *query->open_generation == gnc_get_current_session_generation ()));
 }
 
 static gboolean
@@ -844,8 +857,8 @@ save_query_can_write (SaveQuery *query, const QofSession *session)
 static gboolean save_file (GtkWindow *parent, SaveQuery *query);
 static gboolean open_legacy_dialog (GtkWindow *parent);
 
-gboolean
-gnc_file_query_save (GtkWindow *parent, gboolean can_cancel)
+static gboolean
+query_save (GtkWindow *parent, gboolean can_cancel, guint64 *open_generation)
 {
     QofBook *current_book;
 
@@ -856,12 +869,12 @@ gnc_file_query_save (GtkWindow *parent, gboolean can_cancel)
         return TRUE;
 
     current_book = qof_session_get_book (gnc_get_current_session ());
-    const gboolean response_driven = native_open_responding;
+    const gboolean response_driven = native_open_responding || open_generation;
     if (!response_driven)
         gnc_autosave_remove_timer (current_book);
     /* Save As can transfer the book. The owner can be destroyed while
        its GObject is still referenced. Do not keep either alive here. */
-    g_auto(SaveQuery) query = { .is_query = TRUE };
+    g_auto(SaveQuery) query = { .is_query = TRUE, .open_generation = open_generation };
     init_save_query (&query, parent, current_book);
     save_query_active = TRUE;
 
@@ -914,7 +927,7 @@ gnc_file_query_save (GtkWindow *parent, gboolean can_cancel)
         case GTK_RESPONSE_YES:
         {
             gboolean saved = save_file (parent, &query);
-            if (!query_book_is_current (&query.book))
+            if (!save_query_session_is_current (&query, NULL))
                 return FALSE;
             /* A migrated Open must not continue after an unsuccessful Save
              * even if the backend cleared the dirty flag. */
@@ -940,6 +953,12 @@ gnc_file_query_save (GtkWindow *parent, gboolean can_cancel)
     }
 
     return save_query_can_write (&query, NULL);
+}
+
+gboolean
+gnc_file_query_save (GtkWindow *parent, gboolean can_cancel)
+{
+    return query_save (parent, can_cancel, NULL);
 }
 
 
@@ -1009,39 +1028,104 @@ run_post_load_scrubs (GtkWindow *parent, QofBook *book)
     g_list_free_full (infos, g_free);
 }
 
-static gboolean
-gnc_post_file_open (GtkWindow *parent, const char * filename, gboolean is_readonly)
+struct RecentCredentials
 {
-    QofSession *new_session;
+    GtkWindow *owner;
+    guint64 generation;
+    gulong destroy_id;
+    char *scheme, *host, *path;
+    gint32 port;
+    GWeakRef book;
+    gboolean had_book;
+    gboolean loading;
+    gboolean quit;
+};
+
+static gboolean
+recent_credentials_current (gpointer data)
+{
+    RecentCredentials *request = data;
+    if (!request)
+        return TRUE;
+    return request->owner && !gtk_widget_in_destruction (GTK_WIDGET (request->owner)) &&
+           !gnc_file_save_request_active () && !gnc_main_window_close_request_active () &&
+           !gnc_main_window_is_quitting (GNC_MAIN_WINDOW (request->owner)) &&
+           request->generation == gnc_get_current_session_generation () &&
+           (request->loading || (request->had_book ? query_book_is_current (&request->book)
+                                                   : !gnc_current_session_exist ()));
+}
+
+/* Lock recovery has already passed the save gate and vacated the slot.
+ * Adopt only the generation this recovery installs, never a hook's successor. */
+static void
+recent_recovery_new_book (RecentCredentials *request)
+{
+    if (!recent_credentials_current (request))
+        return;
+
+    QofSession *session = gnc_get_current_session ();
+    ++request->generation;
+    gnc_hook_run (HOOK_NEW_BOOK, NULL);
+    if (!recent_credentials_current (request))
+        return;
+
+    gnc_gui_refresh_all ();
+    if (recent_credentials_current (request))
+        gnc_hook_run (HOOK_BOOK_OPENED, session);
+}
+
+typedef struct
+{
+    const char *username;
+    const char *password;
+} RecentLogin;
+
+static gboolean
+gnc_post_file_open (GtkWindow *parent, const char *filename, gboolean is_readonly,
+                    RecentCredentials *request, const RecentLogin *login)
+{
+    QofSession *new_session = NULL;
     gboolean uh_oh = FALSE;
-    char * newfile;
+    gboolean closed_book = FALSE;
+    g_autofree char *replacement_filename = NULL;
+    g_autofree char *normalized = NULL;
+    const char *newfile;
     QofBackendError io_err = ERR_BACKEND_NO_ERR;
 
-    gchar *scheme   = NULL;
-    gchar *hostname = NULL;
-    gchar *username = NULL;
-    gchar *password = NULL;
-    gchar *path = NULL;
+    g_autofree gchar *scheme = NULL;
+    g_autofree gchar *hostname = NULL;
+    g_autofree gchar *username = NULL;
+    g_autofree gchar *password = NULL;
+    g_autofree gchar *path = NULL;
     gint32 port = 0;
 
-
-    ENTER("filename %s", filename);
+    ENTER ("Open selected file");
 RESTART:
-    if (!filename || (*filename == '\0')) return FALSE;
+    if (!filename || !*filename || !recent_credentials_current (request)) return FALSE;
+    g_clear_pointer (&normalized, g_free);
+    g_clear_pointer (&scheme, g_free);
+    g_clear_pointer (&hostname, g_free);
+    g_clear_pointer (&username, g_free);
+    g_clear_pointer (&password, g_free);
+    g_clear_pointer (&path, g_free);
 
     /* Convert user input into a normalized uri
      * Note that the normalized uri for internal use can have a password */
-    newfile = gnc_uri_normalize_uri ( filename, TRUE );
+    /* The approved Recent URI is already normalized. Keep authorization and
+     * the actual credentials separate: formatting omits an empty password. */
+    if (!login)
+        normalized = gnc_uri_normalize_uri (filename, TRUE);
+    newfile = login ? filename : normalized;
     if (!newfile)
     {
-        show_session_error (parent,
-                            ERR_FILEIO_FILE_NOT_FOUND, filename,
-                            GNC_FILE_DIALOG_OPEN);
+        show_session_error_internal (parent, ERR_FILEIO_FILE_NOT_FOUND, filename,
+                                     GNC_FILE_DIALOG_OPEN, FALSE, request);
         return FALSE;
     }
 
-    gnc_uri_get_components (newfile, &scheme, &hostname,
-                            &port, &username, &password, &path);
+    if (!login)
+        gnc_uri_get_components (newfile, &scheme, &hostname,
+                                &port, &username, &password, &path);
 
     /* If the file to open is a database, and no password was given,
      * attempt to look it up in a keyring. If that fails the keyring
@@ -1051,22 +1135,20 @@ RESTART:
      * Note newfile is normalized uri so we can safely call
      * gnc_uri_is_file_scheme on it.
      */
-    if (!gnc_uri_is_file_scheme (scheme) && !password)
+    if (!login && !gnc_uri_is_file_scheme (scheme) && !password)
     {
-        gboolean have_valid_pw = FALSE;
-        have_valid_pw = gnc_keyring_get_password ( NULL, scheme, hostname, port,
-                        path, &username, &password );
-        if (!have_valid_pw)
+        if (request || !gnc_keyring_get_password (NULL, scheme, hostname, port,
+                                                  path, &username, &password))
             return FALSE;
 
         /* Got password. Recreate the uri to use internally. */
-        g_free ( newfile );
-        newfile = gnc_uri_create_uri ( scheme, hostname, port,
-                                       username, password, path);
+        g_free (normalized);
+        normalized = gnc_uri_create_uri (scheme, hostname, port, username, password, path);
+        newfile = normalized;
     }
 
     /* For file based uri's, remember the directory as the default. */
-    if (gnc_uri_is_file_scheme(scheme))
+    if (!login && gnc_uri_is_file_scheme (scheme))
     {
         gchar *default_dir = g_path_get_dirname(path);
         gnc_set_default_directory (GNC_PREFS_GROUP_OPEN_SAVE, default_dir);
@@ -1083,13 +1165,39 @@ RESTART:
 
     /* -------------- BEGIN CORE SESSION CODE ------------- */
     /* -- this code is almost identical in FileOpen and FileSaveAs -- */
-    if (gnc_current_session_exist())
+    if (!recent_credentials_current (request))
+        goto abandon_open;
+    if (gnc_current_session_exist ())
     {
-        QofSession *current_session = gnc_get_current_session();
-        gnc_hook_run(HOOK_BOOK_CLOSED, current_session);
+        QofSession *current_session = gnc_get_current_session ();
+        if (request)
+            gnc_main_window_set_book_switch_owner (GNC_MAIN_WINDOW (parent));
+        gnc_hook_run (HOOK_BOOK_CLOSED, current_session);
+        if (!recent_credentials_current (request))
+            goto abandon_open;
         gnc_close_gui_component_by_session (current_session);
+        if (!recent_credentials_current (request))
+            goto abandon_open;
         gnc_state_save (current_session);
-        gnc_clear_current_session();
+        if (!recent_credentials_current (request))
+            goto abandon_open;
+        if (request)
+        {
+            /* A secondary window's final page can close from forced book
+             * events. Keep the initiating window through this handoff, but
+             * never overwrite a slot installed by a callback. */
+            current_session = gnc_steal_current_session ();
+            ++request->generation;
+            closed_book = TRUE;
+            xaccLogDisable ();
+            qof_session_destroy (current_session);
+            xaccLogEnable ();
+            gnc_main_window_set_book_switch_owner (NULL);
+        }
+        else
+            gnc_clear_current_session ();
+        if (!recent_credentials_current (request))
+            goto abandon_open;
     }
 
     /* load the accounts from the users datafile */
@@ -1097,26 +1205,61 @@ RESTART:
     new_session = qof_session_new (qof_book_new());
 
     // Begin the new session. If we are in read-only mode, ignore the locks.
+    if (!recent_credentials_current (request))
+        goto abandon_open;
     qof_session_begin (new_session, newfile,
                        is_readonly ? SESSION_READ_ONLY : SESSION_NORMAL_OPEN);
+    if (!recent_credentials_current (request))
+        goto abandon_open;
     io_err = qof_session_get_error (new_session);
 
     if (ERR_BACKEND_BAD_URL == io_err)
     {
-        gchar *directory;
+        if (!request)
+        {
+            /* Keep the legacy blocking restart separate from guarded cleanup. */
+            gchar *directory;
+            show_session_error (parent, io_err, newfile, GNC_FILE_DIALOG_OPEN);
+            if (g_file_test (filename, G_FILE_TEST_IS_DIR))
+                directory = g_strdup (filename);
+            else
+                directory = gnc_get_default_directory (GNC_PREFS_GROUP_OPEN_SAVE);
+
+            g_clear_pointer (&replacement_filename, g_free);
+            replacement_filename = gnc_file_dialog (parent, NULL, NULL, directory,
+                                                    GNC_FILE_DIALOG_OPEN);
+            filename = replacement_filename;
+            /* Suppress trying to save the empty session. */
+            qof_book_mark_session_saved (qof_session_get_book (new_session));
+            qof_session_destroy (new_session);
+            new_session = NULL;
+            g_free (directory);
+            goto RESTART;
+        }
+
+        g_autofree gchar *directory = NULL;
         show_session_error (parent, io_err, newfile, GNC_FILE_DIALOG_OPEN);
+        if (!recent_credentials_current (request))
+            goto abandon_open;
         if (g_file_test (filename, G_FILE_TEST_IS_DIR))
             directory = g_strdup (filename);
         else
             directory = gnc_get_default_directory (GNC_PREFS_GROUP_OPEN_SAVE);
 
-        filename = gnc_file_dialog (parent, NULL, NULL, directory,
-                                    GNC_FILE_DIALOG_OPEN);
+        g_clear_pointer (&replacement_filename, g_free);
+        replacement_filename = run_file_dialog (parent, NULL, NULL, directory,
+                                                GNC_FILE_DIALOG_OPEN, TRUE);
+        filename = replacement_filename;
+        login = NULL;
         /* Suppress trying to save the empty session. */
         qof_book_mark_session_saved (qof_session_get_book (new_session));
-        qof_session_destroy (new_session);
-        new_session = NULL;
-        g_free (directory);
+        if (!filename || !recent_credentials_current (request))
+            goto abandon_open;
+        g_clear_pointer (&new_session, qof_session_destroy);
+        if (!recent_credentials_current (request))
+            goto abandon_open;
+        gnc_unset_busy_cursor (NULL);
+        qof_event_resume ();
         goto RESTART;
     }
     /* if file appears to be locked, ask the user ... */
@@ -1145,7 +1288,7 @@ RESTART:
             displayname = gnc_uri_get_path (newfile);
 
         dialog = gtk_message_dialog_new(parent,
-                                        0,
+                                        request ? GTK_DIALOG_DESTROY_WITH_PARENT : 0,
                                         GTK_MESSAGE_WARNING,
                                         GTK_BUTTONS_NONE,
                                         fmt1, displayname);
@@ -1174,9 +1317,12 @@ RESTART:
         else
             gtk_dialog_set_default_response (GTK_DIALOG(dialog), RESPONSE_FILE);
 
+        g_autoptr(GtkWidget) hold_dialog = request ? g_object_ref (dialog) : NULL;
         rc = gtk_dialog_run(GTK_DIALOG(dialog));
         gtk_widget_destroy(dialog);
         g_free (displayname);
+        if (!recent_credentials_current (request) || (request && rc == GTK_RESPONSE_NONE))
+            goto abandon_open;
 
         if (rc == GTK_RESPONSE_DELETE_EVENT)
         {
@@ -1185,6 +1331,11 @@ RESTART:
         switch (rc)
         {
         case RESPONSE_QUIT:
+            if (request)
+            {
+                request->quit = TRUE;
+                goto abandon_open;
+            }
             if (shutdown_cb)
                 shutdown_cb(0);
             g_assert(1);
@@ -1203,6 +1354,11 @@ RESTART:
              * database so that the user will get a window that
              * they can click "Exit" on.
              */
+            if (request)
+            {
+                recent_recovery_new_book (request);
+                goto abandon_open;
+            }
             new_book (parent, TRUE);
             break;
         default:
@@ -1210,6 +1366,23 @@ RESTART:
              * so they can choose a different file and get a window that
              * they can click "Exit" on.
              */
+            if (request)
+            {
+                g_autofree char *directory = gnc_get_default_directory (GNC_PREFS_GROUP_OPEN_SAVE);
+                g_clear_pointer (&new_session, qof_session_destroy);
+                if (!recent_credentials_current (request))
+                    goto abandon_open;
+                g_clear_pointer (&replacement_filename, g_free);
+                replacement_filename = run_file_dialog (parent, _("Open"),
+                    gnc_file_chooser_get_datafile_filters (), directory, GNC_FILE_DIALOG_OPEN, TRUE);
+                filename = replacement_filename;
+                login = NULL;
+                if (!filename || !recent_credentials_current (request))
+                    goto abandon_open;
+                gnc_unset_busy_cursor (NULL);
+                qof_event_resume ();
+                goto RESTART;
+            }
             open_legacy_dialog (parent);
             break;
         }
@@ -1222,10 +1395,14 @@ RESTART:
             /* user told us to create a new database. Do it. We
                      * shouldn't have to worry about locking or clobbering,
                      * it's supposed to be new. */
+            if (!recent_credentials_current (request))
+                goto abandon_open;
             qof_session_begin (new_session, newfile, SESSION_NEW_STORE);
         }
     }
 
+    if (!recent_credentials_current (request))
+        goto abandon_open;
     /* Check for errors again, since above may have cleared the lock.
      * If its still locked, still, doesn't exist, still too old, then
      * don't bother with the message, just die. */
@@ -1239,9 +1416,12 @@ RESTART:
 
     else
     {
-        uh_oh = show_session_error (parent, io_err, newfile, GNC_FILE_DIALOG_OPEN);
+        uh_oh = show_session_error_internal (parent, io_err, newfile,
+                                             GNC_FILE_DIALOG_OPEN, FALSE, request);
     }
 
+    if (!recent_credentials_current (request))
+        goto abandon_open;
     if (!uh_oh)
     {
         Account *new_root;
@@ -1249,15 +1429,18 @@ RESTART:
         /* If the new "file" is a database, attempt to store the password
          * in a keyring. GnuCash itself will not save it.
          */
-        if ( !gnc_uri_is_file_scheme (scheme))
+        if (!request && !gnc_uri_is_file_scheme (scheme))
             gnc_keyring_set_password ( scheme, hostname, port,
                                        path, username, password );
 
         xaccLogDisable();
         gnc_window_show_progress(_("Loading user data…"), 0.0);
-        qof_session_load (new_session, gnc_window_show_progress);
+        if (recent_credentials_current (request))
+            qof_session_load (new_session, gnc_window_show_progress);
         gnc_window_show_progress(NULL, -1.0);
         xaccLogEnable();
+        if (!recent_credentials_current (request))
+            goto abandon_open;
 
         if (is_readonly)
         {
@@ -1271,11 +1454,17 @@ RESTART:
 
         if (io_err == ERR_FILEIO_NO_ENCODING)
         {
-            if (gnc_xml_convert_single_file (newfile))
+            gboolean converted = request ?
+                gnc_xml_convert_single_file_guarded (newfile, parent, recent_credentials_current, request) :
+                gnc_xml_convert_single_file (newfile);
+            if (!recent_credentials_current (request))
+                goto abandon_open;
+            if (converted)
             {
                 /* try to load once again */
                 gnc_window_show_progress(_("Loading user data…"), 0.0);
-                qof_session_load (new_session, gnc_window_show_progress);
+                if (recent_credentials_current (request))
+                    qof_session_load (new_session, gnc_window_show_progress);
                 gnc_window_show_progress(NULL, -1.0);
                 xaccLogEnable();
                 io_err = qof_session_get_error (new_session);
@@ -1286,12 +1475,26 @@ RESTART:
             }
         }
 
-        uh_oh = show_session_error (parent, io_err, newfile, GNC_FILE_DIALOG_OPEN);
+        if (!recent_credentials_current (request))
+            goto abandon_open;
+        uh_oh = show_session_error_internal (parent, io_err, newfile,
+                                             GNC_FILE_DIALOG_OPEN, FALSE, request);
+        if (!recent_credentials_current (request))
+            goto abandon_open;
         /* Attempt to update the database if it's too old */
         if ( !uh_oh && io_err == ERR_SQL_DB_TOO_OLD )
         {
             gnc_window_show_progress(_("Re-saving user data…"), 0.0);
+            if (!recent_credentials_current (request))
+            {
+                gnc_window_show_progress (NULL, -1.0);
+                goto abandon_open;
+            }
             qof_session_safe_save(new_session, gnc_window_show_progress);
+            if (request)
+                gnc_window_show_progress (NULL, -1.0);
+            if (!recent_credentials_current (request))
+                goto abandon_open;
             io_err = qof_session_get_error(new_session);
             uh_oh = show_session_error(parent, io_err, newfile, GNC_FILE_DIALOG_SAVE);
         }
@@ -1305,6 +1508,8 @@ RESTART:
             qof_book_mark_readonly(qof_session_get_book(new_session));
             uh_oh = FALSE;
         }
+        if (!recent_credentials_current (request))
+            goto abandon_open;
         new_root = gnc_book_get_root_account (qof_session_get_book (new_session));
         if (uh_oh) new_root = NULL;
 
@@ -1330,6 +1535,8 @@ RESTART:
                 // XXX: should pull out the file name here */
                 gnc_error_dialog (parent, msg, "");
                 g_free (msg);
+                if (!recent_credentials_current (request))
+                    goto abandon_open;
             }
             if (template_root != NULL)
             {
@@ -1349,57 +1556,60 @@ RESTART:
         }
     }
 
-    g_free (scheme);
-    g_free (hostname);
-    g_free (username);
-    g_free (password);
-    g_free (path);
-
     gnc_unset_busy_cursor (NULL);
+    if (!recent_credentials_current (request))
+        goto discard_candidate;
 
     /* going down -- abandon ship */
     if (uh_oh)
+        goto discard_candidate;
+
+    gnc_set_current_session (new_session);
+    if (request)
     {
-        xaccLogDisable();
-        qof_session_destroy (new_session);
-        xaccLogEnable();
-
-        /* well, no matter what, I think it's a good idea to have a root
-         * account around.  For example, early in the gnucash startup
-         * sequence, the user opens a file; if this open fails for any
-         * reason, we don't want to leave them high & dry without a root
-         * account, because if the user continues, then bad things will
-         * happen. */
-        gnc_get_current_session ();
-
-        g_free (newfile);
-
-        qof_event_resume ();
+        ++request->generation;
+        if (login)
+            gnc_keyring_set_password (request->scheme, request->host, request->port,
+                                      request->path, login->username, login->password);
+        else if (!gnc_uri_is_file_scheme (scheme))
+            gnc_keyring_set_password (scheme, hostname, port, path, username, password);
+    }
+    if (recent_credentials_current (request))
+        gnc_add_history (new_session);
+    qof_event_resume ();
+    if (recent_credentials_current (request))
         gnc_gui_refresh_all ();
+    if (recent_credentials_current (request))
+        gnc_book_opened ();
+    if (recent_credentials_current (request))
+        run_post_load_scrubs (parent, gnc_get_current_book ());
+    return TRUE;
 
-        return FALSE;
+abandon_open:
+    if (request)
+        gnc_main_window_set_book_switch_owner (NULL);
+    gnc_unset_busy_cursor (NULL);
+discard_candidate:
+    if (new_session)
+    {
+        xaccLogDisable ();
+        qof_session_destroy (new_session);
+        xaccLogEnable ();
     }
 
-    /* if we got to here, then we've successfully gotten a new session */
-    /* close up the old file session (if any) */
-    gnc_set_current_session(new_session);
-
-    /* --------------- END CORE SESSION CODE -------------- */
-
-    /* clean up old stuff, and then we're outta here. */
-    gnc_add_history (new_session);
-
-    g_free (newfile);
-
+    /* Only recover an empty slot that this load actually made vacant. A
+     * stale operation must not resurrect a slot cleared by a different one. */
+    if (request && request->quit && !recent_credentials_current (request))
+        request->quit = FALSE;
+    gboolean recover = !request || (closed_book && !gnc_current_session_exist () &&
+        request->generation == gnc_get_current_session_generation () &&
+        gnc_main_window_has_book_switch_survivor ());
+    if (recover)
+        gnc_get_current_session ();
     qof_event_resume ();
-    gnc_gui_refresh_all ();
-
-    /* Call this after re-enabling events. */
-    gnc_book_opened ();
-
-    run_post_load_scrubs (parent, gnc_get_current_book ());
-
-    return TRUE;
+    if (recover)
+        gnc_gui_refresh_all ();
+    return FALSE;
 }
 
 /* Routine that pops up a file chooser dialog
@@ -1434,7 +1644,7 @@ open_legacy_dialog (GtkWindow *parent)
     g_free ( last );
     g_free ( default_dir );
 
-    result = gnc_post_file_open (parent, newfile, /*is_readonly*/ FALSE );
+    result = gnc_post_file_open (parent, newfile, /*is_readonly*/ FALSE, NULL, NULL);
 
     /* This dialogue can show up early in the startup process. If the
      * user fails to pick a file (by e.g. hitting the cancel button), we
@@ -1474,7 +1684,7 @@ gnc_file_open_file_in_request (GtkWindow *parent, const char *newfile, gboolean 
      * entries has been run */
     gnc_account_reset_convert_bayes_to_flat ();
 
-    return gnc_post_file_open (parent, newfile, open_readonly);
+    return gnc_post_file_open (parent, newfile, open_readonly, NULL, NULL);
 }
 
 gboolean
@@ -1485,6 +1695,118 @@ gnc_file_open_file (GtkWindow *parent, const char *newfile, gboolean open_readon
     gboolean result = gnc_file_open_file_in_request (parent, newfile, open_readonly);
     gnc_file_open_request_end ();
     return result;
+}
+
+static void
+recent_credentials_owner_destroyed (GtkWidget *owner, RecentCredentials *request)
+{
+    g_signal_handler_disconnect (owner, request->destroy_id);
+    request->owner = NULL;
+    if (gnc_window_get_progressbar_window () == GNC_WINDOW (owner))
+        gnc_window_set_progressbar_window (NULL);
+}
+
+static void
+finish_recent_credentials (RecentCredentials *request)
+{
+    if (request->owner)
+        g_signal_handler_disconnect (request->owner, request->destroy_id);
+    gboolean quit = request->quit;
+    g_weak_ref_clear (&request->book);
+    g_free (request->scheme);
+    g_free (request->host);
+    g_free (request->path);
+    g_free (request);
+    recent_credentials_active = FALSE;
+    gnc_file_open_request_end ();
+    if (quit && shutdown_cb)
+        shutdown_cb (0);
+}
+
+static void
+recent_credentials_response (const char *username, const char *password, gpointer data)
+{
+    RecentCredentials *request = data;
+    if (username && password && recent_credentials_current (request))
+    {
+        g_autofree char *uri = gnc_uri_create_uri (request->scheme, request->host,
+                                                 request->port, username, password, request->path);
+        g_autoptr(GtkWindow) owner = g_object_ref (request->owner);
+        if (uri && gnc_main_window_finish_pending (GNC_MAIN_WINDOW (owner)) &&
+            recent_credentials_current (request))
+        {
+            gnc_window_set_progressbar_window (GNC_WINDOW (owner));
+            if (query_save (owner, TRUE, &request->generation) && recent_credentials_current (request))
+            {
+                request->loading = TRUE;
+                gnc_account_reset_convert_bayes_to_flat ();
+                const RecentLogin login = {username, password};
+                gnc_post_file_open (owner, uri, FALSE, request, &login);
+            }
+            if (gnc_window_get_progressbar_window () == GNC_WINDOW (owner))
+                gnc_window_set_progressbar_window (NULL);
+        }
+    }
+    finish_recent_credentials (request);
+}
+
+void
+gnc_file_open_recent (GtkWindow *owner, const char *filename)
+{
+    if (!filename || !*filename || gtk_widget_in_destruction (GTK_WIDGET (owner)) ||
+        !gnc_file_open_request_begin ())
+        return;
+
+    g_autoptr(GtkWindow) keep_owner = g_object_ref (owner);
+    g_autofree char *scheme = NULL, *host = NULL, *username = NULL, *password = NULL, *path = NULL;
+    gint32 port = 0;
+    gnc_uri_get_components (filename, &scheme, &host, &port, &username, &password, &path);
+    if (gnc_uri_is_file_scheme (scheme) || !host || !*host || password)
+    {
+        /* Local files and URIs that already supply credentials keep the
+         * existing Recent open path. */
+        if (gnc_main_window_finish_pending (GNC_MAIN_WINDOW (owner)) &&
+            gtk_widget_get_realized (GTK_WIDGET (owner)))
+        {
+            gnc_window_set_progressbar_window (GNC_WINDOW (owner));
+            gnc_file_open_file_in_request (owner, filename, FALSE);
+            gnc_window_set_progressbar_window (NULL);
+        }
+        gnc_file_open_request_end ();
+        return;
+    }
+
+    RecentCredentials *request = g_new0 (RecentCredentials, 1);
+    request->owner = owner;
+    request->destroy_id = g_signal_connect (owner, "destroy",
+                                      G_CALLBACK (recent_credentials_owner_destroyed), request);
+    request->generation = gnc_get_current_session_generation ();
+    request->had_book = gnc_current_session_exist ();
+    g_weak_ref_init (&request->book, request->had_book ? G_OBJECT (gnc_get_current_book ()) : NULL);
+    request->scheme = g_steal_pointer (&scheme);
+    request->host = g_steal_pointer (&host);
+    request->path = g_steal_pointer (&path);
+    request->port = port;
+    recent_credentials_active = TRUE;
+
+    /* The legacy keyring getter may store and clear entries even on a miss.
+     * Do not call it while asking for permission to open the selected book. */
+    password = gnc_keyring_lookup_password (request->scheme, request->host, port,
+                                           request->path, username);
+    if (!recent_credentials_current (request))
+        finish_recent_credentials (request);
+    else if (password)
+        recent_credentials_response (username, password, request);
+    else
+    {
+        g_autofree char *target = gnc_uri_create_uri (request->scheme, request->host, port,
+                                                     NULL, NULL, request->path);
+        /* Translators: %s is the address of a database. */
+        g_autofree char *heading = g_strdup_printf (_("Enter a user name and password to connect to: %s"), target);
+        if (!gnc_get_username_password_async (owner, heading, username, recent_credentials_current,
+                                              recent_credentials_response, request))
+            finish_recent_credentials (request);
+    }
 }
 
 typedef struct
@@ -1870,7 +2192,7 @@ typedef enum { SAVE_CURRENT, SAVE_AS, SAVE_TO_FILENAME } SaveAction;
 static gboolean
 run_save (GtkWindow *parent, SaveAction action, const char *filename)
 {
-    if (native_save_as_active || gnc_file_save_in_progress () ||
+    if (native_save_as_active || recent_credentials_active || gnc_file_save_in_progress () ||
         gnc_file_save_query_active () || !gnc_current_session_exist ())
         return FALSE;
 
@@ -1944,7 +2266,8 @@ save_file_as (GtkWindow *parent, SaveQuery *query)
     else
         filename = run_file_dialog (parent, _("Save"), gnc_file_chooser_get_datafile_filters (),
                                     directory, GNC_FILE_DIALOG_SAVE,
-                                    query && query->is_query && native_open_responding);
+                                    query && query->is_query &&
+                                    (native_open_responding || query->open_generation));
     if (!filename || !save_query_can_write (query, NULL)) return FALSE;
 
     gboolean saved = do_save_file_as (parent, filename, query);
@@ -2193,7 +2516,7 @@ do_save_file_as (GtkWindow *parent, const char *filename, SaveQuery *query)
     /* if file appears to be locked, ask the user ... */
     else if (ERR_BACKEND_LOCKED == io_err || ERR_BACKEND_READONLY == io_err)
     {
-        if (!show_session_error_internal (parent, io_err, newfile, GNC_FILE_DIALOG_SAVE, native))
+        if (!show_session_error_internal (parent, io_err, newfile, GNC_FILE_DIALOG_SAVE, native, NULL))
         {
             if (!save_query_can_write (query, session))
                 goto abort_save_as;
@@ -2236,7 +2559,7 @@ do_save_file_as (GtkWindow *parent, const char *filename, SaveQuery *query)
     io_err = qof_session_get_error (new_session);
     if (ERR_BACKEND_NO_ERR != io_err)
     {
-        show_session_error_internal (parent, io_err, newfile, GNC_FILE_DIALOG_SAVE, native);
+        show_session_error_internal (parent, io_err, newfile, GNC_FILE_DIALOG_SAVE, native, NULL);
         goto abort_save_as;
     }
 
@@ -2285,6 +2608,16 @@ do_save_file_as (GtkWindow *parent, const char *filename, SaveQuery *query)
         gnc_unset_busy_cursor (NULL);
     }
 
+    if (query && query->open_generation &&
+        *query->open_generation != gnc_get_current_session_generation ())
+    {
+        qof_event_suspend ();
+        if (gnc_current_session_exist () && gnc_get_current_session () == session)
+            qof_session_swap_data (new_session, session);
+        qof_event_resume ();
+        goto abort_save_as;
+    }
+
     io_err = qof_session_get_error( new_session );
     if ( ERR_BACKEND_NO_ERR != io_err )
     {
@@ -2316,13 +2649,25 @@ do_save_file_as (GtkWindow *parent, const char *filename, SaveQuery *query)
             qof_session_destroy (session);
             xaccLogEnable ();
         }
+        else if (query && query->open_generation)
+        {
+            /* Adopt only this authorized same-book successor, before hooks
+             * can replace the installed slot again. */
+            QofSession *old = gnc_steal_current_session ();
+            gnc_set_current_session (new_session);
+            *query->open_generation += 2;
+            xaccLogDisable ();
+            qof_session_destroy (old);
+            xaccLogEnable ();
+        }
         else
         {
             gnc_clear_current_session ();
             gnc_set_current_session (new_session);
         }
-        qof_event_resume();
-        if (native && !save_query_can_write (query, new_session))
+        qof_event_resume ();
+        if ((native || (query && query->open_generation)) &&
+            !save_query_can_write (query, new_session))
         {
             g_free (newfile);
             save_in_progress--;

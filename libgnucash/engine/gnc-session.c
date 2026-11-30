@@ -64,6 +64,18 @@ gnc_set_current_session (QofSession *session)
     current_session = session;
 }
 
+QofSession *
+gnc_steal_current_session (void)
+{
+    QofSession *session = current_session;
+    if (session)
+    {
+        current_session = NULL;
+        ++current_session_generation;
+    }
+    return session;
+}
+
 void gnc_clear_current_session()
 {
     if (current_session)

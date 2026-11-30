@@ -32,6 +32,9 @@ gboolean gnc_current_session_exist(void);
  */
 guint64 gnc_get_current_session_generation (void);
 
+/** Detach and transfer ownership of the current session, without destroying it. */
+QofSession *gnc_steal_current_session (void);
+
 #ifdef __cplusplus
 }
 #endif
