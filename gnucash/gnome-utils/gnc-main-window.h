@@ -447,6 +447,12 @@ gboolean gnc_main_window_is_restoring_pages (GncMainWindow *window);
  */
 gboolean gnc_main_window_is_quitting (GncMainWindow *window);
 
+/** Record the outcome of a complete save request for a pending Quit. */
+void gnc_main_window_save_completed (QofBook *book, gboolean saved, gboolean was_dirty);
+
+/** Whether a main-window Close or Quit request is being handled. */
+gboolean gnc_main_window_close_request_active (void);
+
 /** Save the persistent state of all windows.
  *
  *  @param keyfile The GKeyFile to contain persistent window state.

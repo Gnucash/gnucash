@@ -672,8 +672,14 @@ gnc_plugin_file_history_cmd_open_file (GSimpleAction *simple,
     g_return_if_fail (G_IS_SIMPLE_ACTION(simple));
     g_return_if_fail (data != NULL);
 
-    if (!gnc_main_window_finish_pending(data->window))
-      return;
+    if (!gnc_file_open_request_begin ())
+        return;
+    g_autoptr(GtkWindow) owner = g_object_ref (GTK_WINDOW (data->window));
+    if (!gnc_main_window_finish_pending (data->window) || !gtk_widget_get_realized (GTK_WIDGET (owner)))
+    {
+        gnc_file_open_request_end ();
+        return;
+    }
     // action name will be of the form 'RecentFile1Action'
     action_name =  g_action_get_name (G_ACTION(simple));
 
@@ -686,8 +692,8 @@ gnc_plugin_file_history_cmd_open_file (GSimpleAction *simple,
 
     gnc_window_set_progressbar_window (GNC_WINDOW(data->window));
     /* also opens new account page */
-    gnc_file_open_file (GTK_WINDOW (data->window),
-                        filename, /*open_readonly*/ FALSE);
+    gnc_file_open_file_in_request (owner, filename, /*open_readonly*/ FALSE);
+    gnc_file_open_request_end ();
     gnc_window_set_progressbar_window (NULL);
 
     g_free (pref);

@@ -29,13 +29,17 @@
 #include "gnc-window.h"
 #include "gnc-prefs.h"
 #include "gnc-main-window.h"
-#include "gnc-gui-query.h"
-#include "dialog-utils.h"
+
 #include <qoflog.h>
 
 #define GNC_PREF_AUTOSAVE_SHOW_EXPLANATION "autosave-show-explanation"
 #define GNC_PREF_AUTOSAVE_INTERVAL         "autosave-interval-minutes"
 #define AUTOSAVE_SOURCE_ID "autosave_source_id"
+#define AUTOSAVE_DIALOG "autosave_dialog"
+#define AUTOSAVE_PARENT "autosave_parent"
+#define AUTOSAVE_PAUSED "autosave_paused"
+
+enum { PAUSED_IDLE = 1, PAUSED_PENDING };
 
 #ifdef G_LOG_DOMAIN
 # undef G_LOG_DOMAIN
@@ -43,53 +47,167 @@
 #define G_LOG_DOMAIN "gnc.gui.autosave"
 static const QofLogModule log_module = G_LOG_DOMAIN;
 
-static void
-autosave_remove_timer_cb(QofBook *book, gpointer key, gpointer user_data);
-
-/* Here's how autosave works:
- *
- * Initially, the book is in state "undirty". Once the book changes
- * state to "dirty", hence calling
- * gnc_main_window_autosave_dirty(true), the auto-save timer is added
- * and started. Now one out of two state changes can occur (well,
- * three actually), depending on which event occurs first:
- *
- * - Either the book changes state to "undirty", hence calling
- * gnc_main_window_autosave_dirty(false). In this case the auto-save
- * timer is removed and all returns to the initial state with the book
- * "undirty".
- *
- * - Or the auto-save timer hits its timeout, hence calling
- * autosave_timeout_cb(). In this case gnc_file_save() is invoked, the
- * auto-save timer is removed, and all returns to the initial state
- * with the book "undirty".  (As an exceptional addition to this, on
- * the very first call to autosave_timeout_cb, if the key
- * autosave_show_explanation is true, an explanation dialog of this
- * feature is shown to the user, and the key autosave_show_explanation
- * is set to false to not show this dialog again.)
- *
- * - As a third possibility, the book can also change state to
- * "closing", in which case the autosave_remove_timer_cb is called
- * that removes the auto-save timer and all returns to the initial
- * state with the book "undirty".
- */
-
-static gboolean autosave_confirm(GtkWidget *toplevel)
+enum
 {
-    GtkWidget *dialog;
+    YES_THIS_TIME = 1,
+    YES_ALWAYS,
+    NO_NEVER,
+    NO_NOT_THIS_TIME
+};
+
+static void gnc_autosave_add_timer(QofBook *book);
+
+static gboolean autosave_is_current(QofBook *book)
+{
+    return gnc_current_session_exist()
+        && qof_session_get_book(gnc_get_current_session()) == book;
+}
+
+static gboolean autosave_can_save(QofBook *book)
+{
+    return autosave_is_current(book)
+        && !qof_book_shutting_down(book)
+        && !qof_book_is_readonly(book)
+        && qof_book_session_not_saved(book);
+}
+
+gboolean gnc_autosave_confirmation_active(void)
+{
+    return gnc_current_session_exist()
+        && qof_book_get_data(qof_session_get_book(gnc_get_current_session()), AUTOSAVE_DIALOG) != NULL;
+}
+
+static void autosave_save(GtkWindow *parent)
+{
+    DEBUG("Really trigger auto-save now.\n");
+    if (GNC_IS_WINDOW(parent))
+        gnc_window_set_progressbar_window(GNC_WINDOW(parent));
+
+    gnc_file_save(parent);
+
+    gnc_window_set_progressbar_window(NULL);
+}
+
+static void autosave_forget_dialog(GtkWidget *dialog, QofBook *book)
+{
+    qof_book_set_data_fin(book, AUTOSAVE_DIALOG, NULL, NULL);
+    g_object_set_data(G_OBJECT(dialog), AUTOSAVE_PARENT, NULL);
+    /* A reference to the destroyed dialog must not keep the book callbacks. */
+    g_signal_handlers_disconnect_by_data(dialog, book);
+}
+
+static gboolean autosave_live_window(GtkWidget *window)
+{
+    return GNC_IS_MAIN_WINDOW(window) && gtk_widget_get_mapped(window)
+        && !gtk_widget_in_destruction(window)
+        && !gnc_main_window_is_quitting(GNC_MAIN_WINDOW(window));
+}
+
+static GtkWindow *autosave_find_window(void)
+{
+    GtkWindow *parent = gnc_ui_get_main_window(NULL);
+    if (parent && autosave_live_window(GTK_WIDGET(parent)))
+        return parent;
+
+    GList *windows = gtk_window_list_toplevels();
+    parent = NULL;
+    for (GList *w = windows; w; w = w->next)
+        if (autosave_live_window(w->data))
+        {
+            parent = w->data;
+            break;
+        }
+    g_list_free(windows);
+    return parent;
+}
+
+static void autosave_dialog_destroyed(GtkWidget *dialog, QofBook *book)
+{
+    GtkWidget *parent = g_object_get_data(G_OBJECT(dialog), AUTOSAVE_PARENT);
+    autosave_forget_dialog(dialog, book);
+
+    /* Explicit cancellation and responses disconnect this handler first.
+       Losing only the parent must not leave a still-dirty book unscheduled. */
+    if (parent && gtk_widget_in_destruction(parent)
+        && !gnc_main_window_is_quitting(GNC_MAIN_WINDOW(parent))
+        && autosave_can_save(book) && autosave_find_window())
+        gnc_autosave_add_timer(book);
+}
+
+static void autosave_destroy_dialog(QofBook *book,
+                                    [[maybe_unused]] gpointer key, gpointer data)
+{
+    if (!data)
+        return;
+
+    GtkWidget *dialog = data;
+    autosave_forget_dialog(dialog, book);
+    gtk_widget_destroy(dialog);
+}
+
+static void autosave_retry(QofBook *book)
+{
+    if (!autosave_can_save(book))
+        return;
+    if (qof_book_get_data(book, AUTOSAVE_PAUSED))
+        qof_book_set_data_fin(book, AUTOSAVE_PAUSED, GINT_TO_POINTER(PAUSED_PENDING), NULL);
+    else if (!qof_book_get_data(book, AUTOSAVE_SOURCE_ID) && autosave_find_window())
+        gnc_autosave_add_timer(book);
+}
+
+static gboolean autosave_write_blocked(QofBook *book)
+{
+    return qof_book_get_data(book, AUTOSAVE_PAUSED)
+        || gnc_file_save_request_active() || gnc_file_open_request_active();
+}
+
+static void autosave_response(GtkDialog *dialog, gint response, QofBook *book)
+{
+    g_autoptr(GtkWindow) parent = gtk_window_get_transient_for(GTK_WINDOW(dialog));
+    if (parent)
+        g_object_ref(parent);
+
+    /* Clear the pending confirmation before preferences or saving can
+       dispatch more callbacks. Only the response decides whether to retry. */
+    g_autoptr(GObject) hold_book = g_object_ref(G_OBJECT(book));
+    autosave_destroy_dialog(book, NULL, dialog);
+    if (!parent || !autosave_live_window(GTK_WIDGET(parent)) || autosave_write_blocked(book))
+    {
+        autosave_retry(book);
+        return;
+    }
+    if (!autosave_can_save(book))
+        return;
+
+    gnc_prefs_set_bool(GNC_PREFS_GROUP_GENERAL, GNC_PREF_AUTOSAVE_SHOW_EXPLANATION,
+                       response != YES_ALWAYS && response != NO_NEVER);
+    switch (response)
+    {
+    case YES_ALWAYS:
+    case YES_THIS_TIME:
+        if (!parent || !autosave_live_window(GTK_WIDGET(parent)) || autosave_write_blocked(book))
+            autosave_retry(book);
+        else if (autosave_can_save(book))
+            autosave_save(parent);
+        break;
+    case NO_NEVER:
+        gnc_prefs_set_float(GNC_PREFS_GROUP_GENERAL, GNC_PREF_AUTOSAVE_INTERVAL, 0);
+        break;
+    default: /* Including GTK_RESPONSE_DELETE_EVENT. */
+        /* Wait a full interval from the response, not from the old timeout. */
+        autosave_retry(book);
+        break;
+    }
+}
+
+static void autosave_confirm(GtkWindow *parent, QofBook *book)
+{
     guint interval_mins =
         gnc_prefs_get_float(GNC_PREFS_GROUP_GENERAL, GNC_PREF_AUTOSAVE_INTERVAL);
-    gboolean switch_off_autosave, show_expl_again, save_now;
-    gint response;
-
-#define YES_THIS_TIME 1
-#define YES_ALWAYS 2
-#define NO_NEVER 3
-#define NO_NOT_THIS_TIME 4
     /* The autosave timeout has occurred, and we should show the
        explanation dialog. */
-    dialog =
-        gtk_message_dialog_new(GTK_WINDOW(toplevel),
+    GtkWidget *dialog =
+        gtk_message_dialog_new(parent,
                                GTK_DIALOG_MODAL | GTK_DIALOG_DESTROY_WITH_PARENT,
                                GTK_MESSAGE_QUESTION,
                                GTK_BUTTONS_NONE,
@@ -123,133 +241,60 @@ static gboolean autosave_confirm(GtkWidget *toplevel)
                            NULL);
     gtk_dialog_set_default_response( GTK_DIALOG(dialog), NO_NOT_THIS_TIME);
 
-    /* Run the modal dialog */
-    response = gtk_dialog_run( GTK_DIALOG( dialog ) );
-    gtk_widget_destroy( dialog );
-
-    /* Evaluate the response */
-    switch (response)
-    {
-    case YES_THIS_TIME:
-        switch_off_autosave = FALSE;
-        show_expl_again = TRUE;
-        save_now = TRUE;
-        break;
-    case YES_ALWAYS:
-        switch_off_autosave = FALSE;
-        show_expl_again = FALSE;
-        save_now = TRUE;
-        break;
-    case NO_NEVER:
-        switch_off_autosave = TRUE;
-        show_expl_again = FALSE;
-        save_now = FALSE;
-        break;
-    default:
-    case NO_NOT_THIS_TIME:
-        switch_off_autosave = FALSE;
-        show_expl_again = TRUE;
-        save_now = FALSE;
-    };
-
-    /* Should we show this explanation again? */
-    gnc_prefs_set_bool(GNC_PREFS_GROUP_GENERAL, GNC_PREF_AUTOSAVE_SHOW_EXPLANATION, show_expl_again);
-    DEBUG("autosave_timeout_cb: Show explanation again=%s\n",
-            (show_expl_again ? "TRUE" : "FALSE"));
-
-    /* Should we switch off autosave? */
-    if (switch_off_autosave)
-    {
-        gnc_prefs_set_float(GNC_PREFS_GROUP_GENERAL, GNC_PREF_AUTOSAVE_INTERVAL, 0);
-        DEBUG("autosave_timeout_cb: User chose to disable auto-save.\n");
-    }
-
-    return save_now;
+    qof_book_set_data_fin(book, AUTOSAVE_DIALOG, dialog, autosave_destroy_dialog);
+    /* GTK clears transient-for before destroying the dialog with its parent.
+       The parent is still alive during that synchronous destroy signal. */
+    g_object_set_data(G_OBJECT(dialog), AUTOSAVE_PARENT, parent);
+    g_signal_connect(dialog, "destroy", G_CALLBACK(autosave_dialog_destroyed), book);
+    g_signal_connect(dialog, "response", G_CALLBACK(autosave_response), book);
+    gtk_widget_show(dialog);
 }
 
 
 static gboolean autosave_timeout_cb(gpointer user_data)
 {
     QofBook *book = user_data;
-    gboolean show_explanation;
-    gboolean save_now = TRUE;
-    GtkWidget *toplevel;
-
     DEBUG("autosave_timeout_cb called\n");
 
-    /* Is there already a save in progress? If yes, return FALSE so that
-       the timeout is automatically destroyed and the function will not
-       be called again. */
-    if (gnc_file_save_in_progress() || !gnc_current_session_exist()
-            || qof_book_is_readonly(book))
-        return FALSE;
+    if (autosave_is_current(book) && autosave_write_blocked(book))
+        return G_SOURCE_CONTINUE;
 
-    /* Store the current toplevel window for later use. */
-    toplevel = GTK_WIDGET (gnc_ui_get_main_window (NULL));
+    /* This is a one-shot timeout. Saving or opening the dialog may call
+       back into autosave before GLib removes the source. */
+    qof_book_set_data_fin(book, AUTOSAVE_SOURCE_ID, NULL, NULL);
+    if (!autosave_can_save(book) || qof_book_get_data(book, AUTOSAVE_DIALOG))
+        return G_SOURCE_REMOVE;
 
-    /* Lookup preference to show an explanatory dialog, if wanted. */
-    show_explanation =
-        gnc_prefs_get_bool(GNC_PREFS_GROUP_GENERAL, GNC_PREF_AUTOSAVE_SHOW_EXPLANATION);
-    if (show_explanation)
-    {
-        save_now = autosave_confirm(toplevel);
-    }
-
-    if (save_now)
-    {
-        DEBUG("autosave_timeout_cb: Really trigger auto-save now.\n");
-
-        /* Timeout has passed - save the file. */
-        if (GNC_IS_MAIN_WINDOW(toplevel))
-            gnc_main_window_set_progressbar_window( GNC_MAIN_WINDOW( toplevel ) );
-        else
-            DEBUG("autosave_timeout_cb: toplevel is not a GNC_MAIN_WINDOW\n");
-        if (GNC_IS_WINDOW(toplevel))
-            gnc_window_set_progressbar_window( GNC_WINDOW( toplevel ) );
-        else
-            DEBUG("autosave_timeout_cb: toplevel is not a GNC_WINDOW\n");
-
-        gnc_file_save (GTK_WINDOW (toplevel));
-
-        gnc_main_window_set_progressbar_window(NULL);
-
-        /* Return FALSE so that the timeout is automatically destroyed and
-           the function will not be called again. However, at least in my
-           glib-2.12.4 the timer event source still exists after returning
-           FALSE?! */
-        return FALSE;
-    }
+    GtkWindow *parent = autosave_find_window();
+    if (!parent)
+        return G_SOURCE_REMOVE;
+    if (gnc_prefs_get_bool(GNC_PREFS_GROUP_GENERAL, GNC_PREF_AUTOSAVE_SHOW_EXPLANATION))
+        autosave_confirm(parent, book);
     else
-    {
-        DEBUG("autosave_timeout_cb: No auto-save this time, let the timeout run again.\n");
-        /* Return TRUE so that the timeout is not removed but will be
-           triggered again after the next time interval. */
-        return TRUE;
-    }
+        autosave_save(parent);
+
+    return G_SOURCE_REMOVE;
 }
 
 static void
-autosave_remove_timer_cb(QofBook *book, gpointer key, gpointer user_data)
+autosave_remove_timer_cb([[maybe_unused]] QofBook *book,
+                         [[maybe_unused]] gpointer key, gpointer user_data)
 {
     guint autosave_source_id = GPOINTER_TO_UINT(user_data);
-    gboolean res;
-    /* Remove the timer that would have triggered the next autosave */
     if (autosave_source_id > 0)
-    {
-        res = g_source_remove (autosave_source_id);
-        DEBUG("Removing auto save timer with id %d, result=%s\n",
-                autosave_source_id, (res ? "TRUE" : "FALSE"));
-
-        /* Set the event source id to zero. */
-        qof_book_set_data_fin(book, AUTOSAVE_SOURCE_ID,
-                              GUINT_TO_POINTER(0), autosave_remove_timer_cb);
-    }
+        g_source_remove(autosave_source_id);
 }
 
 void gnc_autosave_remove_timer(QofBook *book)
 {
-    autosave_remove_timer_cb(book, AUTOSAVE_SOURCE_ID,
-                             qof_book_get_data(book, AUTOSAVE_SOURCE_ID));
+    gpointer source_id = qof_book_get_data(book, AUTOSAVE_SOURCE_ID);
+    if (source_id)
+    {
+        qof_book_set_data_fin(book, AUTOSAVE_SOURCE_ID, NULL, NULL);
+        autosave_remove_timer_cb(book, AUTOSAVE_SOURCE_ID, source_id);
+    }
+    autosave_destroy_dialog(book, AUTOSAVE_DIALOG,
+                            qof_book_get_data(book, AUTOSAVE_DIALOG));
 }
 
 static void gnc_autosave_add_timer(QofBook *book)
@@ -258,9 +303,8 @@ static void gnc_autosave_add_timer(QofBook *book)
         gnc_prefs_get_float(GNC_PREFS_GROUP_GENERAL, GNC_PREF_AUTOSAVE_INTERVAL);
 
     /* Interval zero means auto-save is turned off. */
-    if ( interval_mins > 0
-            && ( ! gnc_file_save_in_progress() )
-            && gnc_current_session_exist() )
+    if (interval_mins > 0 && autosave_is_current(book)
+        && !qof_book_get_data(book, AUTOSAVE_PAUSED))
     {
         /* Add a new timer (timeout) that runs until the next autosave
            timeout. */
@@ -277,37 +321,49 @@ static void gnc_autosave_add_timer(QofBook *book)
     }
 }
 
+gboolean gnc_autosave_pause(QofBook *book)
+{
+    if (qof_book_get_data(book, AUTOSAVE_PAUSED))
+        return FALSE;
+
+    gboolean pending = qof_book_get_data(book, AUTOSAVE_SOURCE_ID)
+        || qof_book_get_data(book, AUTOSAVE_DIALOG);
+    qof_book_set_data_fin(book, AUTOSAVE_PAUSED,
+                          GINT_TO_POINTER(pending ? PAUSED_PENDING : PAUSED_IDLE), NULL);
+    gnc_autosave_remove_timer(book);
+    return TRUE;
+}
+
+void gnc_autosave_resume(QofBook *book, gboolean reschedule)
+{
+    gboolean pending = GPOINTER_TO_INT(qof_book_get_data(book, AUTOSAVE_PAUSED)) == PAUSED_PENDING;
+    qof_book_set_data_fin(book, AUTOSAVE_PAUSED, NULL, NULL);
+    if (reschedule && pending && autosave_is_current(book) && !qof_book_shutting_down(book)
+        && !qof_book_is_readonly(book) && qof_book_session_not_saved(book) && autosave_find_window())
+        gnc_autosave_add_timer(book);
+}
+
 void gnc_autosave_dirty_handler (QofBook *book, gboolean dirty)
 {
-    DEBUG("gnc_main_window_autosave_dirty(dirty = %s)\n",
+    DEBUG("gnc_autosave_dirty_handler(dirty = %s)\n",
             (dirty ? "TRUE" : "FALSE"));
-    if (dirty)
+    if (qof_book_get_data(book, AUTOSAVE_PAUSED))
     {
-        if (qof_book_is_readonly(book))
-        {
-            //DEBUG("Book is read-only, ignoring dirty flag");
-            return;
-        }
-
-        /* Book state changed from non-dirty to dirty. */
-        if (!qof_book_shutting_down(book))
-        {
-            /* Start the autosave timer.
-            	 First stop a potentially running old timer. */
-            gnc_autosave_remove_timer(book);
-            /* Add a new timer (timeout) that runs until the next autosave
-            	 timeout. */
-            gnc_autosave_add_timer(book);
-        }
-        else
-        {
-            DEBUG("Shutting down book, ignoring dirty book");
-        }
+        /* Remember work requested while paused, without reviving an idle timer. */
+        qof_book_set_data_fin(book, AUTOSAVE_PAUSED,
+                              GINT_TO_POINTER(dirty ? PAUSED_PENDING : PAUSED_IDLE), NULL);
+        return;
     }
-    else
+    if (!dirty)
     {
-        /* Book state changed from dirty to non-dirty (probably due to
-           saving). Delete the running autosave timer. */
         gnc_autosave_remove_timer(book);
+        return;
     }
+
+    if (qof_book_is_readonly(book) || qof_book_shutting_down(book)
+        || qof_book_get_data(book, AUTOSAVE_DIALOG))
+        return;
+
+    gnc_autosave_remove_timer(book);
+    gnc_autosave_add_timer(book);
 }

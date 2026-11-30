@@ -74,6 +74,7 @@ gnc_ok_cancel_dialog(GtkWindow *parent,
         gtk_window_set_skip_taskbar_hint(GTK_WINDOW(dialog), FALSE);
 
     gtk_dialog_set_default_response (GTK_DIALOG(dialog), default_result);
+    g_autoptr(GtkWidget) hold_dialog = g_object_ref (dialog);
     result = gtk_dialog_run(GTK_DIALOG(dialog));
     gtk_widget_destroy (dialog);
     return(result);
@@ -151,8 +152,9 @@ gnc_verify_dialog(GtkWindow *parent, gboolean yes_is_default,
     if (!parent)
         gtk_window_set_skip_taskbar_hint(GTK_WINDOW(dialog), FALSE);
 
-    gtk_dialog_set_default_response(GTK_DIALOG(dialog),
+    gtk_dialog_set_default_response (GTK_DIALOG(dialog),
                                     (yes_is_default ? GTK_RESPONSE_YES : GTK_RESPONSE_NO));
+    g_autoptr(GtkWidget) hold_dialog = g_object_ref (dialog);
     result = gtk_dialog_run(GTK_DIALOG(dialog));
     gtk_widget_destroy (dialog);
     return (result == GTK_RESPONSE_YES);
@@ -179,6 +181,7 @@ gnc_message_dialog_common (GtkWindow *parent, const gchar *format, GtkMessageTyp
     if (!parent)
         gtk_window_set_skip_taskbar_hint(GTK_WINDOW(dialog), FALSE);
 
+    g_autoptr(GtkWidget) hold_dialog = g_object_ref (dialog);
     gtk_dialog_run (GTK_DIALOG (dialog));
     gtk_widget_destroy (dialog);
 }
