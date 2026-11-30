@@ -166,12 +166,15 @@ gnc_main_window_close_request_active (void)
     return shutdown_started || close_requests != 0;
 }
 
-struct QuitRequest
+struct WindowCloseRequest
 {
     CloseRequest close;
     GWeakRef window;
     GWeakRef book;
     bool had_book;
+    bool secondary;
+    bool responding = false;
+    std::optional<guint64> secondary_generation;
     bool autosave_paused = false;
     bool save_succeeded = false;
     GtkWidget *dialog = nullptr;
@@ -179,21 +182,34 @@ struct QuitRequest
     guint seconds_left = 0;
     guint countdown = 0;
 
-    QuitRequest (GncMainWindow *owner, QofBook *current) : had_book {current != nullptr}
+    WindowCloseRequest (GncMainWindow *owner, QofBook *current, bool is_secondary)
+        : had_book {current != nullptr}, secondary {is_secondary}
     {
+        if (secondary)
+            secondary_generation = gnc_get_current_session_generation ();
         g_weak_ref_init (&window, G_OBJECT (owner));
         g_weak_ref_init (&book, G_OBJECT (current));
     }
 
-    ~QuitRequest ()
+    bool generation_matches () const
+    {
+        return !secondary_generation || *secondary_generation == gnc_get_current_session_generation ();
+    }
+
+    ~WindowCloseRequest ()
     {
         g_weak_ref_clear (&window);
         g_weak_ref_clear (&book);
     }
 };
 
-static std::optional<QuitRequest> quit_request;
-static bool save_on_close_responding = false;
+static std::optional<WindowCloseRequest> window_close_request;
+
+gboolean
+gnc_main_window_secondary_close_active (void)
+{
+    return window_close_request && window_close_request->secondary;
+}
 #define MSG_AUTO_SAVE _("Changes will be saved automatically in %u seconds")
 
 /* Declarations *********************************************************/
@@ -1151,12 +1167,15 @@ gnc_main_window_finish_pending (GncMainWindow *window)
     g_return_val_if_fail(GNC_IS_MAIN_WINDOW(window), TRUE);
 
     priv = GNC_MAIN_WINDOW_GET_PRIVATE(window);
-    for (item = priv->installed_pages; item; item = g_list_next(item))
+    for (item = priv->installed_pages; item; item = g_list_next (item))
     {
-        if (!gnc_plugin_page_finish_pending(static_cast<GncPluginPage*>(item->data)))
-        {
+        g_autoptr(GObject) page = G_OBJECT (g_object_ref (item->data));
+        if (!gnc_plugin_page_finish_pending (GNC_PLUGIN_PAGE (page)))
             return FALSE;
-        }
+        // A pending-edit prompt can destroy the window or detach this page.
+        item = g_list_find (priv->installed_pages, page);
+        if (!item)
+            return FALSE;
     }
     return TRUE;
 }
@@ -1222,36 +1241,36 @@ current_book_for_close ()
 }
 
 static bool
-quit_book_matches (QofBook *current)
+close_book_matches (QofBook *current)
 {
-    g_autoptr(GObject) original = static_cast<GObject *> (g_weak_ref_get (&quit_request->book));
+    g_autoptr(GObject) original = static_cast<GObject *> (g_weak_ref_get (&window_close_request->book));
     return current ? original == G_OBJECT (current) && !qof_book_shutting_down (current)
-                   : !quit_request->had_book;
+                   : !window_close_request->had_book;
 }
 
 static bool
-quit_owner_is_live (GObject *owner)
+close_owner_is_live (GObject *owner)
 {
     return owner && g_list_find (active_windows, owner) &&
         !gtk_widget_in_destruction (GTK_WIDGET (owner));
 }
 
 static void
-finish_quit_request (bool reschedule)
+finish_window_close_request (bool reschedule)
 {
-    g_autoptr(GObject) original = static_cast<GObject *> (g_weak_ref_get (&quit_request->book));
-    if (quit_request->autosave_paused && original && !qof_book_shutting_down (QOF_BOOK (original)))
+    g_autoptr(GObject) original = static_cast<GObject *> (g_weak_ref_get (&window_close_request->book));
+    if (window_close_request->autosave_paused && original && !qof_book_shutting_down (QOF_BOOK (original)))
         gnc_autosave_resume (QOF_BOOK (original), reschedule &&
-            original == G_OBJECT (current_book_for_close ()));
-    quit_request.reset ();
+            window_close_request->generation_matches () && original == G_OBJECT (current_book_for_close ()));
+    window_close_request.reset ();
 }
 
 void
 gnc_main_window_save_completed (QofBook *book, gboolean saved, gboolean was_dirty)
 {
-    if (!quit_request || !quit_book_matches (book))
+    if (!window_close_request || !close_book_matches (book))
         return;
-    quit_request->save_succeeded = saved;
+    window_close_request->save_succeeded = saved;
     // Some backends clear the dirty flag even when a write failed.
     if (!saved && was_dirty)
         qof_book_mark_session_dirty (book);
@@ -1261,7 +1280,7 @@ static gboolean
 save_on_close_countdown (gpointer data)
 {
     auto dialog = GTK_DIALOG (data);
-    auto &request = *quit_request;
+    auto &request = *window_close_request;
     if (request.seconds_left)
         --request.seconds_left;
     if (!request.seconds_left && !gnc_file_save_request_active ())
@@ -1278,20 +1297,20 @@ save_on_close_countdown (gpointer data)
 }
 
 static void
-save_on_close_destroy (GtkWidget *dialog, gpointer)
+close_dialog_destroyed (GtkWidget *dialog, gpointer)
 {
-    if (!quit_request || quit_request->dialog != dialog)
+    if (!window_close_request || window_close_request->dialog != dialog)
         return;
-    quit_request->dialog = nullptr;
-    g_clear_handle_id (&quit_request->countdown, g_source_remove);
-    if (!save_on_close_responding)
-        finish_quit_request (true);
+    window_close_request->dialog = nullptr;
+    g_clear_handle_id (&window_close_request->countdown, g_source_remove);
+    if (!window_close_request->responding)
+        finish_window_close_request (true);
 }
 
 static void
 save_on_close_response (GtkDialog *dialog, gint response, GncMainWindow *window)
 {
-    if (!quit_request || GTK_WIDGET (dialog) != quit_request->dialog)
+    if (!window_close_request || GTK_WIDGET (dialog) != window_close_request->dialog)
         return;
 
     const auto save = response == GTK_RESPONSE_APPLY;
@@ -1299,25 +1318,25 @@ save_on_close_response (GtkDialog *dialog, gint response, GncMainWindow *window)
     if ((save || discard) && gnc_file_save_request_active ())
         return; // The existing save owns the book; keep the question open.
 
-    save_on_close_responding = true;
+    window_close_request->responding = true;
     gtk_widget_destroy (GTK_WIDGET (dialog));
 
     auto book = current_book_for_close ();
-    bool proceed = (save || discard) && book && quit_book_matches (book) &&
-        quit_owner_is_live (G_OBJECT (window)) && !gnc_file_save_request_active ();
+    bool proceed = (save || discard) && book && close_book_matches (book) &&
+        close_owner_is_live (G_OBJECT (window)) && !gnc_file_save_request_active ();
     if (proceed && save)
     {
         // Only a completed, successful save of this book can satisfy Apply.
         // Save As may move the same book to a different session.
-        if (!quit_request->save_succeeded || qof_book_session_not_saved (book))
+        if (!window_close_request->save_succeeded || qof_book_session_not_saved (book))
             proceed = gnc_file_save_with_result (GTK_WINDOW (window));
         book = current_book_for_close ();
-        proceed = proceed && book && quit_book_matches (book) && !qof_book_session_not_saved (book);
+        proceed = proceed && book && close_book_matches (book) && !qof_book_session_not_saved (book);
     }
 
-    save_on_close_responding = false;
-    if (!proceed || !quit_owner_is_live (G_OBJECT (window)))
-        finish_quit_request (true);
+    window_close_request->responding = false;
+    if (!proceed || !close_owner_is_live (G_OBJECT (window)))
+        finish_window_close_request (true);
     else if (discard)
         // An already-dirty book can change without emitting a QOF event.
         // Do not return to the main loop between Discard and shutdown.
@@ -1382,9 +1401,9 @@ gnc_main_window_prompt_for_save (GncMainWindow *window, QofSession *session, Qof
                            nullptr);
     gtk_dialog_set_default_response(GTK_DIALOG(dialog), GTK_RESPONSE_APPLY);
 
-    auto &request = *quit_request;
+    auto &request = *window_close_request;
     request.dialog = dialog;
-    g_signal_connect (dialog, "destroy", G_CALLBACK (save_on_close_destroy), nullptr);
+    g_signal_connect (dialog, "destroy", G_CALLBACK (close_dialog_destroyed), nullptr);
     g_signal_connect_object (dialog, "response", G_CALLBACK (save_on_close_response),
                              window, static_cast<GConnectFlags> (0));
 
@@ -1442,7 +1461,7 @@ commit_shutdown (GncMainWindow *window, QofBook *discard_book)
     shutdown_started = true;
     if (discard_book)
         qof_book_mark_session_saved (discard_book);
-    finish_quit_request (false);
+    finish_window_close_request (false);
     if (GNC_MAIN_WINDOW_GET_PRIVATE (window)->installed_pages)
         gnc_main_window_remove_prefs (window);
 
@@ -1466,10 +1485,10 @@ finish_timed_quit (gpointer)
     if (gnc_file_save_request_active ())
         return G_SOURCE_CONTINUE;
 
-    g_autoptr(GObject) owner = static_cast<GObject *> (g_weak_ref_get (&quit_request->window));
+    g_autoptr(GObject) owner = static_cast<GObject *> (g_weak_ref_get (&window_close_request->window));
     auto book = current_book_for_close ();
-    if (!quit_owner_is_live (owner) || !quit_book_matches (book))
-        finish_quit_request (true);
+    if (!close_owner_is_live (owner) || !close_book_matches (book))
+        finish_window_close_request (true);
     else if (book && qof_book_session_not_saved (book))
         // An edit arrived before shutdown committed; ask about it too.
         gnc_main_window_prompt_for_save (GNC_MAIN_WINDOW (owner), gnc_get_current_session (), book);
@@ -1485,40 +1504,50 @@ gnc_main_window_begin_shutdown ()
 }
 
 static bool
-gnc_main_window_quit_requested ()
+gnc_main_window_close_requested ()
 {
-    if (quit_request && quit_request->dialog)
-        gtk_window_present (GTK_WINDOW (quit_request->dialog));
+    if (window_close_request && window_close_request->dialog)
+        gtk_window_present (GTK_WINDOW (window_close_request->dialog));
     return shutdown_started || gnc_main_window_close_request_active ();
 }
 
-enum class QuitCheck { AllWindows, Owner, AlreadyChecked };
+enum class QuitCheck { AllWindows, Owner };
+
+static bool
+start_window_close_request (GncMainWindow *window, bool secondary)
+{
+    auto book = current_book_for_close ();
+    if (!close_owner_is_live (G_OBJECT (window)) || (book && qof_book_shutting_down (book)))
+        return false;
+
+    window_close_request.emplace (window, book, secondary);
+    if (book)
+    {
+        // Pausing may destroy a visible autosave confirmation and run GTK callbacks.
+        g_autoptr(GObject) keep_book = G_OBJECT (g_object_ref (book));
+        window_close_request->autosave_paused = gnc_autosave_pause (book);
+    }
+    return true;
+}
 
 static void
 gnc_main_window_request_quit (GncMainWindow *window, QuitCheck check = QuitCheck::AllWindows)
 {
-    if (gnc_file_open_request_active () || gnc_main_window_quit_requested () ||
+    if (gnc_file_open_request_active () || gnc_main_window_close_requested () ||
         gnc_file_save_request_active ())
         return;
 
     g_autoptr(GObject) owner = G_OBJECT (g_object_ref (window));
-    if (!quit_owner_is_live (owner))
+    if (!start_window_close_request (window, false))
         return;
-
-    auto book = current_book_for_close ();
-    if (book && qof_book_shutting_down (book))
-        return;
-    quit_request.emplace (window, book);
-    if (book)
-        quit_request->autosave_paused = gnc_autosave_pause (book);
 
     // Keep the reservation while finish_pending may dispatch GTK callbacks.
-    auto can_quit = quit_owner_is_live (owner) && quit_book_matches (current_book_for_close ()) &&
-        (check == QuitCheck::AlreadyChecked || (check == QuitCheck::Owner
-            ? gnc_main_window_finish_pending (window) : gnc_main_window_all_finish_pending ()));
-    book = current_book_for_close ();
-    if (!can_quit || !quit_owner_is_live (owner) || !quit_book_matches (book) || gnc_file_save_request_active ())
-        finish_quit_request (true);
+    auto can_quit = close_owner_is_live (owner) && close_book_matches (current_book_for_close ()) &&
+        (check == QuitCheck::Owner ? gnc_main_window_finish_pending (window)
+                                  : gnc_main_window_all_finish_pending ());
+    auto book = current_book_for_close ();
+    if (!can_quit || !close_owner_is_live (owner) || !close_book_matches (book) || gnc_file_save_request_active ())
+        finish_window_close_request (true);
     else if (book && qof_book_session_not_saved (book))
         gnc_main_window_prompt_for_save (window, gnc_get_current_session (), book);
     else
@@ -1532,62 +1561,136 @@ gnc_main_window_is_quitting (GncMainWindow *window)
     return window->window_quitting;
 }
 
-static gboolean
-gnc_main_window_delete_event (GtkWidget *window,
-                              GdkEvent *event,
-                              gpointer user_data)
+static bool
+secondary_close_is_current (GncMainWindow *window)
 {
-    if (gnc_file_open_request_active () || gnc_file_native_save_as_active () ||
-        gnc_main_window_quit_requested ())
+    return close_owner_is_live (G_OBJECT (window)) &&
+        window_close_request->generation_matches () && close_book_matches (current_book_for_close ());
+}
+
+static void
+finish_secondary_close (GncMainWindow *window, bool confirmed)
+{
+    if (!confirmed || !secondary_close_is_current (window) ||
+        !gnc_main_window_finish_pending (window) || !secondary_close_is_current (window))
+    {
+        finish_window_close_request (true);
+        return;
+    }
+
+    if (gnc_list_length_cmp (active_windows, 1) > 0)
+    {
+        gtk_widget_destroy (GTK_WIDGET (window));
+        finish_window_close_request (true);
+        return;
+    }
+
+    // Other windows can disappear while the question or an edit dialog is up.
+    // Hand the last window to Quit with the edits already checked and no gap
+    // in the reservation or in the autosave pause.
+    window_close_request->secondary = false;
+    window_close_request->secondary_generation.reset ();
+    auto book = current_book_for_close ();
+    if (book && qof_book_session_not_saved (book))
+        gnc_main_window_prompt_for_save (window, gnc_get_current_session (), book);
+    else
+        gnc_main_window_begin_shutdown ();
+}
+
+static void
+secondary_close_response (GtkDialog *dialog, gint response, GncMainWindow *window)
+{
+    if (!gnc_main_window_secondary_close_active () || window_close_request->responding ||
+        window_close_request->dialog != GTK_WIDGET (dialog))
+        return;
+
+    window_close_request->responding = true;
+    g_autoptr(GObject) owner = G_OBJECT (g_object_ref (window));
+    const char *remember = nullptr;
+    const bool confirmed = response == GTK_RESPONSE_YES;
+    if (confirmed)
+    {
+        auto permanent = GTK_TOGGLE_BUTTON (g_object_get_data (G_OBJECT (dialog), "remember-permanent"));
+        auto temporary = GTK_TOGGLE_BUTTON (g_object_get_data (G_OBJECT (dialog), "remember-temporary"));
+        if (gtk_toggle_button_get_active (permanent))
+            remember = GNC_PREFS_GROUP_WARNINGS_PERM;
+        else if (gtk_toggle_button_get_active (temporary))
+            remember = GNC_PREFS_GROUP_WARNINGS_TEMP;
+    }
+
+    gtk_widget_destroy (GTK_WIDGET (dialog));
+    if (remember && secondary_close_is_current (window))
+        gnc_prefs_set_int (remember, GNC_PREF_WARN_CLOSING_WINDOW_QUESTION, response);
+    window_close_request->responding = false;
+    finish_secondary_close (window, confirmed);
+}
+
+static void
+confirm_secondary_close (GncMainWindow *window)
+{
+    auto response = gnc_prefs_get_int (GNC_PREFS_GROUP_WARNINGS_PERM, GNC_PREF_WARN_CLOSING_WINDOW_QUESTION);
+    if (!response)
+        response = gnc_prefs_get_int (GNC_PREFS_GROUP_WARNINGS_TEMP, GNC_PREF_WARN_CLOSING_WINDOW_QUESTION);
+    if (response)
+    {
+        finish_secondary_close (window, response == GTK_RESPONSE_YES);
+        return;
+    }
+
+    auto flags = static_cast<GtkDialogFlags> (GTK_DIALOG_MODAL | GTK_DIALOG_DESTROY_WITH_PARENT);
+    auto dialog = gtk_message_dialog_new (GTK_WINDOW (window), flags,
+                                          GTK_MESSAGE_QUESTION, GTK_BUTTONS_NONE,
+                                          "%s", _("Close Window?"));
+    gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog), "%s",
+                                              _("This window is closing and will not be restored."));
+    gtk_dialog_add_buttons (GTK_DIALOG (dialog),
+                            _("_Cancel"), GTK_RESPONSE_CANCEL,
+                            _("_OK"), GTK_RESPONSE_YES, nullptr);
+    gtk_dialog_set_default_response (GTK_DIALOG (dialog), GTK_RESPONSE_YES);
+    gtk_widget_grab_focus (gtk_dialog_get_widget_for_response (GTK_DIALOG (dialog), GTK_RESPONSE_CANCEL));
+
+    auto box = GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog)));
+    auto permanent = gtk_check_button_new_with_mnemonic (_("Remember and don't _ask me again."));
+    auto temporary = gtk_check_button_new_with_mnemonic (_("Remember and don't ask me again this _session."));
+    gtk_box_pack_start (box, permanent, TRUE, TRUE, 0);
+    gtk_box_pack_start (box, temporary, TRUE, TRUE, 0);
+    g_object_bind_property (permanent, "active", temporary, "sensitive",
+                            static_cast<GBindingFlags> (G_BINDING_SYNC_CREATE | G_BINDING_INVERT_BOOLEAN));
+    g_object_set_data (G_OBJECT (dialog), "remember-permanent", permanent);
+    g_object_set_data (G_OBJECT (dialog), "remember-temporary", temporary);
+
+    window_close_request->dialog = dialog;
+    g_signal_connect (dialog, "destroy", G_CALLBACK (close_dialog_destroyed), nullptr);
+    g_signal_connect_object (dialog, "response", G_CALLBACK (secondary_close_response),
+                             window, static_cast<GConnectFlags> (0));
+    gtk_widget_show (permanent);
+    gtk_widget_show (temporary);
+    gtk_window_present (GTK_WINDOW (dialog));
+}
+
+static gboolean
+gnc_main_window_delete_event (GtkWidget *widget, GdkEvent *event, gpointer user_data)
+{
+    if (gnc_file_open_request_active () || gnc_main_window_close_requested () ||
+        gnc_file_save_request_active ())
         return TRUE;
 
+    auto window = GNC_MAIN_WINDOW (widget);
     if (gnc_list_length_cmp (active_windows, 1) <= 0)
+        gnc_main_window_request_quit (window, QuitCheck::Owner);
+    else
     {
-        gnc_main_window_request_quit (GNC_MAIN_WINDOW (window), QuitCheck::Owner);
-        return TRUE;
-    }
-
-    {
-        const CloseRequest request;
-
-        if (gnc_list_length_cmp (active_windows, 1) > 0)
+        g_autoptr(GObject) owner = G_OBJECT (g_object_ref (window));
+        if (start_window_close_request (window, true))
         {
-            gint response;
-            GtkWidget *dialog;
-            gchar *message = _("This window is closing and will not be restored.");
-
-            dialog = gtk_message_dialog_new (GTK_WINDOW (window),
-                                             GTK_DIALOG_DESTROY_WITH_PARENT,
-                                             GTK_MESSAGE_QUESTION,
-                                             GTK_BUTTONS_NONE,
-                                             "%s", _("Close Window?"));
-            gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG(dialog),
-                                                      "%s", message);
-
-            gtk_dialog_add_buttons (GTK_DIALOG(dialog),
-                                  _("_Cancel"), GTK_RESPONSE_CANCEL,
-                                  _("_OK"), GTK_RESPONSE_YES,
-                                   (gchar *)NULL);
-            gtk_dialog_set_default_response (GTK_DIALOG(dialog), GTK_RESPONSE_YES);
-            response = gnc_dialog_run (GTK_DIALOG(dialog), GNC_PREF_WARN_CLOSING_WINDOW_QUESTION);
-            gtk_widget_destroy (dialog);
-
-            if (response == GTK_RESPONSE_CANCEL)
-            {
-                return TRUE;
-            }
+            if (!secondary_close_is_current (window))
+                finish_window_close_request (true);
+            else if (gnc_list_length_cmp (active_windows, 1) <= 0)
+                finish_secondary_close (window, true);
+            else
+                confirm_secondary_close (window);
         }
-
-        auto can_close = g_list_find (active_windows, window) &&
-                         gnc_main_window_finish_pending (GNC_MAIN_WINDOW (window));
-        if (!can_close || !g_list_find (active_windows, window))
-            return TRUE;
-
-        if (gnc_list_length_cmp (active_windows, 1) > 0)
-            return FALSE;
     }
-
-    gnc_main_window_request_quit (GNC_MAIN_WINDOW (window), QuitCheck::AlreadyChecked);
     return TRUE;
 }
 
@@ -1629,11 +1732,11 @@ gnc_main_window_event_handler (QofInstance *entity,  QofEventId event_type,
     if (event_type !=  QOF_EVENT_DESTROY)
         return;
 
-    if (quit_request && quit_request->dialog)
+    if (window_close_request && window_close_request->dialog)
     {
-        g_autoptr(GObject) book = static_cast<GObject *> (g_weak_ref_get (&quit_request->book));
+        g_autoptr(GObject) book = static_cast<GObject *> (g_weak_ref_get (&window_close_request->book));
         if (book == G_OBJECT (entity))
-            gtk_widget_destroy (quit_request->dialog);
+            gtk_widget_destroy (window_close_request->dialog);
     }
 
     ENTER("entity %p, event %d, window %p, event data %p",
@@ -3622,25 +3725,35 @@ gnc_main_window_close_page (GncPluginPage *page)
     if (!page || !page->notebook_page)
         return;
 
-    if (!gnc_plugin_page_finish_pending(page))
-        return;
-
     if (!GNC_IS_MAIN_WINDOW (page->window))
         return;
 
+    g_autoptr(GObject) page_ref = G_OBJECT (g_object_ref (page));
     window = GNC_MAIN_WINDOW (page->window);
-    if (!window)
+    // A window already being destroyed cannot be vetoed. Don't repeat the
+    // pending-edit check or reenter a check whose owner is being destroyed.
+    if (!gtk_widget_in_destruction (GTK_WIDGET (window)))
     {
-        g_warning("Page is not in a window.");
-        return;
+        if (!gnc_plugin_page_finish_pending (page))
+            return;
+        // Pending-edit confirmation may run a nested loop that moves, closes,
+        // or destroys the page or its window.
+        if (!page->notebook_page || !g_list_find (active_windows, page->window) ||
+            !GNC_IS_MAIN_WINDOW (page->window))
+            return;
+        window = GNC_MAIN_WINDOW (page->window);
     }
+
+    priv = GNC_MAIN_WINDOW_GET_PRIVATE (window);
+    if (!priv->notebook || !g_list_find (priv->installed_pages, page) ||
+        gtk_notebook_page_num (GTK_NOTEBOOK (priv->notebook), page->notebook_page) < 0)
+        return;
 
     gnc_main_window_disconnect(window, page);
     gnc_plugin_page_destroy_widget (page);
     g_object_unref(page);
 
     /* If this isn't the last window, go ahead and destroy the window. */
-    priv = GNC_MAIN_WINDOW_GET_PRIVATE(window);
     if (priv->installed_pages == nullptr)
     {
         if (window->window_quitting)
@@ -5038,7 +5151,7 @@ gnc_main_window_cmd_file_close (GSimpleAction *simple,
     g_return_if_fail(GNC_IS_MAIN_WINDOW(window));
 
     if (gnc_file_open_request_active () || gnc_file_native_save_as_active () ||
-        gnc_main_window_quit_requested ())
+        gnc_main_window_close_requested ())
         return;
     const CloseRequest request;
     priv = GNC_MAIN_WINDOW_GET_PRIVATE(window);

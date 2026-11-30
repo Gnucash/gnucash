@@ -461,6 +461,9 @@ void gnc_main_window_save_completed (QofBook *book, gboolean saved, gboolean was
 /** Whether a main-window Close or Quit request is being handled. */
 gboolean gnc_main_window_close_request_active (void);
 
+/** True while a secondary-window close owns the shared book. */
+gboolean gnc_main_window_secondary_close_active (void);
+
 /** Save the persistent state of all windows.
  *
  *  @param keyfile The GKeyFile to contain persistent window state.

@@ -592,7 +592,7 @@ gnc_ui_file_access_for_open (GtkWindow *parent)
 void
 gnc_ui_file_access_for_save_as (GtkWindow *parent)
 {
-    if (gnc_file_open_request_active ())
+    if (gnc_file_open_request_active () || gnc_main_window_secondary_close_active ())
         return;
     gnc_file_save_request_enter ();
     gnc_ui_file_access (parent, FILE_ACCESS_SAVE_AS);

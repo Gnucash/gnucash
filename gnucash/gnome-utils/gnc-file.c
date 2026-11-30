@@ -2192,7 +2192,8 @@ typedef enum { SAVE_CURRENT, SAVE_AS, SAVE_TO_FILENAME } SaveAction;
 static gboolean
 run_save (GtkWindow *parent, SaveAction action, const char *filename)
 {
-    if (native_save_as_active || recent_credentials_active || gnc_file_save_in_progress () ||
+    if (native_save_as_active || recent_credentials_active ||
+        gnc_main_window_secondary_close_active () || gnc_file_save_in_progress () ||
         gnc_file_save_query_active () || !gnc_current_session_exist ())
         return FALSE;
 

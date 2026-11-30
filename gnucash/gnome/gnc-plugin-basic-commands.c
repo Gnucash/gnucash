@@ -363,7 +363,8 @@ static void
 save_from_menu (GncMainWindowActionData *data, gboolean save_as)
 {
     g_return_if_fail (data != NULL);
-    if (gnc_file_open_request_active () || gnc_file_save_request_active ())
+    if (gnc_file_open_request_active () || gnc_file_save_request_active () ||
+        gnc_main_window_secondary_close_active ())
         return;
 
     g_autoptr(GtkWindow) owner = g_object_ref (GTK_WINDOW (data->window));
