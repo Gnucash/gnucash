@@ -136,6 +136,12 @@ gboolean gnc_file_open (GtkWindow *parent);
 void gnc_file_export(GtkWindow *parent);
 void gnc_file_save (GtkWindow *parent);
 void gnc_file_save_as (GtkWindow *parent);
+
+/** Start native menu Save As for a main window without waiting for a response. */
+void gnc_file_native_save_as_dialog (GtkWindow *parent);
+
+/** Whether native menu Save As holds the shared save reservation. */
+gboolean gnc_file_native_save_as_active (void);
 void gnc_file_do_export(GtkWindow *parent, const char* filename);
 void gnc_file_do_save_as(GtkWindow *parent, const char* filename);
 
@@ -180,6 +186,9 @@ gboolean gnc_file_query_save (GtkWindow *parent, gboolean can_cancel);
 
 /** Whether the synchronous save query is handling a question or its save. */
 gboolean gnc_file_save_query_active (void);
+
+/** Present the native Open chooser and open the selection on acceptance. */
+void gnc_file_open_dialog (GtkWindow *parent);
 
 /** Get, acquire, or release the Open reservation. An accepted chooser uses
  * gnc_file_open_file_in_request() before releasing its reservation. */

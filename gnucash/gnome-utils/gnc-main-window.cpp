@@ -1537,7 +1537,8 @@ gnc_main_window_delete_event (GtkWidget *window,
                               GdkEvent *event,
                               gpointer user_data)
 {
-    if (gnc_file_open_request_active () || gnc_main_window_quit_requested ())
+    if (gnc_file_open_request_active () || gnc_file_native_save_as_active () ||
+        gnc_main_window_quit_requested ())
         return TRUE;
 
     if (gnc_list_length_cmp (active_windows, 1) <= 0)
@@ -5014,7 +5015,8 @@ gnc_main_window_cmd_file_close (GSimpleAction *simple,
 
     g_return_if_fail(GNC_IS_MAIN_WINDOW(window));
 
-    if (gnc_file_open_request_active () || gnc_main_window_quit_requested ())
+    if (gnc_file_open_request_active () || gnc_file_native_save_as_active () ||
+        gnc_main_window_quit_requested ())
         return;
     const CloseRequest request;
     priv = GNC_MAIN_WINDOW_GET_PRIVATE(window);

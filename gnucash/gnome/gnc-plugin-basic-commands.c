@@ -355,9 +355,7 @@ gnc_main_window_cmd_file_open (GSimpleAction *simple,
 #ifdef HAVE_DBI_DBI_H
     gnc_ui_file_access_for_open (GTK_WINDOW (data->window));
 #else
-    gnc_window_set_progressbar_window (GNC_WINDOW (data->window));
-    gnc_file_open (GTK_WINDOW (data->window));
-    gnc_window_set_progressbar_window (NULL);
+    gnc_file_open_dialog (GTK_WINDOW (data->window));
 #endif
 }
 
@@ -375,11 +373,9 @@ save_from_menu (GncMainWindowActionData *data, gboolean save_as)
         gnc_window_set_progressbar_window (GNC_WINDOW (owner));
         if (!save_as)
             gnc_file_save (owner);
-        else
 #ifdef HAVE_DBI_DBI_H
+        else
             gnc_ui_file_access_for_save_as (owner);
-#else
-            gnc_file_save_as (owner);
 #endif
         gnc_window_set_progressbar_window (NULL);
     }
@@ -395,7 +391,13 @@ gnc_main_window_cmd_file_save (GSimpleAction *simple, GVariant *parameter, gpoin
 static void
 gnc_main_window_cmd_file_save_as (GSimpleAction *simple, GVariant *parameter, gpointer user_data)
 {
+#ifdef HAVE_DBI_DBI_H
     save_from_menu (user_data, TRUE);
+#else
+    GncMainWindowActionData *data = user_data;
+    g_return_if_fail (data != NULL);
+    gnc_file_native_save_as_dialog (GTK_WINDOW (data->window));
+#endif
 }
 
 static void

@@ -65,6 +65,8 @@ static QofLogModule log_module = GNC_MOD_GUI;
 static GNCShutdownCB shutdown_cb = NULL;
 static gint save_in_progress = 0;
 static guint save_requests;
+static gboolean native_save_as_active;
+static gboolean native_open_responding;
 static gboolean open_request_active;
 
 void
@@ -170,25 +172,18 @@ gnc_file_chooser_add_filters (GtkFileChooser* file_box, GList *filters)
     g_list_free (filters);
 }
 
-// gnc_file_dialog_int is used both by gnc_file_dialog and gnc_file_dialog_multi
-static GSList *
-gnc_file_dialog_int (GtkWindow *parent,
-                     const char * title,
-                     GList * filters,
-                     const char * starting_dir,
+static GtkWidget *
+create_file_chooser (GtkWindow *parent,
+                     const char *title,
+                     GList *filters,
+                     const char *starting_dir,
                      GNCFileDialogType type,
-                     gboolean multi
-                     )
+                     gboolean multi)
 {
     GtkWidget *file_box;
-    char *file_name = NULL;
     gchar * okbutton = NULL;
     const gchar *ok_icon = NULL;
     GtkFileChooserAction action = GTK_FILE_CHOOSER_ACTION_OPEN;
-    gint response;
-    GSList* file_name_list = NULL;
-
-    ENTER(" ");
 
     switch (type)
     {
@@ -226,6 +221,7 @@ gnc_file_dialog_int (GtkWindow *parent,
                    action,
                    _("_Cancel"), GTK_RESPONSE_CANCEL,
                    NULL);
+    gtk_widget_set_name (file_box, "gnc-id-file");
     if (multi)
         gtk_file_chooser_set_select_multiple (GTK_FILE_CHOOSER (file_box), TRUE);
 
@@ -244,37 +240,20 @@ gnc_file_dialog_int (GtkWindow *parent,
     if (filters != NULL)
         gnc_file_chooser_add_filters (GTK_FILE_CHOOSER (file_box), filters);
 
-    g_autoptr(GtkWidget) hold_chooser = g_object_ref (file_box);
-    response = gtk_dialog_run(GTK_DIALOG(file_box));
+    return file_box;
+}
 
-    // Set the name for this dialog so it can be easily manipulated with css
-    gtk_widget_set_name (GTK_WIDGET(file_box), "gnc-id-file");
-
-    if (response == GTK_RESPONSE_ACCEPT && gtk_widget_get_visible (file_box))
+static char *
+get_file_chooser_selection (GtkFileChooser *chooser)
+{
+    /* Preserve remote URIs and return native paths for local files. */
+    char *uri = gtk_file_chooser_get_uri (chooser);
+    if (uri && g_str_has_prefix (uri, "file://"))
     {
-        if (multi)
-        {
-            file_name_list = gtk_file_chooser_get_filenames (GTK_FILE_CHOOSER (file_box));
-        }
-        else
-        {
-            /* look for constructs like postgres://foo */
-            file_name = gtk_file_chooser_get_uri(GTK_FILE_CHOOSER (file_box));
-            if (file_name != NULL)
-            {
-                if (strstr (file_name, "file://") == file_name)
-                {
-                    g_free (file_name);
-                    /* nope, a local file name */
-                    file_name = gtk_file_chooser_get_filename(GTK_FILE_CHOOSER (file_box));
-                }
-                file_name_list = g_slist_append (file_name_list, file_name);
-            }
-        }
+        g_free (uri);
+        return gtk_file_chooser_get_filename (chooser);
     }
-    gtk_widget_destroy(GTK_WIDGET(file_box));
-    LEAVE("%s", file_name ? file_name : "(null)");
-    return file_name_list;
+    return uri;
 }
 
 /********************************************************************\
@@ -291,20 +270,28 @@ gnc_file_dialog_int (GtkWindow *parent,
  *         type         - what type of dialog (open, save, etc.)    *
  * Return: containing the name of the file the user selected        *
  \********************************************************************/
-char *
-gnc_file_dialog (GtkWindow *parent,
-                 const char * title,
-                 GList * filters,
-                 const char * starting_dir,
-                 GNCFileDialogType type
-                 )
+static char *
+run_file_dialog (GtkWindow *parent, const char *title, GList *filters,
+                 const char *starting_dir, GNCFileDialogType type,
+                 gboolean destroy_with_parent)
 {
-    gchar* file_name = NULL;
-    GSList* ret = gnc_file_dialog_int (parent, title, filters, starting_dir, type, FALSE);
-    if (ret)
-        file_name = g_strdup (ret->data);
-    g_slist_free_full (ret, g_free);
+    GtkWidget *chooser = create_file_chooser (parent, title, filters, starting_dir, type, FALSE);
+    if (destroy_with_parent)
+        gtk_window_set_destroy_with_parent (GTK_WINDOW (chooser), TRUE);
+    g_autoptr(GtkWidget) hold_chooser = g_object_ref (chooser);
+    char *file_name = NULL;
+    if (gtk_dialog_run (GTK_DIALOG (chooser)) == GTK_RESPONSE_ACCEPT &&
+        gtk_widget_get_visible (chooser))
+        file_name = get_file_chooser_selection (GTK_FILE_CHOOSER (chooser));
+    gtk_widget_destroy (chooser);
     return file_name;
+}
+
+char *
+gnc_file_dialog (GtkWindow *parent, const char *title, GList *filters,
+                 const char *starting_dir, GNCFileDialogType type)
+{
+    return run_file_dialog (parent, title, filters, starting_dir, type, FALSE);
 }
 
 /********************************************************************\
@@ -329,14 +316,64 @@ gnc_file_dialog_multi (GtkWindow *parent,
                        GNCFileDialogType type
                        )
 {
-    return gnc_file_dialog_int (parent, title, filters, starting_dir, type, TRUE);
+    GtkWidget *chooser = create_file_chooser (parent, title, filters, starting_dir, type, TRUE);
+    g_autoptr(GtkWidget) hold_chooser = g_object_ref (chooser);
+    GSList *file_names = NULL;
+    if (gtk_dialog_run (GTK_DIALOG (chooser)) == GTK_RESPONSE_ACCEPT &&
+        gtk_widget_get_visible (chooser))
+        file_names = gtk_file_chooser_get_filenames (GTK_FILE_CHOOSER (chooser));
+    gtk_widget_destroy (chooser);
+    return file_names;
 }
 
-gboolean
-show_session_error (GtkWindow *parent,
-                    QofBackendError io_error,
-                    const char *newfile,
-                    GNCFileDialogType type)
+typedef struct
+{
+    gboolean answered;
+    gint id;
+} FirstDialogResponse;
+
+static void
+remember_first_response (GtkDialog *dialog G_GNUC_UNUSED, gint response, gpointer data)
+{
+    FirstDialogResponse *first = data;
+    if (!first->answered)
+        *first = (FirstDialogResponse) { TRUE, response };
+}
+
+/* A nested loop can return the last response from a single dispatch. A
+ * later response must not turn cancellation into consent. */
+static gint
+run_first_dialog_response (GtkWidget *dialog)
+{
+    /* The caller owns a reference across the nested loop. */
+    FirstDialogResponse first = { FALSE, GTK_RESPONSE_NONE };
+    gulong handler = g_signal_connect (dialog, "response", G_CALLBACK (remember_first_response), &first);
+    gtk_dialog_run (GTK_DIALOG (dialog));
+    if (g_signal_handler_is_connected (dialog, handler))
+        g_signal_handler_disconnect (dialog, handler);
+    return gtk_widget_get_visible (dialog) ? first.id : GTK_RESPONSE_NONE;
+}
+
+static gboolean
+confirm_save_as (GtkWindow *parent, GtkButtonsType buttons, gint default_response,
+                 gint accept_response, const char *message)
+{
+    GtkWidget *dialog = gtk_message_dialog_new (parent,
+        GTK_DIALOG_MODAL | GTK_DIALOG_DESTROY_WITH_PARENT,
+        GTK_MESSAGE_QUESTION, buttons, "%s", message);
+    g_autoptr(GtkWidget) hold = g_object_ref (dialog);
+    gtk_dialog_set_default_response (GTK_DIALOG (dialog), default_response);
+    gint response = run_first_dialog_response (dialog);
+    gtk_widget_destroy (dialog);
+    return response == accept_response;
+}
+
+static gboolean
+show_session_error_internal (GtkWindow *parent,
+                             QofBackendError io_error,
+                             const char *newfile,
+                             GNCFileDialogType type,
+                             gboolean native_save_as)
 {
     GtkWidget *dialog;
     gboolean uh_oh = TRUE;
@@ -458,7 +495,7 @@ show_session_error (GtkWindow *parent,
         if (!parent)
             gtk_window_set_skip_taskbar_hint(GTK_WINDOW(dialog), FALSE);
         g_autoptr(GtkWidget) hold_dialog = g_object_ref (dialog);
-        response = gtk_dialog_run(GTK_DIALOG(dialog));
+        response = native_save_as ? run_first_dialog_response (dialog) : gtk_dialog_run (GTK_DIALOG (dialog));
         gtk_widget_destroy(dialog);
         uh_oh = (response != GTK_RESPONSE_YES);
         break;
@@ -645,6 +682,13 @@ show_session_error (GtkWindow *parent,
     return uh_oh;
 }
 
+gboolean
+show_session_error (GtkWindow *parent, QofBackendError io_error,
+                    const char *newfile, GNCFileDialogType type)
+{
+    return show_session_error_internal (parent, io_error, newfile, type, FALSE);
+}
+
 static void
 gnc_add_history (QofSession * session)
 {
@@ -726,6 +770,9 @@ typedef struct
     GtkWindow *owner;
     gulong owner_destroy_id;
     gboolean is_query;
+    /* Only delayed native Save As must still refer to its original session. */
+    QofSession *native_session;
+    guint64 native_generation;
 } SaveQuery;
 
 static gboolean save_query_active;
@@ -741,6 +788,8 @@ save_query_owner_destroyed (GtkWidget *owner, SaveQuery *query)
 {
     g_signal_handler_disconnect (owner, query->owner_destroy_id);
     query->owner = NULL;
+    if (query->native_session && gnc_window_get_progressbar_window () == GNC_WINDOW (owner))
+        gnc_window_set_progressbar_window (NULL);
 }
 
 static void
@@ -779,7 +828,10 @@ static gboolean
 save_query_session_is_current (SaveQuery *query, const QofSession *session)
 {
     return !query || (query_book_is_current (&query->book) &&
-                     (!session || gnc_get_current_session () == session));
+                     (!session || gnc_get_current_session () == session) &&
+                     (!query->native_session ||
+                      (query->native_generation == gnc_get_current_session_generation () &&
+                       query->native_session == gnc_get_current_session ())));
 }
 
 static gboolean
@@ -804,7 +856,9 @@ gnc_file_query_save (GtkWindow *parent, gboolean can_cancel)
         return TRUE;
 
     current_book = qof_session_get_book (gnc_get_current_session ());
-    gnc_autosave_remove_timer (current_book);
+    const gboolean response_driven = native_open_responding;
+    if (!response_driven)
+        gnc_autosave_remove_timer (current_book);
     /* Save As can transfer the book. The owner can be destroyed while
        its GObject is still referenced. Do not keep either alive here. */
     g_auto(SaveQuery) query = { .is_query = TRUE };
@@ -849,7 +903,7 @@ gnc_file_query_save (GtkWindow *parent, gboolean can_cancel)
         gtk_dialog_set_default_response(GTK_DIALOG(dialog), GTK_RESPONSE_YES);
 
         g_autoptr(GtkWidget) hold_dialog = g_object_ref (dialog);
-        response = gtk_dialog_run(GTK_DIALOG(dialog));
+        response = response_driven ? run_first_dialog_response (dialog) : gtk_dialog_run (GTK_DIALOG (dialog));
         gtk_widget_destroy(dialog);
 
         if (!save_query_can_write (&query, NULL))
@@ -859,9 +913,13 @@ gnc_file_query_save (GtkWindow *parent, gboolean can_cancel)
         {
         case GTK_RESPONSE_YES:
         {
-            save_file (parent, &query);
+            gboolean saved = save_file (parent, &query);
             if (!query_book_is_current (&query.book))
                 return FALSE;
+            /* A migrated Open must not continue after an unsuccessful Save
+             * even if the backend cleared the dirty flag. */
+            if (!saved && response_driven)
+                qof_book_mark_session_dirty (current_book);
             /* Go check the loop condition. */
             break;
         }
@@ -1429,6 +1487,106 @@ gnc_file_open_file (GtkWindow *parent, const char *newfile, gboolean open_readon
     return result;
 }
 
+typedef struct
+{
+    GtkWindow *parent;
+    gulong parent_destroy_handler;
+    GWeakRef book;
+    QofSession *session;
+    guint64 generation;
+} NativeOpenRequest;
+
+static GtkWidget *native_open_dialog;
+
+static void
+native_open_request_free (gpointer data)
+{
+    NativeOpenRequest *request = data;
+    if (request->parent)
+        g_signal_handler_disconnect (request->parent, request->parent_destroy_handler);
+    g_weak_ref_clear (&request->book);
+    g_free (request);
+}
+
+static void
+native_open_parent_destroyed (GtkWidget *parent, NativeOpenRequest *request)
+{
+    g_signal_handler_disconnect (parent, request->parent_destroy_handler);
+    request->parent = NULL;
+    if (gnc_window_get_progressbar_window () == GNC_WINDOW (parent))
+        gnc_window_set_progressbar_window (NULL);
+}
+
+static gboolean
+native_open_is_current (NativeOpenRequest *request)
+{
+    return request->parent &&
+           !gnc_main_window_is_quitting (GNC_MAIN_WINDOW (request->parent)) &&
+           !gnc_main_window_close_request_active () && !gnc_file_save_request_active () &&
+           query_book_is_current (&request->book) && request->session == gnc_get_current_session () &&
+           request->generation == gnc_get_current_session_generation ();
+}
+
+static void
+native_open_destroyed (GtkWidget *dialog, gpointer unused G_GNUC_UNUSED)
+{
+    if (dialog != native_open_dialog)
+        return;
+    native_open_dialog = NULL;
+    if (!native_open_responding)
+        gnc_file_open_request_end ();
+}
+
+static void
+native_open_response (GtkDialog *dialog, gint response, NativeOpenRequest *request)
+{
+    if (GTK_WIDGET (dialog) != native_open_dialog || native_open_responding)
+        return;
+
+    native_open_responding = TRUE;
+    g_autoptr(GtkDialog) keep_dialog = g_object_ref (dialog);
+    g_autofree char *filename = response == GTK_RESPONSE_ACCEPT ?
+        get_file_chooser_selection (GTK_FILE_CHOOSER (dialog)) : NULL;
+    gtk_widget_destroy (GTK_WIDGET (dialog));
+
+    if (filename && native_open_is_current (request) &&
+        gnc_main_window_all_finish_pending () && native_open_is_current (request))
+    {
+        g_autoptr(GtkWindow) parent = g_object_ref (request->parent);
+        gnc_window_set_progressbar_window (GNC_WINDOW (parent));
+        gnc_file_open_file_in_request (parent, filename, FALSE);
+        gnc_window_set_progressbar_window (NULL);
+    }
+    native_open_responding = FALSE;
+    gnc_file_open_request_end ();
+}
+
+void
+gnc_file_open_dialog (GtkWindow *parent)
+{
+    g_return_if_fail (GNC_IS_MAIN_WINDOW (parent));
+    if (gnc_main_window_is_quitting (GNC_MAIN_WINDOW (parent)) ||
+        !gnc_file_open_request_begin ())
+        return;
+
+    NativeOpenRequest *request = g_new (NativeOpenRequest, 1);
+    request->parent = parent;
+    g_weak_ref_init (&request->book, G_OBJECT (gnc_get_current_book ()));
+    request->session = gnc_get_current_session ();
+    request->generation = gnc_get_current_session_generation ();
+    g_autofree char *directory = gnc_get_default_directory (GNC_PREFS_GROUP_OPEN_SAVE);
+    native_open_dialog = create_file_chooser (parent, _("Open"),
+        gnc_file_chooser_get_datafile_filters (), directory, GNC_FILE_DIALOG_OPEN, FALSE);
+    GtkWidget *dialog = native_open_dialog;
+    g_object_set_data_full (G_OBJECT (dialog), "native-open-request", request, native_open_request_free);
+    request->parent_destroy_handler = g_signal_connect (parent, "destroy",
+        G_CALLBACK (native_open_parent_destroyed), request);
+    gtk_window_set_destroy_with_parent (GTK_WINDOW (dialog), TRUE);
+    g_signal_connect (dialog, "destroy", G_CALLBACK (native_open_destroyed), NULL);
+    g_signal_connect (dialog, "response", G_CALLBACK (native_open_response), request);
+    gtk_widget_show (dialog);
+}
+
 /* Note: this dialog will only be used when dbi is not enabled
  *       paths used in it always refer to files and are
  *       never db uris
@@ -1636,6 +1794,8 @@ static gboolean
 save_file (GtkWindow *parent, SaveQuery *query)
 {
     g_auto(SaveRequest) request = ++save_requests;
+    if (native_open_responding && !gnc_file_save_query_active ())
+        return FALSE;
     QofBackendError io_err;
     const char * newfile;
     QofSession *session;
@@ -1654,11 +1814,12 @@ save_file (GtkWindow *parent, SaveQuery *query)
 
     if (qof_book_is_readonly(qof_session_get_book(session)))
     {
-        gint response = gnc_ok_cancel_dialog(parent,
-                                             GTK_RESPONSE_CANCEL,
-                                             _("The database was opened read-only. "
-                                               "Do you want to save it to a different place?"));
-        return response == GTK_RESPONSE_OK && save_file_as (parent, query);
+        const char *message = _("The database was opened read-only. "
+                                "Do you want to save it to a different place?");
+        gboolean accepted = query && query->native_session ?
+            confirm_save_as (parent, GTK_BUTTONS_OK_CANCEL, GTK_RESPONSE_CANCEL, GTK_RESPONSE_OK, message) :
+            gnc_ok_cancel_dialog (parent, GTK_RESPONSE_CANCEL, "%s", message) == GTK_RESPONSE_OK;
+        return accepted && save_query_can_write (query, session) && save_file_as (parent, query);
     }
 
     /* use the current session to save to file */
@@ -1666,10 +1827,14 @@ save_file (GtkWindow *parent, SaveQuery *query)
     gnc_set_busy_cursor (NULL, !query);
     gnc_window_show_progress(_("Writing file…"), 0.0);
     gboolean current = save_query_can_write (query, session);
+    gboolean native = query && query->native_session;
     if (current)
-        qof_session_save (session, gnc_window_show_progress);
-    gnc_window_show_progress(NULL, -1.0);
-    gnc_unset_busy_cursor (NULL);
+        qof_session_save (session, native ? NULL : gnc_window_show_progress);
+    if (!native)
+    {
+        gnc_window_show_progress (NULL, -1.0);
+        gnc_unset_busy_cursor (NULL);
+    }
     save_in_progress--;
     if (!current || !save_query_session_is_current (query, session))
         return FALSE;
@@ -1705,7 +1870,8 @@ typedef enum { SAVE_CURRENT, SAVE_AS, SAVE_TO_FILENAME } SaveAction;
 static gboolean
 run_save (GtkWindow *parent, SaveAction action, const char *filename)
 {
-    if (gnc_file_save_in_progress () || gnc_file_save_query_active () || !gnc_current_session_exist ())
+    if (native_save_as_active || gnc_file_save_in_progress () ||
+        gnc_file_save_query_active () || !gnc_current_session_exist ())
         return FALSE;
 
     g_auto(SaveRequest) request = ++save_requests;
@@ -1732,18 +1898,28 @@ gnc_file_save (GtkWindow *parent)
     gnc_file_save_with_result (parent);
 }
 
-/* Note: this dialog will only be used when dbi is not enabled
- *       paths used in it always refer to files and are
- *       never db uris. See gnc_file_do_save_as for that.
- */
+static char *
+save_as_directory (void)
+{
+    g_autofree char *last = gnc_history_get_last ();
+    if (last && gnc_uri_targets_local_fs (last))
+    {
+        g_autofree char *path = gnc_uri_get_path (last);
+        return g_path_get_dirname (path);
+    }
+    return gnc_get_default_directory (GNC_PREFS_GROUP_OPEN_SAVE);
+}
+
+/* Blocking fallback for callers that need the outcome before continuing. */
 static gboolean
 save_file_as (GtkWindow *parent, SaveQuery *query)
 {
     g_auto(SaveRequest) request = ++save_requests;
-    g_autofree gchar *filename = NULL;
-    gchar *default_dir = NULL;        /* Default to last open */
-    gchar *last;
-
+    if (native_open_responding && !gnc_file_save_query_active ())
+        return FALSE;
+    /* Save As may move this book to another session. */
+    if (native_open_dialog)
+        gtk_widget_destroy (native_open_dialog);
     ENTER(" ");
 
     if (!gnc_current_session_exist () || !save_query_can_write (query, NULL))
@@ -1752,21 +1928,23 @@ save_file_as (GtkWindow *parent, SaveQuery *query)
         return FALSE;
     }
 
-    last = gnc_history_get_last();
-    if ( last && gnc_uri_targets_local_fs (last))
+    g_autofree char *directory = save_as_directory ();
+    g_autofree char *filename = NULL;
+    if (query && query->native_session)
     {
-        gchar *filepath = gnc_uri_get_path ( last );
-        default_dir = g_path_get_dirname( filepath );
-        g_free ( filepath );
+        /* Same-target save may need a synchronous recovery destination. */
+        GtkWidget *dialog = create_file_chooser (parent, _("Save"),
+            gnc_file_chooser_get_datafile_filters (), directory, GNC_FILE_DIALOG_SAVE, FALSE);
+        g_autoptr(GtkWidget) hold = g_object_ref (dialog);
+        gtk_window_set_destroy_with_parent (GTK_WINDOW (dialog), TRUE);
+        if (run_first_dialog_response (dialog) == GTK_RESPONSE_ACCEPT)
+            filename = get_file_chooser_selection (GTK_FILE_CHOOSER (dialog));
+        gtk_widget_destroy (dialog);
     }
     else
-        default_dir = gnc_get_default_directory(GNC_PREFS_GROUP_OPEN_SAVE);
-
-    filename = gnc_file_dialog (parent, _("Save"),
-                                gnc_file_chooser_get_datafile_filters(),
-                                default_dir, GNC_FILE_DIALOG_SAVE);
-    g_free ( last );
-    g_free ( default_dir );
+        filename = run_file_dialog (parent, _("Save"), gnc_file_chooser_get_datafile_filters (),
+                                    directory, GNC_FILE_DIALOG_SAVE,
+                                    query && query->is_query && native_open_responding);
     if (!filename || !save_query_can_write (query, NULL)) return FALSE;
 
     gboolean saved = do_save_file_as (parent, filename, query);
@@ -1780,10 +1958,110 @@ gnc_file_save_as (GtkWindow *parent)
     run_save (parent, SAVE_AS, NULL);
 }
 
+gboolean
+gnc_file_native_save_as_active (void)
+{
+    return native_save_as_active;
+}
+
+static void
+native_save_as_end (gpointer data)
+{
+    SaveQuery *request = data;
+    if (!request)
+        return;
+    clear_save_query (request);
+    g_free (request);
+    native_save_as_active = FALSE;
+    gnc_file_save_request_leave ();
+}
+
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (SaveQuery, native_save_as_end)
+
+#define NATIVE_SAVE_AS_REQUEST "native-save-as-request"
+
+static void
+native_save_as_destroy (GtkWidget *dialog, gpointer unused G_GNUC_UNUSED)
+{
+    native_save_as_end (g_object_steal_data (G_OBJECT (dialog), NATIVE_SAVE_AS_REQUEST));
+}
+
+static void
+native_save_as_response (GtkDialog *dialog, int response, gpointer unused G_GNUC_UNUSED)
+{
+    if (gtk_widget_in_destruction (GTK_WIDGET (dialog)))
+        return;
+    g_autoptr(GtkDialog) hold = g_object_ref (dialog);
+    /* Take ownership before teardown. A second response or destroy signal
+     * cannot complete or release the request while the first is in flight. */
+    g_autoptr(SaveQuery) request = g_object_steal_data (G_OBJECT (dialog), NATIVE_SAVE_AS_REQUEST);
+    if (!request)
+        return;
+    g_autofree char *filename = response == GTK_RESPONSE_ACCEPT ?
+        gtk_file_chooser_get_filename (GTK_FILE_CHOOSER (dialog)) : NULL;
+    gtk_widget_destroy (GTK_WIDGET (dialog));
+
+    if (!filename || !save_query_can_write (request, NULL))
+        return;
+    g_autoptr(GtkWindow) owner = g_object_ref (request->owner);
+    QofBook *book = qof_session_get_book (request->native_session);
+    gboolean was_dirty = qof_book_session_not_saved (book);
+    gnc_window_set_progressbar_window (GNC_WINDOW (owner));
+    gboolean saved = do_save_file_as (owner, filename, request);
+    if (save_query_can_write (request, NULL))
+        gnc_main_window_save_completed (book, saved, was_dirty);
+    gnc_window_show_progress (NULL, -1.0);
+    gnc_unset_busy_cursor (NULL);
+    if (gnc_window_get_progressbar_window () == GNC_WINDOW (owner))
+        gnc_window_set_progressbar_window (NULL);
+}
+
+void
+gnc_file_native_save_as_dialog (GtkWindow *parent)
+{
+    g_return_if_fail (GNC_IS_MAIN_WINDOW (parent));
+    if (!gtk_widget_get_realized (GTK_WIDGET (parent)) ||
+        gnc_main_window_is_quitting (GNC_MAIN_WINDOW (parent)) ||
+        gnc_main_window_close_request_active () || gnc_file_open_request_active () ||
+        gnc_file_save_request_active () || gnc_autosave_confirmation_active () ||
+        !gnc_current_session_exist ())
+        return;
+
+    native_save_as_active = TRUE;
+    gnc_file_save_request_enter ();
+    g_autoptr(SaveQuery) request = g_new0 (SaveQuery, 1);
+    request->native_session = gnc_get_current_session ();
+    request->native_generation = gnc_get_current_session_generation ();
+    init_save_query (request, parent, qof_session_get_book (request->native_session));
+    if (!gnc_main_window_all_finish_pending () || !save_query_can_write (request, NULL))
+        return;
+
+    g_autofree char *directory = save_as_directory ();
+    GtkWidget *dialog = create_file_chooser (parent, _("Save"),
+        gnc_file_chooser_get_datafile_filters (), directory, GNC_FILE_DIALOG_SAVE, FALSE);
+    if (!save_query_can_write (request, NULL))
+    {
+        gtk_widget_destroy (dialog);
+        return;
+    }
+    g_object_set_data_full (G_OBJECT (dialog), NATIVE_SAVE_AS_REQUEST,
+                            g_steal_pointer (&request), native_save_as_end);
+    gtk_window_set_destroy_with_parent (GTK_WINDOW (dialog), TRUE);
+    g_signal_connect_after (dialog, "destroy", G_CALLBACK (native_save_as_destroy), NULL);
+    g_signal_connect (dialog, "response", G_CALLBACK (native_save_as_response), NULL);
+    gtk_widget_show (dialog);
+}
+
 static gboolean
 do_save_file_as (GtkWindow *parent, const char *filename, SaveQuery *query)
 {
+    gboolean native = query && query->native_session;
     g_auto(SaveRequest) request = ++save_requests;
+    if (native_open_responding && !gnc_file_save_query_active ())
+        return FALSE;
+    /* Save As may move this book to another session. */
+    if (native_open_dialog)
+        gtk_widget_destroy (native_open_dialog);
     QofSession *new_session = NULL;
     QofSession *session;
     gchar *norm_file;
@@ -1841,8 +2119,8 @@ do_save_file_as (GtkWindow *parent, const char *filename, SaveQuery *query)
                     GNC_FILE_DIALOG_SAVE);
             return FALSE;
         }
-        gnc_set_default_directory (GNC_PREFS_GROUP_OPEN_SAVE,
-                       g_path_get_dirname (path));
+        g_autofree char *directory = g_path_get_dirname (path);
+        gnc_set_default_directory (GNC_PREFS_GROUP_OPEN_SAVE, directory);
     }
 
     /* Check to see if the user specified the same file as the current
@@ -1904,20 +2182,33 @@ do_save_file_as (GtkWindow *parent, const char *filename, SaveQuery *query)
         else
             name = gnc_uri_normalize_uri ( newfile, FALSE );
 
-        /* if user says cancel, we should break out */
-        if (!gnc_verify_dialog (parent, FALSE, format, name ) ||
-            !save_query_can_write (query, session))
+        /* An accepted destination is not permission to overwrite it. */
+        g_autofree char *message = native ? g_strdup_printf (format, name) : NULL;
+        gboolean overwrite = native ? confirm_save_as (parent, GTK_BUTTONS_YES_NO,
+            GTK_RESPONSE_NO, GTK_RESPONSE_YES, message) : gnc_verify_dialog (parent, FALSE, format, name);
+        if (!overwrite || !save_query_can_write (query, session))
             goto abort_save_as;
         qof_session_begin (new_session, newfile, SESSION_NEW_OVERWRITE);
     }
     /* if file appears to be locked, ask the user ... */
     else if (ERR_BACKEND_LOCKED == io_err || ERR_BACKEND_READONLY == io_err)
     {
-        if (!show_session_error (parent, io_err, newfile, GNC_FILE_DIALOG_SAVE))
+        if (!show_session_error_internal (parent, io_err, newfile, GNC_FILE_DIALOG_SAVE, native))
         {
             if (!save_query_can_write (query, session))
                 goto abort_save_as;
-            // User wants to replace the file.
+            /* The original attempt did not see a destination file. If one
+             * appeared while the user answered, get separate overwrite
+             * consent before the legacy retry can take or override a lock. */
+            if (native && g_file_test (path, G_FILE_TEST_EXISTS))
+            {
+                g_autofree char *message = g_strdup_printf (
+                    _("The file %s already exists. Are you sure you want to overwrite it?"), path);
+                if (!confirm_save_as (parent, GTK_BUTTONS_YES_NO, GTK_RESPONSE_NO,
+                                     GTK_RESPONSE_YES, message) ||
+                    !save_query_can_write (query, session))
+                    goto abort_save_as;
+            }
             qof_session_begin (new_session, newfile, SESSION_BREAK_LOCK);
         }
     }
@@ -1945,7 +2236,7 @@ do_save_file_as (GtkWindow *parent, const char *filename, SaveQuery *query)
     io_err = qof_session_get_error (new_session);
     if (ERR_BACKEND_NO_ERR != io_err)
     {
-        show_session_error (parent, io_err, newfile, GNC_FILE_DIALOG_SAVE);
+        show_session_error_internal (parent, io_err, newfile, GNC_FILE_DIALOG_SAVE, native);
         goto abort_save_as;
     }
 
@@ -1985,9 +2276,14 @@ do_save_file_as (GtkWindow *parent, const char *filename, SaveQuery *query)
         gnc_set_busy_cursor (NULL, TRUE);
         gnc_window_show_progress (_("Writing file…"), 0.0);
     }
-    qof_session_save (new_session, gnc_window_show_progress);
-    gnc_window_show_progress(NULL, -1.0);
-    gnc_unset_busy_cursor (NULL);
+    /* The selected action owns its continuation, not just the chooser. Do
+     * not reenter GTK while the backend writes with the book between sessions. */
+    qof_session_save (new_session, native ? NULL : gnc_window_show_progress);
+    if (!native)
+    {
+        gnc_window_show_progress (NULL, -1.0);
+        gnc_unset_busy_cursor (NULL);
+    }
 
     io_err = qof_session_get_error( new_session );
     if ( ERR_BACKEND_NO_ERR != io_err )
@@ -2008,12 +2304,33 @@ do_save_file_as (GtkWindow *parent, const char *filename, SaveQuery *query)
         /* Yay! Save was successful, we can dump the old session */
         qof_event_suspend();
         gnc_gui_component_reset_session (session, new_session);
-        gnc_clear_current_session();
-        gnc_set_current_session( new_session );
+        if (native)
+        {
+            /* Install the authorized successor before destroying the empty
+             * exchange book: a destroy hook may replace the current slot. */
+            gnc_set_current_session (NULL);
+            gnc_set_current_session (new_session);
+            query->native_session = new_session;
+            query->native_generation += 2;
+            xaccLogDisable ();
+            qof_session_destroy (session);
+            xaccLogEnable ();
+        }
+        else
+        {
+            gnc_clear_current_session ();
+            gnc_set_current_session (new_session);
+        }
         qof_event_resume();
+        if (native && !save_query_can_write (query, new_session))
+        {
+            g_free (newfile);
+            save_in_progress--;
+            return FALSE;
+        }
         session = NULL;
 
-        xaccReopenLog();
+        xaccReopenLog ();
         gnc_add_history (new_session);
         gnc_hook_run(HOOK_BOOK_SAVED, new_session);
     }
@@ -2028,11 +2345,11 @@ do_save_file_as (GtkWindow *parent, const char *filename, SaveQuery *query)
 abort_save_as:
     if (new_session)
     {
-        xaccLogDisable();
+        xaccLogDisable ();
         qof_session_destroy (new_session);
-        xaccLogEnable();
+        xaccLogEnable ();
     }
-    if (query)
+    if (query && !query->native_session)
     {
         gnc_window_show_progress (NULL, -1.0);
         gnc_unset_busy_cursor (NULL);
