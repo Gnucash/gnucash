@@ -242,10 +242,10 @@ static void
 gnc_reconcile_view_construct (GNCReconcileView *view, Query *query)
 {
     GNCQueryView      *qview = GNC_QUERY_VIEW(view);
-    GtkTreeViewColumn *col;
+    GtkTreeViewColumn *col_desc, *col_num;
     GtkTreeSelection  *selection;
     GList             *renderers;
-    GtkCellRenderer   *cr0;
+    GtkCellRenderer   *cr_desc, *cr_num;
     gboolean           inv_sort = FALSE;
 
     if (view->view_type == RECLIST_CREDIT)
@@ -257,14 +257,20 @@ gnc_reconcile_view_construct (GNCReconcileView *view, Query *query)
 
     /* Set the description field to have spare space,
        REC_DESC -1 to allow for the pointer model column at 0 */
-    col = gtk_tree_view_get_column (GTK_TREE_VIEW(qview), (REC_DESC - 1));
-    gtk_tree_view_column_set_expand (col, TRUE);
+    col_desc = gtk_tree_view_get_column (GTK_TREE_VIEW(qview), (REC_DESC - 1));
+    col_num = gtk_tree_view_get_column (GTK_TREE_VIEW(qview), (REC_NUM - 1));
+    gtk_tree_view_column_set_expand (col_desc, TRUE);
+    gtk_tree_view_column_set_expand (col_num, FALSE);
 
     /* Get the renderer of the description column and set ellipsize value */
-    renderers = gtk_cell_layout_get_cells (GTK_CELL_LAYOUT(col));
-    cr0 = g_list_nth_data (renderers, 0);
+    renderers = gtk_cell_layout_get_cells (GTK_CELL_LAYOUT(col_desc));
+    cr_desc = g_list_nth_data (renderers, 0);
     g_list_free (renderers);
-    g_object_set (cr0, "ellipsize", PANGO_ELLIPSIZE_END, NULL );
+    renderers = gtk_cell_layout_get_cells (GTK_CELL_LAYOUT(col_num));
+    cr_num = g_list_nth_data (renderers, 0);
+    g_list_free (renderers);
+    g_object_set (cr_desc, "ellipsize", PANGO_ELLIPSIZE_END, NULL );
+    g_object_set (cr_num, "ellipsize", PANGO_ELLIPSIZE_END, NULL );
 
     gtk_widget_set_has_tooltip (GTK_WIDGET(qview), TRUE);
 
