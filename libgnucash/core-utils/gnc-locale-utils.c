@@ -40,17 +40,24 @@ gnc_lconv_set_utf8 (char **p_value, wchar_t *w_value, const char *default_value)
         *p_value = g_strdup (default_value);
 }
 
-static LPCWSTR
+static wchar_t*
 get_locale_name ()
 {
-    char* locale = setlocale(LC_MONETARY, NULL);
-    int len = 0;
-    len = strchr (locale, '.') - locale;
-    locale[2] = '-';
-    wchar_t *wlocale = g_utf8_to_utf16 (locale, len, NULL, NULL, NULL);
-    if (IsValidLocaleName(wlocale))
-        return wlocale;
-    return LOCALE_NAME_USER_DEFAULT;
+    char* locale = g_strdup(setlocale(LC_MONETARY, NULL));
+    if (locale)
+    {
+        size_t len = strcspn(locale, ".@");
+        char* sep = memchr(locale, '_', len);
+        if (sep)
+            *sep = '-';
+
+        wchar_t *wlocale = g_utf8_to_utf16 (locale, len, NULL, NULL, NULL);
+        g_free(locale);
+        if (IsValidLocaleName(wlocale))
+            return wlocale;
+        g_free(wlocale);
+    }
+    return LOCALE_NAME_USER_DEFAULT; //aka NULL
 }
 
 #define BUFSIZE 10 //Max size used by LOCALE_SGROUPING.
@@ -58,7 +65,7 @@ static wchar_t*
 get_lconv_wide_val (LCTYPE lctype)
 {
     static wchar_t buffer[BUFSIZE];
-    LPCWSTR locale = get_locale_name ();
+    wchar_t* locale = get_locale_name ();
     memset (buffer, 0, BUFSIZE * sizeof(wchar_t));
     int count =  GetLocaleInfoEx (locale, lctype, buffer, BUFSIZE);
     if (!count)
@@ -71,6 +78,7 @@ get_lconv_wide_val (LCTYPE lctype)
         buffer[0] &= 0x0f; // The standard localeconv is a single uint8
         buffer[1] = '\0';
     }
+    g_free(locale);
     return buffer;
 }
 #else

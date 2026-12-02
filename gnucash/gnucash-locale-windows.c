@@ -122,19 +122,22 @@ set_platform_locale(void)
       ((locale = getenv ("LC_MESSAGES")) != NULL && locale[0] != '\0') ||
       ((locale = getenv ("LANG")) != NULL && locale[0] != '\0'))
     {
+        locale = g_strdup (locale);
         gunichar2* wlocale = NULL;
-        int len = 0;
-        len = strchr(locale, '.') - locale;
-        locale[2] = '-';
+        size_t len = strcspn(locale, ".@");
+        char* sep = memchr(locale, '_', len);
+        if (sep)
+            *sep = '-';
         wlocale = g_utf8_to_utf16 (locale, len, NULL, NULL, NULL);
         if (IsValidLocaleName(wlocale))
         {
             LCID lcid = LocaleNameToLCID(wlocale, LOCALE_ALLOW_NEUTRAL_NAMES);
             SetThreadLocale(lcid);
-            locale[2] = '_';
+            if (sep)
+                *sep = '_';
             setlocale (LC_ALL, locale);
             g_free(wlocale);
-            return g_strdup (locale);
+            return locale;
         }
         g_free(locale);
         g_free(wlocale);
@@ -144,7 +147,11 @@ set_platform_locale(void)
         locale = g_utf16_to_utf8((gunichar2*)lpLocaleName,
                                  LOCALE_NAME_MAX_LENGTH,
                                  NULL, NULL, NULL);
-        (locale)[2] = '_';
+        if (!locale)
+            return g_strdup("C");
+        char* sep = memchr(locale, '-', strlen(locale));
+        if (sep)
+            *sep = '_';
         setlocale (LC_ALL, locale);
         return locale;
     }
