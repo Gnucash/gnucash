@@ -76,7 +76,7 @@ rectify_environment_charset(const char* envvar)
   if (strcmp (envvar, "LANG") && strncmp (envvar, "LC_", 3))
     return;
   char* saveptr;
-  char* varval = getenv (envvar);
+  char* varval = g_strdup (getenv (envvar));
   char* locale = strtok_r (varval, ".", &saveptr);
   char* dot = strtok_r (NULL, "@", &saveptr);
 
@@ -87,12 +87,17 @@ rectify_environment_charset(const char* envvar)
 
   if ((strncasecmp (dot, "utf", 3) == 0 || strncasecmp (dot, "ucs", 3) == 0) &&
       dot[3] != '-')
-    return rectify_utf (envvar, locale, dot, rest);
+  {
+      g_free (varval);
+      return rectify_utf (envvar, locale, dot, rest);
+  }
 
   if (strncasecmp (dot, "iso", 3) == 0 && strlen (dot) >= 8 &&
       dot[3] != '-' && dot[8] != '-')
-    return rectify_iso (envvar, locale, dot, rest);
-
+  {
+      g_free (varval);
+      return rectify_iso (envvar, locale, dot, rest);
+  }
   //Otherwise do nothing
 }
 
