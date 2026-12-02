@@ -1227,9 +1227,8 @@ gnc_plugin_page_budget_cmd_allperiods_budget (GSimpleAction *simple,
 
 struct BudgetNoteData
 {
-    QofBook *book;
-    GncGUID budget_guid;
-    GncGUID account_guid;
+    GncBudget *budget;
+    Account *account;
     guint period;
     GtkTextView *note;
 };
@@ -1239,15 +1238,9 @@ budget_note_response_cb (GtkDialog *dialog, gint response, BudgetNoteData *data)
 {
     if (response == GTK_RESPONSE_OK)
     {
-        // Engine events can still remove the original cell's objects while the dialog is open.
-        auto budget = gnc_budget_lookup (&data->budget_guid, data->book);
-        auto account = xaccAccountLookup (&data->account_guid, data->book);
-        if (budget && account)
-        {
-            g_autofree gchar *text = xxxgtk_textview_get_text (data->note);
-            gnc_budget_set_account_period_note (budget, account, data->period,
-                                                (text && *text) ? text : nullptr);
-        }
+        g_autofree gchar *text = xxxgtk_textview_get_text (data->note);
+        gnc_budget_set_account_period_note (data->budget, data->account, data->period,
+                                            (text && *text) ? text : nullptr);
     }
     gtk_widget_destroy (GTK_WIDGET (dialog));
 }
@@ -1315,9 +1308,7 @@ gnc_plugin_page_budget_cmd_budget_note (GSimpleAction *simple,
 
     xxxgtk_textview_set_text (GTK_TEXT_VIEW (note),
                              gnc_budget_get_account_period_note (priv->budget, acc, period_num));
-    auto data = new BudgetNoteData {qof_instance_get_book (QOF_INSTANCE (priv->budget)),
-                                    priv->key, *xaccAccountGetGUID (acc), period_num,
-                                    GTK_TEXT_VIEW (note)};
+    auto data = new BudgetNoteData {priv->budget, acc, period_num, GTK_TEXT_VIEW (note)};
     g_signal_connect_data (dialog, "response", G_CALLBACK (budget_note_response_cb), data,
                            +[](gpointer data, GClosure *) { delete static_cast<BudgetNoteData *> (data); },
                            G_CONNECT_DEFAULT);
