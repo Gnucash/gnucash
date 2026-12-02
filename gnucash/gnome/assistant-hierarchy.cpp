@@ -980,7 +980,9 @@ add_groups_for_each (Account *toadd, gpointer data)
     auto dadata{static_cast<struct add_group_data_struct*>(data)};
     Account *foundact;
 
-    foundact = gnc_account_lookup_by_name(dadata->to, xaccAccountGetName(toadd));
+    auto full_name{gnc_account_get_full_name(toadd)};
+    foundact = gnc_account_lookup_by_full_name(dadata->to, full_name);
+    g_free(full_name);
 
     if (!foundact)
     {
