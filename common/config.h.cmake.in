@@ -138,6 +138,9 @@
 /* System has an OS X Key chain */
 #cmakedefine HAVE_OSX_KEYCHAIN 1
 
+/* System has the Windows Credential Manager */
+#cmakedefine HAVE_WIN_CREDMAN 1
+
 /* Define to 1 if you have the <pow.h> header file. */
 #cmakedefine HAVE_POW_H 1
 
