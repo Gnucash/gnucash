@@ -63,7 +63,7 @@ Save this as `.build-env.sh` next to the sources, and keep it out of commits:
 ```
 export MSYSTEM=UCRT64
 source /etc/profile >/dev/null 2>&1
-export PATH=/ucrt64/bin:/usr/bin
+export PATH=/ucrt64/bin:/usr/bin:/c/Windows/System32:/c/Windows
 export TZ=America/Los_Angeles
 export GUILE_AUTO_COMPILE=0
 export GUILE_LOAD_PATH="$MSYSTEM_PREFIX/share/guile/3.0/"
