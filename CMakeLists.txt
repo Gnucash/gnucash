@@ -862,6 +862,8 @@ endif()
 
 if (WIN32)
 set (GNC_PLATFORM_WINDOWS 1)
+# Windows Credential Manager, used by gnc-keyring.c to store passwords.
+set (HAVE_WIN_CREDMAN 1)
 endif()
 
 if (APPLE)

@@ -37,6 +37,11 @@
 #include <Security/Security.h>
 #include <CoreFoundation/CoreFoundation.h>
 #endif
+#ifdef HAVE_WIN_CREDMAN
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include <wincred.h>
+#endif
 
 /* This static indicates the debugging module that this .o belongs to. */
 G_GNUC_UNUSED static QofLogModule log_module = GNC_MOD_GUI;
@@ -183,7 +188,108 @@ store_osx_keychain_password (const gchar *access_method, const gchar *server,
 }
 #endif /* HAVE_OSX_KEYCHAIN */
 
-#if defined(HAVE_LIBSECRET) || defined(HAVE_GNOME_KEYRING) || defined(HAVE_OSX_KEYCHAIN)
+#ifdef HAVE_WIN_CREDMAN
+/* Build the Credential Manager TargetName that uniquely identifies a
+ * password.  It encodes every lookup coordinate.  Free with g_free(). */
+static LPWSTR
+credman_target_name (const gchar *access_method, const gchar *server,
+                     guint32 port, const gchar *service, const gchar *user)
+{
+    gchar *target;
+    LPWSTR wtarget;
+
+    if (port == 0)
+        target = g_strdup_printf ("GnuCash:%s://%s@%s/%s",
+                                  access_method, user, server, service);
+    else
+        target = g_strdup_printf ("GnuCash:%s://%s@%s:%u/%s",
+                                  access_method, user, server, port, service);
+    wtarget = (LPWSTR) g_utf8_to_utf16 (target, -1, NULL, NULL, NULL);
+    g_free (target);
+    return wtarget;
+}
+
+/* Return the password stored for these coordinates, or NULL if none; the
+ * caller frees it with g_free().  A clean miss returns NULL silently; a
+ * genuine error is logged. */
+static gchar *
+find_credman_password (const gchar *access_method, const gchar *server,
+                       guint32 port, const gchar *service, const gchar *user)
+{
+    gchar *password = NULL;
+    PCREDENTIALW cred = NULL;
+    LPWSTR target = credman_target_name (access_method, server, port,
+                                         service, user);
+
+    if (!target)
+        return NULL;
+    if (CredReadW (target, CRED_TYPE_GENERIC, 0, &cred))
+    {
+        /* The blob holds the password as UTF-8 bytes, without terminator. */
+        password = g_strndup ((const gchar *) cred->CredentialBlob,
+                              cred->CredentialBlobSize);
+        SecureZeroMemory (cred->CredentialBlob, cred->CredentialBlobSize);
+        CredFree (cred);
+    }
+    else if (GetLastError () != ERROR_NOT_FOUND)
+        PWARN ("Windows Credential Manager error in CredReadW: %lu",
+               (unsigned long) GetLastError ());
+    g_free (target);
+    return password;
+}
+
+/* Store the password for these coordinates, replacing any existing entry. */
+static gboolean
+store_credman_password (const gchar *access_method, const gchar *server,
+                        guint32 port, const gchar *service,
+                        const gchar *user, const gchar *password)
+{
+    CREDENTIALW cred;
+    gboolean ok = FALSE;
+    LPWSTR target = credman_target_name (access_method, server, port,
+                                         service, user);
+    LPWSTR wuser = (LPWSTR) g_utf8_to_utf16 (user, -1, NULL, NULL, NULL);
+
+    if (target && wuser)
+    {
+        ZeroMemory (&cred, sizeof cred);
+        cred.Type = CRED_TYPE_GENERIC;
+        cred.TargetName = target;
+        cred.UserName = wuser;
+        cred.CredentialBlob = (LPBYTE) password;
+        cred.CredentialBlobSize = (DWORD) strlen (password);
+        /* Encrypted with the user's key; stays on this machine. */
+        cred.Persist = CRED_PERSIST_LOCAL_MACHINE;
+        ok = CredWriteW (&cred, 0);
+        if (!ok)
+            PWARN ("Windows Credential Manager error in CredWriteW: %lu",
+                   (unsigned long) GetLastError ());
+    }
+    g_free (target);
+    g_free (wuser);
+    return ok;
+}
+
+/* Remove the entry for these coordinates, if any. */
+static void
+delete_credman_password (const gchar *access_method, const gchar *server,
+                         guint32 port, const gchar *service,
+                         const gchar *user)
+{
+    LPWSTR target = credman_target_name (access_method, server, port,
+                                         service, user);
+
+    if (!target)
+        return;
+    if (!CredDeleteW (target, CRED_TYPE_GENERIC, 0) &&
+        GetLastError () != ERROR_NOT_FOUND)
+        PWARN ("Windows Credential Manager error in CredDeleteW: %lu",
+               (unsigned long) GetLastError ());
+    g_free (target);
+}
+#endif /* HAVE_WIN_CREDMAN */
+
+#if defined(HAVE_LIBSECRET) || defined(HAVE_GNOME_KEYRING) || defined(HAVE_OSX_KEYCHAIN) || defined(HAVE_WIN_CREDMAN)
 /* Return a copy of the password currently stored in the keyring for these
  * coordinates, or NULL if none is stored; the caller frees it with g_free().
  * Unlike gnc_keyring_get_password() this performs no user interaction. */
@@ -232,6 +338,10 @@ keyring_lookup_password (const gchar *access_method, const gchar *server,
     stored = find_osx_keychain_password (access_method, server, port, service,
                                          user);
 #endif
+#ifdef HAVE_WIN_CREDMAN
+    stored = find_credman_password (access_method, server, port, service,
+                                    user);
+#endif
     return stored;
 }
 #endif /* any keyring backend */
@@ -243,7 +353,7 @@ void gnc_keyring_set_password (const gchar *access_method,
                                const gchar *user,
                                const gchar* password)
 {
-#if defined(HAVE_LIBSECRET) || defined(HAVE_GNOME_KEYRING) || defined(HAVE_OSX_KEYCHAIN)
+#if defined(HAVE_LIBSECRET) || defined(HAVE_GNOME_KEYRING) || defined(HAVE_OSX_KEYCHAIN) || defined(HAVE_WIN_CREDMAN)
     gchar *stored;
     gboolean unchanged;
 
@@ -315,6 +425,78 @@ void gnc_keyring_set_password (const gchar *access_method,
         PWARN ("The user will be prompted for a password again next time.");
     }
 #endif /* HAVE_OSX_KEYCHAIN */
+#ifdef HAVE_WIN_CREDMAN
+    if (!store_credman_password (access_method, server, port, service, user,
+                                 password))
+        PWARN ("The user will be prompted for a password again next time.");
+#endif /* HAVE_WIN_CREDMAN */
+}
+
+void gnc_keyring_clear_password (const gchar *access_method,
+                                 const gchar *server,
+                                 guint32 port,
+                                 const gchar *service,
+                                 const gchar *user)
+{
+    g_return_if_fail (access_method != NULL && server != NULL &&
+                      service != NULL && user != NULL);
+
+#ifdef HAVE_LIBSECRET
+    GError *error = NULL;
+
+    if (port == 0)
+        secret_password_clear_sync (SECRET_SCHEMA_GNUCASH, NULL, &error,
+                                    "protocol", access_method,
+                                    "server", server,
+                                    "user", user,
+                                    NULL);
+    else
+    {
+        secret_password_clear_sync (SECRET_SCHEMA_GNUCASH, NULL, &error,
+                                    "protocol", access_method,
+                                    "server", server,
+                                    "port", port,
+                                    "user", user,
+                                    NULL);
+        /* Also remove a copy written with port 0 by older versions. */
+        secret_password_clear_sync (SECRET_SCHEMA_GNUCASH, NULL, NULL,
+                                    "protocol", access_method,
+                                    "server", server,
+                                    "port", 0,
+                                    "user", user,
+                                    NULL);
+    }
+    if (error != NULL)
+    {
+        PWARN ("libsecret error: %s", error->message);
+        g_error_free (error);
+    }
+#elif HAVE_GNOME_KEYRING
+    GList *found_list = NULL;
+
+    if (gnome_keyring_find_network_password_sync
+            (user, NULL, server, service, access_method, NULL, port,
+             &found_list) == GNOME_KEYRING_RESULT_OK)
+    {
+        for (GList *n = found_list; n; n = n->next)
+        {
+            GnomeKeyringNetworkPasswordData *found = n->data;
+            gnome_keyring_item_delete_sync (found->keyring, found->item_id);
+        }
+        gnome_keyring_network_password_list_free (found_list);
+    }
+#endif
+#ifdef HAVE_OSX_KEYCHAIN
+    CFMutableDictionaryRef query =
+        osx_keychain_query (access_method, server, port, service, user);
+    OSStatus status = SecItemDelete (query);
+    CFRelease (query);
+    if (status != errSecSuccess && status != errSecItemNotFound)
+        log_osx_keychain_error ("gnc_keyring_clear_password", status);
+#endif
+#ifdef HAVE_WIN_CREDMAN
+    delete_credman_password (access_method, server, port, service, user);
+#endif
 }
 
 
@@ -324,7 +506,9 @@ gboolean gnc_keyring_get_password ( GtkWidget *parent,
                                     guint32 port,
                                     const gchar *service,
                                     gchar **user,
-                                    gchar **password)
+                                    gchar **password,
+                                    gboolean force_prompt,
+                                    gboolean *from_store)
 {
     gboolean password_found = FALSE;
     gchar *db_path, *heading;
@@ -341,6 +525,12 @@ gboolean gnc_keyring_get_password ( GtkWidget *parent,
     g_return_val_if_fail (password != NULL, FALSE);
 
     *password = NULL;
+    if (from_store)
+        *from_store = FALSE;
+
+    /* After a stored password failed, skip the stores and ask the user. */
+    if (force_prompt)
+        goto prompt_user;
 
 #ifdef HAVE_LIBSECRET
     /* Workaround for https://bugs.gnucash.org/show_bug.cgi?id=746873
@@ -379,6 +569,8 @@ gboolean gnc_keyring_get_password ( GtkWidget *parent,
     if (libsecret_password != NULL) {
         *password = g_strdup (libsecret_password);
         secret_password_free (libsecret_password);
+        if (from_store)
+            *from_store = TRUE;
         return TRUE;
     }
 
@@ -398,6 +590,8 @@ gboolean gnc_keyring_get_password ( GtkWidget *parent,
         /* Ok, got an password with 0 port.
            Store a copy in a more recent gnucash style. */
         gnc_keyring_set_password(access_method, server, port, service, *user, *password);
+        if (from_store)
+            *from_store = TRUE;
         return TRUE;
     }
 
@@ -426,6 +620,8 @@ gboolean gnc_keyring_get_password ( GtkWidget *parent,
         /* Ok, got an old gnome-keyring password.
          * Store a copy of it in a libsecret compatible format. */
         gnc_keyring_set_password(access_method, server, port, service, *user, *password);
+        if (from_store)
+            *from_store = TRUE;
         return TRUE;
     }
 
@@ -447,6 +643,8 @@ gboolean gnc_keyring_get_password ( GtkWidget *parent,
         if (found->password)
             *password = g_strdup(found->password);
         gnome_keyring_network_password_list_free(found_list);
+        if (from_store)
+            *from_store = TRUE;
         return TRUE;
     }
 
@@ -463,16 +661,34 @@ gboolean gnc_keyring_get_password ( GtkWidget *parent,
         *password = find_osx_keychain_password (access_method, server, port,
                                                 service, *user);
         if (*password != NULL)
+        {
+            if (from_store)
+                *from_store = TRUE;
             return TRUE;
+        }
     }
 #endif /* HAVE_OSX_KEYCHAIN */
+
+#ifdef HAVE_WIN_CREDMAN
+    if (*user != NULL)
+    {
+        *password = find_credman_password (access_method, server, port,
+                                           service, *user);
+        if (*password != NULL)
+        {
+            if (from_store)
+                *from_store = TRUE;
+            return TRUE;
+        }
+    }
+#endif /* HAVE_WIN_CREDMAN */
 
     /* If we got here, either no proper password store is
      * available on this system, or we couldn't retrieve
      * a password from it. In both cases, just ask the user
      * to enter one
      */
-
+prompt_user:
     if ( port == 0 )
         db_path = g_strdup_printf ( "%s://%s/%s", access_method, server, service );
     else

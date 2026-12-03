@@ -210,6 +210,7 @@ target_link_libraries(gnc-gnome-utils
     PkgConfig::GTK3
     ${CMAKE_DL_LIBS}
     ${LIBSECRET_LDFLAGS}
+    $<$<BOOL:${WIN32}>:advapi32>
     ${GTK_MAC_LDFLAGS})
 
 target_compile_definitions(gnc-gnome-utils PUBLIC ${GTK_MAC_CFLAGS_OTHER}

@@ -32,7 +32,8 @@
     GnuCash needs passwords for some of the services it uses, like
     connecting to a remote database, or bank. For security these passwords
     shouldn't be stored unless in an encrypted password store. This is
-    implemented for example in Gnome's keyring or Mac OS X' keychain.
+    implemented for example in Gnome's keyring, Mac OS X' keychain or the
+    Windows Credential Manager.
     This file defines some convenience functions to store a password
     or to retrieve one.
 */
@@ -44,7 +45,8 @@
 
 
 /** Attempt to store a password in some trusted keystore. At this point
- *  that can be Gnome's keyring or Mac OS X' keychain. If no
+ *  that can be Gnome's keyring, Mac OS X' keychain or the Windows
+ *  Credential Manager. If no
  *  such keystore is available, this function does nothing.
  *
  *  All the parameters passed (except for the password) will be
@@ -97,6 +99,11 @@ void gnc_keyring_set_password ( const gchar *access_method,
  *                you pass it to search for the password, it can have
  *                changed when the function returns.
  *  @param password The password to access the service.
+ *  @param force_prompt If TRUE, don't consult the keystore but always
+ *                prompt the user. Use this after a stored password has
+ *                been found not to work.
+ *  @param from_store Optional (may be NULL). Set to TRUE if the password
+ *                came from the keystore, FALSE if the user was prompted.
  *  @return       a boolean indicating whether or not a valid password
  *                has been retrieved. The function will return FALSE
  *                when the user explicitly cancels the password dialog or
@@ -114,7 +121,22 @@ gboolean gnc_keyring_get_password ( GtkWidget *parent,
                                     guint32 port,
                                     const gchar *service,
                                     gchar **user,
-                                    gchar **password );
+                                    gchar **password,
+                                    gboolean force_prompt,
+                                    gboolean *from_store );
+
+/** Remove a previously stored password from the trusted keystore, if
+ *  there is one. Use this when a stored password is found to no longer
+ *  work. If no keystore is available, or no matching entry exists,
+ *  this function does nothing.
+ *
+ *  The parameters are the same as for gnc_keyring_set_password().
+ */
+void gnc_keyring_clear_password ( const gchar *access_method,
+                                  const gchar *server,
+                                  guint32 port,
+                                  const gchar *service,
+                                  const gchar *user );
 
 /* @} */
 /* @} */

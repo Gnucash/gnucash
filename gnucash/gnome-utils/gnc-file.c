@@ -807,9 +807,14 @@ gnc_post_file_open (GtkWindow *parent, const char * filename, gboolean is_readon
     gchar *path = NULL;
     gint32 port = 0;
 
+    /* force_prompt survives a RESTART: after a stored password was rejected
+     * the next attempt must ask the user instead of consulting the keyring. */
+    gboolean force_prompt = FALSE;
+    gboolean from_keyring;
 
     ENTER("filename %s", filename);
 RESTART:
+    from_keyring = FALSE;
     if (!filename || (*filename == '\0')) return FALSE;
 
     /* Convert user input into a normalized uri
@@ -838,7 +843,9 @@ RESTART:
     {
         gboolean have_valid_pw = FALSE;
         have_valid_pw = gnc_keyring_get_password ( NULL, scheme, hostname, port,
-                        path, &username, &password );
+                        path, &username, &password,
+                        force_prompt, &from_keyring );
+        force_prompt = FALSE;
         if (!have_valid_pw)
             return FALSE;
 
@@ -996,6 +1003,62 @@ RESTART:
             gnc_file_open (parent);
             break;
         }
+    }
+    /* If the login failed using a password from the keyring, that password
+     * may be out of date. Offer to forget it and ask for a new one. We don't
+     * do this automatically because the same errors are reported when the
+     * server is simply unreachable, and then the saved password is fine. */
+    else if (from_keyring && (ERR_BACKEND_CANT_CONNECT == io_err ||
+                              ERR_BACKEND_PERM == io_err))
+    {
+        GtkWidget *dialog;
+        gchar *displayname = gnc_uri_normalize_uri (newfile, FALSE);
+        int rc;
+
+        dialog = gtk_message_dialog_new (parent, 0, GTK_MESSAGE_ERROR,
+                                         GTK_BUTTONS_NONE,
+                                         _("Could not log in to %s."),
+                                         displayname);
+        gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
+                "%s", _("The saved password may be out of date, or the server "
+                        "may be unreachable. You can enter the password again, "
+                        "which replaces the saved one."));
+        gtk_dialog_add_button (GTK_DIALOG (dialog), _("_Cancel"),
+                               GTK_RESPONSE_CANCEL);
+        gtk_dialog_add_button (GTK_DIALOG (dialog), _("_Enter Password"),
+                               GTK_RESPONSE_ACCEPT);
+        gtk_dialog_set_default_response (GTK_DIALOG (dialog),
+                                         GTK_RESPONSE_ACCEPT);
+        rc = gtk_dialog_run (GTK_DIALOG (dialog));
+        gtk_widget_destroy (dialog);
+        g_free (displayname);
+
+        if (rc == GTK_RESPONSE_ACCEPT)
+        {
+            gnc_keyring_clear_password (scheme, hostname, port, path,
+                                        username);
+            force_prompt = TRUE;
+
+            /* Suppress trying to save the empty session. */
+            qof_book_mark_session_saved (qof_session_get_book (new_session));
+            qof_session_destroy (new_session);
+            new_session = NULL;
+
+            g_free (scheme);
+            g_free (hostname);
+            g_free (username);
+            g_free (password);
+            g_free (path);
+            scheme = hostname = username = password = path = NULL;
+            g_free (newfile);
+
+            /* Balance the suspend and busy cursor done before the session
+             * code, as we are about to repeat them. */
+            qof_event_resume ();
+            gnc_unset_busy_cursor (NULL);
+            goto RESTART;
+        }
+        /* Cancelled: fall through to the regular error dialog below. */
     }
     /* if the database doesn't exist, ask the user ... */
     else if ((ERR_BACKEND_NO_SUCH_DB == io_err))
