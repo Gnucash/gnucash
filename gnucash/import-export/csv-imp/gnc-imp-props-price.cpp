@@ -176,7 +176,7 @@ void GncImportPrice::set (GncPricePropType prop_type, const std::string& value, 
                 if (value.empty())
                     throw std::invalid_argument (_("'From Symbol' can not be empty."));
                 else
-                    m_from_symbol = value;
+		    m_from_symbol.emplace(value);
 
                 if (m_from_namespace)
                 {
@@ -198,7 +198,7 @@ void GncImportPrice::set (GncPricePropType prop_type, const std::string& value, 
 
                 if (parse_namespace (value)) // Throws if parsing fails
                 {
-                    m_from_namespace = value;
+		    m_from_namespace.emplace(value);
 
                     if (m_from_symbol)
                     {
@@ -207,7 +207,7 @@ void GncImportPrice::set (GncPricePropType prop_type, const std::string& value, 
                         {
                             if (m_to_currency == comm)
                                 throw std::invalid_argument (_("'Commodity From' can not be the same as 'Currency To'."));
-                            m_from_commodity = comm;
+                            m_from_commodity.emplace(comm);
                         }
                     }
                 }
