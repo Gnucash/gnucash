@@ -562,9 +562,9 @@ find_program(POD2MAN_EXECUTABLE pod2man HINTS ${PERL_DIR})
 find_package(ICU 78.0 REQUIRED COMPONENTS uc i18n)
 
 pkg_check_modules (LIBSECRET libsecret-1>=0.21)
-IF (LIBSECRET_FOUND)
+IF (LIBSECRET_FOUND AND NOT WIN32)
   SET (HAVE_LIBSECRET ON)
-ENDIF (LIBSECRET_FOUND)
+ENDIF (LIBSECRET_FOUND AND NOT WIN32)
 
 #BOOST
 set (Boost_USE_MULTITHREADED ON)
@@ -842,6 +842,8 @@ endif()
 
 if (WIN32)
 set (GNC_PLATFORM_WINDOWS 1)
+# Windows Credential Manager, used by gnc-keyring.c to store passwords.
+set (HAVE_WIN_CREDMAN 1)
 endif()
 
 if (APPLE)

@@ -792,6 +792,29 @@ run_post_load_scrubs (GtkWindow *parent, QofBook *book)
     g_list_free_full (infos, g_free);
 }
 
+/* Ask whether to replace a saved password that was rejected. */
+static bool
+confirm_enter_password (GtkWindow *parent, const char *uri)
+{
+    char *displayname = gnc_uri_normalize_uri (uri, FALSE);
+    GtkWidget *dialog = gtk_message_dialog_new (parent, 0, GTK_MESSAGE_ERROR,
+                                                GTK_BUTTONS_NONE,
+                                                _("Could not log in to %s."),
+                                                displayname);
+    gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog), "%s",
+                                              _("The saved password may be out of date, or the server may be "
+                                                "unreachable. You can enter the password again, which replaces "
+                                                "the saved one."));
+    gtk_dialog_add_button (GTK_DIALOG (dialog), _("_Cancel"), GTK_RESPONSE_CANCEL);
+    gtk_dialog_add_button (GTK_DIALOG (dialog), _("_Enter Password"), GTK_RESPONSE_ACCEPT);
+    gtk_dialog_set_default_response (GTK_DIALOG (dialog), GTK_RESPONSE_ACCEPT);
+
+    int response = gtk_dialog_run (GTK_DIALOG (dialog));
+    gtk_widget_destroy (dialog);
+    g_free (displayname);
+    return response == GTK_RESPONSE_ACCEPT;
+}
+
 static gboolean
 gnc_post_file_open (GtkWindow *parent, const char * filename, gboolean is_readonly)
 {
@@ -807,9 +830,12 @@ gnc_post_file_open (GtkWindow *parent, const char * filename, gboolean is_readon
     gchar *path = NULL;
     gint32 port = 0;
 
+    bool force_prompt = false;
+    bool from_keyring;
 
     ENTER("filename %s", filename);
 RESTART:
+    from_keyring = false;
     if (!filename || (*filename == '\0')) return FALSE;
 
     /* Convert user input into a normalized uri
@@ -838,7 +864,9 @@ RESTART:
     {
         gboolean have_valid_pw = FALSE;
         have_valid_pw = gnc_keyring_get_password ( NULL, scheme, hostname, port,
-                        path, &username, &password );
+                        path, &username, &password,
+                        force_prompt, &from_keyring );
+        force_prompt = false;
         if (!have_valid_pw)
             return FALSE;
 
@@ -996,6 +1024,29 @@ RESTART:
             gnc_file_open (parent);
             break;
         }
+    }
+    else if (from_keyring && (ERR_BACKEND_CANT_CONNECT == io_err ||
+                              ERR_BACKEND_PERM == io_err) &&
+             confirm_enter_password (parent, newfile))
+    {
+        gnc_keyring_clear_password (scheme, hostname, port, path, username);
+        force_prompt = true;
+
+        qof_book_mark_session_saved (qof_session_get_book (new_session));
+        qof_session_destroy (new_session);
+        new_session = NULL;
+
+        g_free (scheme);
+        g_free (hostname);
+        g_free (username);
+        g_free (password);
+        g_free (path);
+        scheme = hostname = username = password = path = NULL;
+        g_free (newfile);
+
+        qof_event_resume ();
+        gnc_unset_busy_cursor (NULL);
+        goto RESTART;
     }
     /* if the database doesn't exist, ask the user ... */
     else if ((ERR_BACKEND_NO_SUCH_DB == io_err))
