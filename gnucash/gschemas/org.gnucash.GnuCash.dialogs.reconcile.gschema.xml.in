@@ -22,7 +22,7 @@
     </key>
     <key name="enable-autoclear-in-reconcile" type="b">
       <default>false</default>
-      <summary>Enable autoclear tools in reconciliation</summary>
+      <summary>Enable auto-clear tools in reconciliation</summary>
       <description>If active, suggests transactions to clear based on amounts summing to the statement balance</description>
     </key>
     <key name="last-geometry" type="(iiii)">
