@@ -2,14 +2,15 @@
 # Copyright (C) 2019 Free Software Foundation, Inc.
 # This file is distributed under the same license as the GnuCash package.
 # Milo Ivir <mail@milotype.de>, 2019., 2020, 2021, 2022, 2023, 2024, 2025, 2026.
+# Milo Ivir <milotype@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: GnuCash 5.17\n"
-"Report-Msgid-Bugs-To: https://bugs.gnucash.org/enter_bug.cgi?"
-"product=GnuCash&component=Translations\n"
+"Report-Msgid-Bugs-To: https://bugs.gnucash.org/"
+"enter_bug.cgi?product=GnuCash&component=Translations\n"
 "POT-Creation-Date: 2026-09-19 15:17-0700\n"
-"PO-Revision-Date: 2026-06-26 03:50+0000\n"
-"Last-Translator: Milo Ivir <mail@milotype.de>\n"
+"PO-Revision-Date: 2026-12-05 15:39+0000\n"
+"Last-Translator: Milo Ivir <milotype@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/gnucash/gnucash/"
 "hr/>\n"
 "Language: hr\n"
@@ -18,7 +19,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.7.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: bindings/guile/date-utilities.scm:519
 #, scheme-format
@@ -5202,6 +5203,8 @@ msgid ""
 "The Start date is after the End date.\n"
 "Select Cancel to change dates.\n"
 msgstr ""
+"Datum početka je nakon datuma završetka.\n"
+"Odaberi „Odustani” za mijenjanje datuma.\n"
 
 #. Translators: The %s is the name of the plugin page
 #: gnucash/gnome/gnc-plugin-page-register-filter.cpp:1475
@@ -5721,46 +5724,37 @@ msgid "With GnuCash you can (but are not limited to):"
 msgstr "Neke od mogućnosti koje pruža GnuCash:"
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:18
-#, fuzzy
-#| msgid "Keep track of your day to day personal income and expenses"
 msgid "Keep track of your day to day personal income and expenses."
-msgstr "Prati dnevne prihode i rashode"
+msgstr "Prati svoje svakodnevne osobne prihode i troškove."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:19
-#, fuzzy
-#| msgid "Manage your stock, bond and mutual fund accounts with ease"
 msgid "Manage your stock, bond and mutual fund accounts with ease."
 msgstr ""
-"Upravljaj kontima dionica, obveznica i investicijskih fondova s lakoćom"
+"Upravljaj kontima dionica, obveznica i investicijskih fondova s lakoćom."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:20
-#, fuzzy
-#| msgid "Keep your small business' accounting up to date"
 msgid "Keep your small business' accounting up to date."
-msgstr "Održi računovodstvo tvog malog poduzeća aktualnim"
+msgstr "Zadrži računovodstvo tvog malog poduzeća aktualnim."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:21
-#, fuzzy
-#| msgid "Create accurate reports and graphs from your financial data"
 msgid "Create accurate reports and graphs from your financial data."
-msgstr ""
-"Stvori točne izvještaje i dijagrame pomoću tvojih financijskih podataka"
+msgstr "Stvori točne izvještaje i dijagrame iz tvojih financijskih podataka."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:22
-#, fuzzy
-#| msgid "Set up scheduled transactions to avoid repeated data entry"
 msgid "Set up scheduled transactions to avoid repeated data entry."
-msgstr "Postavi terminirane transakcije i izbjegni ponavljajuće unose datuma"
+msgstr ""
+"Postavi terminirane transakcije za izbjegavanje ponavljajućih unosa podataka."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:23
 msgid "Process your bank data via online banking using FinTS."
-msgstr ""
+msgstr "Obradi svoje bankovne podatke putem online bankarstva koristeći FinTS."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:24
 msgid ""
 "Download Transactions and Balances and initiate various SEPA Actions using "
 "AqBanking."
 msgstr ""
+"Preuzmi transakcije i stanja te pokreni razne SEPA radnje pomoću AqBankinga."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:25
 msgid ""
@@ -5768,23 +5762,23 @@ msgid ""
 "transactions and balances from many formats including CAMT, SWIFT-MT9xx, and "
 "OFX."
 msgstr ""
+"Uvezi račune, poslovne podatke, cijene i transakcije iz CSV datoteka te "
+"transakcije i stanja iz mnogih formata, uključujući CAMT, SWIFT-MT9xx i OFX."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:26
-#, fuzzy
-#| msgid "Export the Account Tree to a CSV file"
 msgid "Export the account tree or transactions as CSV."
-msgstr "Izvezi kontni plan u CSV datoteku"
+msgstr "Izvezi stablo računa ili transakcija kao CSV."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:27
-#, fuzzy
-#| msgid "Perform financial calculations, such as a loan repayment"
 msgid "Perform financial calculations, such as a loan repayment."
-msgstr "Izradi financijske kalkulacije, kao što je otplaćivanje kredita"
+msgstr "Izradi financijske kalkulacije, kao što je otplaćivanje kredita."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:50
 msgid ""
 "The account overview page is the starting point for managing your finances"
 msgstr ""
+"Stranica s pregledom računa je početno mjesto za upravljanje tvojim "
+"financijama"
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:54
 msgid "The checkbook-style register - used for entering financial transactions"
@@ -5794,6 +5788,8 @@ msgstr ""
 msgid ""
 "Report sample: a bar chart report showing a breakdown of expenses over time"
 msgstr ""
+"Primjer izvještaja: stupčan grafikon koji prikazuje raščlambu troškova kroz "
+"vrijeme"
 
 #: gnucash/gnome/gnucash.desktop.in.in:6
 msgid "Finance Management"
@@ -6716,16 +6712,12 @@ msgid "Action/Number"
 msgstr "Radnja/broj"
 
 #: gnucash/gnome-utils/dialog-file-access.c:224
-#, fuzzy
-#| msgid "Default"
 msgid "Default: 3306"
-msgstr "Standardno"
+msgstr "Standardno: 3306"
 
 #: gnucash/gnome-utils/dialog-file-access.c:224
-#, fuzzy
-#| msgid "Default"
 msgid "Default: 5432"
-msgstr "Standardno"
+msgstr "Standardno: 5432"
 
 #: gnucash/gnome-utils/dialog-file-access.c:345
 msgid "Open…"
@@ -8871,7 +8863,7 @@ msgstr "Jedinice za prilagođene koordinate (inč, mm, …)."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.checkprinting.gschema.xml.in:35
 msgid "Position of payee name"
-msgstr "Polje za ime primaoca"
+msgstr "Položaj za ime primaoca"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.checkprinting.gschema.xml.in:36
 msgid ""
@@ -8881,7 +8873,7 @@ msgstr "Ova vrijednost sadržava X,Y koordinate za redak primaoca na čeku."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.checkprinting.gschema.xml.in:40
 msgid "Position of date line"
-msgstr "Polje za datum"
+msgstr "Položaj za redak datuma"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.checkprinting.gschema.xml.in:41
 msgid ""
@@ -8894,7 +8886,7 @@ msgstr ""
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.checkprinting.gschema.xml.in:45
 msgid "Position of check amount in words"
-msgstr "Polje za iznos čeka ispisan slovima"
+msgstr "Položaj za iznos čeka ispisan slovima"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.checkprinting.gschema.xml.in:46
 msgid ""
@@ -8907,7 +8899,7 @@ msgstr ""
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.checkprinting.gschema.xml.in:50
 msgid "Position of check amount in numbers"
-msgstr "Polje za iznos čeka ispisan brojkama"
+msgstr "Položaj za iznos čeka ispisan brojkama"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.checkprinting.gschema.xml.in:51
 msgid ""
@@ -8920,7 +8912,7 @@ msgstr ""
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.checkprinting.gschema.xml.in:55
 msgid "Position of payee address"
-msgstr "Polje za adresu primaoca"
+msgstr "Položaj za adresu primaoca"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.checkprinting.gschema.xml.in:56
 msgid ""
@@ -8933,7 +8925,7 @@ msgstr ""
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.checkprinting.gschema.xml.in:60
 msgid "Position of notes line"
-msgstr "Polje za napomene"
+msgstr "Položaj za redak napomena"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.checkprinting.gschema.xml.in:61
 msgid ""
@@ -8946,7 +8938,7 @@ msgstr ""
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.checkprinting.gschema.xml.in:65
 msgid "Position of memo line"
-msgstr "Polje za bilješke"
+msgstr "Položaj za redak zabilježaka"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.checkprinting.gschema.xml.in:66
 msgid ""
@@ -8979,7 +8971,7 @@ msgstr "Okretanja čeka u stupnjevima."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.checkprinting.gschema.xml.in:80
 msgid "Position of split's amount in numbers"
-msgstr "Polje za iznos stavke ispisan brojkama"
+msgstr "Položaj iznosa stavke podjele u brojkama"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.checkprinting.gschema.xml.in:81
 msgid ""
@@ -8992,7 +8984,7 @@ msgstr ""
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.checkprinting.gschema.xml.in:85
 msgid "Position of split's memo line"
-msgstr "Polje za bilješke stavke"
+msgstr "Položaj retka zabilježaka stavke podjele"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.checkprinting.gschema.xml.in:86
 msgid ""
@@ -9005,7 +8997,7 @@ msgstr ""
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.checkprinting.gschema.xml.in:90
 msgid "Position of split's account line"
-msgstr "Polje za konto stavke"
+msgstr "Položaj retka računa stavke podjele"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.checkprinting.gschema.xml.in:91
 msgid ""
@@ -9084,7 +9076,7 @@ msgstr "Geometrija prozora"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.export.csv.gschema.xml.in:18
 msgid "The position of paned window when it was last closed."
-msgstr "Položaj razgraničenog prozora kad je zadnji put zatvoren."
+msgstr "Položaj podijeljenog prozora prilikom njegova zadnjeg zatvaranja."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.gschema.xml.in:137
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.gschema.xml.in:138
@@ -9104,7 +9096,7 @@ msgstr ""
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.gschema.xml.in:234
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.gschema.xml.in:235
 msgid "Position of the vertical pane divider."
-msgstr "Položaj okomitog razgraničenja prozora."
+msgstr "Položaj okomitog razdjelnika prozora."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.gschema.xml.in:249
 msgid "Show the new user window"
@@ -9512,7 +9504,7 @@ msgstr "Broj prikazanih mjeseci u uređivaču."
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:64
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:65
 msgid "The horizontal position of the editor divider."
-msgstr "Položaj vodoravnog razgraničenja uređivača."
+msgstr "Položaj vodoravnog razdjelnika uređivača."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:76
 msgid "Set the \"notify\" flag by default"
@@ -11554,10 +11546,8 @@ msgstr "Spojnica (-)"
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:415
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:405
-#, fuzzy
-#| msgid "Enable chart"
 msgid "Enable escape character (\\)"
-msgstr "Uključi dijagram"
+msgstr "Omogući znak za izlaz (\\)"
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:419
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:409
@@ -12945,10 +12935,8 @@ msgid "Enter the value of the shares."
 msgstr "Upiši vrijednost dionica."
 
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:379
-#, fuzzy
-#| msgid "Gross Sales"
 msgid "Gross value"
-msgstr "Bruto promet"
+msgstr "Bruto vrijednost"
 
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:405
 msgid "_Stock Value"
@@ -12966,10 +12954,8 @@ msgid ""
 msgstr ""
 
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:493
-#, fuzzy
-#| msgid "Net Sales"
 msgid "Net value"
-msgstr "Neto promet"
+msgstr "Neto vrijednost"
 
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:516
 msgid "Cash Account"
@@ -13023,10 +13009,8 @@ msgstr ""
 "račun prihoda. Kapitalni dobici su pozitivni, a kapitalni gubici negativni."
 
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:843
-#, fuzzy
-#| msgid "Capital Gains"
 msgid "Capital Gain/Loss"
-msgstr "Kapitalni dobici"
+msgstr "Kapitalni dobici/gubici"
 
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:866
 msgid "Capital Gains Account"
@@ -14375,10 +14359,8 @@ msgid "Password"
 msgstr "Lozinka"
 
 #: gnucash/gtkbuilder/dialog-file-access.glade:286
-#, fuzzy
-#| msgid "Portfolio"
 msgid "Port"
-msgstr "Portfelj"
+msgstr "Priključak"
 
 #: gnucash/gtkbuilder/dialog-file-access.glade:313
 msgid "Database Connection"
@@ -14978,10 +14960,8 @@ msgid "Delete the highlighted lot"
 msgstr "Izbriši istaknuti paket"
 
 #: gnucash/gtkbuilder/dialog-lot-viewer.glade:112
-#, fuzzy
-#| msgid "Gross adjustment accounts."
 msgid "Show stock split adjusted amounts"
-msgstr "Konta bruto podešavanja."
+msgstr "Prikaži prilagođene iznose podjele dionice"
 
 #: gnucash/gtkbuilder/dialog-lot-viewer.glade:152
 msgid "Enter a name for the highlighted lot."
@@ -15234,10 +15214,8 @@ msgid "Line"
 msgstr "Redak"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:172
-#, fuzzy
-#| msgid "Rotation angle"
 msgid "Rectangle"
-msgstr "Okretanje"
+msgstr "Pravokutnik"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:175
 msgid "Rectangle - rounded"
@@ -15248,16 +15226,12 @@ msgid "Rectangle - rotated"
 msgstr ""
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:181
-#, fuzzy
-#| msgid "Start"
 msgid "Star"
-msgstr "Početak"
+msgstr "Zvijezda"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:184
-#, fuzzy
-#| msgid "Si_ngle"
 msgid "Triangle"
-msgstr "Jed_na"
+msgstr "Trokut"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:205
 msgid "_Reset"
@@ -16113,16 +16087,12 @@ msgid "Default zoom level"
 msgstr "Standardna razina zumiranja"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3483
-#, fuzzy
-#| msgid "Line Chart"
 msgid "Line Charts"
-msgstr "Linijski dijagram"
+msgstr "Linijski dijagrami"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3498
-#, fuzzy
-#| msgid "Points"
 msgid "Point style"
-msgstr "Točke"
+msgstr "Stil točke"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3511
 msgid ""
@@ -16130,10 +16100,8 @@ msgid ""
 msgstr ""
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3531
-#, fuzzy
-#| msgid "Font size"
 msgid "Point size"
-msgstr "Veličina fonta"
+msgstr "Veličina točke"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3559
 msgid "Point hovered size"
@@ -16147,10 +16115,8 @@ msgid ""
 msgstr ""
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3597
-#, fuzzy
-#| msgid "_Tools"
 msgid "Tooltip"
-msgstr "_Alati"
+msgstr "Opis alata"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3612
 msgid "Engage within this radius"
@@ -16167,10 +16133,8 @@ msgid "Position  (for grouped only)"
 msgstr "Polje za ime primaoca"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3677
-#, fuzzy
-#| msgid "Average"
 msgid "average"
-msgstr "Prosjek"
+msgstr "prosjek"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3683
 msgid ""
@@ -18619,16 +18583,12 @@ msgstr "_Zatvori log-prozor nakon završetka"
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:40
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:16
-#, fuzzy
-#| msgid ""
-#| "If active, the window will be closed automatically when you finish the "
-#| "HBCI/AqBanking import process. Otherwise it will stay open."
 msgid ""
 "If active, the window will be closed automatically when you finish the "
 "AqBanking import process. Otherwise it will stay open."
 msgstr ""
-"Ako je aktivirano, prozor će se sam zatvoriti kad završiš proces uvoza HBCI-"
-"a/AqBanking-a. U protivnom će ostati otvoren."
+"Ako je aktivirano, prozor će se automatski zatvoriti kada završiš postupak "
+"AqBanking uvoza. U protivnom će ostati otvoren."
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:52
 msgid "Remember the _PIN in memory"
@@ -18669,14 +18629,12 @@ msgid "_Verbose debug messages"
 msgstr "_Opširne poruke ispravljanja grešaka"
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:94
-#, fuzzy
-#| msgid "Enables verbose debug messages for HBCI/AqBanking Online Banking."
 msgid ""
 "Enables verbose debug messages for AqBanking. See the Wiki for more "
 "information."
 msgstr ""
-"Uključuje opširne poruke ispravljanja grešaka za HBCI/AqBanking internet "
-"bankarstvo."
+"Aktivira opširne poruke za otklanjanje grešaka za AqBanking. Za više "
+"informacija pogledaj Wiki."
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:106
 msgid "Use Non-SWIFT _transaction text"
@@ -19204,18 +19162,12 @@ msgid "Import noted or pending transactions"
 msgstr "Upiši napomenu za transakciju"
 
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:35
-#, fuzzy
-#| msgid "_Verbose debug messages"
 msgid "Verbose debug messages"
-msgstr "_Opširne poruke ispravljanja grešaka"
+msgstr "Opširne poruke ispravljanja grešaka"
 
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:36
-#, fuzzy
-#| msgid "Enables verbose debug messages for HBCI/AqBanking Online Banking."
 msgid "Enables verbose debug messages for AqBanking."
-msgstr ""
-"Uključuje opširne poruke ispravljanja grešaka za HBCI/AqBanking internet "
-"bankarstvo."
+msgstr "Uključuje opširne poruke otklanjana grešaka za AqBanking."
 
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:40
 msgid "DTAUS import data format"
@@ -23358,7 +23310,7 @@ msgstr "Konta rashoda"
 #: gnucash/report/reports/standard/net-charts.scm:406
 #: gnucash/report/report-utilities.scm:216
 msgid "Assets"
-msgstr "Imovina"
+msgstr "Imovine"
 
 #: gnucash/report/reports/standard/account-piecharts.scm:63
 #: gnucash/report/reports/standard/balance-sheet.scm:352
@@ -24989,20 +24941,16 @@ msgid "Show Full Account Names"
 msgstr "Prikaži potpuna imena konta"
 
 #: gnucash/report/reports/standard/cash-flow.scm:53
-#, fuzzy
-#| msgid "Selected Accounts"
 msgid "Show Selected Accounts"
-msgstr "Odabrana konta"
+msgstr "Prikaži odabrana konta"
 
 #: gnucash/report/reports/standard/cash-flow.scm:80
 msgid "Show full account names (including parent accounts)."
 msgstr "Prikaži potpuna imena konta (uključujući matična konta)."
 
 #: gnucash/report/reports/standard/cash-flow.scm:84
-#, fuzzy
-#| msgid "Money out of selected accounts goes to"
 msgid "Show the list of selected accounts on the top of this report."
-msgstr "Izdaci odabranih konta idu u"
+msgstr "Prikaži popis odabranih računa na vrhu ovog izvještaja."
 
 #: gnucash/report/reports/standard/cash-flow.scm:204
 #, scheme-format
@@ -25755,16 +25703,12 @@ msgid "Show end columns"
 msgstr "Prikaži stupce kraja"
 
 #: gnucash/report/reports/standard/investment-lots.scm:63
-#, fuzzy
-#| msgid "Show realized gain column(s)"
 msgid "Show realized gain columns"
-msgstr "Prikaži stupce dobitaka"
+msgstr "Prikaži stupce ostvarenih dobitaka"
 
 #: gnucash/report/reports/standard/investment-lots.scm:65
-#, fuzzy
-#| msgid "Show unrealized gain column(s)"
 msgid "Show unrealized gain columns"
-msgstr "Prikaži stupce neostvarenog dobitka"
+msgstr "Prikaži stupce neostvarenih dobitaka"
 
 #: gnucash/report/reports/standard/investment-lots.scm:67
 msgid "Group gains by age (short term and long term)"
@@ -25775,16 +25719,12 @@ msgid "Long term gains age (years)"
 msgstr "Dob dugoročnih dobitaka (godine)"
 
 #: gnucash/report/reports/standard/investment-lots.scm:69
-#, fuzzy
-#| msgid "Show end columns"
 msgid "Show ROI columns"
-msgstr "Prikaži stupce kraja"
+msgstr "Prikaži stupce ROI-a"
 
 #: gnucash/report/reports/standard/investment-lots.scm:70
-#, fuzzy
-#| msgid "Show end columns"
 msgid "Show CAGR columns"
-msgstr "Prikaži stupce kraja"
+msgstr "Prikaži stupce CAGR-a"
 
 #: gnucash/report/reports/standard/investment-lots.scm:74
 msgid "Show mnemonic in amounts"
@@ -25938,10 +25878,8 @@ msgid "Realized ROI"
 msgstr "Ostvareni povrat na ulaganje"
 
 #: gnucash/report/reports/standard/investment-lots.scm:128
-#, fuzzy
-#| msgid "Realized ROI"
 msgid "Realized CAGR"
-msgstr "Ostvareni povrat na ulaganje"
+msgstr "Ostvareni CAGR"
 
 #: gnucash/report/reports/standard/investment-lots.scm:130
 msgid "ST Unrealized Gain"
@@ -25953,13 +25891,11 @@ msgstr "Neostvarena dobit na dugoročno ulaganje"
 
 #: gnucash/report/reports/standard/investment-lots.scm:132
 msgid "Unrealized ROI"
-msgstr "Neostvareni povrat na ulaganje"
+msgstr "Neostvareni povrat ulaganja (ROI)"
 
 #: gnucash/report/reports/standard/investment-lots.scm:133
-#, fuzzy
-#| msgid "Unrealized ROI"
 msgid "Unrealized CAGR"
-msgstr "Neostvareni povrat na ulaganje"
+msgstr "Neostvarena složena godišnja stopa rasta (CAGR)"
 
 #: gnucash/report/reports/standard/investment-lots.scm:135
 msgid "Account Lots Total"
@@ -25977,7 +25913,7 @@ msgstr "Vrsta dijagrama koja će se dodati"
 
 #: gnucash/report/reports/standard/investment-lots.scm:204
 msgid "Stacked Bar Chart"
-msgstr "Složen stupčasti dijagram"
+msgstr "Složen stupčani dijagram"
 
 #: gnucash/report/reports/standard/investment-lots.scm:210
 msgid "Where to place the chart"
@@ -31242,7 +31178,7 @@ msgstr "Finanzpartner, DE"
 #: libgnucash/engine/gnc-commodity.cpp:204
 msgctxt "FQ Source"
 msgid "Finnhub, US"
-msgstr ""
+msgstr "Finnhub, US"
 
 #: libgnucash/engine/gnc-commodity.cpp:205
 msgctxt "FQ Source"
@@ -31410,12 +31346,9 @@ msgid "NYSE (Alphavantage, FinanceAPI, …)"
 msgstr "NYSE (Alphavantage, FinanceAPI, …)"
 
 #: libgnucash/engine/gnc-commodity.cpp:243
-#, fuzzy
-#| msgctxt "FQ Source"
-#| msgid "U.K. Funds (FTfunds, MorningstarUK)"
 msgctxt "FQ Source"
 msgid "U.K. Funds (FTfunds)"
-msgstr "Obveznice Ujedinjenog Kraljevstva (FTfunds, MorningstarUK)"
+msgstr "Obveznice Ujedinjenog Kraljevstva (FTfunds)"
 
 #: libgnucash/engine/gnc-commodity.cpp:244
 msgctxt "FQ Source"
