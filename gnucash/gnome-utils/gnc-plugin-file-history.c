@@ -672,8 +672,6 @@ gnc_plugin_file_history_cmd_open_file (GSimpleAction *simple,
     g_return_if_fail (G_IS_SIMPLE_ACTION(simple));
     g_return_if_fail (data != NULL);
 
-    if (!gnc_main_window_finish_pending(data->window))
-      return;
     // action name will be of the form 'RecentFile1Action'
     action_name =  g_action_get_name (G_ACTION(simple));
 
@@ -682,13 +680,7 @@ gnc_plugin_file_history_cmd_open_file (GSimpleAction *simple,
     pref = gnc_history_index_to_pref_name (atoi (index));
     filename = gnc_prefs_get_string (GNC_PREFS_GROUP_HISTORY, pref);
 
-    PINFO("File to open is '%s' on action '%s'", filename, action_name);
-
-    gnc_window_set_progressbar_window (GNC_WINDOW(data->window));
-    /* also opens new account page */
-    gnc_file_open_file (GTK_WINDOW (data->window),
-                        filename, /*open_readonly*/ FALSE);
-    gnc_window_set_progressbar_window (NULL);
+    gnc_file_open_recent (GTK_WINDOW (data->window), filename);
 
     g_free (pref);
     g_free (filename);

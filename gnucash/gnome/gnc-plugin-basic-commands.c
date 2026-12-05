@@ -336,11 +336,12 @@ gnc_main_window_cmd_file_new (GSimpleAction *simple,
                               gpointer       user_data)
 {
     GncMainWindowActionData *data = user_data;
-
-    if (!gnc_main_window_all_finish_pending ())
+    if (gnc_file_open_request_active () || gnc_main_window_close_request_active ())
         return;
 
-    gnc_file_new (GTK_WINDOW(data->window));
+    g_autoptr(GtkWindow) owner = g_object_ref (GTK_WINDOW (data->window));
+    if (gnc_main_window_all_finish_pending () && gtk_widget_get_realized (GTK_WIDGET (owner)))
+        gnc_file_new (owner);
 }
 
 static void
@@ -349,63 +350,55 @@ gnc_main_window_cmd_file_open (GSimpleAction *simple,
                                gpointer       user_data)
 {
     GncMainWindowActionData *data = user_data;
-
     g_return_if_fail (data != NULL);
 
-    if (!gnc_main_window_all_finish_pending ())
-        return;
-
-    /* Reset the flag that indicates the conversion of the bayes KVP
-     * entries has been run */
-    gnc_account_reset_convert_bayes_to_flat ();
-
-    gnc_window_set_progressbar_window (GNC_WINDOW(data->window));
 #ifdef HAVE_DBI_DBI_H
-    gnc_ui_file_access_for_open (GTK_WINDOW(data->window));
+    gnc_ui_file_access_for_open (GTK_WINDOW (data->window));
 #else
-    gnc_file_open (GTK_WINDOW(data->window));
+    gnc_file_open_dialog (GTK_WINDOW (data->window));
 #endif
-    gnc_window_set_progressbar_window (NULL);
 }
 
 static void
-gnc_main_window_cmd_file_save (GSimpleAction *simple,
-                               GVariant      *parameter,
-                               gpointer       user_data)
+save_from_menu (GncMainWindowActionData *data, gboolean save_as)
 {
-    GncMainWindowActionData *data = user_data;
-
     g_return_if_fail (data != NULL);
-
-    if (!gnc_main_window_all_finish_pending () ||
-        gnc_file_save_in_progress())
+    if (gnc_file_open_request_active () || gnc_file_save_request_active () ||
+        gnc_main_window_secondary_close_active ())
         return;
 
-    gnc_window_set_progressbar_window (GNC_WINDOW(data->window));
-    gnc_file_save (GTK_WINDOW(data->window));
-    gnc_window_set_progressbar_window (NULL);
+    g_autoptr(GtkWindow) owner = g_object_ref (GTK_WINDOW (data->window));
+    gnc_file_save_request_enter ();
+    if (gnc_main_window_all_finish_pending () && gtk_widget_get_realized (GTK_WIDGET (owner)))
+    {
+        gnc_window_set_progressbar_window (GNC_WINDOW (owner));
+        if (!save_as)
+            gnc_file_save (owner);
+#ifdef HAVE_DBI_DBI_H
+        else
+            gnc_ui_file_access_for_save_as (owner);
+#endif
+        gnc_window_set_progressbar_window (NULL);
+    }
+    gnc_file_save_request_leave ();
 }
 
 static void
-gnc_main_window_cmd_file_save_as (GSimpleAction *simple,
-                                  GVariant      *parameter,
-                                  gpointer       user_data)
+gnc_main_window_cmd_file_save (GSimpleAction *simple, GVariant *parameter, gpointer user_data)
 {
-    GncMainWindowActionData *data = user_data;
+    save_from_menu (user_data, FALSE);
+}
 
-    g_return_if_fail (data != NULL);
-
-    if (!gnc_main_window_all_finish_pending () ||
-        gnc_file_save_in_progress())
-        return;
-
-    gnc_window_set_progressbar_window (GNC_WINDOW(data->window));
+static void
+gnc_main_window_cmd_file_save_as (GSimpleAction *simple, GVariant *parameter, gpointer user_data)
+{
 #ifdef HAVE_DBI_DBI_H
-    gnc_ui_file_access_for_save_as (GTK_WINDOW(data->window));
+    save_from_menu (user_data, TRUE);
 #else
-    gnc_file_save_as (GTK_WINDOW(data->window));
+    GncMainWindowActionData *data = user_data;
+    g_return_if_fail (data != NULL);
+    gnc_file_native_save_as_dialog (GTK_WINDOW (data->window));
 #endif
-    gnc_window_set_progressbar_window (NULL);
 }
 
 static void
@@ -416,9 +409,6 @@ gnc_main_window_cmd_file_revert (GSimpleAction *simple,
     GncMainWindowActionData *data = user_data;
 
     g_return_if_fail (data != NULL);
-
-    if (!gnc_main_window_all_finish_pending ())
-        return;
 
     gnc_window_set_progressbar_window (GNC_WINDOW(data->window));
     gnc_file_revert (GTK_WINDOW(data->window));

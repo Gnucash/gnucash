@@ -160,18 +160,17 @@ void gnc_keyring_set_password (const gchar *access_method,
 }
 
 
-gboolean gnc_keyring_get_password ( GtkWidget *parent,
-                                    const gchar *access_method,
-                                    const gchar *server,
-                                    guint32 port,
-                                    const gchar *service,
-                                    gchar **user,
-                                    gchar **password)
+static gboolean
+lookup_password ([[maybe_unused]] const gchar *access_method,
+                 [[maybe_unused]] const gchar *server,
+                 [[maybe_unused]] guint32 port,
+                 [[maybe_unused]] const gchar *service,
+                 [[maybe_unused]] const gchar *user,
+                 [[maybe_unused]] gboolean legacy,
+                 [[maybe_unused]] gchar **password)
 {
-    gboolean password_found = FALSE;
-    gchar *db_path, *heading;
 #ifdef HAVE_LIBSECRET
-    GError* error = NULL;
+    g_autoptr(GError) error = NULL;
     char* libsecret_password;
 #elif HAVE_GNOME_KEYRING
     GnomeKeyringResult  gkr_result;
@@ -184,43 +183,41 @@ gboolean gnc_keyring_get_password ( GtkWidget *parent,
     OSStatus status;
 #endif
 
-    g_return_val_if_fail (user != NULL, FALSE);
-    g_return_val_if_fail (password != NULL, FALSE);
-
-    *password = NULL;
-
 #ifdef HAVE_LIBSECRET
-    /* Workaround for https://bugs.gnucash.org/show_bug.cgi?id=746873
-     * and by extension for https://bugs.gnucash.org/show_bug.cgi?id=748625
-     * Store a dummy password and delete it again. This forces libsecret
-     * to open the keychain, where only a call to secret_password_lookup_sync
-     * sometimes fails to do so. More details can be found in the bug reports
-     * referenced above. */
-    secret_password_store_sync (SECRET_SCHEMA_GNUCASH, SECRET_COLLECTION_DEFAULT,
-                                "Dummy password", "dummy", NULL, &error,
-                                "protocol", PROJECT_NAME,
-                                "server", PROJECT_NAME,
-                                "user", PROJECT_NAME,
-                                NULL);
-    secret_password_clear_sync (SECRET_SCHEMA_GNUCASH, NULL, &error,
-                                "protocol", PROJECT_NAME,
-                                "server", PROJECT_NAME,
-                                "user", PROJECT_NAME,
-                                NULL);
+    if (legacy)
+    {
+        /* Workaround for https://bugs.gnucash.org/show_bug.cgi?id=746873
+         * and by extension for https://bugs.gnucash.org/show_bug.cgi?id=748625
+         * Store a dummy password and delete it again. This forces libsecret
+         * to open the keychain, where only a call to secret_password_lookup_sync
+         * sometimes fails to do so. More details can be found in the bug reports
+         * referenced above. */
+        secret_password_store_sync (SECRET_SCHEMA_GNUCASH, SECRET_COLLECTION_DEFAULT,
+                                    "Dummy password", "dummy", NULL, &error,
+                                    "protocol", PROJECT_NAME,
+                                    "server", PROJECT_NAME,
+                                    "user", PROJECT_NAME,
+                                    NULL);
+        secret_password_clear_sync (SECRET_SCHEMA_GNUCASH, NULL, &error,
+                                    "protocol", PROJECT_NAME,
+                                    "server", PROJECT_NAME,
+                                    "user", PROJECT_NAME,
+                                    NULL);
+    }
 
     /* Note: only use the port attribute if it  was set by the user. */
     if (port == 0)
         libsecret_password = secret_password_lookup_sync (SECRET_SCHEMA_GNUCASH, NULL, &error,
                                                           "protocol", access_method,
                                                           "server", server,
-                                                          "user", *user,
+                                                          "user", user,
                                                           NULL);
     else
         libsecret_password = secret_password_lookup_sync (SECRET_SCHEMA_GNUCASH, NULL, &error,
                                                           "protocol", access_method,
                                                           "server", server,
                                                           "port", port,
-                                                          "user", *user,
+                                                          "user", user,
                                                           NULL);
 
     if (libsecret_password != NULL) {
@@ -229,13 +226,16 @@ gboolean gnc_keyring_get_password ( GtkWidget *parent,
         return TRUE;
     }
 
+    if (!legacy && error)
+        return FALSE;
+
     /* No password found yet. Perhaps it was written with a port equal to 0.
      * Gnucash versions prior to 2.6.7 did this unfortunately... */
     libsecret_password = secret_password_lookup_sync (SECRET_SCHEMA_GNUCASH, NULL, &error,
                                                       "protocol", access_method,
                                                       "server", server,
                                                       "port", 0,
-                                                      "user", *user,
+                                                      "user", user,
                                                       NULL);
 
     if (libsecret_password != NULL) {
@@ -244,9 +244,13 @@ gboolean gnc_keyring_get_password ( GtkWidget *parent,
 
         /* Ok, got an password with 0 port.
            Store a copy in a more recent gnucash style. */
-        gnc_keyring_set_password(access_method, server, port, service, *user, *password);
+        if (legacy)
+            gnc_keyring_set_password(access_method, server, port, service, user, *password);
         return TRUE;
     }
+
+    if (!legacy && error)
+        return FALSE;
 
     /* No password was found while querying libsecret using the gnucash schema,
        Look for a password stored via gnome-keyring instead */
@@ -255,7 +259,7 @@ gboolean gnc_keyring_get_password ( GtkWidget *parent,
                                                           "protocol", access_method,
                                                           "server", server,
                                                           "object", service,
-                                                          "user", *user,
+                                                          "user", user,
                                                           NULL);
     else
         libsecret_password = secret_password_lookup_sync (SECRET_SCHEMA_COMPAT_NETWORK, NULL, &error,
@@ -263,7 +267,7 @@ gboolean gnc_keyring_get_password ( GtkWidget *parent,
                                                           "server", server,
                                                           "port", port,
                                                           "object", service,
-                                                          "user", *user,
+                                                          "user", user,
                                                           NULL);
 
     if (libsecret_password != NULL) {
@@ -272,20 +276,19 @@ gboolean gnc_keyring_get_password ( GtkWidget *parent,
 
         /* Ok, got an old gnome-keyring password.
          * Store a copy of it in a libsecret compatible format. */
-        gnc_keyring_set_password(access_method, server, port, service, *user, *password);
+        if (legacy)
+            gnc_keyring_set_password(access_method, server, port, service, user, *password);
         return TRUE;
     }
 
     /* Something went wrong while attempting to access libsecret
      * Log the error message and carry on... */
-    if (error != NULL) {
+    if (legacy && error)
         PWARN ("libsecret access failed: %s.", error->message);
-        g_error_free(error);
-    }
 
 #elif HAVE_GNOME_KEYRING
     gkr_result = gnome_keyring_find_network_password_sync
-        ( *user, NULL, server, service,
+        ( user, NULL, server, service,
           access_method, NULL, port, &found_list );
 
     if (gkr_result == GNOME_KEYRING_RESULT_OK)
@@ -299,8 +302,9 @@ gboolean gnc_keyring_get_password ( GtkWidget *parent,
 
     /* Something went wrong while attempting to access libsecret
      * Log the error message and carry on... */
-    PWARN ("Gnome-keyring access failed: %s.",
-           gnome_keyring_result_to_message(gkr_result));
+    if (legacy)
+        PWARN ("Gnome-keyring access failed: %s.",
+               gnome_keyring_result_to_message(gkr_result));
     gnome_keyring_network_password_list_free(found_list);
 #endif /* HAVE_LIBSECRET or HAVE_GNOME_KEYRING */
 
@@ -309,12 +313,12 @@ gboolean gnc_keyring_get_password ( GtkWidget *parent,
      * So we use the security domain parameter to allow us to
      * distinguish between these two.
      */
-    if (*user != NULL)
+    if (user != NULL)
     {
         status = SecKeychainFindInternetPassword( NULL,
                                                   strlen(server), server,
                                                   strlen(access_method), access_method,
-                                                  strlen(*user), *user,
+                                                  strlen(user), user,
                                                   strlen(service), service,
                                                   port,
                                                   kSecProtocolTypeAny,
@@ -328,7 +332,7 @@ gboolean gnc_keyring_get_password ( GtkWidget *parent,
             SecKeychainItemFreeContent(NULL, password_data);
             return TRUE;
         }
-        else
+        else if (legacy)
         {
             CFStringRef osx_resultstring = SecCopyErrorMessageString( status, NULL );
             const gchar *resultstring = CFStringGetCStringPtr(osx_resultstring,
@@ -338,6 +342,36 @@ gboolean gnc_keyring_get_password ( GtkWidget *parent,
         }
     }
 #endif /* HAVE_OSX_KEYCHAIN */
+
+    return FALSE;
+}
+
+gchar *
+gnc_keyring_lookup_password (const gchar *access_method, const gchar *server,
+                             guint32 port, const gchar *service, const gchar *user)
+{
+    gchar *password = NULL;
+    if (access_method && *access_method && server && *server && service && user && *user)
+        lookup_password (access_method, server, port, service, user, FALSE, &password);
+    return password;
+}
+
+gboolean gnc_keyring_get_password ( GtkWidget *parent,
+                                    const gchar *access_method,
+                                    const gchar *server,
+                                    guint32 port,
+                                    const gchar *service,
+                                    gchar **user,
+                                    gchar **password)
+{
+    gboolean password_found = FALSE;
+    gchar *db_path, *heading;
+    g_return_val_if_fail (user != NULL, FALSE);
+    g_return_val_if_fail (password != NULL, FALSE);
+
+    *password = NULL;
+    if (lookup_password (access_method, server, port, service, *user, TRUE, password))
+        return TRUE;
 
     /* If we got here, either no proper password store is
      * available on this system, or we couldn't retrieve

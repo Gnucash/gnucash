@@ -136,8 +136,22 @@ gboolean gnc_file_open (GtkWindow *parent);
 void gnc_file_export(GtkWindow *parent);
 void gnc_file_save (GtkWindow *parent);
 void gnc_file_save_as (GtkWindow *parent);
+
+/** Start native menu Save As for a main window without waiting for a response. */
+void gnc_file_native_save_as_dialog (GtkWindow *parent);
+
+/** Whether native menu Save As holds the shared save reservation. */
+gboolean gnc_file_native_save_as_active (void);
 void gnc_file_do_export(GtkWindow *parent, const char* filename);
 void gnc_file_do_save_as(GtkWindow *parent, const char* filename);
+
+/** Save the current book, prompting for a destination if needed.
+ *  @return TRUE if the save (including any Save As) completed without error,
+ *  or an existing writable book was already saved. FALSE if there is no
+ *  session, the user cancels, or the save fails.
+ */
+gboolean gnc_file_save_with_result (GtkWindow *parent);
+
 void gnc_file_revert (GtkWindow *parent);
 
 GList* gnc_file_chooser_get_datafile_filters (void);
@@ -169,6 +183,30 @@ gboolean gnc_file_open_file (GtkWindow *parent,
                              gboolean open_readonly);
 
 gboolean gnc_file_query_save (GtkWindow *parent, gboolean can_cancel);
+
+/** Whether the synchronous save query is handling a question or its save. */
+gboolean gnc_file_save_query_active (void);
+
+/** Present the native Open chooser and open the selection on acceptance. */
+void gnc_file_open_dialog (GtkWindow *parent);
+
+/** Get, acquire, or release the Open reservation. An accepted chooser uses
+ * gnc_file_open_file_in_request() before releasing its reservation. */
+gboolean gnc_file_open_request_active (void);
+gboolean gnc_file_open_request_begin (void);
+void gnc_file_open_request_end (void);
+gboolean gnc_file_open_file_in_request (GtkWindow *parent, const char *filename,
+                                        gboolean open_readonly);
+
+/** Open the selected Recent item from a live main window. Missing remote
+ * credentials are requested before pending edits or the save gate. */
+void gnc_file_open_recent (GtkWindow *owner, const char *filename);
+
+/** The full Save/Save As lifetime, including pending edits, dialogs and hooks. */
+gboolean gnc_file_save_request_active (void);
+/** Extend the Save scope around a caller's pending-edit check or chooser. */
+void gnc_file_save_request_enter (void);
+void gnc_file_save_request_leave (void);
 
 void gnc_file_quit (void);
 
