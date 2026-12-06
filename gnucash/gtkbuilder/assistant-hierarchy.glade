@@ -473,7 +473,7 @@ Click 'Cancel' if you do not wish to create any new accounts now.</property>
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
                 <property name="halign">start</property>
-                <property name="label" translatable="yes">If not satisfied with the available templates, please read the wiki page linked below and share your new or improved template.</property>
+                <property name="label" translatable="yes">If not satisfied with the available templates, please read the Wiki page linked below and share your new or improved template.</property>
                 <property name="wrap">True</property>
               </object>
               <packing>
