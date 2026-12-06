@@ -853,6 +853,12 @@ button_press_cb (GtkWidget *widget, GdkEventButton *event, gpointer *pointer)
         return TRUE;
     }
 
+    if (sheet->copying_balance)
+    {
+        gtk_editable_select_region (GTK_EDITABLE (widget), 0, -1);
+        return TRUE;
+    }
+
     if (!gtk_widget_has_focus (GTK_WIDGET(sheet)))
         gtk_widget_grab_focus (GTK_WIDGET(sheet));
 

@@ -45,6 +45,7 @@
 #include "gnucash-item-edit.h"
 #include "split-register.h"
 #include "gnc-engine.h"     // For debugging, e.g. ENTER(), LEAVE()
+#include "gnc-ui-util.h"
 
 #ifdef G_OS_WIN32
 # include <gdk/gdkwin32.h>
@@ -276,6 +277,13 @@ gnucash_sheet_stop_editing (GnucashSheet *sheet)
 
     gnucash_sheet_hide_editing_cursor (sheet);
 
+    if (sheet->copying_balance)
+    {
+        gtk_widget_set_can_focus (sheet->entry, FALSE);
+        gtk_editable_set_editable (GTK_EDITABLE (sheet->entry), TRUE);
+        sheet->copying_balance = FALSE;
+    }
+
     sheet->editing = FALSE;
     sheet->input_cancelled = FALSE;
 }
@@ -378,7 +386,31 @@ gnucash_sheet_activate_cursor_cell (GnucashSheet *sheet,
                                               &start_sel, &end_sel);
 
     if (!allow_edits)
-        gnucash_sheet_redraw_block (sheet, virt_loc.vcell_loc);
+    {
+        const char *cell_name = gnc_table_get_cell_name (table, virt_loc);
+
+        if (g_strcmp0 (cell_name, BALN_CELL) == 0 ||
+            g_strcmp0 (cell_name, TBALN_CELL) == 0 ||
+            g_strcmp0 (cell_name, RBALN_CELL) == 0)
+        {
+            GncItemEdit *item_edit = GNC_ITEM_EDIT (sheet->item_editor);
+            gchar *clean_text =
+                gnc_filter_text_for_bidi_marks (gnc_table_get_entry (table, virt_loc));
+
+            gnc_item_edit_configure (item_edit);
+            gtk_entry_set_text (GTK_ENTRY (sheet->entry),
+                                clean_text ? clean_text : "");
+            gtk_editable_set_editable (GTK_EDITABLE (sheet->entry), FALSE);
+            gtk_widget_set_can_focus (sheet->entry, TRUE);
+            sheet->copying_balance = TRUE;
+            gtk_widget_show (sheet->item_editor);
+            gtk_widget_grab_focus (sheet->entry);
+            gtk_editable_select_region (GTK_EDITABLE (sheet->entry), 0, -1);
+            g_free (clean_text);
+        }
+        else
+            gnucash_sheet_redraw_block (sheet, virt_loc.vcell_loc);
+    }
     else
     {
         gtk_entry_reset_im_context (GTK_ENTRY (sheet->entry));
@@ -1566,6 +1598,34 @@ gnucash_sheet_refresh_from_prefs (GnucashSheet *sheet)
     gnucash_get_style_classes (sheet, stylectxt, COLOR_PRIMARY_ACTIVE, FALSE);
 }
 
+gboolean
+gnucash_sheet_copy_balance_to_clipboard (GnucashSheet *sheet)
+{
+    VirtualLocation virt_loc;
+    const gchar *cell_name;
+    const gchar *text;
+    gchar *clean_text;
+    GtkClipboard *clipboard;
+
+    g_return_val_if_fail (GNUCASH_IS_SHEET (sheet), FALSE);
+
+    virt_loc = sheet->table->current_cursor_loc;
+    cell_name = gnc_table_get_cell_name (sheet->table, virt_loc);
+    if (g_strcmp0 (cell_name, BALN_CELL) != 0 &&
+        g_strcmp0 (cell_name, TBALN_CELL) != 0 &&
+        g_strcmp0 (cell_name, RBALN_CELL) != 0)
+        return FALSE;
+
+    text = gnc_table_get_entry (sheet->table, virt_loc);
+    clean_text = gnc_filter_text_for_bidi_marks (text);
+    clipboard = gtk_widget_get_clipboard (GTK_WIDGET (sheet),
+                                          GDK_SELECTION_CLIPBOARD);
+    gtk_clipboard_set_text (clipboard, clean_text ? clean_text : "", -1);
+    g_free (clean_text);
+
+    return TRUE;
+}
+
 static gboolean
 gnucash_sheet_clipboard_event (GnucashSheet *sheet, GdkEventKey *event)
 {
@@ -1580,7 +1640,8 @@ gnucash_sheet_clipboard_event (GnucashSheet *sheet, GdkEventKey *event)
     case GDK_KEY_c:
         if (event->state & GDK_MODIFIER_INTENT_PRIMARY_ACCELERATOR)
         {
-            gnc_item_edit_copy_clipboard (item_edit);
+            if (!gnucash_sheet_copy_balance_to_clipboard (sheet))
+                gnc_item_edit_copy_clipboard (item_edit);
             handled = TRUE;
         }
         break;
@@ -1608,7 +1669,8 @@ gnucash_sheet_clipboard_event (GnucashSheet *sheet, GdkEventKey *event)
         }
         else if (event->state & GDK_MODIFIER_INTENT_PRIMARY_ACCELERATOR)
         {
-            gnc_item_edit_copy_clipboard (item_edit);
+            if (!gnucash_sheet_copy_balance_to_clipboard (sheet))
+                gnc_item_edit_copy_clipboard (item_edit);
             handled = TRUE;
         }
         break;
@@ -2316,6 +2378,7 @@ gnucash_sheet_init (GnucashSheet *sheet)
     sheet->item_editor = NULL;
     sheet->entry = NULL;
     sheet->editing = FALSE;
+    sheet->copying_balance = FALSE;
     sheet->button = 0;
     sheet->grabbed = FALSE;
     sheet->window_width = -1;
