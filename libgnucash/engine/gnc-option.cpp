@@ -415,7 +415,9 @@ GncOption::account_type_list() const noexcept
 {
     return std::visit([] (const auto& option) -> GList* {
                           if constexpr (std::is_same_v<std::decay_t<decltype(option)>,
-                                        GncOptionAccountListValue>)
+                                                                                                          GncOptionAccountListValue> ||
+                                                  std::is_same_v<std::decay_t<decltype(option)>,
+                                                                                                          GncOptionAccountSelValue>)
                               return option.account_type_list();
                           else
                               return nullptr;
