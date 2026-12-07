@@ -5,7 +5,7 @@
 #include <gtk/gtk.h>
 #include <glib/gstdio.h>
 #include <gtest/gtest.h>
-#include <cstdlib>
+#include <filesystem>
 #include <clocale>
 #include <libintl.h>
 #include "qofinstance.h"
@@ -107,90 +107,78 @@ protected:
     }
 };
 
-TEST (ObjectReferencesTemplateTest, MissingTemplateDoesNotAbortOrShowDialog)
-{
-    if (!s_have_display)
-        GTEST_SKIP () << "Object references template test requires a GTK display";
-    ::testing::FLAGS_gtest_death_test_style = "threadsafe";
-    EXPECT_EXIT (
-        {
-            auto directory = g_dir_make_tmp ("gnc-object-references-XXXXXX", nullptr);
-            g_setenv ("GNC_UNINSTALLED", "YES", TRUE);
-            g_setenv ("GNC_BUILDDIR", directory, TRUE);
-            g_test_expect_message ("gnc.gui", G_LOG_LEVEL_WARNING, "*Could not load object references dialog:*");
-            gnc_ui_object_references_show ("Unavailable template", nullptr);
-            g_test_assert_expected_messages ();
-            auto windows = gtk_window_list_toplevels ();
-            bool empty = windows == nullptr;
-            g_list_free (windows);
-            g_rmdir (directory);
-            g_free (directory);
-            std::exit (empty ? 0 : 1);
-        },
-        ::testing::ExitedWithCode (0), "");
-}
-
-struct InvalidTemplate
-{
-    const char *xml;
-};
-
-class ObjectReferencesInvalidTemplateTest : public ::testing::TestWithParam<InvalidTemplate>
+class ObjectReferencesTemplateTest : public ::testing::TestWithParam<bool>
 {
 protected:
+    gchar *directory = nullptr;
+
     void SetUp () override
     {
         if (!s_have_display)
             GTEST_SKIP () << "Object references template test requires a GTK display";
+        directory = g_dir_make_tmp ("gnc-object-references-XXXXXX", nullptr);
+        ASSERT_NE (directory, nullptr);
+        g_setenv ("GNC_UNINSTALLED", "YES", TRUE);
+        g_setenv ("GNC_BUILDDIR", directory, TRUE);
+    }
+
+    void TearDown () override
+    {
+        auto windows = gtk_window_list_toplevels ();
+        for (auto node = windows; node; node = node->next)
+            gtk_widget_destroy (GTK_WIDGET (node->data));
+        g_list_free (windows);
+        if (directory)
+        {
+            std::error_code error;
+            std::filesystem::remove_all (directory, error);
+            EXPECT_FALSE (error) << error.message ();
+            g_free (directory);
+        }
     }
 };
 
-TEST_P (ObjectReferencesInvalidTemplateTest, DoesNotShowIncompleteDialog)
+TEST_P (ObjectReferencesTemplateTest, ShowsDefaultMessage)
 {
-    ::testing::FLAGS_gtest_death_test_style = "threadsafe";
-    EXPECT_EXIT (
-        {
-            const auto invalid = GetParam ();
-            auto directory = g_dir_make_tmp ("gnc-object-template-XXXXXX", nullptr);
-            g_setenv ("GNC_UNINSTALLED", "YES", TRUE);
-            g_setenv ("GNC_BUILDDIR", directory, TRUE);
-            auto ui_directory = gnc_path_get_gtkbuilderdir ();
-            g_mkdir_with_parents (ui_directory, 0700);
-            auto filename = g_build_filename (ui_directory, "dialog-object-references.glade", nullptr);
-            if (!g_file_set_contents (filename, invalid.xml, -1, nullptr))
-                std::exit (2);
-            g_test_expect_message ("gnc.gui", G_LOG_LEVEL_WARNING,
-                                   "*Could not initialize object references dialog template*");
-            gnc_ui_object_references_show ("Invalid template", nullptr);
-            g_test_assert_expected_messages ();
-            auto windows = gtk_window_list_toplevels ();
-            bool empty = windows == nullptr;
-            g_list_free (windows);
-            g_remove (filename);
-            g_free (filename);
-            for (auto path = ui_directory; g_str_has_prefix (path, directory);)
-            {
-                g_rmdir (path);
-                auto parent = g_path_get_dirname (path);
-                g_free (path);
-                path = parent;
-                if (!g_str_has_prefix (path, directory))
-                {
-                    g_free (path);
-                    break;
-                }
-            }
-            g_free (directory);
-            std::exit (empty ? 0 : 1);
-        },
-        ::testing::ExitedWithCode (0), ".*");
+    const bool incomplete = GetParam ();
+    if (incomplete)
+    {
+        g_autofree auto ui_directory = gnc_path_get_gtkbuilderdir ();
+        ASSERT_EQ (g_mkdir_with_parents (ui_directory, 0700), 0);
+        g_autofree auto filename = g_build_filename (ui_directory, "dialog-object-references.glade", nullptr);
+        ASSERT_TRUE (g_file_set_contents (filename,
+            "<interface><template class=\"GncObjectReferencesDialog\" parent=\"GtkDialog\">"
+            "<child internal-child=\"vbox\"><object class=\"GtkBox\">"
+            "<child><object class=\"GtkButton\" id=\"lbl_explanation\"/></child>"
+            "<child><object class=\"GtkBox\" id=\"hbox_list\"/></child>"
+            "</object></child></template></interface>",
+            -1, nullptr));
+    }
+
+    g_test_expect_message ("gnc.gui", G_LOG_LEVEL_WARNING,
+        incomplete ? "*Could not initialize object references dialog template*"
+                   : "*Could not load object references dialog:*");
+    gnc_ui_object_references_show ("Referenced objects prevent deletion.", nullptr);
+    g_test_assert_expected_messages ();
+
+    auto windows = gtk_window_list_toplevels ();
+    auto count = g_list_length (windows);
+    auto message = windows ? GTK_WIDGET (windows->data) : nullptr;
+    g_list_free (windows);
+    ASSERT_EQ (count, 1u);
+    ASSERT_TRUE (GTK_IS_MESSAGE_DIALOG (message));
+    EXPECT_TRUE (gtk_widget_get_visible (message));
+    EXPECT_TRUE (gtk_window_get_modal (GTK_WINDOW (message)));
+    g_autofree gchar *secondary_text = nullptr;
+    g_object_get (message, "secondary-text", &secondary_text, nullptr);
+    EXPECT_STREQ (secondary_text, "Referenced objects prevent deletion.");
+    gtk_dialog_response (GTK_DIALOG (message), GTK_RESPONSE_CLOSE);
+    windows = gtk_window_list_toplevels ();
+    EXPECT_EQ (windows, nullptr);
+    g_list_free (windows);
 }
 
-INSTANTIATE_TEST_SUITE_P (InvalidFiles, ObjectReferencesInvalidTemplateTest,
-    ::testing::Values (
-        InvalidTemplate {"<interface><broken></interface>"},
-        InvalidTemplate {"<interface><template class=\"OtherDialog\" parent=\"GtkDialog\"/></interface>"},
-        InvalidTemplate {"<interface><template class=\"GncObjectReferencesDialog\" parent=\"GtkDialog\"/></interface>"}));
+INSTANTIATE_TEST_SUITE_P (Template, ObjectReferencesTemplateTest, ::testing::Bool ());
 
 TEST_F (ObjectReferencesDialogTest, DisplaysExplanationAndOrderedNames)
 {

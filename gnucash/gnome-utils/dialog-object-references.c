@@ -172,6 +172,16 @@ gnc_ui_object_references_show (const gchar *explanation_text, GList *objlist)
     if (!GNC_OBJECT_REFERENCES_DIALOG (dialog)->listview)
     {
         gtk_widget_destroy (dialog);
+        GtkWidget *message = gtk_message_dialog_new (NULL, GTK_DIALOG_MODAL,
+                                                      GTK_MESSAGE_WARNING,
+                                                      GTK_BUTTONS_CLOSE, "%s",
+                                                      _("The object references could not be displayed."));
+        if (explanation_text && *explanation_text)
+            gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (message),
+                                                      "%s", explanation_text);
+        g_signal_connect (message, "response",
+                          G_CALLBACK (gnc_object_references_dialog_response_cb), NULL);
+        gtk_window_present (GTK_WINDOW (message));
         return;
     }
     g_signal_connect (dialog, "response", G_CALLBACK (gnc_object_references_dialog_response_cb), NULL);
