@@ -5,7 +5,7 @@ and would a new algorithm do better?
 
     python3 gnc-bayes-eval.py BOOK.gnucash --start-from OLD.gnucash [--alphas 0.03,0.1,0.3] [--thresholds 0.8,0.9,0.95]
     python3 gnc-bayes-eval.py BOOK.gnucash --from-ledger [--months 6] [--alphas 0.03,0.1,0.3] [--thresholds 0.8,0.9,0.95]
-        further options: [--weekdays Mon,Tue,...] [--diagnose] [--verbose]
+        further options: [--weekdays Mon,Tue,...] [--verbose]
 
 The books are opened READ-ONLY (XML, compressed or not, or SQLite). Nothing is written.
 Only the Python standard library is used, so that testers can run this without
@@ -19,7 +19,7 @@ What the script does
 GnuCash remembers, for every bank account you import into, how often each word
 ("token") of an imported transaction was assigned to which account. This learned
 data is stored in your book. The script replays imports: it goes through
-transactions day by day, asks six algorithms which account they would
+transactions day by day, asks seven algorithms which account they would
 suggest for each of them, and then learns the transaction. Which one is best
 is open, that is what the results of different books are for. Abbreviations:
 
@@ -42,6 +42,10 @@ The rows:
  - "damped NB+tok+cut": naive Bayes damped so that words that always occur
    together do not count as independent evidence (see damped_log_scores),
    and the cut. Learns like the importer today.
+ - "damped NB+tok+corr+cut": damped naive Bayes with corrections and the
+   cut. Damping prevents first mistakes, which the corrections cannot (they
+   learn only after a transaction is booked); the corrections give back
+   confidence to payees that proved reliable.
  - "kNN+tok": not naive Bayes: the account of the most similar earlier
    transactions of the same import account (see NearestNeighbours). It
    needs no learned data, the transactions are in the book.
@@ -96,14 +100,19 @@ e.g. 0.8, 0.9 (GnuCash) and 0.95. GnuCash's threshold is a user preference,
 and naive Bayes may be more (or less) cautious than GnuCash 5.17, so the best
 value need not be the same for both. Given one or both options, the script
 replays every combination and prints, per threshold, the rows with alpha
-once for each alpha, and "GnuCash 5.17" and "kNN+tok" once (they
-have no alpha).
+once for each alpha, and "GnuCash 5.17" and "kNN+tok" once (they have no
+alpha).
 
---diagnose adds two tables. By payee history: each transaction is sorted by
-what earlier transactions with nearly the same words did: none ("new"), all
-booked to one account, or to several ("ambiguous"). Calibration: how often
-the best account was the booked one, by its probability; for a well
-calibrated algorithm about 90 % of the suggestions with 0.9 are correct.
+Below each results table, the same results are split by payee history:
+each transaction is sorted by what earlier transactions with nearly the same
+words did: none ("new"), all booked to one account ("one account"), or to
+several ("ambiguous", e.g. a shop where you buy for different purposes).
+This shows where an algorithm gains or loses: a rule against ambiguous
+payees should cost suggestions only there, not for "one account".
+At the end, calibration: how often the best account was the booked one, by
+its probability. For a well calibrated algorithm about 90 % of the best
+accounts with probability 0.9 are correct; more means it is too cautious (a
+lower threshold would do), fewer means it is overconfident.
 
 Every table shows the manual effort, estimated as:
 
@@ -344,8 +353,11 @@ def score_gnucash_517(learned, tokens):
     In addition, the single wrong assignment caps "rehearsal" at 0.92, for ever.
 
     Two accounts can both reach exactly 100 % (each has a token seen only with
-    it); then the account seen first wins. Tokens are sorted here to make that
-    choice reproducible."""
+    it); then GnuCash takes the account it happens to see first. Here the
+    smallest account GUID wins a tie, so that the choice does not depend on
+    the words: a pseudonymized copy (gnc-bayes-pseudonymize.py) gives the same
+    results. Values closer than 1e-12 count as a tie, as multiplying in
+    another order changes the last digits."""
     product = {}                # per account: product(p)
     product_of_complement = {}  # per account: product(1 - p)
     for token in sorted(tokens):
@@ -356,12 +368,12 @@ def score_gnucash_517(learned, tokens):
             product[account] = product.get(account, 1.0) * p
             product_of_complement[account] = product_of_complement.get(account, 1.0) * (1 - p)
 
-    # the account with the highest P wins
+    # the account with the highest P wins; in GUID order, so a tie goes to the smallest
     best, best_probability = None, 0.0
-    for account in product:
+    for account in sorted(product):
         denominator = product[account] + product_of_complement[account]
         probability = product[account] / denominator if denominator > 0 else 0.0
-        if probability > best_probability:
+        if probability > best_probability + 1e-12:
             best, best_probability = account, probability
     return best, best_probability
 
@@ -781,7 +793,7 @@ def replay(transactions, make_tokens, score, start=None, learn_correct=True, fir
         probability, applied before the threshold.
     Returns (results, per_account): Counters of "correct" / "none" /
     "wrong", in all and per (import account, target account).
-    observe: for experiments; called for every scored transaction as
+    observe: for the diagnoses; called for every scored transaction as
         observe(tx, learned data of the bank, tokens, best account,
         probability, result) before the transaction is learned.
 
@@ -857,7 +869,7 @@ def replay_model(model, transactions, first_date=None, threshold=THRESHOLD, obse
 
 
 # ---------------------------------------------------------------------------
-# Diagnostics (--diagnose)
+# Payee history and calibration
 # ---------------------------------------------------------------------------
 
 NEAR = 0.8  # Jaccard similarity from which two transactions count as the same payee
@@ -922,7 +934,8 @@ def payee_kinds(history, transactions, near=NEAR):
 class Diagnosis:
     """Collects, through replay's observe, for one row:
 
-    by_kind:     {payee kind: Counter of correct / none / wrong} (see payee_kinds)
+    by_kind:     {(import account, payee kind): Counter of correct / none /
+                 wrong} (see payee_kinds)
     calibration: {bin: Counter of "correct" / "other"}: how often the best
                  account is the booked one, by its probability, whether or
                  not it reached the threshold. A rule that withdraws a
@@ -939,25 +952,30 @@ class Diagnosis:
         self.calibration = defaultdict(Counter)
 
     def observe(self, tx, learned, tokens, best, probability, result):
-        self.by_kind[self.kinds[id(tx)]][result] += 1
+        self.by_kind[tx.bank, self.kinds[id(tx)]][result] += 1
         if best is not None:
             bin_ = sum(probability >= bound for bound in P_BINS)  # 0: below 0.5
             self.calibration[bin_]["correct" if best == tx.account else "other"] += 1
 
 
-def print_diagnoses(diagnoses):
-    """Two tables, one line per row: correct / none / wrong by payee kind,
-    and the share correct by probability bin."""
+def print_payee_kinds(diagnoses, banks):
+    """correct / no suggestion / wrong by payee kind, one line per row,
+    summed over the import accounts in banks."""
+    def counts(d, kind):
+        return sum((d.by_kind[bank, kind] for bank in banks), Counter())
     w = max(len(name) for name in diagnoses)
-    any_diagnosis = next(iter(diagnoses.values()))
-    sizes = {kind: sum(any_diagnosis.by_kind[kind].values()) for kind in PAYEE_KINDS}
-    print(f"\nBy payee history (earlier transactions with near-identical words, Jaccard >= {NEAR:g}; "
-          f"letter words only): correct / no suggestion / wrong")
+    first = next(iter(diagnoses.values()))
+    sizes = {kind: sum(counts(first, kind).values()) for kind in PAYEE_KINDS}
+    print("\nBy payee history: correct / no suggestion / wrong")
     print(f"{'':{w}} " + " ".join(f"{f'{kind} ({sizes[kind]})':>20}" for kind in PAYEE_KINDS))
     for name, d in diagnoses.items():
-        cells = ["/".join(str(d.by_kind[kind][r]) for r in ("correct", "none", "wrong")) for kind in PAYEE_KINDS]
+        cells = ["/".join(str(counts(d, kind)[r]) for r in ("correct", "none", "wrong")) for kind in PAYEE_KINDS]
         print(f"{name:{w}} " + " ".join(f"{c:>20}" for c in cells))
 
+
+def print_calibration(diagnoses):
+    """Share correct of the best account by its probability, one line per row."""
+    w = max(len(name) for name in diagnoses)
     bounds = (0.0,) + P_BINS + (1.0,)
     labels = [f"<{P_BINS[0]:g}"] + [f"{lo:g}-{hi:g}" for lo, hi in zip(bounds[1:-2], bounds[2:-1])] + [f">={P_BINS[-1]:g}"]
     print("\nCalibration: share correct of the best account, by its probability (number in brackets)")
@@ -1033,7 +1051,7 @@ def print_results(scenarios):
         print(f"{name:{w}} {cells[0]:>14} {cells[1]:>15} {cells[2]:>14} {effort(results):7}")
 
 
-def print_per_import_account(scenarios, accounts, verbose):
+def print_per_import_account(scenarios, diagnoses, accounts, verbose):
     """One table per import account, the largest first, labelled by its
     type and a number (e.g. "CREDIT 2"); the name only with verbose.
     Results lumped over all import accounts can hide that an algorithm is
@@ -1050,6 +1068,7 @@ def print_per_import_account(scenarios, accounts, verbose):
         label = f"{type_} {numbers[type_]}" + (f" ({full_name(accounts, bank)})" if verbose else "")
         print(f"\n{label}: {sum(first[bank].values())} transactions")
         print_results({name: (per_bank[name][bank], None) for name in scenarios})
+        print_payee_kinds(diagnoses, [bank])
 
 
 def print_comparison(thresholds, alphas, runs):
@@ -1057,7 +1076,7 @@ def print_comparison(thresholds, alphas, runs):
     effort = no suggestion + 10 * wrong (see effort).
     runs: {row name: (function(threshold, alpha) -> (results, per_account),
                       True if the row uses alpha)}.
-    Rows without alpha (GnuCash 5.17, kNN) are
+    Rows without alpha (GnuCash 5.17, kNN+tok) are
     printed once per threshold. A blank line separates the thresholds."""
     w = max(len(name) for name in runs)  # width of the name column
     print(f"\n{'':{w}} {'threshold':>9} {'alpha':>6} {'correct':>8} {'no suggestion':>14} "
@@ -1088,8 +1107,6 @@ def main():
     parser.add_argument("--thresholds", help="compare thresholds, comma separated, e.g. 0.8,0.9,0.95")
     parser.add_argument("--weekdays", help="weekday names as GnuCash stored them, Monday first, "
                                            "comma separated (default: from your system language)")
-    parser.add_argument("--diagnose", action="store_true",
-                        help="results by payee history (new, one account, ambiguous) and calibration")
     parser.add_argument("--verbose", action="store_true", help="results per account (shows account names)")
     args = parser.parse_args()
     weekday_names = args.weekdays.split(",") if args.weekdays else default_weekday_names()
@@ -1134,14 +1151,19 @@ def main():
     print()
 
     # Each row is a function (threshold, alpha) -> replay results, and whether
-    # it uses alpha. GnuCash 5.17 uses GnuCash's tokens and the stored data as
-    # it is; the "+tok" rows the new tokens and the stored data converted to
-    # them. The corrections start empty in every run, and learn every
-    # transaction; the counts learn like the importer (learn_correct).
+    # it uses alpha. GnuCash 5.17 and naive Bayes use GnuCash's tokens and the
+    # stored data as it is; the "+tok" rows the new tokens and the stored data
+    # converted to them. The corrections start empty in every run, and learn
+    # every transaction; the counts learn like the importer (learn_correct).
     tokens_517 = lambda tx: tokens_gnucash_517(tx, weekday_names)
     converted = {bank: convert_learned_data(start[bank], weekday_names) for bank in start}
     nb = lambda alpha: lambda lrn, tok: score_naive_bayes(lrn, tok, alpha)
     nb_log = lambda alpha: lambda lrn, tok: naive_bayes_log_scores(lrn, tok, alpha)
+
+    def with_corrections(log_scores, rule):
+        return lambda threshold, alpha, observe=None: replay(
+            transactions, tokens_split, log_scores(alpha), converted, learn_correct, first_date,
+            threshold, Corrections(), rule, observe)
 
     runs = {
         "GnuCash 5.17": (lambda threshold, alpha, observe=None: replay(
@@ -1150,30 +1172,31 @@ def main():
         "NB+tok": (lambda threshold, alpha, observe=None: replay(
             transactions, tokens_split, nb(alpha), converted, learn_correct, first_date,
             threshold, observe=observe), True),
-        "NB+tok+corr+cut": (lambda threshold, alpha, observe=None: replay(
-            transactions, tokens_split, nb_log(alpha), converted, learn_correct, first_date,
-            threshold, Corrections(), concentration_cut(), observe), True),
+        "NB+tok+corr+cut": (with_corrections(nb_log, concentration_cut()), True),
+        # no corrections: learns like the importer today
         "damped NB+tok+cut": (lambda threshold, alpha, observe=None: replay(
             transactions, tokens_split, lambda lrn, tok: best_of(damped_log_scores(lrn, tok, alpha)),
             converted, learn_correct, first_date, threshold, None, concentration_cut(), observe), True),
+        "damped NB+tok+corr+cut": (with_corrections(
+            lambda alpha: lambda lrn, tok: damped_log_scores(lrn, tok, alpha), concentration_cut()), True),
         "kNN+tok": (lambda threshold, alpha, observe=None: replay_model(
             NearestNeighbours(history), transactions, first_date, threshold, observe), False),
         "damped NB+tok+kNN veto": (lambda threshold, alpha, observe=None: replay_model(
             NaiveBayesAndNeighbours(converted, history, learn_correct, alpha), transactions,
             first_date, threshold, observe), True),
     }
-    # diagnoses: filled during the replays below, printed after the results
-    if args.diagnose:
-        kinds = payee_kinds(history, transactions)
-        diagnoses = {name: Diagnosis(kinds) for name in runs}
-    scenarios = {name: run(THRESHOLD, ALPHA, diagnoses[name].observe if args.diagnose else None)
+    # diagnoses: payee history and calibration, filled during the replays below
+    kinds = payee_kinds(history, transactions)
+    diagnoses = {name: Diagnosis(kinds) for name in runs}
+    scenarios = {name: run(THRESHOLD, ALPHA, diagnoses[name].observe)
                  for name, (run, _) in runs.items()}
     print_results(scenarios)
+    print_payee_kinds(diagnoses, banks)
     if len(banks) > 1:
         print("\n" + "-" * 70)
-        print_per_import_account(scenarios, accounts, args.verbose)
-    if args.diagnose:
-        print_diagnoses(diagnoses)
+        print_per_import_account(scenarios, diagnoses, accounts, args.verbose)
+    print("\n" + "-" * 70)
+    print_calibration(diagnoses)
 
     if args.alphas or args.thresholds:
         thresholds = [float(t) for t in args.thresholds.split(",")] if args.thresholds else [THRESHOLD]
