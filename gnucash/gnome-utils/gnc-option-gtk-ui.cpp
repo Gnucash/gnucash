@@ -1007,7 +1007,7 @@ create_account_widget(GncOption& option, char *name)
 
         button = gtk_button_new_with_label(_("Select Children"));
         gtk_box_pack_start(GTK_BOX(bbox), button, FALSE, FALSE, 0);
-        gtk_widget_set_tooltip_text(button, _("Select all descendents of selected account."));
+        gtk_widget_set_tooltip_text(button, _("Select all descendents of selected accounts."));
 
         g_signal_connect(G_OBJECT(button), "clicked",
                          G_CALLBACK(account_select_children_cb), &option);

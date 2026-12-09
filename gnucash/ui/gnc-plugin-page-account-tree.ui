@@ -214,7 +214,7 @@
         <attribute name="tooltip" translatable="yes">Open the selected account and all its subaccounts</attribute>
       </item>
       <item>
-        <attribute name="label" translatable="yes">Edit _Account</attribute>
+        <attribute name="label" translatable="yes">Edit _Account…</attribute>
         <attribute name="action">GncPluginPageAccountTreeActions.EditEditAccountAction</attribute>
         <attribute name="tooltip" translatable="yes">Edit the selected account</attribute>
       </item>
@@ -384,7 +384,7 @@
       <object class="GtkToolButton" id="but4">
         <property name="visible">True</property>
         <property name="can-focus">False</property>
-        <property name="label" translatable="yes">Edit _Account</property>
+        <property name="label" translatable="yes">Edit _Account…</property>
         <property name="action-name">GncPluginPageAccountTreeActions.EditEditAccountAction</property>
         <property name="tooltip-text" translatable="yes">Edit the selected account</property>
         <property name="use-underline">True</property>
