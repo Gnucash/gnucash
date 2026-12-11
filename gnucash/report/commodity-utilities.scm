@@ -803,11 +803,10 @@
                            date))
     ((pricedb-latest)  (cut gnc-pricedb-get-latest-price pdb <> target-curr))
     (else
-     (lambda (commodity)
-       (let* ((exchange-fn (gnc:case-exchange-fn source target-curr date))
-              (foreign-mon (gnc:make-gnc-monetary commodity 1))
-              (domestic-mon (exchange-fn foreign-mon target-curr)))
-         (gnc:gnc-monetary-amount domestic-mon))))))
+     (let ((exchange-fn (gnc:case-exchange-fn source target-curr date)))
+       (lambda (commodity)
+         (let ((foreign-mon (gnc:make-gnc-monetary commodity 1)))
+           (gnc:gnc-monetary-amount (exchange-fn foreign-mon target-curr))))))))
 
 ;; Return a ready-to-use function. Which one to use is determined by
 ;; the value of 'source-option', whose possible values are set in
@@ -831,7 +830,7 @@
          start-percent delta-percent)
   (define date-hash (make-hash-table))
   (define-syntax-rule (memoize date expensive-fn)
-    (or (hash-ref date-hash date) (hashv-set! date-hash date expensive-fn)))
+    (or (hashv-ref date-hash date) (hashv-set! date-hash date expensive-fn)))
   ;; call the expensive function ONCE with the warnings enabled. this
   ;; will log any warnings related to impossible currency conversions
   ;; for splits upto the report-date
