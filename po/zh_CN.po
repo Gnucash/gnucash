@@ -44,7 +44,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://bugs.gnucash.org/"
 "enter_bug.cgi?product=GnuCash&component=Translations\n"
 "POT-Creation-Date: 2026-09-19 15:17-0700\n"
-"PO-Revision-Date: 2026-12-11 02:51+0000\n"
+"PO-Revision-Date: 2026-12-11 03:38+0000\n"
 "Last-Translator: Zhaoquan Huang <taoyouh@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/gnucash/gnucash/zh_Hans/>\n"
@@ -5629,6 +5629,8 @@ msgid ""
 "transactions and balances from many formats including CAMT, SWIFT-MT9xx, and "
 "OFX."
 msgstr ""
+"从 CSV 导入科目、企业业务数据、股价、交易；从 CAMT、SWIFT-MT9xx、OFX 等多种格"
+"式导入交易和余额。"
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:26
 msgid "Export the account tree or transactions as CSV."
@@ -15491,10 +15493,8 @@ msgid "Pointing arrow (caret) size"
 msgstr "箭头尺寸"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3668
-#, fuzzy
-#| msgid "Position of payee name"
 msgid "Position  (for grouped only)"
-msgstr "收款人姓名的位置"
+msgstr "位置（只适用于组合悬浮提示）"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3677
 msgid "average"
@@ -17902,10 +17902,8 @@ msgstr ""
 "一次需要使用密码的时候手动输入一遍。"
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:70
-#, fuzzy
-#| msgid "Enter notes for the transaction"
 msgid "Import noted or _pending transactions"
-msgstr "输入此交易的说明"
+msgstr "导入已记录或待定交易(_P)"
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:76
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:31
@@ -17914,18 +17912,18 @@ msgid ""
 "These transactions are not final and may later appear again as booked "
 "transactions."
 msgstr ""
+"若启用，GnuCash 会导入 AqBanking 中已记录（noted）或者待定（pending）的交易。"
+"这些交易并非最终状态，且可能在之后记账的交易中重复出现。"
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:88
 msgid "_Verbose debug messages"
 msgstr "详细的调试信息(_V)"
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:94
-#, fuzzy
-#| msgid "Enables verbose debug messages for HBCI/AqBanking Online Banking."
 msgid ""
 "Enables verbose debug messages for AqBanking. See the Wiki for more "
 "information."
-msgstr "为 HBCI/AqBanking 网上银行启用详细调试信息。"
+msgstr "为 AqBanking 网上银行启用详细调试信息。参见 Wiki 以获得更多信息。"
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:106
 msgid "Use Non-SWIFT _transaction text"
@@ -18248,15 +18246,6 @@ msgstr ""
 #. in your country, you may safely ignore strings from the
 #. import-export/hbci subdirectory.
 #: gnucash/import-export/aqb/gnc-ab-utils.c:1040
-#, fuzzy
-#| msgid ""
-#| "The downloaded Online Banking Balance was zero.\n"
-#| "\n"
-#| "Either this is the correct balance, or your bank does not support Balance "
-#| "download in this Online Banking version. In the latter case you should "
-#| "choose a different Online Banking version number in the Online Banking "
-#| "(AqBanking or HBCI) Setup. After that, try again to download the Online "
-#| "Banking Balance."
 msgid ""
 "The downloaded Online Banking Balance was zero.\n"
 "\n"
@@ -18268,9 +18257,9 @@ msgid ""
 msgstr ""
 "下载的网上银行余额为零。\n"
 "\n"
-"或者这是正确的余额，或者您的银行不支持在这个网上银行的版本中进行余额下载。如"
-"果是后者，请您在网上银行 (AqBanking 或 HBCI) 设置中选择不同的网上银行版本号。"
-"然后，再次尝试下载网上银行余额。"
+"可能这是正确的余额，或者您的银行不支持使用你选择的参数进行余额下载。如果是后"
+"者，请您检查网上银行 (AqBanking) 设置中的连接详情，如服务器地址。然后，再次尝"
+"试下载网上银行余额。"
 
 #: gnucash/import-export/aqb/gnc-ab-utils.c:1058
 #, c-format
@@ -18403,14 +18392,10 @@ msgid "_Online Banking Setup…"
 msgstr "网银设置(_O)…"
 
 #: gnucash/import-export/aqb/gnc-plugin-aqbanking.ui:65
-#, fuzzy
-#| msgid ""
-#| "Initial setup of Online Banking access (HBCI, or OFX DirectConnect, using "
-#| "AqBanking)"
 msgid ""
 "Initial setup of Online Banking access (FinTS or OFX DirectConnect) using "
 "AqBanking"
-msgstr "网上银行接入初始设置(HBCI，或OFX DirectConnect，使用AqBanking)"
+msgstr "网上银行 AqBanking 接入初始设置（FinTS 或 OFX DirectConnect）"
 
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:15
 msgid "Close window when finished"
@@ -18425,22 +18410,16 @@ msgid "Put the transaction text in front of the purpose of a transaction."
 msgstr "将交易文本放在交易目的前面。"
 
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:30
-#, fuzzy
-#| msgid "Enter notes for the transaction"
 msgid "Import noted or pending transactions"
-msgstr "输入此交易的说明"
+msgstr "导入已记录或待定交易"
 
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:35
-#, fuzzy
-#| msgid "_Verbose debug messages"
 msgid "Verbose debug messages"
-msgstr "详细的调试信息(_V)"
+msgstr "详细的调试信息"
 
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:36
-#, fuzzy
-#| msgid "Enables verbose debug messages for HBCI/AqBanking Online Banking."
 msgid "Enables verbose debug messages for AqBanking."
-msgstr "为 HBCI/AqBanking 网上银行启用详细调试信息。"
+msgstr "为 AqBanking 启用详细调试信息。"
 
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:40
 msgid "DTAUS import data format"
@@ -30103,12 +30082,12 @@ msgstr "印度共同基金协会"
 #: libgnucash/engine/gnc-commodity.cpp:193
 msgctxt "FQ Source"
 msgid "Athens Exchange Group, GR"
-msgstr "雅典证券交易所"
+msgstr "希腊雅典证券交易所"
 
 #: libgnucash/engine/gnc-commodity.cpp:194
 msgctxt "FQ Source"
 msgid "Australian Stock Exchange, AU"
-msgstr "澳洲证券交易所"
+msgstr "澳大利亚证券交易所"
 
 #: libgnucash/engine/gnc-commodity.cpp:195
 msgctxt "FQ Source"
@@ -30118,7 +30097,7 @@ msgstr "意大利证券交易所"
 #: libgnucash/engine/gnc-commodity.cpp:196
 msgctxt "FQ Source"
 msgid "BSE India, IN"
-msgstr "孟买证券交易所"
+msgstr "印度孟买证券交易所"
 
 #: libgnucash/engine/gnc-commodity.cpp:197
 msgctxt "FQ Source"
@@ -30133,17 +30112,17 @@ msgstr "斯里兰卡科伦坡证券交易所"
 #: libgnucash/engine/gnc-commodity.cpp:199
 msgctxt "FQ Source"
 msgid "comdirect, DE"
-msgstr "德国Comdirect银行"
+msgstr "德国 comdirect"
 
 #: libgnucash/engine/gnc-commodity.cpp:200
 msgctxt "FQ Source"
 msgid "Consors Bank, DE"
-msgstr "德国Consors银行"
+msgstr "德国 Consors 银行"
 
 #: libgnucash/engine/gnc-commodity.cpp:201
 msgctxt "FQ Source"
 msgid "Deka Investments, DE"
-msgstr "德国Deka投资公司"
+msgstr "德国 Deka 投资公司"
 
 #: libgnucash/engine/gnc-commodity.cpp:202
 msgctxt "FQ Source"
@@ -30153,27 +30132,27 @@ msgstr "英国《金融时报》基金服务"
 #: libgnucash/engine/gnc-commodity.cpp:203
 msgctxt "FQ Source"
 msgid "Finanzpartner, DE"
-msgstr "德国Finanzpartner公司"
+msgstr "德国 Finanzpartner"
 
 #: libgnucash/engine/gnc-commodity.cpp:204
 msgctxt "FQ Source"
 msgid "Finnhub, US"
-msgstr ""
+msgstr "美国 Finnhub"
 
 #: libgnucash/engine/gnc-commodity.cpp:205
 msgctxt "FQ Source"
 msgid "FondsWeb, DE"
-msgstr "德国FondsWeb基金信息平台"
+msgstr "德国 FondsWeb"
 
 #: libgnucash/engine/gnc-commodity.cpp:206
 msgctxt "FQ Source"
 msgid "GoldMoney precious metals"
-msgstr "GoldMoney贵金属投资服务"
+msgstr "GoldMoney 贵金属"
 
 #: libgnucash/engine/gnc-commodity.cpp:207
 msgctxt "FQ Source"
 msgid "Google Web, US Stocks"
-msgstr "美国股票Google Web"
+msgstr "Google Web，美国股票"
 
 #: libgnucash/engine/gnc-commodity.cpp:208
 msgctxt "FQ Source"
@@ -30183,97 +30162,97 @@ msgstr "市场观察"
 #: libgnucash/engine/gnc-commodity.cpp:209
 msgctxt "FQ Source"
 msgid "Morningstar, JP"
-msgstr "晨星公司，日本"
+msgstr "日本晨星"
 
 #: libgnucash/engine/gnc-commodity.cpp:210
 msgctxt "FQ Source"
 msgid "Motley Fool"
-msgstr "彩衣傻瓜"
+msgstr "Motley Fool"
 
 #: libgnucash/engine/gnc-commodity.cpp:211
 msgctxt "FQ Source"
 msgid "New Zealand stock eXchange, NZ"
-msgstr "新西兰证券交易所，新西兰"
+msgstr "新西兰证券交易所"
 
 #: libgnucash/engine/gnc-commodity.cpp:212
 msgctxt "FQ Source"
 msgid "NSE (National Stock Exchange), IN"
-msgstr "国家证券交易所，印度"
+msgstr "印度国家证券交易所"
 
 #: libgnucash/engine/gnc-commodity.cpp:213
 msgctxt "FQ Source"
 msgid "OnVista, DE"
-msgstr "OnVista，德国"
+msgstr "德国 OnVista"
 
 #: libgnucash/engine/gnc-commodity.cpp:214
 msgctxt "FQ Source"
 msgid "Paris Stock Exchange/Boursorama, FR"
-msgstr "巴黎证券交易所，法国"
+msgstr "法国巴黎证券交易所 / Boursorama"
 
 #: libgnucash/engine/gnc-commodity.cpp:215
 msgctxt "FQ Source"
 msgid "S-Investor, DE"
-msgstr "S-Investor，德国"
+msgstr "德国 S-Investor"
 
 #: libgnucash/engine/gnc-commodity.cpp:216
 msgctxt "FQ Source"
 msgid "Sharenet, ZA"
-msgstr "Sharenet, 南非"
+msgstr "南非 Sharenet"
 
 #: libgnucash/engine/gnc-commodity.cpp:217
 msgctxt "FQ Source"
 msgid "SIX Swiss Exchange shares, CH"
-msgstr "瑞士证券交易所股票，瑞士"
+msgstr "瑞士证券交易所股票"
 
 #: libgnucash/engine/gnc-commodity.cpp:218
 msgctxt "FQ Source"
 msgid "StockData"
-msgstr "股票数据"
+msgstr "StockData"
 
 #: libgnucash/engine/gnc-commodity.cpp:219
 msgctxt "FQ Source"
 msgid "Stooq, PL"
-msgstr "Stooq，波兰"
+msgstr "波兰 Stooq"
 
 #: libgnucash/engine/gnc-commodity.cpp:220
 msgctxt "FQ Source"
 msgid "Swiss Fund Data AG, CH"
-msgstr "瑞士基金数据股份公司（瑞士）"
+msgstr "瑞士基金数据股份公司"
 
 #: libgnucash/engine/gnc-commodity.cpp:221
 msgctxt "FQ Source"
 msgid "Tesouro Direto bonds, BR"
-msgstr "Tesouro Direto bonds，巴西"
+msgstr "巴西 Tesouro Direto bonds"
 
 #: libgnucash/engine/gnc-commodity.cpp:222
 msgctxt "FQ Source"
 msgid "Toronto Stock eXchange, CA"
-msgstr "多伦多证券交易所，加拿大"
+msgstr "加拿大多伦多证券交易所"
 
 #: libgnucash/engine/gnc-commodity.cpp:223
 msgctxt "FQ Source"
 msgid "Tradegate, DE"
-msgstr "Tradegate，德国"
+msgstr "德国 Tradegate"
 
 #: libgnucash/engine/gnc-commodity.cpp:224
 msgctxt "FQ Source"
 msgid "Treasury Direct bonds, US"
-msgstr "国库直接债券，美国"
+msgstr "美国国库直接债券"
 
 #: libgnucash/engine/gnc-commodity.cpp:225
 msgctxt "FQ Source"
 msgid "Twelve Data"
-msgstr "12项数据"
+msgstr "Twelve Data"
 
 #: libgnucash/engine/gnc-commodity.cpp:226
 msgctxt "FQ Source"
 msgid "Union Investment, DE"
-msgstr "Union Investment，德国"
+msgstr "德国 Union Investment"
 
 #: libgnucash/engine/gnc-commodity.cpp:227
 msgctxt "FQ Source"
 msgid "US Savings Bonds, US"
-msgstr ""
+msgstr "美国储蓄债券"
 
 #: libgnucash/engine/gnc-commodity.cpp:228
 msgctxt "FQ Source"
@@ -30283,12 +30262,12 @@ msgstr "美国政府节俭储蓄计划"
 #: libgnucash/engine/gnc-commodity.cpp:229
 msgctxt "FQ Source"
 msgid "XETRA, DE"
-msgstr "XETRA，德国"
+msgstr "德国 XETRA"
 
 #: libgnucash/engine/gnc-commodity.cpp:230
 msgctxt "FQ Source"
 msgid "Yahoo as JSON"
-msgstr "雅虎作为 JSON 格式"
+msgstr "雅虎（以 JSON 格式）"
 
 #: libgnucash/engine/gnc-commodity.cpp:231
 msgctxt "FQ Source"
@@ -30326,12 +30305,9 @@ msgid "NYSE (Alphavantage, FinanceAPI, …)"
 msgstr "纽约证券交易所（Alpha Vantage，FinanceAPI......)"
 
 #: libgnucash/engine/gnc-commodity.cpp:243
-#, fuzzy
-#| msgctxt "FQ Source"
-#| msgid "U.K. Funds (FTfunds, MorningstarUK)"
 msgctxt "FQ Source"
 msgid "U.K. Funds (FTfunds)"
-msgstr "英国基金（FTfunds，晨星公司英国）"
+msgstr "英国基金（FTfunds）"
 
 #: libgnucash/engine/gnc-commodity.cpp:244
 msgctxt "FQ Source"
