@@ -44,7 +44,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://bugs.gnucash.org/"
 "enter_bug.cgi?product=GnuCash&component=Translations\n"
 "POT-Creation-Date: 2026-09-19 15:17-0700\n"
-"PO-Revision-Date: 2026-11-01 04:51+0000\n"
+"PO-Revision-Date: 2026-12-11 03:38+0000\n"
 "Last-Translator: Zhaoquan Huang <taoyouh@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/gnucash/gnucash/zh_Hans/>\n"
@@ -53,7 +53,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 "X-Bugs: Report translation errors to the Language-Team address.\n"
 
 #: bindings/guile/date-utilities.scm:519
@@ -5615,13 +5615,13 @@ msgstr "设置计划交易事项，避免重复数据输入。"
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:23
 msgid "Process your bank data via online banking using FinTS."
-msgstr ""
+msgstr "使用 FinTS 通过网上银行处理银行数据。"
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:24
 msgid ""
 "Download Transactions and Balances and initiate various SEPA Actions using "
 "AqBanking."
-msgstr ""
+msgstr "使用 AqBanking 下载交易和余额，或发起各种 SEPA 操作。"
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:25
 msgid ""
@@ -5629,6 +5629,8 @@ msgid ""
 "transactions and balances from many formats including CAMT, SWIFT-MT9xx, and "
 "OFX."
 msgstr ""
+"从 CSV 导入科目、企业业务数据、股价、交易；从 CAMT、SWIFT-MT9xx、OFX 等多种格"
+"式导入交易和余额。"
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:26
 msgid "Export the account tree or transactions as CSV."
@@ -10137,7 +10139,7 @@ msgstr ""
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:407
 msgid "An arrow size (caret) coming out of a tooltip's body."
-msgstr ""
+msgstr "悬浮提示的箭头尺寸。"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:408
 #: gnucash/gtkbuilder/dialog-preferences.glade:3651
@@ -10146,6 +10148,8 @@ msgid ""
 "from a tooltip's body toward the data point. On a regular basis, a very "
 "small value - this setting's default has increased it significantly."
 msgstr ""
+"该设置指定由悬浮提示指向数据点的箭头的尺寸。通常是一个很小的数——该设置的默认"
+"值已经大大增加过了。"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:420
 msgid "PDF export file name format"
@@ -11120,10 +11124,8 @@ msgstr "减号(-)"
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:415
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:405
-#, fuzzy
-#| msgid "Enable chart"
 msgid "Enable escape character (\\)"
-msgstr "启用图表"
+msgstr "启用转义字符（\\）"
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:419
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:409
@@ -11134,6 +11136,10 @@ msgid ""
 "character; a backslash followed by any other character is treated literally: "
 "both the backslash and the following character become part of the data field."
 msgstr ""
+"如果启用，转义字符（反斜杠）会被特殊处理：反斜杠加双引号（\\\"）会变成双引号"
+"（\"）；两个反斜杠（\\\\）会变成单个反斜杠（\\）；反斜杠加字母n（\\n）会变成"
+"换行符；反斜杠加上任何其他字符则按字面处理：反斜杠和后面的字符会原样进入实际"
+"的数据字段中。"
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:483
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:473
@@ -14387,10 +14393,8 @@ msgid "Delete the highlighted lot"
 msgstr "删除高亮的批次"
 
 #: gnucash/gtkbuilder/dialog-lot-viewer.glade:112
-#, fuzzy
-#| msgid "Gross adjustment accounts."
 msgid "Show stock split adjusted amounts"
-msgstr "毛利调整科目"
+msgstr "显示股票拆分调整金额"
 
 #: gnucash/gtkbuilder/dialog-lot-viewer.glade:152
 msgid "Enter a name for the highlighted lot."
@@ -14623,7 +14627,7 @@ msgstr "十字"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:163
 msgid "Cross - rotated"
-msgstr ""
+msgstr "旋转的十字"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:166
 #: gnucash/report/options-utilities.scm:181
@@ -14637,30 +14641,24 @@ msgid "Line"
 msgstr "行数"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:172
-#, fuzzy
-#| msgid "Rotation angle"
 msgid "Rectangle"
-msgstr "旋转角度"
+msgstr "矩形"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:175
 msgid "Rectangle - rounded"
-msgstr ""
+msgstr "圆角矩形"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:178
 msgid "Rectangle - rotated"
-msgstr ""
+msgstr "旋转的矩形"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:181
-#, fuzzy
-#| msgid "Start"
 msgid "Star"
-msgstr "开始"
+msgstr "星形"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:184
-#, fuzzy
-#| msgid "Si_ngle"
 msgid "Triangle"
-msgstr "单栏(_N)"
+msgstr "三角形"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:205
 msgid "_Reset"
@@ -15453,31 +15451,25 @@ msgid "Default zoom level"
 msgstr "默认缩放等级"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3483
-#, fuzzy
-#| msgid "Line Chart"
 msgid "Line Charts"
 msgstr "折线图"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3498
-#, fuzzy
-#| msgid "Points"
 msgid "Point style"
-msgstr "观点"
+msgstr "数据点样式"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3511
 msgid ""
 "Which style should represent a data point. Only applicable to line charts. "
-msgstr ""
+msgstr "数据点的样式。只适用于折线图。 "
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3531
-#, fuzzy
-#| msgid "Font size"
 msgid "Point size"
-msgstr "字体大小"
+msgstr "数据点大小"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3559
 msgid "Point hovered size"
-msgstr ""
+msgstr "数据点悬浮时大小"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3570
 msgid ""
@@ -15485,26 +15477,24 @@ msgid ""
 "charts. It tends to be bigger than the default (i.e. not hovered over) "
 "size.  Only applicable to line charts."
 msgstr ""
+"该设置指定图表中数据点在光标悬浮时的大小（以像素为单位）。通常比默认（非悬浮"
+"状态）的大小要大。只适用于折线图。"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3597
-#, fuzzy
-#| msgid "_Tools"
 msgid "Tooltip"
-msgstr "工具(_T)"
+msgstr "悬浮提示"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3612
 msgid "Engage within this radius"
-msgstr ""
+msgstr "触发半径"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3640
 msgid "Pointing arrow (caret) size"
-msgstr ""
+msgstr "箭头尺寸"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3668
-#, fuzzy
-#| msgid "Position of payee name"
 msgid "Position  (for grouped only)"
-msgstr "收款人姓名的位置"
+msgstr "位置（只适用于组合悬浮提示）"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3677
 msgid "average"
@@ -15514,19 +15504,17 @@ msgstr "平均"
 msgid ""
 "Show tooltip at the AVERAGE value (i.e. in between) of engaged entry/"
 "entries. Only applicable to the grouped/indexed type of a tooltip."
-msgstr ""
+msgstr "将悬浮提示显示在触发的数据点的平均位置。只适用于组合或索引类型悬浮提示。"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3697
-#, fuzzy
-#| msgid "Interest"
 msgid "nearest"
-msgstr "利息"
+msgstr "最近"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3703
 msgid ""
 "Show tooltip NEAREST to value of engaged entry/entries. Only applicable to "
 "the grouped/indexed type of a tooltip."
-msgstr ""
+msgstr "将悬浮提示显示在触发的数据点中最近处。只适用于组合或索引类型的悬浮提示。"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3743
 msgid "Reports"
@@ -16347,10 +16335,8 @@ msgid "C_urrent Account"
 msgstr "当前科目(_U)"
 
 #: gnucash/gtkbuilder/dialog-tax-info.glade:677
-#, fuzzy
-#| msgid "Job Number"
 msgid "Copy Number"
-msgstr "编号"
+msgstr "副本编号"
 
 #: gnucash/gtkbuilder/dialog-tax-table.glade:7
 #: gnucash/gtkbuilder/dialog-tax-table.glade:31
@@ -17894,16 +17880,12 @@ msgstr "完成后关闭对话框(_C)"
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:40
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:16
-#, fuzzy
-#| msgid ""
-#| "If active, the window will be closed automatically when you finish the "
-#| "HBCI/AqBanking import process. Otherwise it will stay open."
 msgid ""
 "If active, the window will be closed automatically when you finish the "
 "AqBanking import process. Otherwise it will stay open."
 msgstr ""
-"如果被选中，当您完成 HBCI/AqBanking 导入过程后，窗口会自动关闭。否则，它将保"
-"持打开状态。"
+"如果被选中，当您完成 AqBanking 导入过程后，窗口会自动关闭。否则，它将保持打开"
+"状态。"
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:52
 msgid "Remember the _PIN in memory"
@@ -17911,24 +17893,17 @@ msgstr "记录 PIN 密码(_P)"
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:58
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:21
-#, fuzzy
-#| msgid ""
-#| "If active, the PIN for HBCI/AqBanking actions will be remembered in "
-#| "memory during a session. Otherwise it will have to be entered again each "
-#| "time during a session when it is needed."
 msgid ""
 "If active, the PIN for AqBanking actions will be remembered in memory during "
 "a session. Otherwise it will have to be entered again each time during a "
 "session when it is needed."
 msgstr ""
-"如果选中，在会话期间，HBCI/AqBanking 操作的密码将会记忆在内存中。否则，您需要"
-"在每一次需要使用密码的时候手动输入一遍。"
+"如果选中，在会话期间，AqBanking 操作的密码将会记忆在内存中。否则，您需要在每"
+"一次需要使用密码的时候手动输入一遍。"
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:70
-#, fuzzy
-#| msgid "Enter notes for the transaction"
 msgid "Import noted or _pending transactions"
-msgstr "输入此交易的说明"
+msgstr "导入已记录或待定交易(_P)"
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:76
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:31
@@ -17937,18 +17912,18 @@ msgid ""
 "These transactions are not final and may later appear again as booked "
 "transactions."
 msgstr ""
+"若启用，GnuCash 会导入 AqBanking 中已记录（noted）或者待定（pending）的交易。"
+"这些交易并非最终状态，且可能在之后记账的交易中重复出现。"
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:88
 msgid "_Verbose debug messages"
 msgstr "详细的调试信息(_V)"
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:94
-#, fuzzy
-#| msgid "Enables verbose debug messages for HBCI/AqBanking Online Banking."
 msgid ""
 "Enables verbose debug messages for AqBanking. See the Wiki for more "
 "information."
-msgstr "为 HBCI/AqBanking 网上银行启用详细调试信息。"
+msgstr "为 AqBanking 网上银行启用详细调试信息。参见 Wiki 以获得更多信息。"
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:106
 msgid "Use Non-SWIFT _transaction text"
@@ -18271,15 +18246,6 @@ msgstr ""
 #. in your country, you may safely ignore strings from the
 #. import-export/hbci subdirectory.
 #: gnucash/import-export/aqb/gnc-ab-utils.c:1040
-#, fuzzy
-#| msgid ""
-#| "The downloaded Online Banking Balance was zero.\n"
-#| "\n"
-#| "Either this is the correct balance, or your bank does not support Balance "
-#| "download in this Online Banking version. In the latter case you should "
-#| "choose a different Online Banking version number in the Online Banking "
-#| "(AqBanking or HBCI) Setup. After that, try again to download the Online "
-#| "Banking Balance."
 msgid ""
 "The downloaded Online Banking Balance was zero.\n"
 "\n"
@@ -18291,9 +18257,9 @@ msgid ""
 msgstr ""
 "下载的网上银行余额为零。\n"
 "\n"
-"或者这是正确的余额，或者您的银行不支持在这个网上银行的版本中进行余额下载。如"
-"果是后者，请您在网上银行 (AqBanking 或 HBCI) 设置中选择不同的网上银行版本号。"
-"然后，再次尝试下载网上银行余额。"
+"可能这是正确的余额，或者您的银行不支持使用你选择的参数进行余额下载。如果是后"
+"者，请您检查网上银行 (AqBanking) 设置中的连接详情，如服务器地址。然后，再次尝"
+"试下载网上银行余额。"
 
 #: gnucash/import-export/aqb/gnc-ab-utils.c:1058
 #, c-format
@@ -18426,14 +18392,10 @@ msgid "_Online Banking Setup…"
 msgstr "网银设置(_O)…"
 
 #: gnucash/import-export/aqb/gnc-plugin-aqbanking.ui:65
-#, fuzzy
-#| msgid ""
-#| "Initial setup of Online Banking access (HBCI, or OFX DirectConnect, using "
-#| "AqBanking)"
 msgid ""
 "Initial setup of Online Banking access (FinTS or OFX DirectConnect) using "
 "AqBanking"
-msgstr "网上银行接入初始设置(HBCI，或OFX DirectConnect，使用AqBanking)"
+msgstr "网上银行 AqBanking 接入初始设置（FinTS 或 OFX DirectConnect）"
 
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:15
 msgid "Close window when finished"
@@ -18448,22 +18410,16 @@ msgid "Put the transaction text in front of the purpose of a transaction."
 msgstr "将交易文本放在交易目的前面。"
 
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:30
-#, fuzzy
-#| msgid "Enter notes for the transaction"
 msgid "Import noted or pending transactions"
-msgstr "输入此交易的说明"
+msgstr "导入已记录或待定交易"
 
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:35
-#, fuzzy
-#| msgid "_Verbose debug messages"
 msgid "Verbose debug messages"
-msgstr "详细的调试信息(_V)"
+msgstr "详细的调试信息"
 
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:36
-#, fuzzy
-#| msgid "Enables verbose debug messages for HBCI/AqBanking Online Banking."
 msgid "Enables verbose debug messages for AqBanking."
-msgstr "为 HBCI/AqBanking 网上银行启用详细调试信息。"
+msgstr "为 AqBanking 启用详细调试信息。"
 
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:40
 msgid "DTAUS import data format"
@@ -20827,7 +20783,7 @@ msgstr "重建平衡(_R)"
 #: gnucash/register/ledger-core/split-register-control.cpp:1370
 #: gnucash/register/ledger-core/split-register-control.cpp:1383
 msgid "Edit prices/exchange rates directly in the split line."
-msgstr ""
+msgstr "请直接在分录行中编辑价格或汇率。"
 
 #: gnucash/register/ledger-core/split-register-control.cpp:1409
 msgid "You need to select a split in order to modify its exchange rate."
@@ -24056,20 +24012,16 @@ msgid "Show Full Account Names"
 msgstr "显示科目路径"
 
 #: gnucash/report/reports/standard/cash-flow.scm:53
-#, fuzzy
-#| msgid "Selected Accounts"
 msgid "Show Selected Accounts"
-msgstr "选中的科目"
+msgstr "显示选中的科目"
 
 #: gnucash/report/reports/standard/cash-flow.scm:80
 msgid "Show full account names (including parent accounts)."
 msgstr "显示科目路径（含父科目）。"
 
 #: gnucash/report/reports/standard/cash-flow.scm:84
-#, fuzzy
-#| msgid "Money out of selected accounts goes to"
 msgid "Show the list of selected accounts on the top of this report."
-msgstr "所选科目资金流出"
+msgstr "在报表顶部显示已选科目。"
 
 #: gnucash/report/reports/standard/cash-flow.scm:204
 #, scheme-format
@@ -24149,12 +24101,12 @@ msgstr "显示科目路径"
 #: gnucash/report/reports/standard/category-barchart.scm:85
 #: gnucash/report/reports/standard/net-charts.scm:59
 msgid "Show a grouped (indexed) tooltip"
-msgstr ""
+msgstr "显示组合（索引）悬浮提示"
 
 #: gnucash/report/reports/standard/category-barchart.scm:86
 #: gnucash/report/reports/standard/net-charts.scm:60
 msgid "Show only non-zero values in a tooltip"
-msgstr ""
+msgstr "悬浮提示中只显示非零值"
 
 #: gnucash/report/reports/standard/category-barchart.scm:88
 msgid "Use Stacked Charts"
@@ -24189,11 +24141,13 @@ msgid ""
 "Show all items, along the x-axis, in a grouped tooltip. Otherwise - only a "
 "single entry, as per coursor's nearest proximity."
 msgstr ""
+"在一个组合的悬浮提示中显示对应 x 轴某点的所有数据。否则只显示距离光标位置最近"
+"的单条数据。"
 
 #: gnucash/report/reports/standard/category-barchart.scm:194
 #: gnucash/report/reports/standard/net-charts.scm:153
 msgid "Show only non-zero values in a tooltip."
-msgstr ""
+msgstr "在悬浮提示中只显示非零值。"
 
 #: gnucash/report/reports/standard/category-barchart.scm:288
 msgid "Invalid dates"
@@ -24806,16 +24760,12 @@ msgid "Show end columns"
 msgstr "显示末尾列"
 
 #: gnucash/report/reports/standard/investment-lots.scm:63
-#, fuzzy
-#| msgid "Show realized gain column(s)"
 msgid "Show realized gain columns"
-msgstr "显示已实现收益"
+msgstr "显示已实现收益列"
 
 #: gnucash/report/reports/standard/investment-lots.scm:65
-#, fuzzy
-#| msgid "Show unrealized gain column(s)"
 msgid "Show unrealized gain columns"
-msgstr "显示未实现收益"
+msgstr "显示未实现收益列"
 
 #: gnucash/report/reports/standard/investment-lots.scm:67
 msgid "Group gains by age (short term and long term)"
@@ -24826,16 +24776,12 @@ msgid "Long term gains age (years)"
 msgstr "长期收益年龄（年）"
 
 #: gnucash/report/reports/standard/investment-lots.scm:69
-#, fuzzy
-#| msgid "Show end columns"
 msgid "Show ROI columns"
-msgstr "显示末尾列"
+msgstr "显示投资回报率列"
 
 #: gnucash/report/reports/standard/investment-lots.scm:70
-#, fuzzy
-#| msgid "Show end columns"
 msgid "Show CAGR columns"
-msgstr "显示末尾列"
+msgstr "显示年化收益率列"
 
 #: gnucash/report/reports/standard/investment-lots.scm:74
 msgid "Show mnemonic in amounts"
@@ -24989,10 +24935,8 @@ msgid "Realized ROI"
 msgstr "已实现ROI"
 
 #: gnucash/report/reports/standard/investment-lots.scm:128
-#, fuzzy
-#| msgid "Realized ROI"
 msgid "Realized CAGR"
-msgstr "已实现ROI"
+msgstr "已实现年化收益率"
 
 #: gnucash/report/reports/standard/investment-lots.scm:130
 msgid "ST Unrealized Gain"
@@ -25007,10 +24951,8 @@ msgid "Unrealized ROI"
 msgstr "未实现ROI"
 
 #: gnucash/report/reports/standard/investment-lots.scm:133
-#, fuzzy
-#| msgid "Unrealized ROI"
 msgid "Unrealized CAGR"
-msgstr "未实现ROI"
+msgstr "未实现年化收益率"
 
 #: gnucash/report/reports/standard/investment-lots.scm:135
 msgid "Account Lots Total"
@@ -25078,11 +25020,11 @@ msgstr "大宗商品比LT的时间还持有更长的时间。"
 
 #: gnucash/report/reports/standard/investment-lots.scm:317
 msgid "Show Return On Investment (ROI) columns"
-msgstr ""
+msgstr "显示投资回报率（ROI）列"
 
 #: gnucash/report/reports/standard/investment-lots.scm:324
 msgid "Show Compound Annual Growth Rate (CAGR) columns"
-msgstr ""
+msgstr "显示年化收益率（CAGR）列"
 
 #: gnucash/report/reports/standard/investment-lots.scm:332
 msgid "Show long (instead of short) account names"
@@ -30140,12 +30082,12 @@ msgstr "印度共同基金协会"
 #: libgnucash/engine/gnc-commodity.cpp:193
 msgctxt "FQ Source"
 msgid "Athens Exchange Group, GR"
-msgstr "雅典证券交易所"
+msgstr "希腊雅典证券交易所"
 
 #: libgnucash/engine/gnc-commodity.cpp:194
 msgctxt "FQ Source"
 msgid "Australian Stock Exchange, AU"
-msgstr "澳洲证券交易所"
+msgstr "澳大利亚证券交易所"
 
 #: libgnucash/engine/gnc-commodity.cpp:195
 msgctxt "FQ Source"
@@ -30155,7 +30097,7 @@ msgstr "意大利证券交易所"
 #: libgnucash/engine/gnc-commodity.cpp:196
 msgctxt "FQ Source"
 msgid "BSE India, IN"
-msgstr "孟买证券交易所"
+msgstr "印度孟买证券交易所"
 
 #: libgnucash/engine/gnc-commodity.cpp:197
 msgctxt "FQ Source"
@@ -30170,17 +30112,17 @@ msgstr "斯里兰卡科伦坡证券交易所"
 #: libgnucash/engine/gnc-commodity.cpp:199
 msgctxt "FQ Source"
 msgid "comdirect, DE"
-msgstr "德国Comdirect银行"
+msgstr "德国 comdirect"
 
 #: libgnucash/engine/gnc-commodity.cpp:200
 msgctxt "FQ Source"
 msgid "Consors Bank, DE"
-msgstr "德国Consors银行"
+msgstr "德国 Consors 银行"
 
 #: libgnucash/engine/gnc-commodity.cpp:201
 msgctxt "FQ Source"
 msgid "Deka Investments, DE"
-msgstr "德国Deka投资公司"
+msgstr "德国 Deka 投资公司"
 
 #: libgnucash/engine/gnc-commodity.cpp:202
 msgctxt "FQ Source"
@@ -30190,27 +30132,27 @@ msgstr "英国《金融时报》基金服务"
 #: libgnucash/engine/gnc-commodity.cpp:203
 msgctxt "FQ Source"
 msgid "Finanzpartner, DE"
-msgstr "德国Finanzpartner公司"
+msgstr "德国 Finanzpartner"
 
 #: libgnucash/engine/gnc-commodity.cpp:204
 msgctxt "FQ Source"
 msgid "Finnhub, US"
-msgstr ""
+msgstr "美国 Finnhub"
 
 #: libgnucash/engine/gnc-commodity.cpp:205
 msgctxt "FQ Source"
 msgid "FondsWeb, DE"
-msgstr "德国FondsWeb基金信息平台"
+msgstr "德国 FondsWeb"
 
 #: libgnucash/engine/gnc-commodity.cpp:206
 msgctxt "FQ Source"
 msgid "GoldMoney precious metals"
-msgstr "GoldMoney贵金属投资服务"
+msgstr "GoldMoney 贵金属"
 
 #: libgnucash/engine/gnc-commodity.cpp:207
 msgctxt "FQ Source"
 msgid "Google Web, US Stocks"
-msgstr "美国股票Google Web"
+msgstr "Google Web，美国股票"
 
 #: libgnucash/engine/gnc-commodity.cpp:208
 msgctxt "FQ Source"
@@ -30220,97 +30162,97 @@ msgstr "市场观察"
 #: libgnucash/engine/gnc-commodity.cpp:209
 msgctxt "FQ Source"
 msgid "Morningstar, JP"
-msgstr "晨星公司，日本"
+msgstr "日本晨星"
 
 #: libgnucash/engine/gnc-commodity.cpp:210
 msgctxt "FQ Source"
 msgid "Motley Fool"
-msgstr "彩衣傻瓜"
+msgstr "Motley Fool"
 
 #: libgnucash/engine/gnc-commodity.cpp:211
 msgctxt "FQ Source"
 msgid "New Zealand stock eXchange, NZ"
-msgstr "新西兰证券交易所，新西兰"
+msgstr "新西兰证券交易所"
 
 #: libgnucash/engine/gnc-commodity.cpp:212
 msgctxt "FQ Source"
 msgid "NSE (National Stock Exchange), IN"
-msgstr "国家证券交易所，印度"
+msgstr "印度国家证券交易所"
 
 #: libgnucash/engine/gnc-commodity.cpp:213
 msgctxt "FQ Source"
 msgid "OnVista, DE"
-msgstr "OnVista，德国"
+msgstr "德国 OnVista"
 
 #: libgnucash/engine/gnc-commodity.cpp:214
 msgctxt "FQ Source"
 msgid "Paris Stock Exchange/Boursorama, FR"
-msgstr "巴黎证券交易所，法国"
+msgstr "法国巴黎证券交易所 / Boursorama"
 
 #: libgnucash/engine/gnc-commodity.cpp:215
 msgctxt "FQ Source"
 msgid "S-Investor, DE"
-msgstr "S-Investor，德国"
+msgstr "德国 S-Investor"
 
 #: libgnucash/engine/gnc-commodity.cpp:216
 msgctxt "FQ Source"
 msgid "Sharenet, ZA"
-msgstr "Sharenet, 南非"
+msgstr "南非 Sharenet"
 
 #: libgnucash/engine/gnc-commodity.cpp:217
 msgctxt "FQ Source"
 msgid "SIX Swiss Exchange shares, CH"
-msgstr "瑞士证券交易所股票，瑞士"
+msgstr "瑞士证券交易所股票"
 
 #: libgnucash/engine/gnc-commodity.cpp:218
 msgctxt "FQ Source"
 msgid "StockData"
-msgstr "股票数据"
+msgstr "StockData"
 
 #: libgnucash/engine/gnc-commodity.cpp:219
 msgctxt "FQ Source"
 msgid "Stooq, PL"
-msgstr "Stooq，波兰"
+msgstr "波兰 Stooq"
 
 #: libgnucash/engine/gnc-commodity.cpp:220
 msgctxt "FQ Source"
 msgid "Swiss Fund Data AG, CH"
-msgstr "瑞士基金数据股份公司（瑞士）"
+msgstr "瑞士基金数据股份公司"
 
 #: libgnucash/engine/gnc-commodity.cpp:221
 msgctxt "FQ Source"
 msgid "Tesouro Direto bonds, BR"
-msgstr "Tesouro Direto bonds，巴西"
+msgstr "巴西 Tesouro Direto bonds"
 
 #: libgnucash/engine/gnc-commodity.cpp:222
 msgctxt "FQ Source"
 msgid "Toronto Stock eXchange, CA"
-msgstr "多伦多证券交易所，加拿大"
+msgstr "加拿大多伦多证券交易所"
 
 #: libgnucash/engine/gnc-commodity.cpp:223
 msgctxt "FQ Source"
 msgid "Tradegate, DE"
-msgstr "Tradegate，德国"
+msgstr "德国 Tradegate"
 
 #: libgnucash/engine/gnc-commodity.cpp:224
 msgctxt "FQ Source"
 msgid "Treasury Direct bonds, US"
-msgstr "国库直接债券，美国"
+msgstr "美国国库直接债券"
 
 #: libgnucash/engine/gnc-commodity.cpp:225
 msgctxt "FQ Source"
 msgid "Twelve Data"
-msgstr "12项数据"
+msgstr "Twelve Data"
 
 #: libgnucash/engine/gnc-commodity.cpp:226
 msgctxt "FQ Source"
 msgid "Union Investment, DE"
-msgstr "Union Investment，德国"
+msgstr "德国 Union Investment"
 
 #: libgnucash/engine/gnc-commodity.cpp:227
 msgctxt "FQ Source"
 msgid "US Savings Bonds, US"
-msgstr ""
+msgstr "美国储蓄债券"
 
 #: libgnucash/engine/gnc-commodity.cpp:228
 msgctxt "FQ Source"
@@ -30320,12 +30262,12 @@ msgstr "美国政府节俭储蓄计划"
 #: libgnucash/engine/gnc-commodity.cpp:229
 msgctxt "FQ Source"
 msgid "XETRA, DE"
-msgstr "XETRA，德国"
+msgstr "德国 XETRA"
 
 #: libgnucash/engine/gnc-commodity.cpp:230
 msgctxt "FQ Source"
 msgid "Yahoo as JSON"
-msgstr "雅虎作为 JSON 格式"
+msgstr "雅虎（以 JSON 格式）"
 
 #: libgnucash/engine/gnc-commodity.cpp:231
 msgctxt "FQ Source"
@@ -30363,12 +30305,9 @@ msgid "NYSE (Alphavantage, FinanceAPI, …)"
 msgstr "纽约证券交易所（Alpha Vantage，FinanceAPI......)"
 
 #: libgnucash/engine/gnc-commodity.cpp:243
-#, fuzzy
-#| msgctxt "FQ Source"
-#| msgid "U.K. Funds (FTfunds, MorningstarUK)"
 msgctxt "FQ Source"
 msgid "U.K. Funds (FTfunds)"
-msgstr "英国基金（FTfunds，晨星公司英国）"
+msgstr "英国基金（FTfunds）"
 
 #: libgnucash/engine/gnc-commodity.cpp:244
 msgctxt "FQ Source"
