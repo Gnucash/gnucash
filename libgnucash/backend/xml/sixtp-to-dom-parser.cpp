@@ -24,12 +24,32 @@
 #include <ctype.h>
 
 #include <glib.h>
+#include <string_view>
 
 #include "sixtp-parsers.h"
 #include "sixtp-utils.h"
 #include "sixtp.h"
 
 static xmlNsPtr global_namespace = NULL;
+
+static bool
+char_cast_is_clean (const gchar* val, gssize len)
+{
+    const auto sv = len < 0 ? std::string_view{val}
+        : std::string_view{val, static_cast<size_t>(len)};
+
+    unsigned char bits{};
+    unsigned char has_invalid_controls{};
+
+    for (unsigned char c : sv)
+    {
+        has_invalid_controls |= (c < 0x20 && c != '\t' && c != '\n' && c != '\r');
+        bits |= c;
+    }
+
+    return !has_invalid_controls &&
+        (bits < 0x80 || g_utf8_validate (sv.data(), sv.size(), nullptr));
+}
 
 /* Don't pass anything in the data_for_children value to this
    function.  It'll cause a segfault */
@@ -61,12 +81,17 @@ static gboolean dom_start_handler (
     {
         while (*atptr != 0)
         {
-            gchar* attr0 = g_strdup (atptr[0]);
-            gchar* attr1 = g_strdup (atptr[1]);
-            xmlSetProp (thing, checked_char_cast (attr0),
-                        checked_char_cast (attr1));
-            g_free (attr0);
-            g_free (attr1);
+            if (char_cast_is_clean (atptr[0], -1) && char_cast_is_clean (atptr[1], -1))
+                xmlSetProp (thing, BAD_CAST atptr[0], BAD_CAST atptr[1]);
+            else
+            {
+                gchar* attr0 = g_strdup (atptr[0]);
+                gchar* attr1 = g_strdup (atptr[1]);
+                xmlSetProp (thing, checked_char_cast (attr0),
+                            checked_char_cast (attr1));
+                g_free (attr0);
+                g_free (attr1);
+            }
             atptr += 2;
         }
     }
@@ -91,10 +116,15 @@ static gboolean dom_chars_handler (
 {
     if (length > 0)
     {
-        gchar* newtext = g_strndup (text,length);
-        xmlNodeAddContentLen ((xmlNodePtr)parent_data,
-                              checked_char_cast (newtext), length);
-        g_free (newtext);
+        if (char_cast_is_clean (text, length))
+            xmlNodeAddContentLen ((xmlNodePtr)parent_data, BAD_CAST text, length);
+        else
+        {
+            gchar* newtext = g_strndup (text,length);
+            xmlNodeAddContentLen ((xmlNodePtr)parent_data,
+                                  checked_char_cast (newtext), length);
+            g_free (newtext);
+        }
     }
     return TRUE;
 }

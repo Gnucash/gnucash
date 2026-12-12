@@ -1773,6 +1773,9 @@ xaccTransOrder (const Transaction *ta, const Transaction *tb)
 static int
 order_by_int64_or_string (const char* a, const char* b)
 {
+     if (g_strcmp0 (a, b) == 0)
+          return 0;
+
      char *end_a = nullptr, *end_b = nullptr;
      int cmp = 0;
      uint64_t na = strtoull(a, &end_a, 10);
