@@ -272,6 +272,7 @@ gnc_transaction_init(Transaction* trans)
     trans->marker = 0;
     trans->orig = nullptr;
     trans->txn_type = TXN_TYPE_UNCACHED;
+    trans->closing_txn = std::nullopt;
     LEAVE (" ");
 }
 
@@ -1573,6 +1574,7 @@ xaccTransCommitEdit (Transaction *trans)
         qof_instance_set_dirty(QOF_INSTANCE(trans));
     }
 
+    trans->closing_txn.reset();
     trans->txn_type = TXN_TYPE_UNCACHED;
     qof_commit_edit_part2(QOF_INSTANCE(trans), trans_on_error,
                           trans_cleanup_commit, do_destroy);
@@ -1622,6 +1624,7 @@ xaccTransRollbackEdit (Transaction *trans)
     trans->date_posted = orig->date_posted;
     std::swap (trans->common_currency, orig->common_currency);
     qof_instance_swap_kvp (QOF_INSTANCE (trans), QOF_INSTANCE (orig));
+    trans->closing_txn.reset();
 
     /* The splits at the front of trans->splits are exactly the same
        splits as in the original, but some of them may have changed, so
@@ -2057,6 +2060,7 @@ xaccTransSetIsClosingTxn (Transaction *trans, gboolean is_closing)
     xaccTransBeginEdit(trans);
     auto val = is_closing ? std::make_optional<int64_t>(1) : std::nullopt;
     qof_instance_set_path_kvp<int64_t> (QOF_INSTANCE(trans), val, {trans_is_closing_str});
+    trans->closing_txn.reset();
     xaccTransCommitEdit(trans);
 }
 
@@ -2235,8 +2239,14 @@ xaccTransGetNotes (const Transaction *trans)
 gboolean
 xaccTransGetIsClosingTxn (const Transaction *trans)
 {
-    auto rv{qof_instance_get_path_kvp<int64_t> (QOF_INSTANCE(trans), {trans_is_closing_str})};
-    return rv ? *rv != 0 : FALSE;
+    g_return_val_if_fail (GNC_IS_TRANSACTION(trans), FALSE);
+    if (!trans->closing_txn.has_value())
+    {
+        static const Path closing_path {trans_is_closing_str};
+        auto rv{qof_instance_get_path_kvp<int64_t> (QOF_INSTANCE(trans), closing_path)};
+        trans->closing_txn = rv ? *rv != 0 : false;
+    }
+    return trans->closing_txn.value();
 }
 
 /********************************************************************\
