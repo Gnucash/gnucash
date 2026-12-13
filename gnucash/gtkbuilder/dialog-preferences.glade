@@ -3508,7 +3508,7 @@ many months before the current month</property>
                     <property name="can-focus">False</property>
                     <property name="has-tooltip">True</property>
                     <property name="tooltip-markup">Chart Point Style</property>
-                    <property name="tooltip-text" translatable="yes">Which style should represent a data point. Only applicable to line charts. </property>
+                    <property name="tooltip-text" translatable="yes">Select the symbol type used to indicate a point in line charts. Only applicable to line charts.</property>
                     <property name="model">chart_point_style_list</property>
                     <property name="active">7</property>
                     <child>
@@ -3539,7 +3539,7 @@ many months before the current month</property>
                   <object class="GtkSpinButton" id="pref/general.report/chart-point-size">
                     <property name="visible">True</property>
                     <property name="can-focus">True</property>
-                    <property name="tooltip-text" translatable="yes">This setting specifies the default point's size (in pixels) displayed in charts. Only applicable to line charts.</property>
+                    <property name="tooltip-text" translatable="yes">Set the symbol size in pixels for default (when the pointer is not within the hover radius of the point) display. Only applicable to line charts.</property>
                     <property name="halign">start</property>
                     <property name="text">1</property>
                     <property name="adjustment">default_chart_point_size_adj</property>
@@ -3567,7 +3567,7 @@ many months before the current month</property>
                   <object class="GtkSpinButton" id="pref/general.report/chart-point-size-hover">
                     <property name="visible">True</property>
                     <property name="can-focus">True</property>
-                    <property name="tooltip-text" translatable="yes">This setting specifies the hovered point's size (in pixels) displayed in charts. It tends to be bigger than the default (i.e. not hovered over) size.  Only applicable to line charts.</property>
+                    <property name="tooltip-text" translatable="yes">Set the symbol size in pixels when the pointer is within the hover-radius of the point. Only applicable to line charts.</property>
                     <property name="halign">start</property>
                     <property name="text">1</property>
                     <property name="adjustment">default_chart_point_size_hover_adj</property>
@@ -3620,7 +3620,7 @@ many months before the current month</property>
                   <object class="GtkSpinButton" id="pref/general.report/chart-tooltip-engage-radius">
                     <property name="visible">True</property>
                     <property name="can-focus">True</property>
-                    <property name="tooltip-text" translatable="yes">This setting specifies the point's hover radius (in pixels) which translates into the proximity of which the point / tooltip will be engaged. If set to zero, the user must precisely aim at that point.</property>
+                    <property name="tooltip-text" translatable="yes">Set the distance in pixels from the point that activates the hover symbol display for that point.</property>
                     <property name="halign">start</property>
                     <property name="text">1</property>
                     <property name="adjustment">default_chart_tooltip_engage_radius_adj</property>
@@ -3665,7 +3665,7 @@ many months before the current month</property>
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
                     <property name="halign">start</property>
-                    <property name="label" translatable="yes">Position  (for grouped only)</property>
+                    <property name="label" translatable="yes">Position (for grouped only)</property>
                   </object>
                   <packing>
                     <property name="left-attach">0</property>

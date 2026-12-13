@@ -385,22 +385,22 @@ For example setting this to 2.0 will display reports at twice their typical size
     <key name="chart-point-style" type="i">
       <default>7</default>
       <summary>A chart's point style.</summary>
-      <description>This setting specifies what kind of a point style should charts use. In previous versions it was always the circle, as of now it is configurable to choose among various rectangles, triangles, and such. Only applicable to line charts.</description>
+      <description>Select the symbol type used to indicate a point in line charts. Only applicable to line charts.</description>
     </key>
     <key name="chart-point-size" type="i">
       <default>4</default>
       <summary>A chart's point size.</summary>
-      <description>This setting specifies the default point's size (in pixels) displayed in charts. Only applicable to line charts.</description>
+      <description>Set the symbol size in pixels for default (when the pointer is not within the hover radius of the point) display. Only applicable to line charts.</description>
     </key>
     <key name="chart-point-size-hover" type="i">
       <default>9</default>
       <summary>A chart's hovered-point size.</summary>
-      <description>This setting specifies the hovered point's size (in pixels) displayed in charts. It tends to be bigger than the default (i.e. not hovered over) size.  Only applicable to line charts.</description>
+      <description>Set the symbol size in pixels when the pointer is within the hover-radius of the point. Only applicable to line charts.</description>
     </key>
     <key name="chart-tooltip-engage-radius" type="i">
       <default>7</default>
       <summary>A hover radius that would engage a tooltip.</summary>
-      <description>This setting specifies the point's hover radius (in pixels) which translates into the proximity of which the point / tooltip will be engaged. If set to zero, the user must precisely aim at that point.</description>
+      <description>Set the distance in pixels from the point that activates the hover symbol display for that point.</description>
     </key>
     <key name="chart-tooltip-caret-size" type="i">
       <default>10</default>
