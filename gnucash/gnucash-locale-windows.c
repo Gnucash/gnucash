@@ -71,34 +71,38 @@ rectify_iso(const char* envvar, const char* locale,
 static void
 rectify_environment_charset(const char* envvar)
 {
-  if (!(envvar && *envvar))
-    return;
-  if (strcmp (envvar, "LANG") && strncmp (envvar, "LC_", 3))
-    return;
-  char* saveptr;
-  char* varval = g_strdup (getenv (envvar));
-  char* locale = strtok_r (varval, ".", &saveptr);
-  char* dot = strtok_r (NULL, "@", &saveptr);
+    if (!(envvar && *envvar))
+        return;
+    if (strcmp (envvar, "LANG") && strncmp (envvar, "LC_", 3))
+        return;
 
-  if (!dot) //strsep didn't find a .
-    return;
+    char* varval = g_strdup (getenv (envvar));
 
-  char* rest = strtok_r (NULL, "@", &saveptr);
+    if (!varval)
+        return;
 
-  if ((strncasecmp (dot, "utf", 3) == 0 || strncasecmp (dot, "ucs", 3) == 0) &&
-      dot[3] != '-')
-  {
-      g_free (varval);
-      return rectify_utf (envvar, locale, dot, rest);
-  }
+    if (*varval)
+    {
+        char* saveptr = NULL;
+        char* locale = strtok_r (varval, ".", &saveptr);
+        char* dot = strtok_r (NULL, "@", &saveptr);
 
-  if (strncasecmp (dot, "iso", 3) == 0 && strlen (dot) >= 8 &&
-      dot[3] != '-' && dot[8] != '-')
-  {
-      g_free (varval);
-      return rectify_iso (envvar, locale, dot, rest);
-  }
-  //Otherwise do nothing
+        if (dot)
+        {
+            char* rest = strtok_r (NULL, "@", &saveptr);
+
+            if ((strncasecmp (dot, "utf", 3) == 0 ||
+                 strncasecmp (dot, "ucs", 3) == 0) &&
+                dot[3] != '-')
+                rectify_utf (envvar, locale, dot, rest);
+            else if (strncasecmp (dot, "iso", 3) == 0 &&
+                     strlen (dot) >= 8 &&
+                     dot[3] != '-' && dot[8] != '-')
+                rectify_iso (envvar, locale, dot, rest);
+        }
+    }
+
+    g_free (varval);
 }
 
 /* If one of the Unix locale variables LC_ALL, LC_MESSAGES, or LANG is
