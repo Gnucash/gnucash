@@ -34,6 +34,7 @@
 #include <typeinfo>
 #include <sstream>
 #include <algorithm>
+#include <iterator>
 #include <vector>
 #include <numeric>
 
@@ -64,36 +65,24 @@ KvpFrameImpl::~KvpFrameImpl() noexcept
 }
 
 KvpFrame *
-KvpFrame::get_child_frame_or_nullptr (Path const & path) noexcept
+KvpFrame::walk_path (Path::const_iterator first, Path::const_iterator last,
+                     bool create_if_missing) noexcept
 {
-    if (!path.size ())
-        return this;
-    auto key = path.front ();
-    auto map_iter = m_valuemap.find (key.c_str ());
-    if (map_iter == m_valuemap.end ())
-        return nullptr;
-    auto child = map_iter->second->get <KvpFrame *> ();
-    if (!child)
-        return nullptr;
-    Path send;
-    std::copy (path.begin () + 1, path.end (), std::back_inserter (send));
-    return child->get_child_frame_or_nullptr (send);
-}
-
-KvpFrame *
-KvpFrame::get_child_frame_or_create (Path const & path) noexcept
-{
-    if (!path.size ())
-        return this;
-    auto key = path.front ();
-    auto spot = m_valuemap.find (key.c_str ());
-    if (spot == m_valuemap.end () || spot->second->get_type () != KvpValue::Type::FRAME)
-        delete set_impl (key.c_str (), new KvpValue {new KvpFrame});
-    Path send;
-    std::copy (path.begin () + 1, path.end (), std::back_inserter (send));
-    auto child_val = m_valuemap.at (key.c_str ());
-    auto child = child_val->get <KvpFrame *> ();
-    return child->get_child_frame_or_create (send);
+    auto frame = this;
+    for (; frame && first != last; ++first)
+    {
+        auto spot = frame->m_valuemap.find (first->c_str ());
+        /* get() yields nullptr if the value is not a frame */
+        auto child = spot == frame->m_valuemap.end () ?
+            nullptr : spot->second->get <KvpFrame *> ();
+        if (!child && create_if_missing)
+        {
+            child = new KvpFrame;
+            delete frame->set_impl (*first, new KvpValue {child});
+        }
+        frame = child;
+    }
+    return frame;
 }
 
 
@@ -121,34 +110,31 @@ KvpFrameImpl::set (Path path, KvpValue* value) noexcept
 {
     if (path.empty())
         return nullptr;
-    auto key = path.back ();
-    path.pop_back ();
-    auto target = get_child_frame_or_nullptr (path);
-    if (!target)
-        return nullptr;
-    return target->set_impl (key, value);
+    auto leaf = std::prev (path.cend ());
+    auto target = walk_path (path.cbegin (), leaf, false);
+    return target ? target->set_impl (*leaf, value) : nullptr;
 }
 
 KvpValue *
 KvpFrameImpl::set_path (Path path, KvpValue* value) noexcept
 {
-    auto key = path.back();
-    path.pop_back();
-    auto target = get_child_frame_or_create (path);
-    if (!target)
+    if (path.empty())
         return nullptr;
-    return target->set_impl (key, value);
+    auto leaf = std::prev (path.cend ());
+    auto target = walk_path (path.cbegin (), leaf, true);
+    return target->set_impl (*leaf, value);
 }
 
 KvpValue *
 KvpFrameImpl::get_slot (Path path) noexcept
 {
-    auto key = path.back();
-    path.pop_back();
-    auto target = get_child_frame_or_nullptr (path);
+    if (path.empty())
+        return nullptr;
+    auto leaf = std::prev (path.cend ());
+    auto target = walk_path (path.cbegin (), leaf, false);
     if (!target)
         return nullptr;
-    auto spot = target->m_valuemap.find (key.c_str ());
+    auto spot = target->m_valuemap.find (leaf->c_str ());
     if (spot != target->m_valuemap.end ())
         return spot->second;
     return nullptr;
