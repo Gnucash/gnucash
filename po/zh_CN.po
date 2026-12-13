@@ -40,10 +40,10 @@
 # Zhaoquan Huang <taoyouh@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
-"Project-Id-Version: GnuCash 5.17\n"
-"Report-Msgid-Bugs-To: https://bugs.gnucash.org/"
-"enter_bug.cgi?product=GnuCash&component=Translations\n"
-"POT-Creation-Date: 2026-09-19 15:17-0700\n"
+"Project-Id-Version: GnuCash 5.18\n"
+"Report-Msgid-Bugs-To: https://bugs.gnucash.org/enter_bug.cgi?"
+"product=GnuCash&component=Translations\n"
+"POT-Creation-Date: 2026-12-13 09:49-0800\n"
 "PO-Revision-Date: 2026-12-13 14:51+0000\n"
 "Last-Translator: Zhaoquan Huang <taoyouh@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
@@ -235,8 +235,8 @@ msgstr "企业"
 #: bindings/guile/options.scm:389 gnucash/gnome/dialog-customer.c:892
 #: gnucash/gnome/dialog-invoice.c:3576 gnucash/gnome/dialog-invoice.c:3610
 #: gnucash/gnome/dialog-vendor.c:694
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:336
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:344
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:365
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:373
 #: gnucash/gtkbuilder/dialog-customer.glade:146
 #: gnucash/gtkbuilder/dialog-vendor.glade:147
 #: gnucash/report/reports/support/taxinvoice.eguile.scm:149
@@ -356,7 +356,7 @@ msgstr "西欧语"
 #: gnucash/gtkbuilder/assistant-loan.glade:967
 #: gnucash/gtkbuilder/dialog-account.glade:1035
 #: gnucash/report/reports/standard/account-piecharts.scm:457
-#: gnucash/report/reports/standard/category-barchart.scm:562
+#: gnucash/report/reports/standard/category-barchart.scm:561
 msgid "Other"
 msgstr "其它"
 
@@ -716,10 +716,15 @@ msgstr "GnuCash 在线手册有很多实用信息，请见“帮助”。"
 
 #. Translators: You can replace the link, if a translated page exists.
 #: doc/tip_of_the_day.list.c:7
+#, fuzzy
+#| msgid ""
+#| "Mailing lists are the preferred form of communication in the GnuCash "
+#| "community. For announcements of new releases, user groups etc. see the "
+#| "table at https://wiki.gnucash.org/wiki/Mailing_Lists"
 msgid ""
 "Mailing lists are the preferred form of communication in the GnuCash "
 "community. For announcements of new releases, user groups etc. see the table "
-"at https://wiki.gnucash.org/wiki/Mailing_Lists"
+"at https://wiki.gnucash.org/wiki/Mailing_Lists."
 msgstr ""
 "邮件是 GnuCash 社区首选的交流方式。新版本、用户组等公告，请见 https://"
 "wiki.gnucash.org/wiki/Mailing_Lists"
@@ -869,8 +874,12 @@ msgstr ""
 "或减少支票编号。"
 
 #: doc/tip_of_the_day.list.c:79
+#, fuzzy
+#| msgid ""
+#| "To switch between multiple tabs in the main window, press Control+Page Up/"
+#| "Down."
 msgid ""
-"To switch between multiple tabs in the main window, press Control+Page Up/"
+"To switch between multiple tabs in the main window, press Ctrl+Alt+Page Up/"
 "Down."
 msgstr "要在主窗口中切换多个标签页，请按 Control+Page Up/Down 组合键。"
 
@@ -904,10 +913,15 @@ msgstr ""
 "源。点击列标题最右侧的三角形图标即可切换显示方式。"
 
 #: doc/tip_of_the_day.list.c:96
+#, fuzzy
+#| msgid ""
+#| "You can pack multiple reports into a single window, providing all the "
+#| "financial information you want at a glance. To do so, use the Sample & "
+#| "Custom->\"Custom Multicolumn Report\" report."
 msgid ""
 "You can pack multiple reports into a single window, providing all the "
-"financial information you want at a glance. To do so, use the Sample & "
-"Custom->\"Custom Multicolumn Report\" report."
+"financial information you want at a glance. To do so, use the "
+"\"Multicolumn\"->\"Custom Multicolumn Report\" report."
 msgstr ""
 "您可将多份报表整合至单一窗口，实现财务信息的全面可视化呈现。操作时请选用“示例"
 "与自定义”菜单下的“自定义多列报表”功能。"
@@ -1087,52 +1101,52 @@ msgstr "未提供描述。"
 msgid "Accounts in Category"
 msgstr "类别中的科目"
 
-#: gnucash/gnome/assistant-hierarchy.cpp:1108
+#: gnucash/gnome/assistant-hierarchy.cpp:1110
 msgid "zero"
 msgstr "零"
 
-#: gnucash/gnome/assistant-hierarchy.cpp:1121
+#: gnucash/gnome/assistant-hierarchy.cpp:1123
 msgid "existing account"
 msgstr "现有科目"
 
-#: gnucash/gnome/assistant-hierarchy.cpp:1259
+#: gnucash/gnome/assistant-hierarchy.cpp:1261
 #: gnucash/gnome/business-gnome-utils.c:698
 msgid "Yes"
 msgstr "是"
 
-#: gnucash/gnome/assistant-hierarchy.cpp:1262
+#: gnucash/gnome/assistant-hierarchy.cpp:1264
 #: gnucash/gnome/business-gnome-utils.c:700
 #: gnucash/report/reports/standard/investment-lots.scm:290
 #: gnucash/report/reports/standard/investment-lots.scm:429
 msgid "No"
 msgstr "否"
 
-#: gnucash/gnome/assistant-hierarchy.cpp:1339
+#: gnucash/gnome/assistant-hierarchy.cpp:1341
 #: gnucash/gnome-utils/gnc-tree-view-account.c:1008
 #: gnucash/gtkbuilder/dialog-account.glade:273
 #: gnucash/import-export/csv-exp/csv-tree-export.cpp:63
 msgid "Placeholder"
 msgstr "占位科目"
 
-#: gnucash/gnome/assistant-hierarchy.cpp:1356
+#: gnucash/gnome/assistant-hierarchy.cpp:1358
 #: gnucash/gnome-utils/dialog-account.c:429
 #: gnucash/gnome-utils/gnc-tree-view-account.c:1016
 #: gnucash/gtkbuilder/dialog-account.glade:1957
-#: libgnucash/app-utils/gnc-ui-util.cpp:695
+#: libgnucash/app-utils/gnc-ui-util.cpp:696
 msgid "Opening Balance"
 msgstr "期初余额"
 
-#: gnucash/gnome/assistant-hierarchy.cpp:1370
+#: gnucash/gnome/assistant-hierarchy.cpp:1372
 msgid "Use Existing"
 msgstr "使用已存在科目"
 
-#: gnucash/gnome/assistant-hierarchy.cpp:1487
+#: gnucash/gnome/assistant-hierarchy.cpp:1489
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:44
 msgid "Please choose the currency to use for new accounts."
 msgstr "请选择用于新科目的货币。"
 
-#: gnucash/gnome/assistant-hierarchy.cpp:1531
-#: gnucash/gnome/assistant-hierarchy.cpp:1550
+#: gnucash/gnome/assistant-hierarchy.cpp:1533
+#: gnucash/gnome/assistant-hierarchy.cpp:1552
 #: gnucash/gnome-utils/dialog-utils.c:806
 msgid "New Book Options"
 msgstr "新建账簿选项"
@@ -1193,7 +1207,7 @@ msgid "Loan Repayment Option: \"%s\""
 msgstr "贷款偿还选项：“ %s”"
 
 #: gnucash/gnome/assistant-loan.cpp:1871 gnucash/gnome/dialog-lot-viewer.c:1007
-#: gnucash/gnome/gnc-split-reg.c:654 gnucash/gnome/reconcile-view.c:453
+#: gnucash/gnome/gnc-split-reg.c:654 gnucash/gnome/reconcile-view.c:459
 #: gnucash/gnome-utils/gnc-tree-view-price.c:398
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:67
 #: gnucash/gtkbuilder/dialog-doclink.glade:638
@@ -1218,8 +1232,8 @@ msgstr "贷款偿还选项：“ %s”"
 #: gnucash/report/reports/standard/balsheet-pnl.scm:1023
 #: gnucash/report/reports/standard/balsheet-pnl.scm:1028
 #: gnucash/report/reports/standard/cashflow-barchart.scm:315
-#: gnucash/report/reports/standard/category-barchart.scm:661
-#: gnucash/report/reports/standard/category-barchart.scm:681
+#: gnucash/report/reports/standard/category-barchart.scm:660
+#: gnucash/report/reports/standard/category-barchart.scm:680
 #: gnucash/report/reports/standard/general-journal.scm:92
 #: gnucash/report/reports/standard/general-ledger.scm:66
 #: gnucash/report/reports/standard/general-ledger.scm:87
@@ -1248,8 +1262,8 @@ msgstr "日期"
 #: gnucash/register/ledger-core/split-register.c:2669
 #: gnucash/register/ledger-core/split-register.c:2680
 #: gnucash/report/reports/standard/new-owner-report.scm:313
-#: libgnucash/engine/Account.cpp:152 libgnucash/engine/Account.cpp:160
-#: libgnucash/engine/Account.cpp:181 libgnucash/engine/gncOwner.c:836
+#: libgnucash/engine/Account.cpp:153 libgnucash/engine/Account.cpp:161
+#: libgnucash/engine/Account.cpp:182 libgnucash/engine/gncOwner.c:836
 #: libgnucash/engine/gncOwner.c:859
 msgid "Payment"
 msgstr "支付"
@@ -1284,7 +1298,7 @@ msgid "Error adding price."
 msgstr "添加价格时出错。"
 
 #: gnucash/gnome/assistant-stock-split.c:582
-#: gnucash/gnome/assistant-stock-transaction.cpp:2328
+#: gnucash/gnome/assistant-stock-transaction.cpp:2326
 #: gnucash/gnome/dialog-find-transactions.c:109
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:847
 #: gnucash/import-export/aqb/gnc-ab-utils.c:478
@@ -1367,8 +1381,8 @@ msgstr "初始股票卖空。"
 #: gnucash/register/ledger-core/split-register.c:2688
 #: gnucash/register/ledger-core/split-register.c:2693
 #: gnucash/register/ledger-core/split-register.c:2720
-#: libgnucash/engine/Account.cpp:155 libgnucash/engine/Account.cpp:156
-#: libgnucash/engine/Account.cpp:157
+#: libgnucash/engine/Account.cpp:156 libgnucash/engine/Account.cpp:157
+#: libgnucash/engine/Account.cpp:158
 msgid "Buy"
 msgstr "买入"
 
@@ -1387,8 +1401,8 @@ msgstr "买入股票。"
 #: gnucash/register/ledger-core/split-register.c:2689
 #: gnucash/register/ledger-core/split-register.c:2694
 #: gnucash/register/ledger-core/split-register.c:2721
-#: libgnucash/engine/Account.cpp:175 libgnucash/engine/Account.cpp:176
-#: libgnucash/engine/Account.cpp:177
+#: libgnucash/engine/Account.cpp:176 libgnucash/engine/Account.cpp:177
+#: libgnucash/engine/Account.cpp:178
 msgid "Sell"
 msgstr "卖出"
 
@@ -1670,95 +1684,95 @@ msgstr "有以下错误需要更正："
 msgid "The following warnings exist:"
 msgstr "存在以下警告："
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:658
-#: gnucash/gnome/assistant-stock-transaction.cpp:719
+#: gnucash/gnome/assistant-stock-transaction.cpp:660
+#: gnucash/gnome/assistant-stock-transaction.cpp:715
 #: gnucash/report/reports/standard/balsheet-pnl.scm:794
 msgid "missing"
 msgstr "缺失"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:697
-#: gnucash/gnome/assistant-stock-transaction.cpp:1047
+#: gnucash/gnome/assistant-stock-transaction.cpp:693
+#: gnucash/gnome/assistant-stock-transaction.cpp:1044
 #, c-format
 msgid "Amount for %s is missing."
 msgstr "缺少%s的数量。"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:702
-#: gnucash/gnome/assistant-stock-transaction.cpp:1052
+#: gnucash/gnome/assistant-stock-transaction.cpp:698
+#: gnucash/gnome/assistant-stock-transaction.cpp:1049
 #, c-format
 msgid "Amount for %s must not be negative."
 msgstr "%s的数量必须非负。"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:705
-#: gnucash/gnome/assistant-stock-transaction.cpp:1055
+#: gnucash/gnome/assistant-stock-transaction.cpp:701
+#: gnucash/gnome/assistant-stock-transaction.cpp:1052
 #, c-format
 msgid "Amount for %s must be positive."
 msgstr "%s的数量必须为正数。"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:708
-#: gnucash/gnome/assistant-stock-transaction.cpp:1058
+#: gnucash/gnome/assistant-stock-transaction.cpp:704
+#: gnucash/gnome/assistant-stock-transaction.cpp:1055
 #, c-format
 msgid "The %s amount has no associated account."
 msgstr "%s的金额没有关联的科目。"
 
 #. Translators: "N/A" here means that a commodity doesn't have a valid price.
-#: gnucash/gnome/assistant-stock-transaction.cpp:774
+#: gnucash/gnome/assistant-stock-transaction.cpp:770
 msgid "N/A"
 msgstr "不可用"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:866
+#: gnucash/gnome/assistant-stock-transaction.cpp:863
 msgid "Amount for stock value is missing."
 msgstr "缺少股份数量。"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:878
+#: gnucash/gnome/assistant-stock-transaction.cpp:875
 msgid "Invalid stock new balance."
 msgstr "无效的股票新余额。"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:880
+#: gnucash/gnome/assistant-stock-transaction.cpp:877
 msgid "New balance must be higher than old balance."
 msgstr "新余额必须高于旧余额。"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:882
+#: gnucash/gnome/assistant-stock-transaction.cpp:879
 msgid "New balance must be lower than old balance."
 msgstr "新余额必须低于旧余额。"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:889
+#: gnucash/gnome/assistant-stock-transaction.cpp:886
 msgid "Stock amount must be positive."
 msgstr "股份数量必须为正数。"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:893
+#: gnucash/gnome/assistant-stock-transaction.cpp:890
 msgid "Cannot sell more units than owned."
 msgstr "不能卖出多于拥有数量的股票。"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:895
+#: gnucash/gnome/assistant-stock-transaction.cpp:892
 msgid "Cannot cover buy more units than owed."
 msgstr "不能补仓买入比欠的数量多的股票。"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1132
+#: gnucash/gnome/assistant-stock-transaction.cpp:1129
 msgctxt "Stock Assistant: Page name"
 msgid "Stock"
 msgstr "股票"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1134
+#: gnucash/gnome/assistant-stock-transaction.cpp:1131
 msgctxt "Stock Assistant: Page name"
 msgid "Cash"
 msgstr "现金"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1136
+#: gnucash/gnome/assistant-stock-transaction.cpp:1133
 msgctxt "Stock Assistant: Page name"
 msgid "Fees"
 msgstr "费用"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1138
+#: gnucash/gnome/assistant-stock-transaction.cpp:1135
 msgctxt "Stock Assistant: Page name"
 msgid "Dividend"
 msgstr "股利"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1140
+#: gnucash/gnome/assistant-stock-transaction.cpp:1137
 msgctxt "Stock Assistant: Page name"
 msgid "Capital Gains"
 msgstr "资本收益"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1303
+#: gnucash/gnome/assistant-stock-transaction.cpp:1300
 #, c-format
 msgid ""
 "You will enter a transaction with date %s which is earlier than the latest "
@@ -1772,26 +1786,26 @@ msgstr ""
 
 #. Translators: %s refer to: stock mnemonic, broker currency,
 #. date of transaction.
-#: gnucash/gnome/assistant-stock-transaction.cpp:1344
+#: gnucash/gnome/assistant-stock-transaction.cpp:1341
 #, c-format
 msgid "A price of 1 %s = %s on %s will be recorded."
 msgstr "将记录1 %s = %s的价格在%s上。"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1414
+#: gnucash/gnome/assistant-stock-transaction.cpp:1411
 #, c-format
 msgid "Transaction can't balance, %s is error value %s"
 msgstr "交易无法平衡，%s的错误代码为%s"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1420
+#: gnucash/gnome/assistant-stock-transaction.cpp:1418
 #, c-format
 msgid "Total Debits of %s does not balance with total Credits of %s."
 msgstr "借方总额 %s 与贷方总额 %s 不平衡。"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1925
+#: gnucash/gnome/assistant-stock-transaction.cpp:1923
 msgid "Ne_w Balance"
 msgstr "新余额(_W)"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1925
+#: gnucash/gnome/assistant-stock-transaction.cpp:1923
 #: gnucash/gtkbuilder/assistant-stock-split.glade:129
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:234
 #: gnucash/register/ledger-core/split-register.c:2166
@@ -1799,25 +1813,25 @@ msgstr "新余额(_W)"
 msgid "_Shares"
 msgstr "股份(_S)"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1928
+#: gnucash/gnome/assistant-stock-transaction.cpp:1926
 msgid "Ratio"
 msgstr "比例"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1928
+#: gnucash/gnome/assistant-stock-transaction.cpp:1926
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:277
 msgid "Next Balance"
 msgstr "下个余额"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1932
+#: gnucash/gnome/assistant-stock-transaction.cpp:1930
 msgid "Enter the new balance of shares after the stock split."
 msgstr "输入股票分割后的股份余额。"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1933
+#: gnucash/gnome/assistant-stock-transaction.cpp:1931
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:212
 msgid "Enter the number of shares you gained or lost in the transaction."
 msgstr "输入在这次交易中赚到或亏损的股票数量。"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:2334
+#: gnucash/gnome/assistant-stock-transaction.cpp:2332
 #: gnucash/gnome/dialog-find-transactions.c:153
 #: gnucash/gnome/gnc-split-reg.c:669
 #: gnucash/gtkbuilder/dialog-payment.glade:495
@@ -1838,7 +1852,7 @@ msgstr "输入在这次交易中赚到或亏损的股票数量。"
 msgid "Memo"
 msgstr "备注"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:2342
+#: gnucash/gnome/assistant-stock-transaction.cpp:2340
 #: gnucash/gnome/gnc-plugin-page-register.cpp:2023
 #: gnucash/gtkbuilder/dialog-payment.glade:300
 #: gnucash/register/ledger-core/split-register.c:2516
@@ -1846,11 +1860,11 @@ msgstr "备注"
 #: gnucash/report/reports/standard/register.scm:336
 #: gnucash/report/reports/standard/trial-balance.scm:555
 #: gnucash/report/trep-engine.scm:1378 gnucash/report/trep-engine.scm:1482
-#: libgnucash/engine/Account.cpp:165
+#: libgnucash/engine/Account.cpp:166
 msgid "Debit"
 msgstr "借方"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:2349
+#: gnucash/gnome/assistant-stock-transaction.cpp:2347
 #: gnucash/gnome/gnc-plugin-page-register.cpp:2019
 #: gnucash/gtkbuilder/dialog-payment.glade:316
 #: gnucash/register/ledger-core/split-register.c:2539
@@ -1861,11 +1875,11 @@ msgstr "借方"
 #: gnucash/report/reports/standard/register.scm:338
 #: gnucash/report/reports/standard/trial-balance.scm:558
 #: gnucash/report/trep-engine.scm:1385 gnucash/report/trep-engine.scm:1489
-#: libgnucash/engine/Account.cpp:185
+#: libgnucash/engine/Account.cpp:186
 msgid "Credit"
 msgstr "贷方"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:2356
+#: gnucash/gnome/assistant-stock-transaction.cpp:2354
 #: gnucash/report/reports/standard/portfolio.scm:247
 #: gnucash/report/reports/standard/receipt.scm:52
 #: gnucash/report/reports/standard/receipt.scm:114
@@ -1892,7 +1906,7 @@ msgstr "编辑"
 #: gnucash/gnome-search/dialog-search.c:1077
 #: gnucash/gtkbuilder/dialog-bi-import-gui.glade:147
 #: gnucash/report/reports/standard/invoice.scm:774
-#: libgnucash/engine/Account.cpp:180 libgnucash/engine/gncInvoice.c:1097
+#: libgnucash/engine/Account.cpp:181 libgnucash/engine/gncInvoice.c:1097
 msgid "Bill"
 msgstr "账单"
 
@@ -1920,7 +1934,7 @@ msgstr "凭证"
 #: gnucash/report/reports/support/receipt.eguile.scm:91
 #: gnucash/report/reports/support/taxinvoice.eguile.scm:106
 #: gnucash/report/trep-engine.scm:945 gnucash/report/trep-engine.scm:1180
-#: gnucash/report/trep-engine.scm:2333 libgnucash/engine/Account.cpp:161
+#: gnucash/report/trep-engine.scm:2333 libgnucash/engine/Account.cpp:162
 #: libgnucash/engine/gncInvoice.c:1095
 msgid "Invoice"
 msgstr "发票"
@@ -2252,13 +2266,13 @@ msgstr "联络名称"
 #: gnucash/gnome/dialog-invoice.c:3819 gnucash/gnome/dialog-job.c:581
 #: gnucash/gnome/dialog-order.c:887 gnucash/gnome/dialog-vendor.c:703
 #: gnucash/import-export/customer-import/dialog-customer-import-gui.c:124
-#: gnucash/report/reports/standard/new-aging.scm:176
+#: gnucash/report/reports/standard/new-aging.scm:181
 msgid "Company"
 msgstr "公司"
 
 #: gnucash/gnome/dialog-customer.c:905 gnucash/gnome/dialog-employee.c:692
 #: gnucash/gnome/dialog-job.c:585 gnucash/gnome/dialog-vendor.c:705
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:333
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:362
 msgid "ID #"
 msgstr "编号"
 
@@ -2451,7 +2465,7 @@ msgstr "交易原始凭证"
 #: gnucash/gnome/dialog-doclink.c:1086
 #: gnucash/gnome/dialog-find-transactions.c:157
 #: gnucash/gnome/dialog-lot-viewer.c:1023 gnucash/gnome/dialog-tax-info.c:1396
-#: gnucash/gnome/gnc-split-reg.c:672 gnucash/gnome/reconcile-view.c:441
+#: gnucash/gnome/gnc-split-reg.c:672 gnucash/gnome/reconcile-view.c:447
 #: gnucash/gnome-utils/gnc-tree-model-budget.c:102
 #: gnucash/gnome-utils/gnc-tree-view-account.c:826
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:79
@@ -2535,7 +2549,7 @@ msgid "Employee Username"
 msgstr "用户名"
 
 #: gnucash/gnome/dialog-employee.c:683 gnucash/gnome/dialog-invoice.c:3644
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:348
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:377
 msgid "Employee Name"
 msgstr "联络名称"
 
@@ -2549,7 +2563,7 @@ msgstr "用户名"
 #: gnucash/gnome/dialog-tax-info.c:1199 gnucash/gnome-utils/gnc-dense-cal.c:391
 #: gnucash/gnome-utils/gnc-tree-model-budget.c:96
 #: gnucash/gnome-utils/gnc-tree-view-commodity.c:357
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:332
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:361
 #: gnucash/gnome-utils/gnc-tree-view-sx-list.c:201
 #: gnucash/gtkbuilder/assistant-loan.glade:600
 #: gnucash/gtkbuilder/assistant-loan.glade:788
@@ -2750,7 +2764,7 @@ msgstr "描述、说明或备注"
 #: gnucash/gnome/dialog-find-transactions.c:155
 #: gnucash/gnome/gnc-split-reg.c:678
 #: gnucash/gnome-utils/gnc-tree-view-account.c:980
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:455
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:484
 #: gnucash/gtkbuilder/assistant-acct-period.glade:143
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:426
 #: gnucash/gtkbuilder/dialog-customer.glade:457
@@ -2869,7 +2883,7 @@ msgstr "要么选择一个不同的报表模版，要么就会用可打印的发
 #: gnucash/register/ledger-core/split-register-model.c:244
 #: gnucash/report/reports/standard/invoice.scm:251
 #: gnucash/report/reports/standard/invoice.scm:446
-#: gnucash/report/reports/standard/new-aging.scm:112
+#: gnucash/report/reports/standard/new-aging.scm:117
 #: gnucash/report/reports/standard/new-owner-report.scm:50
 #: gnucash/report/reports/standard/new-owner-report.scm:978
 #: gnucash/report/reports/support/taxinvoice.eguile.scm:233
@@ -2877,7 +2891,7 @@ msgid "Due Date"
 msgstr "截止日期"
 
 #: gnucash/gnome/dialog-invoice.c:1039
-#: gnucash/report/reports/standard/new-aging.scm:113
+#: gnucash/report/reports/standard/new-aging.scm:118
 #: gnucash/report/reports/standard/new-owner-report.scm:979
 msgid "Post Date"
 msgstr "入账日期"
@@ -3136,7 +3150,7 @@ msgstr "报销说明"
 #: gnucash/gnome/dialog-invoice.c:3657 gnucash/gnome/dialog-invoice.c:3817
 #: gnucash/gnome/dialog-lot-viewer.c:933 gnucash/gnome/dialog-tax-info.c:1234
 #: gnucash/gnome-utils/gnc-tree-view-account.c:809
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:383
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:412
 #: gnucash/gnome-utils/gnc-tree-view-price.c:410
 #: gnucash/gtkbuilder/assistant-loan.glade:278
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:148
@@ -3176,8 +3190,8 @@ msgid "Opened"
 msgstr "已开票"
 
 #: gnucash/gnome/dialog-invoice.c:3671 gnucash/gnome/dialog-lot-viewer.c:1017
-#: gnucash/gnome/dialog-order.c:894 gnucash/gnome/reconcile-view.c:445
-#: gnucash/gnome/reconcile-view.c:449
+#: gnucash/gnome/dialog-order.c:894 gnucash/gnome/reconcile-view.c:451
+#: gnucash/gnome/reconcile-view.c:455
 #: gnucash/gtkbuilder/dialog-payment.glade:482
 #: gnucash/gtkbuilder/dialog-transfer.glade:158
 #: gnucash/register/ledger-core/split-register-model.c:264
@@ -3210,7 +3224,7 @@ msgid "Find Invoice"
 msgstr "查找发票"
 
 #: gnucash/gnome/dialog-invoice.c:3814 gnucash/gnome/dialog-lot-viewer.c:1037
-#: gnucash/gnome/gnc-split-reg.c:666 gnucash/gnome/reconcile-view.c:437
+#: gnucash/gnome/gnc-split-reg.c:666 gnucash/gnome/reconcile-view.c:443
 #: gnucash/gtkbuilder/assistant-loan.glade:194
 #: gnucash/gtkbuilder/assistant-loan.glade:613
 #: gnucash/gtkbuilder/assistant-loan.glade:762
@@ -3301,13 +3315,13 @@ msgstr "仅限活跃"
 msgid "Rate"
 msgstr "等级"
 
-#: gnucash/gnome/dialog-job.c:568 gnucash/gnome-utils/gnc-tree-view-owner.c:341
+#: gnucash/gnome/dialog-job.c:568 gnucash/gnome-utils/gnc-tree-view-owner.c:370
 #: gnucash/gtkbuilder/dialog-job.glade:103
 msgid "Job Number"
 msgstr "编号"
 
 #: gnucash/gnome/dialog-job.c:570 gnucash/gnome/dialog-job.c:583
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:340
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:369
 #: gnucash/gtkbuilder/dialog-job.glade:116
 msgid "Job Name"
 msgstr "名称"
@@ -3344,8 +3358,8 @@ msgstr "标题"
 
 #: gnucash/gnome/dialog-lot-viewer.c:966 gnucash/gnome/dialog-lot-viewer.c:1055
 #: gnucash/gnome-utils/gnc-tree-view-account.c:852
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:439
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:447
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:468
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:476
 #: gnucash/register/ledger-core/split-register-model.c:329
 #: gnucash/register/ledger-core/split-register-model.c:509
 #: gnucash/report/reports/standard/account-summary.scm:393
@@ -3440,7 +3454,7 @@ msgid ""
 msgstr "没有将此付款分配到业务。 这可能会产生单独的付款。"
 
 #: gnucash/gnome/dialog-payment.c:543 gnucash/gnome/dialog-payment.c:1368
-#: gnucash/report/reports/standard/new-aging.scm:177
+#: gnucash/report/reports/standard/new-aging.scm:182
 #: gnucash/report/reports/standard/new-owner-report.scm:336
 #: gnucash/report/reports/standard/new-owner-report.scm:731
 msgid "Pre-Payment"
@@ -3804,9 +3818,14 @@ msgid "Split with memo %s has an unparsable Debit Formula."
 msgstr "用备忘录分割 %s 有一个不可解析的借方公式。"
 
 #: gnucash/gnome/dialog-sx-editor.c:892
+#, fuzzy
+#| msgid ""
+#| "The Scheduled Transaction Editor cannot automatically balance all of the "
+#| "transactions in this this Scheduled Transaction.\n"
+#| "Should it still be entered?"
 msgid ""
 "The Scheduled Transaction Editor cannot automatically balance all of the "
-"transactions in this this Scheduled Transaction.\n"
+"transactions in this Scheduled Transaction.\n"
 "Should it still be entered?"
 msgstr ""
 "计划交易编辑器无法令这个计划交易中的全部交易保持平衡。\n"
@@ -4012,8 +4031,8 @@ msgstr "查找供应商"
 #: gnucash/report/reports/standard/balsheet-pnl.scm:1201
 #: gnucash/report/reports/standard/net-charts.scm:339
 #: gnucash/report/reports/standard/net-charts.scm:405
-#: gnucash/report/report-utilities.scm:221 libgnucash/engine/Account.cpp:178
-#: libgnucash/engine/Account.cpp:4341
+#: gnucash/report/report-utilities.scm:221 libgnucash/engine/Account.cpp:179
+#: libgnucash/engine/Account.cpp:4322
 msgid "Income"
 msgstr "收入"
 
@@ -4052,8 +4071,8 @@ msgstr "剩余"
 #: gnucash/report/reports/standard/customer-summary.scm:440
 #: gnucash/report/reports/standard/invoice.scm:103
 #: gnucash/report/reports/standard/invoice.scm:442
-#: gnucash/report/reports/standard/new-aging.scm:183
-#: gnucash/report/reports/standard/new-aging.scm:304
+#: gnucash/report/reports/standard/new-aging.scm:188
+#: gnucash/report/reports/standard/new-aging.scm:314
 #: gnucash/report/reports/standard/new-owner-report.scm:342
 #: gnucash/report/reports/standard/portfolio.scm:269
 #: gnucash/report/reports/support/balsheet-eg.eguile.scm:113
@@ -4422,7 +4441,9 @@ msgid ""
 msgstr "使用当前布局作为所有客户发票和贷方通知单的默认布局"
 
 #: gnucash/gnome/gnc-plugin-page-invoice.cpp:208
-msgid "_Reset Default Layout for Customer business items"
+#, fuzzy
+#| msgid "_Reset Default Layout for Customer business items"
+msgid "_Reset Default Layout for Customer Business items"
 msgstr "重置客户业务的默认布局(_R)"
 
 #: gnucash/gnome/gnc-plugin-page-invoice.cpp:209
@@ -5107,7 +5128,7 @@ msgstr ""
 
 #. Translators: The %s is the name of the plugin page
 #: gnucash/gnome/gnc-plugin-page-register-filter.cpp:1475
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:1148
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:1177
 #, c-format
 msgid "Filter %s by…"
 msgstr "按条件对“%s”进行筛选…"
@@ -5334,14 +5355,14 @@ msgstr "账单日期"
 
 #: gnucash/gnome/gnc-split-reg.c:683
 #: gnucash/report/reports/standard/customer-summary.scm:118
-#: gnucash/report/reports/standard/new-aging.scm:101
+#: gnucash/report/reports/standard/new-aging.scm:102
 #: gnucash/report/trep-engine.scm:418
 msgid "Descending"
 msgstr "降序"
 
 #: gnucash/gnome/gnc-split-reg.c:685
 #: gnucash/report/reports/standard/customer-summary.scm:117
-#: gnucash/report/reports/standard/new-aging.scm:100
+#: gnucash/report/reports/standard/new-aging.scm:101
 #: gnucash/report/trep-engine.scm:416
 msgid "Ascending"
 msgstr "升序"
@@ -5658,7 +5679,7 @@ msgstr "报表示例：展示各时段支出的柱状图"
 msgid "Finance Management"
 msgstr "财务管理"
 
-#: gnucash/gnome/reconcile-view.c:431
+#: gnucash/gnome/reconcile-view.c:437
 #: gnucash/register/ledger-core/split-register-layout.c:697
 #: gnucash/register/ledger-core/split-register-model.c:321
 msgctxt "Column header for 'Reconciled'"
@@ -6461,14 +6482,14 @@ msgid "Cu_rrency"
 msgstr "货币(_R)"
 
 #: gnucash/gnome-utils/dialog-commodity.cpp:765
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:394
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:423
 #: gnucash/gnome-utils/gnc-tree-view-price.c:392
 #: gnucash/gtkbuilder/dialog-customer.glade:506
 #: gnucash/gtkbuilder/dialog-employee.glade:605
 #: gnucash/gtkbuilder/dialog-transfer.glade:421
 #: gnucash/gtkbuilder/dialog-transfer.glade:434
 #: gnucash/gtkbuilder/dialog-vendor.glade:502
-#: gnucash/report/trep-engine.scm:110 libgnucash/engine/Account.cpp:4340
+#: gnucash/report/trep-engine.scm:110 libgnucash/engine/Account.cpp:4321
 msgid "Currency"
 msgstr "货币"
 
@@ -6696,7 +6717,8 @@ msgstr "计税表“%s”正在使用中。您不能删除它。"
 msgid ""
 "You cannot remove the last entry from the tax table. Try deleting the tax "
 "table if you want to do that."
-msgstr "您不能从计税表删除最后一个条目。如果您确实想要这么做，可以删除这个计税表。"
+msgstr ""
+"您不能从计税表删除最后一个条目。如果您确实想要这么做，可以删除这个计税表。"
 
 #: gnucash/gnome-utils/dialog-tax-table.c:784
 msgid "Are you sure you want to delete this entry?"
@@ -7382,18 +7404,18 @@ msgstr "这可能是因为 \"gnucash-docs \"软件包没有正确安装。"
 msgid "Expected location"
 msgstr "旧文件位置"
 
-#: gnucash/gnome-utils/gnc-gnome-utils.c:387
-#: gnucash/gnome-utils/gnc-gnome-utils.c:427
+#: gnucash/gnome-utils/gnc-gnome-utils.c:391
+#: gnucash/gnome-utils/gnc-gnome-utils.c:431
 msgid "GnuCash could not find the linked document."
 msgstr "GnuCash 无法获得 %s 的锁。"
 
-#: gnucash/gnome-utils/gnc-gnome-utils.c:457
+#: gnucash/gnome-utils/gnc-gnome-utils.c:461
 msgid "GnuCash could not open the linked document:"
 msgstr "GnuCash 无法打开原始凭证："
 
 #. Translators: %s is a path to a database or any other url,
 #. like mysql://user@server.somewhere/somedb, https://www.somequotes.com/thequotes
-#: gnucash/gnome-utils/gnc-keyring.c:358
+#: gnucash/gnome-utils/gnc-keyring.c:482
 #, c-format
 msgid "Enter a user name and password to connect to: %s"
 msgstr "输入用户名和密码来连接到：%s"
@@ -7454,51 +7476,51 @@ msgstr "修改时间：%Y 年 %m 月 %d 日（%a），%p %I:%M"
 msgid "File %s opened. %s"
 msgstr "已打开文件 %s。%s"
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:3007
+#: gnucash/gnome-utils/gnc-main-window.cpp:2987
 msgctxt "lower case key for short cut to 'Accounts'"
 msgid "a"
 msgstr "科目"
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:3094
+#: gnucash/gnome-utils/gnc-main-window.cpp:3074
 msgid "Unable to save to database."
 msgstr "无法保存到数据库。"
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:3096
+#: gnucash/gnome-utils/gnc-main-window.cpp:3076
 msgid "Unable to save to database: Book is marked read-only."
 msgstr "无法保存在数据库中：这本书是只读的。"
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:4756
+#: gnucash/gnome-utils/gnc-main-window.cpp:4736
 #: gnucash/gtkbuilder/assistant-qif-import.glade:949
 msgid "Book Options"
 msgstr "属性"
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:5080
+#: gnucash/gnome-utils/gnc-main-window.cpp:5060
 msgid ""
 "The maximum number of window menu entries reached, no more entries will be "
 "added."
 msgstr "显示的窗口菜单入口已经达到最大数量，因此不会增加更多的入口。"
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:5510
+#: gnucash/gnome-utils/gnc-main-window.cpp:5490
 msgid "(User modifiable)"
 msgstr "(用户可修改)"
 
 #. Translators: %s will be replaced with the current year
-#: gnucash/gnome-utils/gnc-main-window.cpp:5537
+#: gnucash/gnome-utils/gnc-main-window.cpp:5517
 #, c-format
 msgid "Copyright © 1997-%s The GnuCash contributors."
 msgstr "版权 © 1997-%s GnuCash 贡献者。"
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:5549
+#: gnucash/gnome-utils/gnc-main-window.cpp:5529
 #: gnucash/gnome-utils/gnc-splash.c:99
 msgid "Version"
 msgstr "版本"
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:5550
+#: gnucash/gnome-utils/gnc-main-window.cpp:5530
 #: gnucash/gnome-utils/gnc-splash.c:100 gnucash/gnucash-core-app.cpp:260
 msgid "Build ID"
 msgstr "构建 ID"
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:5557
+#: gnucash/gnome-utils/gnc-main-window.cpp:5537
 msgid "Accounting for personal and small business finance."
 msgstr "个人及小企业财务软件。"
 
@@ -7509,7 +7531,7 @@ msgstr "个人及小企业财务软件。"
 #. * sure to include a newline (\\n) after each credit
 #. * so that it displays one per line.
 #.
-#: gnucash/gnome-utils/gnc-main-window.cpp:5567
+#: gnucash/gnome-utils/gnc-main-window.cpp:5547
 msgid "translator-credits\n"
 msgstr ""
 "Aron Xu: 2010\\\\n\n"
@@ -7541,7 +7563,7 @@ msgstr ""
 "帅是我2: 2022\\\\n\n"
 "峡州仙士: 2021\\\\n\n"
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:5570
+#: gnucash/gnome-utils/gnc-main-window.cpp:5550
 msgid "Visit the GnuCash website."
 msgstr "访问GnuCash网站。"
 
@@ -7568,7 +7590,9 @@ msgid "Select Children"
 msgstr "全选子科目"
 
 #: gnucash/gnome-utils/gnc-option-gtk-ui.cpp:1010
-msgid "Select all descendents of selected account."
+#, fuzzy
+#| msgid "Select all descendents of selected account."
+msgid "Select all descendents of selected accounts."
 msgstr "选择选中科目的所有子科目。"
 
 #: gnucash/gnome-utils/gnc-option-gtk-ui.cpp:1016
@@ -7811,7 +7835,7 @@ msgstr "当前 (%s)"
 
 #. Translators: %s is a currency mnemonic.
 #: gnucash/gnome-utils/gnc-tree-view-account.c:1812
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:897
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:926
 #, c-format
 msgid "Balance (%s)"
 msgstr "余额 (%s)"
@@ -7893,51 +7917,51 @@ msgstr "来源"
 msgid "Timezone"
 msgstr "时区"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:337
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:366
 #: gnucash/gtkbuilder/dialog-customer.glade:133
 msgid "Customer Number"
 msgstr "编号"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:345
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:374
 #: gnucash/gtkbuilder/dialog-vendor.glade:134
 msgid "Vendor Number"
 msgstr "编号"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:349
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:378
 #: gnucash/gtkbuilder/dialog-employee.glade:109
 msgid "Employee Number"
 msgstr "编号"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:399
-#: gnucash/report/reports/standard/new-aging.scm:49
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:428
+#: gnucash/report/reports/standard/new-aging.scm:50
 msgid "Address Name"
 msgstr "名称"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:404
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:433
 #: gnucash/import-export/customer-import/dialog-customer-import-gui.c:126
-#: gnucash/report/reports/standard/new-aging.scm:52
+#: gnucash/report/reports/standard/new-aging.scm:53
 msgid "Address 1"
 msgstr "地址 1"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:409
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:438
 #: gnucash/import-export/customer-import/dialog-customer-import-gui.c:127
-#: gnucash/report/reports/standard/new-aging.scm:53
+#: gnucash/report/reports/standard/new-aging.scm:54
 msgid "Address 2"
 msgstr "地址 2"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:414
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:443
 #: gnucash/import-export/customer-import/dialog-customer-import-gui.c:128
-#: gnucash/report/reports/standard/new-aging.scm:54
+#: gnucash/report/reports/standard/new-aging.scm:55
 msgid "Address 3"
 msgstr "地址 3"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:419
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:448
 #: gnucash/import-export/customer-import/dialog-customer-import-gui.c:129
-#: gnucash/report/reports/standard/new-aging.scm:55
+#: gnucash/report/reports/standard/new-aging.scm:56
 msgid "Address 4"
 msgstr "地址 4"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:424
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:453
 #: gnucash/gtkbuilder/dialog-customer.glade:263
 #: gnucash/gtkbuilder/dialog-customer.glade:770
 #: gnucash/gtkbuilder/dialog-employee.glade:247
@@ -7948,7 +7972,7 @@ msgstr "地址 4"
 msgid "Phone"
 msgstr "电话"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:429
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:458
 #: gnucash/gtkbuilder/dialog-customer.glade:276
 #: gnucash/gtkbuilder/dialog-customer.glade:783
 #: gnucash/gtkbuilder/dialog-employee.glade:260
@@ -7958,22 +7982,22 @@ msgstr "电话"
 msgid "Fax"
 msgstr "传真"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:434
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:463
 msgid "E-mail"
 msgstr "邮件"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:460
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:489
 #: gnucash/gtkbuilder/dialog-customer.glade:156
 #: gnucash/gtkbuilder/dialog-employee.glade:132
 #: gnucash/gtkbuilder/dialog-invoice.glade:168
 #: gnucash/gtkbuilder/dialog-job.glade:305
 #: gnucash/gtkbuilder/dialog-order.glade:217
 #: gnucash/gtkbuilder/dialog-vendor.glade:185
-#: gnucash/report/reports/standard/new-aging.scm:59
+#: gnucash/report/reports/standard/new-aging.scm:60
 msgid "Active"
 msgstr "活跃"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:461
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:490
 msgctxt "Column letter for 'Active'"
 msgid "A"
 msgstr "A"
@@ -8022,31 +8046,31 @@ msgstr "上次执行"
 msgid "Next Occur"
 msgstr "下次执行"
 
-#: gnucash/gnome-utils/window-main-summarybar.c:309
+#: gnucash/gnome-utils/window-main-summarybar.c:317
 #, c-format
 msgid "%s, Total:"
 msgstr "%s，合计："
 
-#: gnucash/gnome-utils/window-main-summarybar.c:312
+#: gnucash/gnome-utils/window-main-summarybar.c:320
 #, c-format
 msgid "%s, Non Currency Commodities Total:"
 msgstr "%s，非货币商品合计："
 
-#: gnucash/gnome-utils/window-main-summarybar.c:315
+#: gnucash/gnome-utils/window-main-summarybar.c:323
 #, c-format
 msgid "%s, Grand Total:"
 msgstr "%s 总计："
 
-#: gnucash/gnome-utils/window-main-summarybar.c:319
+#: gnucash/gnome-utils/window-main-summarybar.c:327
 #, c-format
 msgid "%s:"
 msgstr "%s："
 
-#: gnucash/gnome-utils/window-main-summarybar.c:421
+#: gnucash/gnome-utils/window-main-summarybar.c:436
 msgid "Net Assets:"
 msgstr "净资产:"
 
-#: gnucash/gnome-utils/window-main-summarybar.c:424
+#: gnucash/gnome-utils/window-main-summarybar.c:439
 msgid "Profits:"
 msgstr "利润:"
 
@@ -9116,8 +9140,9 @@ msgstr ""
 "如果选中，总是使用今天的日期作为报表日期来打开对账对话框，而不管之前的对账。"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.reconcile.gschema.xml.in:25
-#: gnucash/gtkbuilder/dialog-preferences.glade:2842
-msgid "Enable autoclear tools in reconciliation"
+#, fuzzy
+#| msgid "Enable autoclear tools in reconciliation"
+msgid "Enable auto-clear tools in reconciliation"
 msgstr "在对账中启用自动清算工具"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.reconcile.gschema.xml.in:26
@@ -9175,7 +9200,9 @@ msgid "Set the sort column in the \"since last run\" dialog."
 msgstr "在“待执行”对话框中设置要排序的列。"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:33
-msgid "This settings sets the sort column in the \"since last run\" dialog."
+#, fuzzy
+#| msgid "This settings sets the sort column in the \"since last run\" dialog."
+msgid "This setting sets the sort column in the \"since last run\" dialog."
 msgstr "该选项设置“待执行”对话框中要排序的列。"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:37
@@ -9183,7 +9210,10 @@ msgid "Set the sort direction in the \"since last run\" dialog."
 msgstr "设置“待执行”对话框中的排序顺序。"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:38
-msgid "This settings sets the sort direction in the \"since last run\" dialog."
+#, fuzzy
+#| msgid ""
+#| "This settings sets the sort direction in the \"since last run\" dialog."
+msgid "This setting sets the sort direction in the \"since last run\" dialog."
 msgstr "此设置控制“待执行”对话框中排序的顺序。"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:42
@@ -9212,7 +9242,9 @@ msgstr "提前多少天通知用户。"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:59
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:60
-msgid "The number of months to be shown in editor."
+#, fuzzy
+#| msgid "The number of months to be shown in editor."
+msgid "The number of months to be shown in the editor."
 msgstr "编辑器中显示的月份的数量。"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:64
@@ -9831,12 +9863,10 @@ msgstr ""
 "会跳至价格字段。"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:267
-#: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:412
 msgid "\"Jump\" behaviour when there are multiple splits"
 msgstr "多个拆分时的“跳跃”行为"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:268
-#: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:413
 msgid ""
 "Select how the \"Jump\" operation should behave when a transaction has "
 "multiple splits."
@@ -10090,14 +10120,15 @@ msgid "A chart's point style."
 msgstr "统计图的数据点样式。"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:388
+#: gnucash/gtkbuilder/dialog-preferences.glade:3511
+#, fuzzy
+#| msgid ""
+#| "Which style should represent a data point. Only applicable to line "
+#| "charts. "
 msgid ""
-"This setting specifies what kind of a point style should charts use. In "
-"previous versions it was always the circle, as of now it is confiugrable to "
-"chose among varius rectangles, triangles, and such. Only applicable to line "
-"charts."
-msgstr ""
-"该选项指定统计图中数据点的样式。在旧版中数据点永远为圆形，而现在可被配置为长"
-"方形、三角形等。只适用于折线图。"
+"Select the symbol type used to indicate a point in line charts. Only "
+"applicable to line charts."
+msgstr "数据点的样式。只适用于折线图。 "
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:392
 msgid "A chart's point size."
@@ -10105,9 +10136,13 @@ msgstr "统计图的数据点大小。"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:393
 #: gnucash/gtkbuilder/dialog-preferences.glade:3542
+#, fuzzy
+#| msgid ""
+#| "This setting specifies the default point's size (in pixels) displayed in "
+#| "charts. Only applicable to line charts."
 msgid ""
-"This setting specifies the default point's size (in pixels) displayed in "
-"charts. Only applicable to line charts."
+"Set the symbol size in pixels for default (when the pointer is not within "
+"the hover radius of the point) display. Only applicable to line charts."
 msgstr "该选项指定统计图中数据点的默认大小（以像素为单位）。只适用于折线图。"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:397
@@ -10115,13 +10150,15 @@ msgid "A chart's hovered-point size."
 msgstr "统计图数据点悬浮时大小。"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:398
+#: gnucash/gtkbuilder/dialog-preferences.glade:3570
+#, fuzzy
+#| msgid ""
+#| "This setting specifies the default point's size (in pixels) displayed in "
+#| "charts. Only applicable to line charts."
 msgid ""
-"This setting specifies the hovered point's size (in pixels) displayed in "
-"charts. It tends to be bigger than the default (i.e. not hovered over) size. "
-"Only applicable to line charts."
-msgstr ""
-"该设置指定统计图中的数据点在鼠标悬停时的大小（以像素为单位）。它一般比默认大"
-"小（非悬浮时的大小）要大。只适用于折线图。"
+"Set the symbol size in pixels when the pointer is within the hover-radius of "
+"the point. Only applicable to line charts."
+msgstr "该选项指定统计图中数据点的默认大小（以像素为单位）。只适用于折线图。"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:402
 msgid "A hover radius that would engage a tooltip."
@@ -10130,12 +10167,9 @@ msgstr "会引起悬浮框显示的悬停范围半径。"
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:403
 #: gnucash/gtkbuilder/dialog-preferences.glade:3623
 msgid ""
-"This setting specifies the point's hover radius (in pixels) which translates "
-"into the proximity of which the point / tooltip will be engaged. If set to "
-"zero, the user must precisely aim at that point."
+"Set the distance in pixels from the point that activates the hover symbol "
+"display for that point."
 msgstr ""
-"该选项指定数据点的悬停半径。鼠标悬停在该半径范围内时数据点的悬浮窗将会显示。"
-"如果设为0，只有在光标精准指向该数据点时才会显示悬浮窗。"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:407
 msgid "An arrow size (caret) coming out of a tooltip's body."
@@ -10143,13 +10177,33 @@ msgstr "悬浮提示的箭头尺寸。"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:408
 #: gnucash/gtkbuilder/dialog-preferences.glade:3651
+#, fuzzy
+#| msgid ""
+#| "This setting specifies the size (in pixels) of an arrow (caret) that "
+#| "extends from a tooltip's body toward the data point. On a regular basis, "
+#| "a very small value - this setting's default has increased it "
+#| "significantly."
 msgid ""
 "This setting specifies the size (in pixels) of an arrow (caret) that extends "
 "from a tooltip's body toward the data point. On a regular basis, a very "
-"small value - this setting's default has increased it significantly."
+"small value."
 msgstr ""
 "该设置指定由悬浮提示指向数据点的箭头的尺寸。通常是一个很小的数——该设置的默认"
 "值已经大大增加过了。"
+
+#: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:412
+msgid "A choice of two locations for a grouped tooltip."
+msgstr ""
+
+#: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:413
+msgid ""
+"Some line- and barcharts display a tooltip showing numeric values of the "
+"points on a particular date. The tooltip can be a grouped one showing all of "
+"the points on that particular day or not-grouped, showing only the value at "
+"the nearest point. This preference controls the position of grouped "
+"tooltips. The average setting places it in the middle of the values on the "
+"day, nearest places it at the point nearest to the cursor position."
+msgstr ""
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:420
 msgid "PDF export file name format"
@@ -11506,8 +11560,12 @@ msgid "Accounts in %s"
 msgstr "“%s”中的科目"
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:476
+#, fuzzy
+#| msgid ""
+#| "If not satisfied with the available templates, please read the wiki page "
+#| "linked below and share your new or improved template."
 msgid ""
-"If not satisfied with the available templates, please read the wiki page "
+"If not satisfied with the available templates, please read the Wiki page "
 "linked below and share your new or improved template."
 msgstr ""
 "如果对现有模板不满意，请阅读下方列出的维基页面，分享新的模板或改进现有模板。"
@@ -12473,7 +12531,7 @@ msgstr "现金科目"
 #: gnucash/register/ledger-core/gncEntryLedgerLoad.c:130
 #: gnucash/register/ledger-core/gncEntryLedgerModel.c:535
 #: gnucash/register/ledger-core/gncEntryLedgerModel.c:1095
-#: gnucash/report/report-utilities.scm:214 libgnucash/engine/Account.cpp:4334
+#: gnucash/report/report-utilities.scm:214 libgnucash/engine/Account.cpp:4315
 msgid "Cash"
 msgstr "现金"
 
@@ -13813,6 +13871,7 @@ msgstr "数据库"
 msgid "Password"
 msgstr "口令"
 
+#. The TCP port number for database connection
 #: gnucash/gtkbuilder/dialog-file-access.glade:286
 msgid "Port"
 msgstr "端口"
@@ -15273,6 +15332,10 @@ msgid ""
 "regardless of previous reconciliations."
 msgstr "对账日期自动设为今天。"
 
+#: gnucash/gtkbuilder/dialog-preferences.glade:2842
+msgid "Enable autoclear tools in reconciliation"
+msgstr "在对账中启用自动清算工具"
+
 #: gnucash/gtkbuilder/dialog-preferences.glade:2847
 msgid ""
 "Provides automatic clearing tools in the reconciliation window. Auto-clear "
@@ -15458,11 +15521,6 @@ msgstr "折线图"
 msgid "Point style"
 msgstr "数据点样式"
 
-#: gnucash/gtkbuilder/dialog-preferences.glade:3511
-msgid ""
-"Which style should represent a data point. Only applicable to line charts. "
-msgstr "数据点的样式。只适用于折线图。 "
-
 #: gnucash/gtkbuilder/dialog-preferences.glade:3531
 msgid "Point size"
 msgstr "数据点大小"
@@ -15470,15 +15528,6 @@ msgstr "数据点大小"
 #: gnucash/gtkbuilder/dialog-preferences.glade:3559
 msgid "Point hovered size"
 msgstr "数据点悬浮时大小"
-
-#: gnucash/gtkbuilder/dialog-preferences.glade:3570
-msgid ""
-"This setting specifies the hovered point's size (in pixels) displayed in "
-"charts. It tends to be bigger than the default (i.e. not hovered over) "
-"size.  Only applicable to line charts."
-msgstr ""
-"该设置指定图表中数据点在光标悬浮时的大小（以像素为单位）。通常比默认（非悬浮"
-"状态）的大小要大。只适用于折线图。"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3597
 msgid "Tooltip"
@@ -15493,7 +15542,9 @@ msgid "Pointing arrow (caret) size"
 msgstr "箭头尺寸"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3668
-msgid "Position  (for grouped only)"
+#, fuzzy
+#| msgid "Position  (for grouped only)"
+msgid "Position (for grouped only)"
 msgstr "位置（只适用于组合悬浮提示）"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3677
@@ -15504,7 +15555,8 @@ msgstr "平均"
 msgid ""
 "Show tooltip at the AVERAGE value (i.e. in between) of engaged entry/"
 "entries. Only applicable to the grouped/indexed type of a tooltip."
-msgstr "将悬浮提示显示在触发的数据点的平均位置。只适用于组合或索引类型悬浮提示。"
+msgstr ""
+"将悬浮提示显示在触发的数据点的平均位置。只适用于组合或索引类型悬浮提示。"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3697
 msgid "nearest"
@@ -15514,7 +15566,8 @@ msgstr "最近"
 msgid ""
 "Show tooltip NEAREST to value of engaged entry/entries. Only applicable to "
 "the grouped/indexed type of a tooltip."
-msgstr "将悬浮提示显示在触发的数据点中最近处。只适用于组合或索引类型的悬浮提示。"
+msgstr ""
+"将悬浮提示显示在触发的数据点中最近处。只适用于组合或索引类型的悬浮提示。"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3743
 msgid "Reports"
@@ -18192,7 +18245,7 @@ msgid "Unspecified"
 msgstr "未指定"
 
 #: gnucash/import-export/aqb/gnc-ab-utils.c:480
-#: gnucash/report/report-utilities.scm:213 libgnucash/engine/Account.cpp:4333
+#: gnucash/report/report-utilities.scm:213 libgnucash/engine/Account.cpp:4314
 msgid "Bank"
 msgstr "银行"
 
@@ -18810,7 +18863,7 @@ msgstr "科目已成功导出！\n"
 #: gnucash/import-export/csv-exp/csv-transactions-export.cpp:135
 #: gnucash/import-export/import-main-matcher.cpp:1912
 #: gnucash/report/reports/standard/register.scm:217
-#: libgnucash/engine/Split.cpp:1646 libgnucash/engine/Split.cpp:1663
+#: libgnucash/engine/Split.cpp:1657 libgnucash/engine/Split.cpp:1674
 msgid "-- Split Transaction --"
 msgstr "-- 分录交易 --"
 
@@ -19989,7 +20042,7 @@ msgstr "获益上限 (短期)"
 #: gnucash/report/reports/standard/balance-sheet.scm:468
 #: gnucash/report/reports/standard/balsheet-pnl.scm:1041
 #: gnucash/report/reports/standard/budget-balance-sheet.scm:685
-#: libgnucash/app-utils/gnc-ui-util.cpp:639 libgnucash/engine/Account.cpp:4343
+#: libgnucash/app-utils/gnc-ui-util.cpp:640 libgnucash/engine/Account.cpp:4324
 msgid "Equity"
 msgstr "所有者权益"
 
@@ -19999,7 +20052,7 @@ msgstr "所有者权益"
 #: gnucash/report/reports/standard/balsheet-pnl.scm:1050
 #: gnucash/report/reports/standard/balsheet-pnl.scm:1065
 #: gnucash/report/reports/support/balsheet-eg.eguile.scm:189
-#: libgnucash/app-utils/gnc-ui-util.cpp:556
+#: libgnucash/app-utils/gnc-ui-util.cpp:557
 msgid "Retained Earnings"
 msgstr "留存收益"
 
@@ -20402,7 +20455,7 @@ msgstr ">"
 #: gnucash/register/ledger-core/gncEntryLedgerModel.c:537
 #: gnucash/register/ledger-core/gncEntryLedgerModel.c:1097
 #: gnucash/register/ledger-core/split-register.c:2622
-#: libgnucash/engine/Account.cpp:158 libgnucash/engine/Account.cpp:172
+#: libgnucash/engine/Account.cpp:159 libgnucash/engine/Account.cpp:173
 msgid "Charge"
 msgstr "费用"
 
@@ -20688,8 +20741,8 @@ msgstr "收据"
 #: gnucash/register/ledger-core/split-register.c:2675
 #: gnucash/register/ledger-core/split-register.c:2686
 #: gnucash/register/ledger-core/split-register.c:2718
-#: libgnucash/engine/Account.cpp:153 libgnucash/engine/Account.cpp:174
-#: libgnucash/engine/Account.cpp:182 libgnucash/engine/Account.cpp:183
+#: libgnucash/engine/Account.cpp:154 libgnucash/engine/Account.cpp:175
+#: libgnucash/engine/Account.cpp:183 libgnucash/engine/Account.cpp:184
 msgid "Increase"
 msgstr "增加"
 
@@ -20698,8 +20751,8 @@ msgstr "增加"
 #: gnucash/register/ledger-core/split-register.c:2676
 #: gnucash/register/ledger-core/split-register.c:2687
 #: gnucash/register/ledger-core/split-register.c:2719
-#: libgnucash/engine/Account.cpp:154 libgnucash/engine/Account.cpp:162
-#: libgnucash/engine/Account.cpp:163 libgnucash/engine/Account.cpp:173
+#: libgnucash/engine/Account.cpp:155 libgnucash/engine/Account.cpp:163
+#: libgnucash/engine/Account.cpp:164 libgnucash/engine/Account.cpp:174
 msgid "Decrease"
 msgstr "减少"
 
@@ -20726,7 +20779,7 @@ msgid "Fee"
 msgstr "费用"
 
 #: gnucash/register/ledger-core/split-register.c:2681
-#: libgnucash/engine/Account.cpp:179
+#: libgnucash/engine/Account.cpp:180
 msgid "Rebate"
 msgstr "退回"
 
@@ -23288,12 +23341,12 @@ msgstr ""
 "息，请改变“额外说明”选项)"
 
 #: gnucash/report/reports/standard/balsheet-eg.scm:376
-#: libgnucash/engine/Scrub.cpp:464
+#: libgnucash/engine/Scrub.cpp:238
 msgid "Imbalance"
 msgstr "不平衡的"
 
 #: gnucash/report/reports/standard/balsheet-eg.scm:379
-#: libgnucash/engine/Scrub.cpp:125
+#: libgnucash/engine/Scrub.cpp:126
 msgid "Orphan"
 msgstr "孤立的"
 
@@ -23429,12 +23482,12 @@ msgid "Total For "
 msgstr "合计 "
 
 #: gnucash/report/reports/standard/balsheet-pnl.scm:1034
-#: libgnucash/engine/Account.cpp:4335
+#: libgnucash/engine/Account.cpp:4316
 msgid "Asset"
 msgstr "资产"
 
 #: gnucash/report/reports/standard/balsheet-pnl.scm:1037
-#: libgnucash/engine/Account.cpp:4337
+#: libgnucash/engine/Account.cpp:4318
 msgid "Liability"
 msgstr "负债"
 
@@ -23460,7 +23513,7 @@ msgstr " 到 "
 #: gnucash/report/reports/standard/customer-summary.scm:286
 #: gnucash/report/reports/standard/net-charts.scm:359
 #: gnucash/report/reports/standard/net-charts.scm:405
-#: libgnucash/engine/Account.cpp:159 libgnucash/engine/Account.cpp:4342
+#: libgnucash/engine/Account.cpp:160 libgnucash/engine/Account.cpp:4323
 #: libgnucash/engine/gncInvoice.c:1099
 msgid "Expense"
 msgstr "费用"
@@ -24137,9 +24190,13 @@ msgstr "显示账户缴款占本期总金额的百分比。"
 
 #: gnucash/report/reports/standard/category-barchart.scm:189
 #: gnucash/report/reports/standard/net-charts.scm:148
+#, fuzzy
+#| msgid ""
+#| "Show all items, along the x-axis, in a grouped tooltip. Otherwise - only "
+#| "a single entry, as per coursor's nearest proximity."
 msgid ""
 "Show all items, along the x-axis, in a grouped tooltip. Otherwise - only a "
-"single entry, as per coursor's nearest proximity."
+"single entry of the item nearest the cursor."
 msgstr ""
 "在一个组合的悬浮提示中显示对应 x 轴某点的所有数据。否则只显示距离光标位置最近"
 "的单条数据。"
@@ -24161,19 +24218,31 @@ msgstr "开始日期必须早于结束日期"
 msgid "Daily Average"
 msgstr "年平均"
 
-#: gnucash/report/reports/standard/category-barchart.scm:534
+#: gnucash/report/reports/standard/category-barchart.scm:513
+#, fuzzy
+#| msgid "Negative amount format"
+msgid "Negative amounts detected"
+msgstr "负数格式"
+
+#: gnucash/report/reports/standard/category-barchart.scm:514
+msgid ""
+"Charting ratios cannot occur on accounts with negative balances. Please "
+"deselect the accounts with negative balances."
+msgstr ""
+
+#: gnucash/report/reports/standard/category-barchart.scm:533
 #, scheme-format
 msgid "Balances ~a"
 msgstr "余额 ~a"
 
-#: gnucash/report/reports/standard/category-barchart.scm:669
-#: gnucash/report/reports/standard/category-barchart.scm:689
+#: gnucash/report/reports/standard/category-barchart.scm:668
+#: gnucash/report/reports/standard/category-barchart.scm:688
 #: gnucash/report/reports/standard/investment-lots.scm:136
 #: gnucash/report/trep-engine.scm:78 gnucash/report/trep-engine.scm:1853
 msgid "Grand Total"
 msgstr "总计"
 
-#: gnucash/report/reports/standard/category-barchart.scm:703
+#: gnucash/report/reports/standard/category-barchart.scm:702
 #: gnucash/report/reports/standard/net-charts.scm:457
 msgid "No exportable data"
 msgstr "工作报告"
@@ -24685,7 +24754,7 @@ msgid ""
 msgstr "是否包括表明交易账户总余额的一行。"
 
 #: gnucash/report/reports/standard/income-statement.scm:477
-#: libgnucash/engine/Account.cpp:4347 libgnucash/engine/Scrub.cpp:532
+#: libgnucash/engine/Account.cpp:4328 libgnucash/engine/Scrub.cpp:566
 msgid "Trading"
 msgstr "贸易"
 
@@ -25091,27 +25160,27 @@ msgid ""
 "Balance mismatches may indicate a split that is not yet included in a lot"
 msgstr "余额不匹配可能表示一个子交易没有包含在一个批次当中"
 
-#: gnucash/report/reports/standard/investment-lots.scm:949
+#: gnucash/report/reports/standard/investment-lots.scm:952
 #, scheme-format
 msgid "  End price: ~a~a on ~a"
 msgstr "  结束价格：~a~a ，在 ~a上"
 
-#: gnucash/report/reports/standard/investment-lots.scm:963
+#: gnucash/report/reports/standard/investment-lots.scm:966
 msgid "No price found"
 msgstr "未找到价格"
 
-#: gnucash/report/reports/standard/investment-lots.scm:1409
+#: gnucash/report/reports/standard/investment-lots.scm:1412
 msgid "split"
 msgstr "分录"
 
-#: gnucash/report/reports/standard/investment-lots.scm:1564
+#: gnucash/report/reports/standard/investment-lots.scm:1568
 #, scheme-format
 msgid ""
 "Warning: Above lot has ~a bought splits. Consider separating them into their "
 "own lots."
 msgstr "警告：在批次上有~a个买入子交易。请考虑将它们分开到各自的批次当中。"
 
-#: gnucash/report/reports/standard/investment-lots.scm:1573
+#: gnucash/report/reports/standard/investment-lots.scm:1577
 #, scheme-format
 msgid ""
 "Warning: Above lot's balance is negative on ~a. Consider removing the "
@@ -25119,11 +25188,11 @@ msgid ""
 msgstr ""
 "警告：批次的余额在~a上为负数。请考虑先从批次上移除责任销售分割，再取消。"
 
-#: gnucash/report/reports/standard/investment-lots.scm:1582
+#: gnucash/report/reports/standard/investment-lots.scm:1586
 msgid "Warning: Above lot's title is blank."
 msgstr "警告：上面的批次标题为空。"
 
-#: gnucash/report/reports/standard/investment-lots.scm:1597
+#: gnucash/report/reports/standard/investment-lots.scm:1604
 #, scheme-format
 msgid ""
 "Warning: Above lot's computed gain ~a is not equal to the \"Realized Gain/"
@@ -25132,37 +25201,37 @@ msgstr ""
 "警告：上面的批次算得的收益~a和“已实现收益/支出”的子交易的总数~a不相等。差距"
 "为：~a"
 
-#: gnucash/report/reports/standard/investment-lots.scm:1616
+#: gnucash/report/reports/standard/investment-lots.scm:1623
 #, scheme-format
 msgid ""
 "Warning: ~a split(s) are not assigned to a lot. Do lots need to be scrubbed?"
 msgstr "警告：~a子交易没有分配到一个批次当中。批次需要取消吗？"
 
-#: gnucash/report/reports/standard/investment-lots.scm:1621
+#: gnucash/report/reports/standard/investment-lots.scm:1628
 #, scheme-format
 msgid ""
 "Warning: The following ~a split(s) are not assigned to a lot. Do lots need "
 "to be scrubbed?"
 msgstr "警告：下面的~a子交易没有分配到一个批次当中。批次需要取消吗？"
 
-#: gnucash/report/reports/standard/investment-lots.scm:1638
+#: gnucash/report/reports/standard/investment-lots.scm:1645
 #, scheme-format
 msgid ": amount ~a, value ~a"
 msgstr ": 数量~a，价值~a"
 
-#: gnucash/report/reports/standard/investment-lots.scm:1658
+#: gnucash/report/reports/standard/investment-lots.scm:1665
 #, scheme-format
 msgid ""
 "Warning: End amount ~a is not equal to actual account balance ~a. "
 "Difference: ~a. Do lots need to be scrubbed?"
 msgstr "警告：结束金额~a和实际科目的金额~a不相等。差距为：~a。批次需要取消吗？"
 
-#: gnucash/report/reports/standard/investment-lots.scm:2260
+#: gnucash/report/reports/standard/investment-lots.scm:2271
 #, scheme-format
 msgid "~a, ~a"
 msgstr "~a，~a"
 
-#: gnucash/report/reports/standard/investment-lots.scm:2285
+#: gnucash/report/reports/standard/investment-lots.scm:2296
 msgid "Account Lot Gains"
 msgstr "科目批次盈利"
 
@@ -25607,15 +25676,21 @@ msgid "Show zero balance items"
 msgstr "显示零余额科目"
 
 #: gnucash/report/reports/standard/new-aging.scm:43
+#, fuzzy
+#| msgid "Show full account names (including parent accounts)."
+msgid "Show all owners including inactive"
+msgstr "显示科目路径（含父科目）。"
+
+#: gnucash/report/reports/standard/new-aging.scm:44
 #: gnucash/report/reports/standard/new-owner-report.scm:46
 msgid "Due or Post Date"
 msgstr "日期"
 
-#: gnucash/report/reports/standard/new-aging.scm:46
+#: gnucash/report/reports/standard/new-aging.scm:47
 msgid "Address Source"
 msgstr "地址"
 
-#: gnucash/report/reports/standard/new-aging.scm:50
+#: gnucash/report/reports/standard/new-aging.scm:51
 msgid ""
 "Display Address Name. This, and other fields, may be useful if copying this "
 "report to a spreadsheet for use in a mail merge."
@@ -25623,156 +25698,162 @@ msgstr ""
 "显示该地址的名称。 这一栏和其他几栏对于把这个表格复制到电子表格中用于插入打印"
 "的时候很有用。"
 
-#: gnucash/report/reports/standard/new-aging.scm:52
+#: gnucash/report/reports/standard/new-aging.scm:53
 msgid "Display Address 1."
 msgstr "显示地址1。"
 
-#: gnucash/report/reports/standard/new-aging.scm:53
+#: gnucash/report/reports/standard/new-aging.scm:54
 msgid "Display Address 2."
 msgstr "显示地址2。"
 
-#: gnucash/report/reports/standard/new-aging.scm:54
+#: gnucash/report/reports/standard/new-aging.scm:55
 msgid "Display Address 3."
 msgstr "显示地址 3."
 
-#: gnucash/report/reports/standard/new-aging.scm:55
+#: gnucash/report/reports/standard/new-aging.scm:56
 msgid "Display Address 4."
 msgstr "显示地址 4."
 
-#: gnucash/report/reports/standard/new-aging.scm:56
+#: gnucash/report/reports/standard/new-aging.scm:57
 msgid "Address Phone"
 msgstr "电话"
 
-#: gnucash/report/reports/standard/new-aging.scm:56
+#: gnucash/report/reports/standard/new-aging.scm:57
 msgid "Display Phone."
 msgstr "显示电话。"
 
-#: gnucash/report/reports/standard/new-aging.scm:57
+#: gnucash/report/reports/standard/new-aging.scm:58
 msgid "Address Fax"
 msgstr "传真"
 
-#: gnucash/report/reports/standard/new-aging.scm:57
+#: gnucash/report/reports/standard/new-aging.scm:58
 msgid "Display Fax."
 msgstr "显示传真。"
 
-#: gnucash/report/reports/standard/new-aging.scm:58
+#: gnucash/report/reports/standard/new-aging.scm:59
 msgid "Address Email"
 msgstr "邮箱"
 
-#: gnucash/report/reports/standard/new-aging.scm:58
+#: gnucash/report/reports/standard/new-aging.scm:59
 msgid "Display Email."
 msgstr "显示电子邮件。"
 
-#: gnucash/report/reports/standard/new-aging.scm:59
+#: gnucash/report/reports/standard/new-aging.scm:60
 msgid "Display Active status."
 msgstr "显示活动状态。"
 
-#: gnucash/report/reports/standard/new-aging.scm:61
+#: gnucash/report/reports/standard/new-aging.scm:62
 msgid ""
 "No valid A/Payable or A/Receivable account found. Please ensure valid AP/AR "
 "account exists."
 msgstr "尚未设置类型为“应收帐款”或“应付帐款”的科目，请先添加。"
 
-#: gnucash/report/reports/standard/new-aging.scm:64
+#: gnucash/report/reports/standard/new-aging.scm:65
 msgid ""
 "A/Payable or A/Receivable accounts exist but have no suitable transactions."
 msgstr "存在类型为“应收帐款”或“应付帐款”的科目，但无交易。"
 
-#: gnucash/report/reports/standard/new-aging.scm:89
+#: gnucash/report/reports/standard/new-aging.scm:90
 msgid "Sort companies by."
 msgstr "按以下方式对公司进行排序。"
 
-#: gnucash/report/reports/standard/new-aging.scm:92
+#: gnucash/report/reports/standard/new-aging.scm:93
 msgid "Name of the company"
 msgstr "公司"
 
-#: gnucash/report/reports/standard/new-aging.scm:93
+#: gnucash/report/reports/standard/new-aging.scm:94
 msgid "Total amount owed to/from Company"
 msgstr "合计"
 
-#: gnucash/report/reports/standard/new-aging.scm:94
+#: gnucash/report/reports/standard/new-aging.scm:95
 msgid "Bracket Total Owed"
 msgstr "(合计)"
 
-#: gnucash/report/reports/standard/new-aging.scm:97
+#: gnucash/report/reports/standard/new-aging.scm:98
 msgid "Sort order."
 msgstr "排序顺序。"
 
-#: gnucash/report/reports/standard/new-aging.scm:105
+#: gnucash/report/reports/standard/new-aging.scm:106
 msgid "Show all vendors/customers even if they have a zero balance."
 msgstr "显示所有供应商/客户，即使他们余额为零。"
 
-#: gnucash/report/reports/standard/new-aging.scm:109
+#: gnucash/report/reports/standard/new-aging.scm:111
+#, fuzzy
+#| msgid "Show all vendors/customers even if they have a zero balance."
+msgid "Show all vendors/customers including inactive ones"
+msgstr "显示所有供应商/客户，即使他们余额为零。"
+
+#: gnucash/report/reports/standard/new-aging.scm:114
 #: gnucash/report/reports/standard/new-owner-report.scm:976
 msgid "Leading date."
 msgstr "正在装入数据..."
 
-#: gnucash/report/reports/standard/new-aging.scm:145
+#: gnucash/report/reports/standard/new-aging.scm:150
 msgctxt "One-letter indication for 'yes'"
 msgid "Y"
 msgstr "是"
 
-#: gnucash/report/reports/standard/new-aging.scm:145
+#: gnucash/report/reports/standard/new-aging.scm:150
 msgctxt "One-letter indication for 'no'"
 msgid "N"
 msgstr "否"
 
-#: gnucash/report/reports/standard/new-aging.scm:178
+#: gnucash/report/reports/standard/new-aging.scm:183
 #: gnucash/report/reports/standard/new-owner-report.scm:337
 msgid "Current"
 msgstr "当前"
 
-#: gnucash/report/reports/standard/new-aging.scm:179
+#: gnucash/report/reports/standard/new-aging.scm:184
 #: gnucash/report/reports/standard/new-owner-report.scm:338
 msgid "0-30 days"
 msgstr "0-30 天"
 
-#: gnucash/report/reports/standard/new-aging.scm:180
+#: gnucash/report/reports/standard/new-aging.scm:185
 #: gnucash/report/reports/standard/new-owner-report.scm:339
 msgid "31-60 days"
 msgstr "31-60 天"
 
-#: gnucash/report/reports/standard/new-aging.scm:181
+#: gnucash/report/reports/standard/new-aging.scm:186
 #: gnucash/report/reports/standard/new-owner-report.scm:340
 msgid "61-90 days"
 msgstr "61-90 天"
 
-#: gnucash/report/reports/standard/new-aging.scm:182
+#: gnucash/report/reports/standard/new-aging.scm:187
 #: gnucash/report/reports/standard/new-owner-report.scm:341
 msgid "91+ days"
 msgstr "91+ 天"
 
-#: gnucash/report/reports/standard/new-aging.scm:321
+#: gnucash/report/reports/standard/new-aging.scm:331
 #: gnucash/report/reports/standard/new-owner-report.scm:565
 msgid "Please note some transactions were not processed"
 msgstr "请注意这些交易没有处理"
 
-#: gnucash/report/reports/standard/new-aging.scm:354
+#: gnucash/report/reports/standard/new-aging.scm:364
 #, scheme-format
 msgid "Invalid Txn Type ~a"
 msgstr "无效的类型 ~a"
 
-#: gnucash/report/reports/standard/new-aging.scm:364
+#: gnucash/report/reports/standard/new-aging.scm:374
 msgid "Payment has no owner"
 msgstr "付款没有所有者"
 
-#: gnucash/report/reports/standard/new-aging.scm:392
+#: gnucash/report/reports/standard/new-aging.scm:405
 msgid "Address source."
 msgstr "地址来源。"
 
-#: gnucash/report/reports/standard/new-aging.scm:395
+#: gnucash/report/reports/standard/new-aging.scm:408
 msgid "Billing address"
 msgstr "联络"
 
-#: gnucash/report/reports/standard/new-aging.scm:396
+#: gnucash/report/reports/standard/new-aging.scm:409
 msgid "Shipping address"
 msgstr "仓库"
 
-#: gnucash/report/reports/standard/new-aging.scm:410
+#: gnucash/report/reports/standard/new-aging.scm:423
 msgid "Payable Aging"
 msgstr "供应商账龄"
 
-#: gnucash/report/reports/standard/new-aging.scm:419
+#: gnucash/report/reports/standard/new-aging.scm:432
 msgid "Receivable Aging"
 msgstr "客户帐龄"
 
@@ -26260,12 +26341,12 @@ msgstr ""
 "序日期”。"
 
 #: gnucash/report/reports/standard/reconcile-report.scm:85
-#: libgnucash/engine/Account.cpp:149
+#: libgnucash/engine/Account.cpp:150
 msgid "Funds In"
 msgstr "借方"
 
 #: gnucash/report/reports/standard/reconcile-report.scm:92
-#: libgnucash/engine/Account.cpp:169
+#: libgnucash/engine/Account.cpp:170
 msgid "Funds Out"
 msgstr "贷方"
 
@@ -26275,7 +26356,7 @@ msgstr "对账汇总"
 
 #: gnucash/report/reports/standard/register.scm:147
 #: gnucash/report/reports/standard/register.scm:374
-#: libgnucash/engine/gnc-lot.cpp:776
+#: libgnucash/engine/gnc-lot.cpp:777
 msgid "Lot"
 msgstr "批次"
 
@@ -28770,7 +28851,9 @@ msgstr "筛选科目"
 
 #: gnucash/ui/gnc-plugin-page-account-tree.ui:217
 #: gnucash/ui/gnc-plugin-page-account-tree.ui:387
-msgid "Edit _Account"
+#, fuzzy
+#| msgid "Edit _Account"
+msgid "Edit _Account…"
 msgstr "编辑科目(_A)"
 
 #: gnucash/ui/gnc-plugin-page-account-tree.ui:241
@@ -29321,9 +29404,13 @@ msgstr "计划(_D)…"
 #: gnucash/ui/gnc-plugin-page-register.ui:434
 #: gnucash/ui/gnc-plugin-page-register.ui:546
 #: gnucash/ui/gnc-plugin-page-register.ui:849
+#, fuzzy
+#| msgid ""
+#| "Create a Scheduled Transaction with the current transaction as a template "
+#| "or edit the Scheduled Transaction that current transaction was created by."
 msgid ""
 "Create a Scheduled Transaction with the current transaction as a template or "
-"edit the Scheduled Transaction that current transaction was created by."
+"edit the Scheduled Transaction that created the current transaction."
 msgstr "以当前交易为模板创建计划交易，或编辑当前交易创建的计划交易。"
 
 #. Translators: This is a menu item that will open a register tab for the
@@ -29507,9 +29594,13 @@ msgstr "删除选中的计划交易"
 
 #: gnucash/ui/gnc-plugin-page-sx-list.ui:73
 #: gnucash/ui/gnc-plugin-page-sx-list.ui:216
+#, fuzzy
+#| msgid ""
+#| "Run the selected scheduled transaction. If no transactions are scheduled "
+#| "to be entered, the next occurrence is used"
 msgid ""
 "Run the selected scheduled transaction. If no transactions are scheduled to "
-"be entered, the next occurrence is used"
+"be entered, the next occurrence is used."
 msgstr ""
 "执行选中的计划交易。如果该计划未到达安排的执行时间，则执行该计划中的下一次交"
 "易"
@@ -29555,8 +29646,10 @@ msgid "_Postpone"
 msgstr "推迟(_P)"
 
 #: gnucash/ui/gnc-reconcile-window.ui:24
-msgid "_Autoclear"
-msgstr "自动清算(_A)"
+#, fuzzy
+#| msgid "Auto-clear"
+msgid "_Auto-clear"
+msgstr "自动核实"
 
 #: gnucash/ui/gnc-reconcile-window.ui:38
 msgid "_Open Account"
@@ -29899,42 +29992,42 @@ msgstr "%s 的余额 %s 低于下限 %s。"
 msgid "%s balance of %s should be zero."
 msgstr "%s 的余额 %s 应该为0。"
 
-#: libgnucash/app-utils/gnc-ui-util.cpp:474
+#: libgnucash/app-utils/gnc-ui-util.cpp:475
 msgctxt "Reconciled flag 'not cleared'"
 msgid "n"
 msgstr "n"
 
-#: libgnucash/app-utils/gnc-ui-util.cpp:476
+#: libgnucash/app-utils/gnc-ui-util.cpp:477
 msgctxt "Reconciled flag 'cleared'"
 msgid "c"
 msgstr "c"
 
-#: libgnucash/app-utils/gnc-ui-util.cpp:478
+#: libgnucash/app-utils/gnc-ui-util.cpp:479
 msgctxt "Reconciled flag 'reconciled'"
 msgid "y"
 msgstr "y"
 
-#: libgnucash/app-utils/gnc-ui-util.cpp:480
+#: libgnucash/app-utils/gnc-ui-util.cpp:481
 msgctxt "Reconciled flag 'frozen'"
 msgid "f"
 msgstr "f"
 
-#: libgnucash/app-utils/gnc-ui-util.cpp:482
+#: libgnucash/app-utils/gnc-ui-util.cpp:483
 msgctxt "Reconciled flag 'void'"
 msgid "v"
 msgstr "v"
 
-#: libgnucash/app-utils/gnc-ui-util.cpp:522
+#: libgnucash/app-utils/gnc-ui-util.cpp:523
 msgctxt "Document Link flag for 'web'"
 msgid "w"
 msgstr "w"
 
-#: libgnucash/app-utils/gnc-ui-util.cpp:524
+#: libgnucash/app-utils/gnc-ui-util.cpp:525
 msgctxt "Document Link flag for 'file'"
 msgid "f"
 msgstr "f"
 
-#: libgnucash/app-utils/gnc-ui-util.cpp:553
+#: libgnucash/app-utils/gnc-ui-util.cpp:554
 msgid "Opening Balances"
 msgstr "期初余额"
 
@@ -29996,23 +30089,23 @@ msgid "The following file could not be moved to {1}:"
 msgid_plural "The following files could not be moved to {1}:"
 msgstr[0] "以下文件无法移动至 {1}："
 
-#: libgnucash/engine/Account.cpp:150
+#: libgnucash/engine/Account.cpp:151
 msgid "Deposit"
 msgstr "存款"
 
-#: libgnucash/engine/Account.cpp:151
+#: libgnucash/engine/Account.cpp:152
 msgid "Receive"
 msgstr "收到"
 
-#: libgnucash/engine/Account.cpp:170
+#: libgnucash/engine/Account.cpp:171
 msgid "Withdrawal"
 msgstr "取款"
 
-#: libgnucash/engine/Account.cpp:171
+#: libgnucash/engine/Account.cpp:172
 msgid "Spend"
 msgstr "花出"
 
-#: libgnucash/engine/Account.cpp:249
+#: libgnucash/engine/Account.cpp:250
 #, c-format
 msgid ""
 "The separator character \"%s\" is used in one or more account names.\n"
@@ -30030,40 +30123,40 @@ msgstr ""
 "你可以在下面看到无效的科目名列表：\n"
 "%s"
 
-#: libgnucash/engine/Account.cpp:4336
+#: libgnucash/engine/Account.cpp:4317
 msgid "Credit Card"
 msgstr "信用卡"
 
-#: libgnucash/engine/Account.cpp:4338
+#: libgnucash/engine/Account.cpp:4319
 msgid "Stock"
 msgstr "股票"
 
-#: libgnucash/engine/Account.cpp:4339
+#: libgnucash/engine/Account.cpp:4320
 msgid "Mutual Fund"
 msgstr "基金"
 
-#: libgnucash/engine/Account.cpp:4344
+#: libgnucash/engine/Account.cpp:4325
 msgid "A/Receivable"
 msgstr "应收账款"
 
-#: libgnucash/engine/Account.cpp:4345
+#: libgnucash/engine/Account.cpp:4326
 msgid "A/Payable"
 msgstr "应付账款"
 
-#: libgnucash/engine/Account.cpp:4346
+#: libgnucash/engine/Account.cpp:4327
 msgid "Root"
 msgstr "根"
 
-#: libgnucash/engine/Account.cpp:4786
+#: libgnucash/engine/Account.cpp:4767
 msgid "Orphaned Gains"
 msgstr "孤立的收益"
 
-#: libgnucash/engine/Account.cpp:4800 libgnucash/engine/cap-gains.cpp:800
+#: libgnucash/engine/Account.cpp:4781 libgnucash/engine/cap-gains.cpp:800
 #: libgnucash/engine/cap-gains.cpp:805 libgnucash/engine/cap-gains.cpp:806
 msgid "Realized Gain/Loss"
 msgstr "已实现获利(亏损)"
 
-#: libgnucash/engine/Account.cpp:4802
+#: libgnucash/engine/Account.cpp:4783
 msgid ""
 "Realized Gains or Losses from Commodity or Trading Accounts that haven't "
 "been recorded elsewhere."
@@ -30170,146 +30263,159 @@ msgid "Motley Fool"
 msgstr "Motley Fool"
 
 #: libgnucash/engine/gnc-commodity.cpp:211
+#, fuzzy
+#| msgctxt "FQ Source"
+#| msgid "NSE (National Stock Exchange), IN"
+msgctxt "FQ Source"
+msgid "National Pension Scheme, IN"
+msgstr "印度国家证券交易所"
+
+#: libgnucash/engine/gnc-commodity.cpp:212
 msgctxt "FQ Source"
 msgid "New Zealand stock eXchange, NZ"
 msgstr "新西兰证券交易所"
 
-#: libgnucash/engine/gnc-commodity.cpp:212
+#: libgnucash/engine/gnc-commodity.cpp:213
 msgctxt "FQ Source"
 msgid "NSE (National Stock Exchange), IN"
 msgstr "印度国家证券交易所"
 
-#: libgnucash/engine/gnc-commodity.cpp:213
+#: libgnucash/engine/gnc-commodity.cpp:214
 msgctxt "FQ Source"
 msgid "OnVista, DE"
 msgstr "德国 OnVista"
 
-#: libgnucash/engine/gnc-commodity.cpp:214
+#: libgnucash/engine/gnc-commodity.cpp:215
 msgctxt "FQ Source"
 msgid "Paris Stock Exchange/Boursorama, FR"
 msgstr "法国巴黎证券交易所 / Boursorama"
 
-#: libgnucash/engine/gnc-commodity.cpp:215
+#: libgnucash/engine/gnc-commodity.cpp:216
 msgctxt "FQ Source"
 msgid "S-Investor, DE"
 msgstr "德国 S-Investor"
 
-#: libgnucash/engine/gnc-commodity.cpp:216
+#: libgnucash/engine/gnc-commodity.cpp:217
 msgctxt "FQ Source"
 msgid "Sharenet, ZA"
 msgstr "南非 Sharenet"
 
-#: libgnucash/engine/gnc-commodity.cpp:217
+#: libgnucash/engine/gnc-commodity.cpp:218
 msgctxt "FQ Source"
 msgid "SIX Swiss Exchange shares, CH"
 msgstr "瑞士证券交易所股票"
 
-#: libgnucash/engine/gnc-commodity.cpp:218
+#: libgnucash/engine/gnc-commodity.cpp:219
 msgctxt "FQ Source"
 msgid "StockData"
 msgstr "StockData"
 
-#: libgnucash/engine/gnc-commodity.cpp:219
+#: libgnucash/engine/gnc-commodity.cpp:220
 msgctxt "FQ Source"
 msgid "Stooq, PL"
 msgstr "波兰 Stooq"
 
-#: libgnucash/engine/gnc-commodity.cpp:220
+#: libgnucash/engine/gnc-commodity.cpp:221
 msgctxt "FQ Source"
 msgid "Swiss Fund Data AG, CH"
 msgstr "瑞士基金数据股份公司"
 
-#: libgnucash/engine/gnc-commodity.cpp:221
+#: libgnucash/engine/gnc-commodity.cpp:222
 msgctxt "FQ Source"
 msgid "Tesouro Direto bonds, BR"
 msgstr "巴西 Tesouro Direto bonds"
 
-#: libgnucash/engine/gnc-commodity.cpp:222
+#: libgnucash/engine/gnc-commodity.cpp:223
 msgctxt "FQ Source"
 msgid "Toronto Stock eXchange, CA"
 msgstr "加拿大多伦多证券交易所"
 
-#: libgnucash/engine/gnc-commodity.cpp:223
+#: libgnucash/engine/gnc-commodity.cpp:224
 msgctxt "FQ Source"
 msgid "Tradegate, DE"
 msgstr "德国 Tradegate"
 
-#: libgnucash/engine/gnc-commodity.cpp:224
+#: libgnucash/engine/gnc-commodity.cpp:225
 msgctxt "FQ Source"
 msgid "Treasury Direct bonds, US"
 msgstr "美国国库直接债券"
 
-#: libgnucash/engine/gnc-commodity.cpp:225
+#: libgnucash/engine/gnc-commodity.cpp:226
 msgctxt "FQ Source"
 msgid "Twelve Data"
 msgstr "Twelve Data"
 
-#: libgnucash/engine/gnc-commodity.cpp:226
+#: libgnucash/engine/gnc-commodity.cpp:227
 msgctxt "FQ Source"
 msgid "Union Investment, DE"
 msgstr "德国 Union Investment"
 
-#: libgnucash/engine/gnc-commodity.cpp:227
+#: libgnucash/engine/gnc-commodity.cpp:228
 msgctxt "FQ Source"
 msgid "US Savings Bonds, US"
 msgstr "美国储蓄债券"
 
-#: libgnucash/engine/gnc-commodity.cpp:228
+#: libgnucash/engine/gnc-commodity.cpp:229
 msgctxt "FQ Source"
 msgid "US Govt. Thrift Savings Plan"
 msgstr "美国政府节俭储蓄计划"
 
-#: libgnucash/engine/gnc-commodity.cpp:229
+#: libgnucash/engine/gnc-commodity.cpp:230
 msgctxt "FQ Source"
 msgid "XETRA, DE"
 msgstr "德国 XETRA"
 
-#: libgnucash/engine/gnc-commodity.cpp:230
+#: libgnucash/engine/gnc-commodity.cpp:231
 msgctxt "FQ Source"
 msgid "Yahoo as JSON"
 msgstr "雅虎（以 JSON 格式）"
 
-#: libgnucash/engine/gnc-commodity.cpp:231
+#: libgnucash/engine/gnc-commodity.cpp:232
 msgctxt "FQ Source"
 msgid "Yahoo Web"
 msgstr "雅虎网页"
 
-#: libgnucash/engine/gnc-commodity.cpp:232
+#: libgnucash/engine/gnc-commodity.cpp:233
 msgctxt "FQ Source"
 msgid "YH Finance (FinanceAPI)"
 msgstr "雅虎财经（FinanceAPI）"
 
-#: libgnucash/engine/gnc-commodity.cpp:238
+#: libgnucash/engine/gnc-commodity.cpp:239
 msgctxt "FQ Source"
 msgid "Canada (Alphavantage, TMX)"
 msgstr "加拿大（Alpha Vantage，TMX 集团）"
 
-#: libgnucash/engine/gnc-commodity.cpp:239
+#: libgnucash/engine/gnc-commodity.cpp:240
 msgctxt "FQ Source"
 msgid "Europe (ASEGR, Bourso, …)"
 msgstr "欧洲（ASEGR，Bourso......）"
 
-#: libgnucash/engine/gnc-commodity.cpp:240
+#: libgnucash/engine/gnc-commodity.cpp:241
+msgctxt "FQ Source"
+msgid "Germany (Comdirect, Consorsbank, …)"
+msgstr ""
+
+#: libgnucash/engine/gnc-commodity.cpp:242
 msgctxt "FQ Source"
 msgid "India (BSEIndia, NSEIndia)"
 msgstr "印度（孟买证券交易所，印度国家证券交易所）"
 
-#: libgnucash/engine/gnc-commodity.cpp:241
+#: libgnucash/engine/gnc-commodity.cpp:243
 msgctxt "FQ Source"
 msgid "Nasdaq (Alphavantage, FinanceAPI, …)"
 msgstr "纳斯达克（Alpha Vantage，FinanceAPI......)"
 
-#: libgnucash/engine/gnc-commodity.cpp:242
+#: libgnucash/engine/gnc-commodity.cpp:244
 msgctxt "FQ Source"
 msgid "NYSE (Alphavantage, FinanceAPI, …)"
 msgstr "纽约证券交易所（Alpha Vantage，FinanceAPI......)"
 
-#: libgnucash/engine/gnc-commodity.cpp:243
+#: libgnucash/engine/gnc-commodity.cpp:245
 msgctxt "FQ Source"
 msgid "U.K. Funds (FTfunds)"
 msgstr "英国基金（FTfunds）"
 
-#: libgnucash/engine/gnc-commodity.cpp:244
+#: libgnucash/engine/gnc-commodity.cpp:246
 msgctxt "FQ Source"
 msgid "USA (Alphavantage, FinanceAPI, …)"
 msgstr "美国（Alpha Vantage，FinanceAPI......)"
@@ -30387,7 +30493,7 @@ msgstr "额外的签账卡"
 msgid "Generated from an invoice. Try unposting the invoice."
 msgstr "商业交易，无法直接删除，可以取消入账。"
 
-#: libgnucash/engine/gncInvoice.c:2143
+#: libgnucash/engine/gncInvoice.c:2149
 msgid " (posted)"
 msgstr " (已入账)"
 
@@ -30771,7 +30877,7 @@ msgstr "日期打印的默认格式。"
 msgid "The electronic tax number of your business"
 msgstr "统一社会信用代码"
 
-#: libgnucash/engine/gncOrder.c:546
+#: libgnucash/engine/gncOrder.c:549
 msgid " (closed)"
 msgstr " (已关闭)"
 
@@ -30896,27 +31002,27 @@ msgstr "检查科目%s中的业务批次，%u的%u"
 msgid "Checking business splits in account %s: %u of %u"
 msgstr "检查账户%s中的业务拆分。%u的%u"
 
-#: libgnucash/engine/Scrub.cpp:146
+#: libgnucash/engine/Scrub.cpp:147
 #, c-format
 msgid "Looking for orphans in transaction: %u of %zu"
 msgstr "正在查找交易中的无主记录：第 %u 条，共 %zu 条"
 
-#: libgnucash/engine/Scrub.cpp:357
+#: libgnucash/engine/Scrub.cpp:394
 #, c-format
 msgid "Looking for imbalances in transaction date %s: %u of %zu"
 msgstr "正在查找交易日期为 %s 的不平衡记录：第 %u 条，共 %zu 条"
 
-#: libgnucash/engine/Split.cpp:1679
+#: libgnucash/engine/Split.cpp:1690
 msgctxt ""
 "Displayed account code of the other account in a multi-split transaction"
 msgid "Split"
 msgstr "分录"
 
-#: libgnucash/engine/Transaction.cpp:2522
+#: libgnucash/engine/Transaction.cpp:2525
 msgid "Voided transaction"
 msgstr "无效交易"
 
-#: libgnucash/engine/Transaction.cpp:2529
+#: libgnucash/engine/Transaction.cpp:2532
 msgid "Transaction Voided"
 msgstr "作废交易"
 
