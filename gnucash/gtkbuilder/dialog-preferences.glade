@@ -2700,13 +2700,12 @@ many months before the current month</property>
                 </child>
                 <child>
                   <object class="GtkRadioButton" id="pref/general.register/jump-multiple-splits=default">
-                    <property name="label" translatable="yes">Do _nothing</property>
+                    <property name="label" translatable="yes">_Select split</property>
                     <property name="visible">True</property>
                     <property name="can-focus">True</property>
                     <property name="receives-default">False</property>
                     <property name="has-tooltip">True</property>
-                    <property name="tooltip-markup">Do nothing.</property>
-                    <property name="tooltip-text" translatable="yes">Do nothing.</property>
+                    <property name="tooltip-text" translatable="yes">Choose the split to jump to. The largest split with the opposite sign is selected initially.</property>
                     <property name="halign">start</property>
                     <property name="use-underline">True</property>
                     <property name="active">True</property>
