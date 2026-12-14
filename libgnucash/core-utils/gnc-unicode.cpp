@@ -24,6 +24,7 @@
 #include "gnc-unicode.h"
 
 #include <memory>
+#include <vector>
 #include <unicode/stsearch.h>
 #include <unicode/tblcoll.h>
 #include <unicode/coll.h>
@@ -161,39 +162,54 @@ gnc_unicode_has_substring_identical(const char* needle,
     return false;
 }
 
+static icu::Collator*
+get_collator(CompareStrength strength)
+{
+    thread_local std::unique_ptr<icu::Collator> collator;
+
+    if (!collator)
+    {
+        UErrorCode status{U_ZERO_ERROR};
+        auto locale{gnc_locale_name()};
+        collator.reset (icu::Collator::createInstance(icu::Locale(locale), status));
+
+        if (U_FAILURE(status))
+        {
+            g_log(logdomain, G_LOG_LEVEL_ERROR,
+                  "Failed to create collator for locale %s: %s",
+                  locale, u_errorName(status));
+            collator.reset (nullptr);
+        }
+
+        g_free(locale);
+    }
+
+    if (collator)
+        collator_set_strength(collator.get(), strength);
+
+    return collator.get();
+}
+
+
 static int
 unicode_compare_internal(const char* one, const char* two,
                          CompareStrength strength)
 {
-    UErrorCode status{U_ZERO_ERROR};
-    auto locale{gnc_locale_name()};
-    std::unique_ptr<icu::Collator> coll(
-        icu::Collator::createInstance(icu::Locale(locale), status));
-
-    if (U_SUCCESS(status))
-        collator_set_strength(coll.get(), strength);
-
-    if (U_FAILURE(status))
-    {
-        g_log(logdomain, G_LOG_LEVEL_ERROR,
-              "Failed to create collator for locale %s: %s",
-              locale, u_errorName(status));
-        g_free(locale);
+    auto coll = get_collator (strength);
+    if (!coll)
         return -99;
-    }
 
+    UErrorCode status{U_ZERO_ERROR};
     auto result = coll->compare(one, two, status);
 
     if (U_FAILURE(status))
     {
         g_log(logdomain, G_LOG_LEVEL_ERROR,
-              "Comparison of %s and %s in locale %s failed: %s",
-              one, two, locale, u_errorName(status));
-        g_free(locale);
+              "Comparison of %s and %s failed: %s",
+              one, two, u_errorName(status));
         return -99;
     }
 
-    g_free(locale);
     return result == UCOL_LESS ? -1 : result == UCOL_EQUAL ? 0 : 1;
 }
 
