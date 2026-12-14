@@ -93,14 +93,6 @@
 #include "qofbookslots.h"
 #include "gnc-gtk-utils.h"
 
-/* gschema: org.gnucash.GnuCash.general.register.JumpMultipleSplits */
-typedef enum : gint
-{
-    JUMP_SELECT_SPLIT = 0,
-    JUMP_LARGEST_VALUE_FIRST_SPLIT = 1,
-    JUMP_SMALLEST_VALUE_FIRST_SPLIT = 2,
-} GncPrefJumpMultSplits;
-
 /* This static indicates the debugging module that this .o belongs to.  */
 static QofLogModule log_module = GNC_MOD_GUI;
 
@@ -3246,48 +3238,6 @@ gnc_plugin_page_register_cmd_exchange_rate (GSimpleAction *simple,
     LEAVE (" ");
 }
 
-static Split*
-jump_multiple_splits_by_value (Account *account, Split *split, gboolean largest)
-{
-    Transaction *trans;
-    SplitList *splits;
-    Split *other_split = NULL;
-    gnc_numeric best;
-    int cmp = largest ? 1 : -1;
-
-    trans = xaccSplitGetParent(split);
-    if (!trans)
-        return NULL;
-
-    for (splits = xaccTransGetSplitList(trans); splits; splits = splits->next)
-    {
-        Split *s = (Split*)splits->data;
-        gnc_numeric value;
-
-        if (!xaccTransStillHasSplit(trans, s))
-            continue;
-
-        if (xaccSplitGetAccount(s) == account)
-            continue;
-
-        value = gnc_numeric_abs(xaccSplitGetValue(s));
-        if (gnc_numeric_check(value))
-            continue;
-
-        if (other_split && gnc_numeric_compare(value, best) != cmp)
-            continue;
-
-        best = value;
-        other_split = s;
-    }
-
-    // Jump to the same account so that the right warning is triggered
-    if (!other_split)
-        other_split = split;
-
-    return other_split;
-}
-
 static bool
 prefer_jump_split (gnc_numeric source, gnc_numeric candidate, gnc_numeric best)
 {
@@ -3327,6 +3277,52 @@ jump_price (Split* split)
                             gnc_default_price_print_info (nullptr));
 }
 
+static void
+jump_to_split (GtkWindow* window, Split* split)
+{
+    auto account = xaccSplitGetAccount (split);
+    if (!account)
+        return;
+
+    auto new_plugin_page = gnc_plugin_page_register_new (account, FALSE);
+    if (!new_plugin_page)
+        return;
+
+    gnc_main_window_open_page (GNC_MAIN_WINDOW (window), new_plugin_page);
+    auto gsr = gnc_plugin_page_register_get_gsr (new_plugin_page);
+
+    /* Test for visibility of split */
+    if (gnc_split_reg_clear_filter_for_split (gsr, split))
+        gnc_plugin_page_register_clear_current_filter (GNC_PLUGIN_PAGE(new_plugin_page));
+
+    gnc_split_reg_jump_to_split (gsr, split);
+}
+
+enum { ACCOUNT, MEMO, QUANTITY, PRICE, DEBIT, CREDIT, TARGET, N_COLUMNS };
+
+static void
+jump_split_response_cb (GtkDialog* dialog, int response, GtkTreeSelection* selection)
+{
+    auto parent = gtk_window_get_transient_for (GTK_WINDOW (dialog));
+    GncGUID* guid = nullptr;
+    GtkTreeModel* model;
+    GtkTreeIter iter;
+    if (response == GTK_RESPONSE_ACCEPT &&
+        gtk_tree_selection_get_selected (selection, &model, &iter))
+        gtk_tree_model_get (model, &iter, TARGET, &guid, -1);
+
+    gtk_widget_destroy (GTK_WIDGET (dialog));
+    if (!guid)
+        return;
+
+    auto split = xaccSplitLookup (guid, gnc_get_current_book ());
+    guid_free (guid);
+    if (parent && split && xaccSplitGetParent (split))
+        jump_to_split (parent, split);
+}
+
+// Return a unique destination immediately. Otherwise the response callback
+// handles the jump if the user accepts the dialog.
 static Split*
 choose_jump_split (GtkWindow* parent, Account* account, Split* split)
 {
@@ -3337,6 +3333,7 @@ choose_jump_split (GtkWindow* parent, Account* account, Split* split)
     auto currency = xaccTransGetCurrency (trans);
     auto different = [currency](const gnc_commodity* commodity)
     { return commodity && currency && !gnc_commodity_equiv (commodity, currency); };
+
     bool has_fx = false, has_security = false;
     bool has_other_account = false;
     std::vector<Split*> targets;
@@ -3365,17 +3362,15 @@ choose_jump_split (GtkWindow* parent, Account* account, Split* split)
 
     if (targets.empty ())
         return has_other_account ? nullptr : split;
-
     if (targets.size () == 1)
         return targets.front ();
 
     const bool show_units = has_fx || has_security;
     const bool foreign_source = different (xaccAccountGetCommodity (account));
     const bool show_currency = show_units || foreign_source;
-    enum { ACCOUNT, MEMO, QUANTITY, PRICE, DEBIT, CREDIT, TARGET, N_COLUMNS };
     auto store = gtk_list_store_new (N_COLUMNS, G_TYPE_STRING, G_TYPE_STRING,
                                      G_TYPE_STRING, G_TYPE_STRING, G_TYPE_STRING,
-                                     G_TYPE_STRING, G_TYPE_POINTER);
+                                     G_TYPE_STRING, GNC_TYPE_GUID);
     auto info = gnc_commodity_print_info (currency, !show_currency);
     auto source = xaccSplitGetValue (split);
     Split* preferred = nullptr;
@@ -3400,7 +3395,7 @@ choose_jump_split (GtkWindow* parent, Account* account, Split* split)
                                            PRICE, price.c_str (),
                                            DEBIT, credit ? "" : amount,
                                            CREDIT, credit ? amount : "",
-                                           TARGET, target, -1);
+                                           TARGET, xaccSplitGetGUID (target), -1);
         g_free (name);
         if (!preferred || prefer_jump_split (source, value, xaccSplitGetValue (preferred)))
         {
@@ -3409,8 +3404,9 @@ choose_jump_split (GtkWindow* parent, Account* account, Split* split)
         }
     }
 
+    auto flags = static_cast<GtkDialogFlags> (GTK_DIALOG_MODAL | GTK_DIALOG_DESTROY_WITH_PARENT);
     auto dialog = gtk_dialog_new_with_buttons (_("Jump to Split"), parent,
-                                               GTK_DIALOG_MODAL, _("_Cancel"),
+                                               flags, _("_Cancel"),
                                                GTK_RESPONSE_CANCEL, _("_Jump"),
                                                GTK_RESPONSE_ACCEPT,
                                                nullptr);
@@ -3516,35 +3512,10 @@ choose_jump_split (GtkWindow* parent, Account* account, Split* split)
     gtk_tree_view_set_cursor (tree, path, nullptr, FALSE);
     gtk_tree_view_scroll_to_cell (tree, path, nullptr, TRUE, 0.5f, 0.0f);
     gtk_tree_path_free (path);
+    g_signal_connect (dialog, "response", G_CALLBACK (jump_split_response_cb), selection);
     gtk_widget_grab_focus (view);
     gtk_widget_show_all (dialog);
-
-    Split* result = nullptr;
-    if (gtk_dialog_run (GTK_DIALOG (dialog)) == GTK_RESPONSE_ACCEPT &&
-        gtk_tree_selection_get_selected (selection, nullptr, &iter))
-        gtk_tree_model_get (GTK_TREE_MODEL (store), &iter, TARGET, &result, -1);
-    gtk_widget_destroy (dialog);
-    return result;
-}
-
-static Split*
-jump_multiple_splits (GtkWindow* parent, Account* account, Split* split)
-{
-    auto mode = static_cast<GncPrefJumpMultSplits>
-        (gnc_prefs_get_enum (GNC_PREFS_GROUP_GENERAL_REGISTER, GNC_PREF_JUMP_MULT_SPLITS));
-
-    switch (mode)
-    {
-    case JUMP_LARGEST_VALUE_FIRST_SPLIT:
-        return jump_multiple_splits_by_value (account, split, TRUE);
-
-    case JUMP_SMALLEST_VALUE_FIRST_SPLIT:
-        return jump_multiple_splits_by_value (account, split, FALSE);
-
-    case JUMP_SELECT_SPLIT:
-    default:
-        return choose_jump_split (parent, account, split);
-    }
+    return nullptr;
 }
 
 static void
@@ -3554,15 +3525,12 @@ gnc_plugin_page_register_cmd_jump (GSimpleAction *simple,
 {
     auto page = GNC_PLUGIN_PAGE_REGISTER(user_data);
     GncPluginPageRegisterPrivate* priv;
-    GncPluginPage* new_plugin_page;
     GtkWidget* window;
-    GNCSplitReg* gsr;
     SplitRegister* reg;
     Account* account;
     Account* leader;
     Split* split;
     Split* other_split;
-    gboolean multiple_splits;
 
     ENTER ("(action %p, page %p)", simple, page);
 
@@ -3592,7 +3560,6 @@ gnc_plugin_page_register_cmd_jump (GSimpleAction *simple,
     }
 
     other_split = xaccSplitGetOtherSplit (split);
-    multiple_splits = other_split == NULL;
 
     leader = gnc_ledger_display_leader (priv->ledger);
     if (account == leader)
@@ -3600,33 +3567,17 @@ gnc_plugin_page_register_cmd_jump (GSimpleAction *simple,
         CursorClass cursor_class = gnc_split_register_get_current_cursor_class (reg);
         if (cursor_class == CURSOR_CLASS_SPLIT)
         {
-            /* If you've selected the transaction itself, we jump to the "other"
-             * account corresponding to the anchoring split.
-             *
-             * If you've selected the split for another account, we jump to that
-             * split's account (account != leader, so this block is never
-             * reached).
-             *
-             * If you've selected a split for this account, for consistency with
-             * selecting the split of another account we should do nothing.
-             * You're already on the account for the split you selected. Jumping
-             * to the "other" account now would make the "multiple split"
-             * options confusing.
-             *
-             * We could jump to a different anchoring split but that'll be very
-             * subtle and only cause problems because it'll have to save any
-             * modifications to the current register.
-             */
+            // An explicitly selected split already belongs to this register.
             LEAVE ("split for this account");
             return;
         }
 
-        if (multiple_splits)
+        if (!other_split)
         {
-            other_split = jump_multiple_splits (GTK_WINDOW (window), account, split);
+            other_split = choose_jump_split (GTK_WINDOW (window), account, split);
             if (!other_split)
             {
-                LEAVE ("no destination selected");
+                LEAVE ("no immediate destination");
                 return;
             }
         }
@@ -3661,40 +3612,7 @@ gnc_plugin_page_register_cmd_jump (GSimpleAction *simple,
         }
     }
 
-    new_plugin_page = gnc_plugin_page_register_new (account, FALSE);
-    if (new_plugin_page == NULL)
-    {
-        LEAVE ("couldn't create new page");
-        return;
-    }
-
-    gnc_main_window_open_page (GNC_MAIN_WINDOW (window), new_plugin_page);
-    gsr = gnc_plugin_page_register_get_gsr (new_plugin_page);
-
-    SplitRegister *new_page_reg = gnc_ledger_display_get_split_register (gsr->ledger);
-    gboolean jump_twice = FALSE;
-
-    /* Selecting the split (instead of just the transaction to open the "other"
-     * account) requires jumping a second time after expanding the transaction,
-     * in the basic and auto ledger modes.
-     */
-    if (new_page_reg->style != REG_STYLE_JOURNAL)
-        jump_twice = TRUE;
-
-    /* Test for visibility of split */
-    if (gnc_split_reg_clear_filter_for_split (gsr, split))
-        gnc_plugin_page_register_clear_current_filter (GNC_PLUGIN_PAGE(new_plugin_page));
-
-    gnc_split_reg_jump_to_split (gsr, split);
-
-    if (multiple_splits && jump_twice)
-    {
-        /* Expand the transaction for the basic and auto ledger to identify the
-         * split in this register, but only if there are more than two splits.
-         */
-        gnc_split_register_expand_current_trans (new_page_reg, TRUE);
-        gnc_split_reg_jump_to_split (gsr, split);
-    }
+    jump_to_split (GTK_WINDOW (window), split);
     LEAVE (" ");
 }
 

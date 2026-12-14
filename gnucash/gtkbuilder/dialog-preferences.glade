@@ -2688,89 +2688,6 @@ many months before the current month</property>
                     <property name="visible">True</property>
                     <property name="can-focus">False</property>
                     <property name="halign">start</property>
-                    <property name="label" translatable="yes">&lt;b&gt;Jump action for multiple splits&lt;/b&gt;</property>
-                    <property name="tooltip-markup">Transaction jump action when there are more than two splits.</property>
-                    <property name="tooltip-text" translatable="yes">Transaction jump action when there are more than two splits.</property>
-                    <property name="use-markup">True</property>
-                  </object>
-                  <packing>
-                    <property name="left-attach">0</property>
-                    <property name="top-attach">5</property>
-                  </packing>
-                </child>
-                <child>
-                  <object class="GtkRadioButton" id="pref/general.register/jump-multiple-splits=default">
-                    <property name="label" translatable="yes">_Select split</property>
-                    <property name="visible">True</property>
-                    <property name="can-focus">True</property>
-                    <property name="receives-default">False</property>
-                    <property name="has-tooltip">True</property>
-                    <property name="tooltip-text" translatable="yes">Choose the split to jump to. The largest split with the opposite sign is selected initially.</property>
-                    <property name="halign">start</property>
-                    <property name="use-underline">True</property>
-                    <property name="active">True</property>
-                    <property name="draw-indicator">True</property>
-                  </object>
-                  <packing>
-                    <property name="left-attach">0</property>
-                    <property name="top-attach">6</property>
-                  </packing>
-                </child>
-                <child>
-                  <object class="GtkRadioButton" id="pref/general.register/jump-multiple-splits=largest-value-first-split">
-                    <property name="label" translatable="yes">Go to the first split with the _largest value</property>
-                    <property name="visible">True</property>
-                    <property name="can-focus">True</property>
-                    <property name="receives-default">False</property>
-                    <property name="has-tooltip">True</property>
-                    <property name="tooltip-markup">Use the first split with the largest value to determine the other account.</property>
-                    <property name="tooltip-text" translatable="yes">Use the first split with the largest value to determine the other account.</property>
-                    <property name="halign">start</property>
-                    <property name="use-underline">True</property>
-                    <property name="active">True</property>
-                    <property name="draw-indicator">True</property>
-                    <property name="group">pref/general.register/jump-multiple-splits=default</property>
-                  </object>
-                  <packing>
-                    <property name="left-attach">0</property>
-                    <property name="top-attach">7</property>
-                  </packing>
-                </child>
-                <child>
-                  <object class="GtkRadioButton" id="pref/general.register/jump-multiple-splits=smallest-value-first-split">
-                    <property name="label" translatable="yes">Go to the first split with the _smallest value</property>
-                    <property name="visible">True</property>
-                    <property name="can-focus">True</property>
-                    <property name="receives-default">False</property>
-                    <property name="has-tooltip">True</property>
-                    <property name="tooltip-markup">Use the first split with the smallest value to determine the other account.</property>
-                    <property name="tooltip-text" translatable="yes">Use the first split with the smallest value to determine the other account.</property>
-                    <property name="halign">start</property>
-                    <property name="use-underline">True</property>
-                    <property name="active">True</property>
-                    <property name="draw-indicator">True</property>
-                    <property name="group">pref/general.register/jump-multiple-splits=default</property>
-                  </object>
-                  <packing>
-                    <property name="left-attach">0</property>
-                    <property name="top-attach">8</property>
-                  </packing>
-                </child>
-                <child>
-                  <object class="GtkLabel">
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
-                  </object>
-                  <packing>
-                    <property name="left-attach">0</property>
-                    <property name="top-attach">9</property>
-                  </packing>
-                </child>
-                <child>
-                  <object class="GtkLabel">
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
-                    <property name="halign">start</property>
                     <property name="label" translatable="yes">Reconciling</property>
                     <style>
                       <class name="gnc-class-strong"/>
@@ -2779,7 +2696,7 @@ many months before the current month</property>
                   </object>
                   <packing>
                     <property name="left-attach">0</property>
-                    <property name="top-attach">10</property>
+                    <property name="top-attach">5</property>
                   </packing>
                 </child>
                 <child>
@@ -2797,7 +2714,7 @@ many months before the current month</property>
                   </object>
                   <packing>
                     <property name="left-attach">0</property>
-                    <property name="top-attach">11</property>
+                    <property name="top-attach">6</property>
                   </packing>
                 </child>
                 <child>
@@ -2815,7 +2732,7 @@ many months before the current month</property>
                   </object>
                   <packing>
                     <property name="left-attach">0</property>
-                    <property name="top-attach">12</property>
+                    <property name="top-attach">7</property>
                   </packing>
                 </child>
                 <child>
@@ -2833,7 +2750,7 @@ many months before the current month</property>
                   </object>
                   <packing>
                     <property name="left-attach">0</property>
-                    <property name="top-attach">13</property>
+                    <property name="top-attach">8</property>
                   </packing>
                 </child>
                 <child>
@@ -2850,7 +2767,7 @@ many months before the current month</property>
                   </object>
                   <packing>
                     <property name="left-attach">0</property>
-                    <property name="top-attach">14</property>
+                    <property name="top-attach">9</property>
                   </packing>
                 </child>
                 <child>
@@ -2860,7 +2777,7 @@ many months before the current month</property>
                   </object>
                   <packing>
                     <property name="left-attach">0</property>
-                    <property name="top-attach">15</property>
+                    <property name="top-attach">10</property>
                   </packing>
                 </child>
                 <child>
@@ -2873,7 +2790,7 @@ many months before the current month</property>
                   </object>
                   <packing>
                     <property name="left-attach">0</property>
-                    <property name="top-attach">16</property>
+                    <property name="top-attach">11</property>
                   </packing>
                 </child>
                 <child>
@@ -2891,7 +2808,7 @@ many months before the current month</property>
                   </object>
                   <packing>
                     <property name="left-attach">0</property>
-                    <property name="top-attach">17</property>
+                    <property name="top-attach">12</property>
                   </packing>
                 </child>
                 <child>
@@ -2909,7 +2826,7 @@ many months before the current month</property>
                   </object>
                   <packing>
                     <property name="left-attach">0</property>
-                    <property name="top-attach">18</property>
+                    <property name="top-attach">13</property>
                   </packing>
                 </child>
                 <child>
@@ -2927,7 +2844,7 @@ many months before the current month</property>
                   </object>
                   <packing>
                     <property name="left-attach">0</property>
-                    <property name="top-attach">19</property>
+                    <property name="top-attach">14</property>
                   </packing>
                 </child>
                 <child>
@@ -2945,7 +2862,7 @@ many months before the current month</property>
                   </object>
                   <packing>
                     <property name="left-attach">0</property>
-                    <property name="top-attach">20</property>
+                    <property name="top-attach">15</property>
                   </packing>
                 </child>
                 <child>
@@ -2955,7 +2872,7 @@ many months before the current month</property>
                   </object>
                   <packing>
                     <property name="left-attach">0</property>
-                    <property name="top-attach">21</property>
+                    <property name="top-attach">16</property>
                   </packing>
                 </child>
                 <child>
@@ -2970,7 +2887,7 @@ many months before the current month</property>
                   </object>
                   <packing>
                     <property name="left-attach">0</property>
-                    <property name="top-attach">22</property>
+                    <property name="top-attach">17</property>
                   </packing>
                 </child>
                 <child>
@@ -2988,7 +2905,7 @@ many months before the current month</property>
                   </object>
                   <packing>
                     <property name="left-attach">0</property>
-                    <property name="top-attach">23</property>
+                    <property name="top-attach">18</property>
                   </packing>
                 </child>
               </object>
