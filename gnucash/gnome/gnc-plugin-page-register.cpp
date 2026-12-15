@@ -33,6 +33,8 @@
 #include <config.h>
 
 #include <optional>
+#include <string>
+#include <vector>
 
 #include <libguile.h>
 #include <gtk/gtk.h>
@@ -57,6 +59,7 @@
 #include "assistant-stock-split.h"
 #include "assistant-stock-transaction.h"
 #include "gnc-component-manager.h"
+#include "gnc-choice-list.hpp"
 #include "gnc-date.h"
 #include "gnc-date-edit.h"
 #include "gnc-engine.h"
@@ -2971,6 +2974,59 @@ gnc_plugin_page_register_cmd_linked_transaction (GSimpleAction *simple,
     gsr_default_doclink_handler (priv->gsr);
     gnc_plugin_page_register_ui_update (NULL, page);
     LEAVE (" ");
+}
+
+static inline std::optional<GncGUID>
+jump_selected_guid (GtkDialog* dialog, int response, GtkListBox* list)
+{
+    auto row = gtk_list_box_get_selected_row (list);
+    std::optional<GncGUID> guid;
+    if (response == GTK_RESPONSE_ACCEPT && row)
+    {
+        auto data = g_object_get_data (G_OBJECT (row), "jump-guid");
+        if (data)
+            guid = *static_cast<GncGUID*> (data);
+    }
+
+#if GTK_CHECK_VERSION(4, 0, 0)
+    gtk_window_destroy (GTK_WINDOW (dialog));
+#else
+    gtk_widget_destroy (GTK_WIDGET (dialog));
+#endif
+    return guid;
+}
+
+struct JumpItem
+{
+    const GncGUID* guid;
+    std::vector<std::string> cells;
+};
+
+static inline void
+show_jump_dialog (GtkWindow* parent, const char* title, int width,
+                  const std::vector<GncChoiceColumn>& columns, const std::vector<JumpItem>& items,
+                  size_t selected, GCallback response_cb)
+{
+    auto flags = static_cast<GtkDialogFlags> (GTK_DIALOG_MODAL | GTK_DIALOG_DESTROY_WITH_PARENT);
+    auto dialog = gtk_dialog_new_with_buttons (title, parent,
+                                               flags, _("_Cancel"), GTK_RESPONSE_CANCEL,
+                                               _("_Jump"), GTK_RESPONSE_ACCEPT, nullptr);
+    auto content = GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog)));
+    auto list = gnc_choice_list_new (GTK_DIALOG (dialog), content, width, columns);
+    for (const auto& item : items)
+    {
+        auto row = gnc_choice_list_append (list, item.cells);
+        auto free_guid = +[](gpointer data) { guid_free (static_cast<GncGUID*> (data)); };
+        g_object_set_data_full (G_OBJECT (row), "jump-guid", guid_copy (item.guid), free_guid);
+    }
+
+    g_signal_connect (dialog, "response", response_cb, list);
+    gnc_choice_list_select (list, selected);
+#if GTK_CHECK_VERSION(4, 0, 0)
+    gtk_window_present (GTK_WINDOW (dialog));
+#else
+    gtk_widget_show_all (dialog);
+#endif
 }
 
 static void
