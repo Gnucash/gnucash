@@ -103,6 +103,8 @@ void gnucash_sheet_update_adjustments (GnucashSheet *sheet);
 
 void gnucash_sheet_set_window (GnucashSheet *sheet, GtkWidget *window);
 
+gboolean gnucash_sheet_copy_balance_to_clipboard (GnucashSheet *sheet);
+
 void gnucash_get_style_classes (GnucashSheet *sheet, GtkStyleContext *stylectxt,
                                 RegisterColor field_type, gboolean use_neg_class);
 

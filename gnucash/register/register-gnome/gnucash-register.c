@@ -154,7 +154,8 @@ gnucash_register_copy_clipboard (GnucashRegister *reg)
     sheet = GNUCASH_SHEET(reg->sheet);
     item_edit = GNC_ITEM_EDIT(sheet->item_editor);
 
-    gnc_item_edit_copy_clipboard(item_edit);
+    if (!gnucash_sheet_copy_balance_to_clipboard (sheet))
+        gnc_item_edit_copy_clipboard (item_edit);
 }
 
 void

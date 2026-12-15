@@ -2014,6 +2014,13 @@ gnc_split_register_get_inactive_io_flags (VirtualLocation virt_loc,
 }
 
 static CellIOFlags
+gnc_split_register_get_readonly_io_flags (G_GNUC_UNUSED VirtualLocation virt_loc,
+                                          G_GNUC_UNUSED gpointer user_data)
+{
+    return XACC_CELL_ALLOW_READ_ONLY;
+}
+
+static CellIOFlags
 gnc_split_register_get_standard_io_flags (VirtualLocation virt_loc,
                                           gpointer user_data)
 {
@@ -2865,6 +2872,15 @@ gnc_split_register_model_new (void)
 
     gnc_table_model_set_io_flags_handler (
         model, gnc_split_register_get_security_io_flags, SHRS_CELL);
+
+    gnc_table_model_set_io_flags_handler (
+        model, gnc_split_register_get_readonly_io_flags, BALN_CELL);
+
+    gnc_table_model_set_io_flags_handler (
+        model, gnc_split_register_get_readonly_io_flags, TBALN_CELL);
+
+    gnc_table_model_set_io_flags_handler (
+        model, gnc_split_register_get_readonly_io_flags, RBALN_CELL);
 
 
     gnc_table_model_set_default_cell_color_handler (
