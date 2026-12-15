@@ -36,8 +36,6 @@
 #include <config.h>
 
 #include <optional>
-#include <string>
-#include <vector>
 
 #include <libguile.h>
 #include <gtk/gtk.h>
@@ -96,7 +94,7 @@
 /* gschema: org.gnucash.GnuCash.general.register.JumpMultipleSplits */
 typedef enum : gint
 {
-    JUMP_SELECT_SPLIT = 0,
+    JUMP_DEFAULT = 0, /* Do nothing */
     JUMP_LARGEST_VALUE_FIRST_SPLIT = 1,
     JUMP_SMALLEST_VALUE_FIRST_SPLIT = 2,
 } GncPrefJumpMultSplits;
@@ -3247,6 +3245,48 @@ gnc_plugin_page_register_cmd_exchange_rate (GSimpleAction *simple,
 }
 
 static Split*
+jump_multiple_splits_by_single_account (Account *account, Split *split)
+{
+    Transaction *trans;
+    SplitList *splits;
+    Account *other_account = NULL;
+    Split *other_split = NULL;
+
+    trans = xaccSplitGetParent(split);
+    if (!trans)
+        return NULL;
+
+    for (splits = xaccTransGetSplitList(trans); splits; splits = splits->next)
+    {
+        Split *s = (Split*)splits->data;
+        Account *a = xaccSplitGetAccount(s);
+
+        if (!xaccTransStillHasSplit(trans, s))
+            continue;
+
+        if (a == account)
+            continue;
+
+        if (other_split)
+        {
+            if (other_account != a)
+                return NULL;
+
+            continue;
+        }
+
+        other_account = a;
+        other_split = s;
+    }
+
+    // Jump to the same account so that the right warning is triggered
+    if (!other_split)
+        other_split = split;
+
+    return other_split;
+}
+
+static Split*
 jump_multiple_splits_by_value (Account *account, Split *split, gboolean largest)
 {
     Transaction *trans;
@@ -3274,6 +3314,9 @@ jump_multiple_splits_by_value (Account *account, Split *split, gboolean largest)
         if (gnc_numeric_check(value))
             continue;
 
+        /* For splits with the same value as the best, the first split
+         * encountered is used.
+         */
         if (other_split && gnc_numeric_compare(value, best) != cmp)
             continue;
 
@@ -3288,250 +3331,10 @@ jump_multiple_splits_by_value (Account *account, Split *split, gboolean largest)
     return other_split;
 }
 
-static bool
-prefer_jump_split (gnc_numeric source, gnc_numeric candidate, gnc_numeric best)
-{
-    if (gnc_numeric_check (source) || gnc_numeric_check (candidate))
-        return false;
-
-    auto opposite = [source](gnc_numeric value) {
-        return (gnc_numeric_negative_p (source) && gnc_numeric_positive_p (value)) ||
-               (gnc_numeric_positive_p (source) && gnc_numeric_negative_p (value));
-    };
-    return opposite (candidate) &&
-           (gnc_numeric_check (best) || !opposite (best) ||
-            gnc_numeric_compare (gnc_numeric_abs (candidate), gnc_numeric_abs (best)) > 0);
-}
-
-static std::string
-jump_quantity (Split* split)
-{
-    auto commodity = xaccAccountGetCommodity (xaccSplitGetAccount (split));
-    auto info = gnc_split_amount_print_info (split, FALSE);
-    std::string quantity = xaccPrintAmount (xaccSplitGetAmount (split), info);
-    if (commodity)
-    {
-        quantity += " ";
-        quantity += gnc_commodity_get_mnemonic (commodity);
-    }
-    return quantity;
-}
-
-static std::string
-jump_price (Split* split)
-{
-    auto amount = xaccSplitGetAmount (split);
-    if (gnc_numeric_check (amount) || gnc_numeric_zero_p (amount))
-        return {};
-    return xaccPrintAmount (xaccSplitGetSharePrice (split),
-                            gnc_default_price_print_info (nullptr));
-}
-
 static Split*
-choose_jump_split (GtkWindow* parent, Account* account, Split* split)
+jump_multiple_splits (Account* account, Split *split)
 {
-    auto trans = xaccSplitGetParent (split);
-    if (!trans)
-        return nullptr;
-
-    auto currency = xaccTransGetCurrency (trans);
-    auto different = [currency](const gnc_commodity* commodity)
-    { return commodity && currency && !gnc_commodity_equiv (commodity, currency); };
-    bool has_fx = false, has_security = false;
-    bool has_other_account = false;
-    std::vector<Split*> targets;
-    for (auto node = xaccTransGetSplitList (trans); node; node = node->next)
-    {
-        auto target = static_cast<Split*> (node->data);
-        if (!xaccTransStillHasSplit (trans, target))
-            continue;
-        auto other = xaccSplitGetAccount (target);
-        if (!other || other == account)
-            continue;
-        has_other_account = true;
-        if (xaccAccountGetType (other) == ACCT_TYPE_TRADING || xaccSplitHasPeers (target))
-            continue;
-
-        targets.push_back (target);
-        auto commodity = xaccAccountGetCommodity (other);
-        if (different (commodity))
-        {
-            if (gnc_commodity_is_currency (commodity))
-                has_fx = true;
-            else
-                has_security = true;
-        }
-    }
-
-    if (targets.empty ())
-        return has_other_account ? nullptr : split;
-
-    if (targets.size () == 1)
-        return targets.front ();
-
-    const bool show_units = has_fx || has_security;
-    const bool foreign_source = different (xaccAccountGetCommodity (account));
-    const bool show_currency = show_units || foreign_source;
-    enum { ACCOUNT, MEMO, QUANTITY, PRICE, DEBIT, CREDIT, TARGET, N_COLUMNS };
-    auto store = gtk_list_store_new (N_COLUMNS, G_TYPE_STRING, G_TYPE_STRING,
-                                     G_TYPE_STRING, G_TYPE_STRING, G_TYPE_STRING,
-                                     G_TYPE_STRING, G_TYPE_POINTER);
-    auto info = gnc_commodity_print_info (currency, !show_currency);
-    auto source = xaccSplitGetValue (split);
-    Split* preferred = nullptr;
-    GtkTreeIter iter, initial;
-    for (auto target : targets)
-    {
-        auto other = xaccSplitGetAccount (target);
-        auto name = gnc_account_get_full_name (other);
-        auto value = xaccSplitGetValue (target);
-        std::string quantity, price;
-        if (different (xaccAccountGetCommodity (other)))
-        {
-            quantity = jump_quantity (target);
-            price = jump_price (target);
-        }
-        auto amount = xaccPrintAmount (gnc_numeric_abs (value), info);
-        auto credit = gnc_numeric_negative_p (value);
-        gtk_list_store_insert_with_values (store, &iter, -1,
-                                           ACCOUNT, name,
-                                           MEMO, xaccSplitGetMemo (target),
-                                           QUANTITY, quantity.c_str (),
-                                           PRICE, price.c_str (),
-                                           DEBIT, credit ? "" : amount,
-                                           CREDIT, credit ? amount : "",
-                                           TARGET, target, -1);
-        g_free (name);
-        if (!preferred || prefer_jump_split (source, value, xaccSplitGetValue (preferred)))
-        {
-            preferred = target;
-            initial = iter;
-        }
-    }
-
-    auto dialog = gtk_dialog_new_with_buttons (_("Jump to Split"), parent,
-                                               GTK_DIALOG_MODAL, _("_Cancel"),
-                                               GTK_RESPONSE_CANCEL, _("_Jump"),
-                                               GTK_RESPONSE_ACCEPT,
-                                               nullptr);
-
-    auto view = gtk_tree_view_new_with_model (GTK_TREE_MODEL (store));
-    auto tree = GTK_TREE_VIEW (view);
-    g_object_unref (store);
-    gtk_tree_view_set_grid_lines (tree, GTK_TREE_VIEW_GRID_LINES_HORIZONTAL);
-    auto add_column = [tree](const char* title, int index, bool numeric) {
-        auto cell = gtk_cell_renderer_text_new ();
-        auto col = gtk_tree_view_column_new_with_attributes
-            (title, cell, "text", index, nullptr);
-        if (numeric)
-        {
-            g_object_set (cell, "xalign", 1.0f, nullptr);
-            gtk_tree_view_column_set_alignment (col, 1.0f);
-        }
-        else
-        {
-            g_object_set (cell, "ellipsize", PANGO_ELLIPSIZE_END, nullptr);
-            gtk_tree_view_column_set_expand (col, TRUE);
-            gtk_tree_view_column_set_resizable (col, TRUE);
-        }
-        gtk_tree_view_append_column (tree, col);
-    };
-    add_column (_("Account"), ACCOUNT, false);
-    add_column (_("Memo"), MEMO, false);
-    if (show_units)
-    {
-        add_column (has_security && !has_fx ? _("Shares") : _("Amount"), QUANTITY, true);
-        auto title = has_security && has_fx ? _("Price / Rate") :
-            has_security ? _("Price") : _("Rate");
-        add_column (title, PRICE, true);
-    }
-    std::string suffix;
-    if (show_currency)
-        suffix = std::string {" ("} + gnc_commodity_get_mnemonic (currency) + ")";
-    add_column ((_("Debit") + suffix).c_str (), DEBIT, true);
-    add_column ((_("Credit") + suffix).c_str (), CREDIT, true);
-
-    auto content = GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog)));
-    if (show_currency)
-    {
-        auto name = gnc_account_get_full_name (account);
-        std::string summary = std::string {name} + "    " + jump_quantity (split);
-        g_free (name);
-        if (foreign_source)
-        {
-            auto price = jump_price (split);
-            if (!price.empty ())
-                summary += "  @  " + price;
-            summary += "    ";
-            summary += xaccPrintAmount (source, info);
-            summary += suffix;
-        }
-        auto label = gtk_label_new (summary.c_str ());
-        gtk_label_set_xalign (GTK_LABEL (label), 0.0f);
-        gtk_label_set_ellipsize (GTK_LABEL (label), PANGO_ELLIPSIZE_START);
-        gtk_style_context_add_class (gtk_widget_get_style_context (label),
-                                     GTK_STYLE_CLASS_DIM_LABEL);
-        gtk_box_pack_start (content, label, FALSE, FALSE, 4);
-    }
-
-    auto window = GTK_WIDGET (parent);
-    auto monitor = gdk_display_get_monitor_at_window (gtk_widget_get_display (window),
-                                                      gtk_widget_get_window (window));
-    GdkRectangle workarea;
-    gdk_monitor_get_workarea (monitor, &workarea);
-    auto scroll = gtk_scrolled_window_new (nullptr, nullptr);
-    auto scrolled = GTK_SCROLLED_WINDOW (scroll);
-    gtk_scrolled_window_set_policy (scrolled, GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
-    gtk_scrolled_window_set_max_content_height (scrolled, workarea.height * 3 / 4);
-    gtk_scrolled_window_set_propagate_natural_height (scrolled, TRUE);
-
-    auto fit_rows = +[](GtkWidget* widget, GtkAllocation* allocation, gpointer data)
-    {
-        auto sw = GTK_SCROLLED_WINDOW (data);
-        auto adj = gtk_scrollable_get_vadjustment (GTK_SCROLLABLE (widget));
-        auto overflow = gtk_adjustment_get_upper (adj) - gtk_adjustment_get_page_size (adj);
-        if (overflow <= 0)
-            return;
-        auto height = allocation->height + static_cast<int> (overflow);
-        auto limit = gtk_scrolled_window_get_max_content_height (sw);
-        auto requested = MIN (height, limit);
-        if (requested > gtk_scrolled_window_get_min_content_height (sw))
-            gtk_scrolled_window_set_min_content_height (sw, requested);
-    };
-
-    g_signal_connect (view, "size-allocate", G_CALLBACK (fit_rows), scroll);
-    auto width = show_units ? 860 : 600;
-    gtk_widget_set_size_request (scroll, MIN (width, workarea.width * 9 / 10), -1);
-    gtk_container_set_border_width (GTK_CONTAINER (scroll), 6);
-    gtk_container_add (GTK_CONTAINER (scroll), view);
-    gtk_box_pack_start (content, scroll, TRUE, TRUE, 0);
-
-    auto activate = +[](GtkTreeView*, GtkTreePath*, GtkTreeViewColumn*, gpointer data)
-    { gtk_dialog_response (GTK_DIALOG (data), GTK_RESPONSE_ACCEPT); };
-
-    g_signal_connect (tree, "row-activated", G_CALLBACK (activate), dialog);
-    auto selection = gtk_tree_view_get_selection (tree);
-    gtk_tree_selection_set_mode (selection, GTK_SELECTION_BROWSE);
-    auto path = gtk_tree_model_get_path (GTK_TREE_MODEL (store), &initial);
-    gtk_tree_view_set_cursor (tree, path, nullptr, FALSE);
-    gtk_tree_view_scroll_to_cell (tree, path, nullptr, TRUE, 0.5f, 0.0f);
-    gtk_tree_path_free (path);
-    gtk_widget_grab_focus (view);
-    gtk_widget_show_all (dialog);
-
-    Split* result = nullptr;
-    if (gtk_dialog_run (GTK_DIALOG (dialog)) == GTK_RESPONSE_ACCEPT &&
-        gtk_tree_selection_get_selected (selection, nullptr, &iter))
-        gtk_tree_model_get (GTK_TREE_MODEL (store), &iter, TARGET, &result, -1);
-    gtk_widget_destroy (dialog);
-    return result;
-}
-
-static Split*
-jump_multiple_splits (GtkWindow* parent, Account* account, Split* split)
-{
-    auto mode = static_cast<GncPrefJumpMultSplits>
-        (gnc_prefs_get_enum (GNC_PREFS_GROUP_GENERAL_REGISTER, GNC_PREF_JUMP_MULT_SPLITS));
+    GncPrefJumpMultSplits mode = (GncPrefJumpMultSplits)gnc_prefs_get_enum(GNC_PREFS_GROUP_GENERAL_REGISTER, GNC_PREF_JUMP_MULT_SPLITS);
 
     switch (mode)
     {
@@ -3541,10 +3344,13 @@ jump_multiple_splits (GtkWindow* parent, Account* account, Split* split)
     case JUMP_SMALLEST_VALUE_FIRST_SPLIT:
         return jump_multiple_splits_by_value (account, split, FALSE);
 
-    case JUMP_SELECT_SPLIT:
+    case JUMP_DEFAULT:
     default:
-        return choose_jump_split (parent, account, split);
+        break;
     }
+
+    // If there's only one other account, use that one
+    return jump_multiple_splits_by_single_account (account, split);
 }
 
 static void
@@ -3623,12 +3429,26 @@ gnc_plugin_page_register_cmd_jump (GSimpleAction *simple,
 
         if (multiple_splits)
         {
-            other_split = jump_multiple_splits (GTK_WINDOW (window), account, split);
-            if (!other_split)
-            {
-                LEAVE ("no destination selected");
-                return;
-            }
+            other_split = jump_multiple_splits (account, split);
+        }
+        if (other_split == NULL)
+        {
+            GtkWidget *dialog = gtk_message_dialog_new (GTK_WINDOW(window),
+                                             (GtkDialogFlags)(GTK_DIALOG_MODAL
+                                                | GTK_DIALOG_DESTROY_WITH_PARENT),
+                                             GTK_MESSAGE_ERROR,
+                                             GTK_BUTTONS_NONE,
+                                             "%s",
+                                             _("Unable to jump to other account"));
+
+            gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG(dialog),
+                    "%s", _("This transaction involves more than one other account. Select a specific split to jump to that account."));
+            gtk_dialog_add_button (GTK_DIALOG(dialog), _("_OK"), GTK_RESPONSE_OK);
+            gnc_dialog_run (GTK_DIALOG(dialog), GNC_PREF_WARN_REG_TRANS_JUMP_MULTIPLE_SPLITS);
+            gtk_widget_destroy (dialog);
+
+            LEAVE ("no split (2)");
+            return;
         }
 
         split = other_split;
