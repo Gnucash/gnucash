@@ -34,6 +34,7 @@
 
 #include <optional>
 #include <string>
+#include <unordered_set>
 #include <vector>
 
 #include <libguile.h>
@@ -192,8 +193,6 @@ static void gnc_plugin_page_register_event_handler (QofInstance* entity,
                                                     QofEventId event_type,
                                                     GncPluginPageRegister* page,
                                                     GncEventData* ed);
-
-static GncInvoice* invoice_from_split (Split* split);
 
 /************************************************************/
 /*                          Actions                         */
@@ -723,24 +722,41 @@ static const char* split_action_tips[] =
     NULL
 };
 
+static GncInvoice*
+linked_invoice (const Transaction* trans, Split* split)
+{
+    if (!xaccTransStillHasSplit (trans, split))
+        return nullptr;
+
+    auto account = xaccSplitGetAccount (split);
+    if (!account || !xaccAccountIsAPARType (xaccAccountGetType (account)))
+        return nullptr;
+
+    auto lot = xaccSplitGetLot (split);
+    return lot ? gncInvoiceGetInvoiceFromLot (lot) : nullptr;
+}
+
+static bool
+has_linked_invoice (const Transaction* trans)
+{
+    for (auto node = xaccTransGetSplitList (trans); node; node = node->next)
+        if (linked_invoice (trans, GNC_SPLIT (node->data)))
+            return true;
+    return false;
+}
+
 static std::vector<GncInvoice*>
 invoices_from_transaction (const Transaction* trans)
 {
-    std::vector<GncInvoice*> rv;
-
-    g_return_val_if_fail (GNC_IS_TRANSACTION (trans), rv);
-
-    for (auto node = xaccTransGetSplitList (trans); node; node = g_list_next (node))
+    std::vector<GncInvoice*> invoices;
+    std::unordered_set<GncInvoice*> seen;
+    for (auto node = xaccTransGetSplitList (trans); node; node = node->next)
     {
-        auto split = GNC_SPLIT(node->data);
-        auto account = xaccSplitGetAccount (split);
-        if (!account || !xaccAccountIsAPARType(xaccAccountGetType(account)))
-            continue;
-        auto inv = invoice_from_split (split);
-        if (inv)
-            rv.push_back (inv);
+        auto invoice = linked_invoice (trans, GNC_SPLIT (node->data));
+        if (invoice && seen.insert (invoice).second)
+            invoices.push_back (invoice);
     }
-    return rv;
+    return invoices;
 }
 
 static void
@@ -899,18 +915,9 @@ gnc_plugin_page_register_ui_update (gpointer various,
         uri = xaccTransGetDocLink (trans);
         g_simple_action_set_enabled (G_SIMPLE_ACTION(action), (uri ? TRUE:FALSE));
     }
-    /* Set 'ExecAssociatedInvoice'
-       We can determine an invoice from a txn if either
-       - it is an invoice transaction
-       - it has splits with an invoice associated with it
-    */
-    action = gnc_plugin_page_get_action (GNC_PLUGIN_PAGE(page),
+    action = gnc_plugin_page_get_action (GNC_PLUGIN_PAGE (page),
                                          "JumpLinkedInvoiceAction");
-    if (trans)
-    {
-        auto invoices = invoices_from_transaction (trans);
-        g_simple_action_set_enabled (G_SIMPLE_ACTION(action), !invoices.empty());
-    }
+    g_simple_action_set_enabled (G_SIMPLE_ACTION (action), trans && has_linked_invoice (trans));
 
     gnc_plugin_business_split_reg_ui_update (GNC_PLUGIN_PAGE(page));
 
@@ -3038,96 +3045,75 @@ gnc_plugin_page_register_cmd_linked_transaction_open (GSimpleAction *simple,
     LEAVE (" ");
 }
 
-static GncInvoice*
-invoice_from_split (Split* split)
+static void
+jump_invoice_response_cb (GtkDialog* dialog, int response, GtkListBox* list)
 {
-    GncInvoice* invoice;
-    GNCLot* lot;
+    auto parent = gtk_window_get_transient_for (GTK_WINDOW (dialog));
+    auto guid = jump_selected_guid (dialog, response, list);
+    if (!guid || !parent)
+        return;
 
-    if (!split)
-        return NULL;
-
-    lot = xaccSplitGetLot (split);
-    if (!lot)
-        return NULL;
-
-    invoice = gncInvoiceGetInvoiceFromLot (lot);
-    if (!invoice)
-        return NULL;
-
-    return invoice;
+    auto invoice = gncInvoiceLookup (gnc_get_current_book (), &*guid);
+    if (invoice)
+        gnc_ui_invoice_edit (parent, invoice);
 }
 
-
 static void
-gnc_plugin_page_register_cmd_jump_linked_invoice (GSimpleAction *simple,
-                                                  GVariant      *paramter,
-                                                  gpointer       user_data)
+gnc_plugin_page_register_cmd_jump_linked_invoice (GSimpleAction* simple,
+                                                  GVariant* parameter,
+                                                  gpointer user_data)
 {
-    auto page = GNC_PLUGIN_PAGE_REGISTER(user_data);
-    GncPluginPageRegisterPrivate* priv;
-    SplitRegister* reg;
-    GncInvoice* invoice;
-    Transaction *txn;
-    GtkWidget *window;
-
-    ENTER ("(action %p, page %p)", simple, page);
-
+    auto page = GNC_PLUGIN_PAGE_REGISTER (user_data);
     g_return_if_fail (GNC_IS_PLUGIN_PAGE_REGISTER (page));
-    priv = GNC_PLUGIN_PAGE_REGISTER_GET_PRIVATE (page);
-    reg = gnc_ledger_display_get_split_register (priv->gsr->ledger);
-    txn = gnc_split_register_get_current_trans (reg);
-    invoice = invoice_from_split (gnc_split_register_get_current_split (reg));
-    window = GNC_PLUGIN_PAGE(page)->window;
 
-    if (!invoice)
+    auto priv = GNC_PLUGIN_PAGE_REGISTER_GET_PRIVATE (page);
+    auto reg = gnc_ledger_display_get_split_register (priv->gsr->ledger);
+    auto trans = gnc_split_register_get_current_trans (reg);
+    auto window = GNC_PLUGIN_PAGE (page)->window;
+    if (!trans || !window)
+        return;
+
+    auto parent = gnc_window_get_gtk_window (GNC_WINDOW (window));
+    auto split = gnc_split_register_get_current_split (reg);
+    auto current = split ? linked_invoice (trans, split) : nullptr;
+    if (current && gnc_split_register_get_current_cursor_class (reg) == CURSOR_CLASS_SPLIT)
     {
-        auto invoices = invoices_from_transaction (txn);
-        if (invoices.empty())
-            PERR ("shouldn't happen: if no invoices, function is never called");
-        else if (invoices.size() == 1)
-            invoice = invoices[0];
-        else
-        {
-            GList *details = NULL;
-            gint choice;
-            const gchar *amt;
-            for (const auto& inv : invoices)
-            {
-                gchar *date = qof_print_date (gncInvoiceGetDatePosted (inv));
-                amt = xaccPrintAmount
-                    (gncInvoiceGetTotal (inv),
-                     gnc_account_print_info (gncInvoiceGetPostedAcc (inv), TRUE));
-                details = g_list_prepend
-                    (details,
-                     /* Translators: %s refer to the following in
-                        order: invoice type, invoice ID, owner name,
-                        posted date, amount */
-                     g_strdup_printf (_("%s %s from %s, posted %s, amount %s"),
-                                      gncInvoiceGetTypeString (inv),
-                                      gncInvoiceGetID (inv),
-                                      gncOwnerGetName (gncInvoiceGetOwner (inv)),
-                                      date, amt));
-                g_free (date);
-            }
-            details = g_list_reverse (details);
-            choice = gnc_choose_radio_option_dialog
-                (window, _("Select Business Item"),
-                 _("Several business items are linked with this transaction. \
-Please choose one:"), _("Select"), 0, details);
-            if ((choice >= 0) && ((size_t)choice < invoices.size()))
-                invoice = invoices[choice];
-            g_list_free_full (details, g_free);
-        }
+        gnc_ui_invoice_edit (parent, current);
+        return;
     }
 
-    if (invoice)
+    auto invoices = invoices_from_transaction (trans);
+    if (invoices.empty ())
+        return;
+    if (invoices.size () == 1)
     {
-        GtkWindow *gtk_window = gnc_window_get_gtk_window (GNC_WINDOW (window));
-        gnc_ui_invoice_edit (gtk_window, invoice);
+        gnc_ui_invoice_edit (parent, invoices.front ());
+        return;
     }
 
-    LEAVE (" ");
+    std::vector<JumpItem> items;
+    items.reserve (invoices.size ());
+    size_t selected = 0;
+    for (auto invoice : invoices)
+    {
+        if (invoice == current)
+            selected = items.size ();
+        auto type = gncInvoiceGetTypeString (invoice);
+        auto id = gncInvoiceGetID (invoice);
+        auto owner = gncOwnerGetName (gncInvoiceGetOwner (invoice));
+        auto date = qof_print_date (gncInvoiceGetDatePosted (invoice));
+        auto info = gnc_account_print_info (gncInvoiceGetPostedAcc (invoice), TRUE);
+        auto total = xaccPrintAmount (gncInvoiceGetTotal (invoice), info);
+        items.push_back ({gncInvoiceGetGUID (invoice),
+                          {type ? type : "", id ? id : "", owner ? owner : "",
+                           date ? date : "", total}});
+        g_free (date);
+    }
+
+    show_jump_dialog (parent, _("Jump to Business Item"), 720,
+                      {{_("Type")}, {_("ID")}, {_("Owner"), PANGO_ELLIPSIZE_END},
+                       {_("Posted")}, {_("Total"), PANGO_ELLIPSIZE_NONE, true}},
+                      items, selected, G_CALLBACK (jump_invoice_response_cb));
 }
 
 static void
