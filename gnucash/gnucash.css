@@ -22,6 +22,23 @@ gnc-id-cursor button {
   margin: 1px 1px 1px 1px;
 }
 
+/* Split chooser */
+#gnc-id-jump-header {
+  font-weight: bold;
+}
+
+#gnc-id-jump-splits row {
+  min-height: 26px;
+  padding: 1px 0;
+}
+
+#gnc-id-jump-splits button {
+  min-width: 24px;
+  min-height: 22px;
+  padding: 0 2px;
+  font-weight: bold;
+}
+
 /* Register defaults */
 @define-color register_header_bg_color #96B183;
 @define-color register_primary_bg_color #BFDEB9;
