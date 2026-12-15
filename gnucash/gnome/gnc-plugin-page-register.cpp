@@ -3355,6 +3355,39 @@ jump_move_cursor_cb (GtkListBox* list, GtkMovementStep step, int count,
     }
 }
 
+static gboolean
+jump_select_number (GtkListBox* list, int number)
+{
+    for (int i = 0; ; ++i)
+    {
+        auto row = gtk_list_box_get_row_at_index (list, i);
+        if (!row)
+            return FALSE;
+
+        if (gtk_list_box_row_get_selectable (row) && --number == 0)
+        {
+            gtk_list_box_select_row (list, row);
+            gtk_widget_grab_focus (GTK_WIDGET (row));
+            return TRUE;
+        }
+    }
+}
+
+static gboolean
+jump_handle_number (GtkListBox* list, guint keyval, guint state)
+{
+    if (state & gtk_accelerator_get_default_mod_mask ())
+        return FALSE;
+
+    if (keyval >= GDK_KEY_1 && keyval <= GDK_KEY_9)
+        return jump_select_number (list, keyval - GDK_KEY_0);
+
+    if (keyval >= GDK_KEY_KP_1 && keyval <= GDK_KEY_KP_9)
+        return jump_select_number (list, keyval - GDK_KEY_KP_0);
+
+    return FALSE;
+}
+
 static GtkWidget*
 jump_shortcut_button (GtkListBoxRow* row, int number)
 {
@@ -3561,6 +3594,25 @@ choose_jump_split (GtkWindow* parent, Account* account, Split* split)
 
     g_signal_connect (list, "row-activated", G_CALLBACK (activate), dialog);
     g_signal_connect (list, "move-cursor", G_CALLBACK (jump_move_cursor_cb), nullptr);
+
+#if GTK_CHECK_VERSION(4, 0, 0)
+    auto key_pressed = +[](GtkEventControllerKey*, guint keyval, guint,
+                           GdkModifierType state, GtkListBox* list)
+    {
+        return jump_handle_number (list, keyval, state);
+    };
+
+    auto controller = gtk_event_controller_key_new ();
+    g_signal_connect (controller, "key-pressed", G_CALLBACK (key_pressed), list);
+    gtk_widget_add_controller (GTK_WIDGET (list), controller);
+#else
+    auto key_pressed = +[](GtkListBox* list, GdkEventKey* event, gpointer)
+    {
+        return jump_handle_number (list, event->keyval, event->state);
+    };
+
+    g_signal_connect (list, "key-press-event", G_CALLBACK (key_pressed), nullptr);
+#endif
     g_signal_connect (dialog, "response", G_CALLBACK (jump_split_response_cb), list);
 
     auto content = GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog)));
