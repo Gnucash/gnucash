@@ -54,6 +54,7 @@ set (gnome_utils_SOURCES
   gnc-cell-renderer-text-flag.c
   gnc-cell-renderer-text-view.c
   gnc-cell-view.c
+  gnc-choice-list.cpp
   gnc-commodity-edit.c
   gnc-component-manager.c
   gnc-currency-edit.cpp
@@ -112,6 +113,7 @@ set(gnome_utils_noinst_HEADERS
   dialog-tax-table.h
   dialog-options.hpp
   gnc-autosave.h
+  gnc-choice-list.hpp
   gnc-gobject-utils.h
   gnc-gtk-utils.h
   gnc-option-gtk-ui.hpp
