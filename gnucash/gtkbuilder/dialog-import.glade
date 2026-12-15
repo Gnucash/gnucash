@@ -294,7 +294,7 @@
   <object class="GtkDialog" id="match_picker_dialog">
     <property name="can-focus">False</property>
     <property name="title" translatable="yes">Select matching existing transaction</property>
-    <property name="default-width">600</property>
+    <property name="default-width">940</property>
     <property name="default-height">400</property>
     <property name="type-hint">dialog</property>
     <child internal-child="vbox">
@@ -385,6 +385,7 @@
                 <property name="visible">True</property>
                 <property name="can-focus">True</property>
                 <property name="shadow-type">in</property>
+                <property name="propagate-natural-height">True</property>
                 <child>
                   <object class="GtkTreeView" id="download_view">
                     <property name="visible">True</property>
@@ -396,7 +397,7 @@
                 </child>
               </object>
               <packing>
-                <property name="expand">True</property>
+                <property name="expand">False</property>
                 <property name="fill">True</property>
                 <property name="position">1</property>
               </packing>
@@ -415,19 +416,9 @@
               </packing>
             </child>
             <child>
-              <object class="GtkScrolledWindow" id="scrolledwindow29">
+              <object class="GtkBox" id="match_choices">
                 <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="shadow-type">in</property>
-                <child>
-                  <object class="GtkTreeView" id="matched_view">
-                    <property name="visible">True</property>
-                    <property name="can-focus">True</property>
-                    <child internal-child="selection">
-                      <object class="GtkTreeSelection" id="treeview-selection2"/>
-                    </child>
-                  </object>
-                </child>
+                <property name="orientation">vertical</property>
               </object>
               <packing>
                 <property name="expand">True</property>
@@ -446,7 +437,7 @@
     </child>
     <action-widgets>
       <action-widget response="-6">cancel_button1</action-widget>
-      <action-widget response="-5">ok_button1</action-widget>
+      <action-widget response="-3">ok_button1</action-widget>
     </action-widgets>
   </object>
   <object class="GtkTextBuffer" id="textbuffer1">
