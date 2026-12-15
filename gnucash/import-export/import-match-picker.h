@@ -30,36 +30,15 @@ extern "C" {
 #include "import-backend.h"
 #include "import-pending-matches.h"
 
-typedef struct _transpickerdialog GNCImportMatchPicker;
+/** The matcher must destroy the picker before releasing its transaction data. */
+GtkWidget* gnc_import_match_picker_new (GtkWindow* parent,
+                                        GNCImportTransInfo* transaction,
+                                        GNCImportPendingMatches* pending_matches);
 
-/************************************************************************
- * GUI Functions
- ************************************************************************/
+/** Apply an accepted selection and return the transaction if its match changed. */
+GNCImportTransInfo* gnc_import_match_picker_finish (GtkDialog* dialog, int response);
 
-/**
- * Run a match_picker dialog where the user should pick the best match for 'one' given
- * transaction, so that the selected-MatchInfo in the
- * given trans_info is updated accordingly. This functions will only
- * return after the user clicked Ok, Cancel, or Window-Close.
- *
- * The dialog uses the same functionality as the one created through
- * gnc_import_add_trans(), except that its two listviews are shown
- * above one another, and the listview of downloaded transactions
- * shows only one transaction, namely, the given trans_info.
- *
- * This function is used from the gnc-gen-transaction code.
- *
- * @param parent The parent widget
- * @param transaction_info The TransInfo for which the user is supposed to
- * pick a matching transaction.
- * @param pending_matches List of transactions */
-void
-gnc_import_match_picker_run_and_close (GtkWidget *parent,
-                                       GNCImportTransInfo *transaction_info,
-                                       GNCImportPendingMatches *pending_matches);
-/**@}*/
-
-
+/** @} */
 #ifdef __cplusplus
 }
 #endif
