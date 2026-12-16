@@ -46,8 +46,9 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://bugs.gnucash.org/"
 "enter_bug.cgi?product=GnuCash&component=Translations\n"
 "POT-Creation-Date: 2026-12-13 09:49-0800\n"
-"PO-Revision-Date: 2026-12-16 16:51+0000\n"
-"Last-Translator: Alois Levermann <alois_l@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-16 18:51+0000\n"
+"Last-Translator: Christian Wehling <cwehli@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: German <https://hosted.weblate.org/projects/gnucash/gnucash/"
 "de/>\n"
 "Language: de\n"
@@ -18280,7 +18281,7 @@ msgstr "Kontofenster filtern durch…"
 #. Filter By Dialog, Date Tab
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:90
 msgid "Show _All"
-msgstr "_Alle anzeigen"
+msgstr "Alle an_zeigen"
 
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:110
 msgid "Show _from days ago"
