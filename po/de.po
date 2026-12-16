@@ -47,8 +47,7 @@ msgstr ""
 "enter_bug.cgi?product=GnuCash&component=Translations\n"
 "POT-Creation-Date: 2026-12-13 09:49-0800\n"
 "PO-Revision-Date: 2026-12-16 16:51+0000\n"
-"Last-Translator: Christian Wehling <cwehli@users.noreply.hosted.weblate.org>"
-"\n"
+"Last-Translator: Alois Levermann <alois_l@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/gnucash/gnucash/"
 "de/>\n"
 "Language: de\n"
@@ -18320,7 +18319,7 @@ msgstr "Tage z_uvor"
 
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:389
 msgid "Earliest"
-msgstr "Von Anfang"
+msgstr "Frühestens"
 
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:402
 msgid "Latest"
