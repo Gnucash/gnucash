@@ -659,8 +659,11 @@
             qif-parse:parse-date/format
             (qif-file:xtns self)
             qif-parse:print-date
-            'error-on-ambiguity errorproc 'date reporter)))
-      (and prices-ok xtns-ok))))
+            'error-on-ambiguity errorproc 'date reporter #f)))
+      (let ((success (and prices-ok xtns-ok)))
+        (if success
+            (qif-file:set-date-format! self new-format))
+        success))))
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
