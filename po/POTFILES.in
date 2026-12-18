@@ -508,8 +508,6 @@ gnucash/report/stylesheets/footer.scm
 gnucash/report/stylesheets/head-or-tail.scm
 gnucash/report/stylesheets/plain.scm
 gnucash/report/trep-engine.scm
-gnucash/tui/main.cpp
-gnucash/tui/view.cpp
 gnucash/ui/gnc-embedded-register-window.ui
 gnucash/ui/gnc-main-window.ui
 gnucash/ui/gnc-plugin-account-tree.ui
