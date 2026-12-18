@@ -12,10 +12,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GnuCash 5.18\n"
-"Report-Msgid-Bugs-To: https://bugs.gnucash.org/enter_bug.cgi?"
-"product=GnuCash&component=Translations\n"
+"Report-Msgid-Bugs-To: https://bugs.gnucash.org/"
+"enter_bug.cgi?product=GnuCash&component=Translations\n"
 "POT-Creation-Date: 2026-12-13 09:49-0800\n"
-"PO-Revision-Date: 2026-09-20 09:45+0000\n"
+"PO-Revision-Date: 2026-12-14 21:51+0000\n"
 "Last-Translator: Simon Arlott <nomis@users.noreply.hosted.weblate.org>\n"
 "Language-Team: English (Australia) <https://hosted.weblate.org/projects/"
 "gnucash/gnucash/en_AU/>\n"
@@ -24,7 +24,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: bindings/guile/date-utilities.scm:519
 #, scheme-format
@@ -688,11 +688,6 @@ msgstr ""
 
 #. Translators: You can replace the link, if a translated page exists.
 #: doc/tip_of_the_day.list.c:7
-#, fuzzy
-#| msgid ""
-#| "Mailing lists are the preferred form of communication in the GnuCash "
-#| "community. For announcements of new releases, user groups etc. see the "
-#| "table at https://wiki.gnucash.org/wiki/Mailing_Lists"
 msgid ""
 "Mailing lists are the preferred form of communication in the GnuCash "
 "community. For announcements of new releases, user groups etc. see the table "
@@ -700,7 +695,7 @@ msgid ""
 msgstr ""
 "Mailing lists are the preferred form of communication in the GnuCash "
 "community. For announcements of new releases, user groups etc. see the table "
-"at https://wiki.gnucash.org/wiki/Mailing_Lists"
+"at https://wiki.gnucash.org/wiki/Mailing_Lists."
 
 #: doc/tip_of_the_day.list.c:11
 msgid ""
@@ -869,15 +864,11 @@ msgstr ""
 "numbers as well."
 
 #: doc/tip_of_the_day.list.c:79
-#, fuzzy
-#| msgid ""
-#| "To switch between multiple tabs in the main window, press Control+Page Up/"
-#| "Down."
 msgid ""
 "To switch between multiple tabs in the main window, press Ctrl+Alt+Page Up/"
 "Down."
 msgstr ""
-"To switch between multiple tabs in the main window, press Control+Page Up/"
+"To switch between multiple tabs in the main window, press Ctrl+Alt+Page Up/"
 "Down."
 
 #: doc/tip_of_the_day.list.c:82
@@ -915,19 +906,14 @@ msgstr ""
 "the display."
 
 #: doc/tip_of_the_day.list.c:96
-#, fuzzy
-#| msgid ""
-#| "You can pack multiple reports into a single window, providing all the "
-#| "financial information you want at a glance. To do so, use the Sample & "
-#| "Custom->\"Custom Multicolumn Report\" report."
 msgid ""
 "You can pack multiple reports into a single window, providing all the "
 "financial information you want at a glance. To do so, use the "
 "\"Multicolumn\"->\"Custom Multicolumn Report\" report."
 msgstr ""
 "You can pack multiple reports into a single window, providing all the "
-"financial information you want at a glance. To do so, use the Sample & "
-"Custom->\"Custom Multicolumn Report\" report."
+"financial information you want at a glance. To do so, use the "
+"\"Multicolumn\"->\"Custom Multicolumn Report\" report."
 
 #: doc/tip_of_the_day.list.c:101
 msgid ""
@@ -3918,11 +3904,6 @@ msgid "Split with memo %s has an unparsable Debit Formula."
 msgstr "Split with memo %s has an unparsable Debit Formula."
 
 #: gnucash/gnome/dialog-sx-editor.c:892
-#, fuzzy
-#| msgid ""
-#| "The Scheduled Transaction Editor cannot automatically balance all of the "
-#| "transactions in this this Scheduled Transaction.\n"
-#| "Should it still be entered?"
 msgid ""
 "The Scheduled Transaction Editor cannot automatically balance all of the "
 "transactions in this Scheduled Transaction.\n"
@@ -4560,8 +4541,6 @@ msgstr ""
 "Use the current layout as default for all customer invoices and credit notes"
 
 #: gnucash/gnome/gnc-plugin-page-invoice.cpp:208
-#, fuzzy
-#| msgid "_Reset Default Layout for Customer business items"
 msgid "_Reset Default Layout for Customer Business items"
 msgstr "_Reset Default Layout for Customer Business items"
 
@@ -7813,10 +7792,8 @@ msgid "Select Children"
 msgstr "Select Children"
 
 #: gnucash/gnome-utils/gnc-option-gtk-ui.cpp:1010
-#, fuzzy
-#| msgid "Select all descendents of selected account."
 msgid "Select all descendents of selected accounts."
-msgstr "Select all descendents of selected account."
+msgstr "Select all descendants of selected accounts."
 
 #: gnucash/gnome-utils/gnc-option-gtk-ui.cpp:1016
 #: gnucash/gnome-utils/gnc-option-gtk-ui.cpp:1252
@@ -9435,10 +9412,8 @@ msgstr ""
 "statement date, regardless of previous reconciliations."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.reconcile.gschema.xml.in:25
-#, fuzzy
-#| msgid "Enable autoclear tools in reconciliation"
 msgid "Enable auto-clear tools in reconciliation"
-msgstr "Enable autoclear tools in reconciliation"
+msgstr "Enable auto-clear tools in reconciliation"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.reconcile.gschema.xml.in:26
 msgid ""
@@ -9503,8 +9478,6 @@ msgid "Set the sort column in the \"since last run\" dialog."
 msgstr "Set the sort column in the \"since last run\" dialogue."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:33
-#, fuzzy
-#| msgid "This settings sets the sort column in the \"since last run\" dialog."
 msgid "This setting sets the sort column in the \"since last run\" dialog."
 msgstr "This setting sets the sort column in the \"since last run\" dialogue."
 
@@ -9513,9 +9486,6 @@ msgid "Set the sort direction in the \"since last run\" dialog."
 msgstr "Set the sort direction in the \"since last run\" dialogue."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:38
-#, fuzzy
-#| msgid ""
-#| "This settings sets the sort direction in the \"since last run\" dialog."
 msgid "This setting sets the sort direction in the \"since last run\" dialog."
 msgstr ""
 "This setting sets the sort direction in the \"since last run\" dialogue."
@@ -9548,8 +9518,6 @@ msgstr "How many days in advance to notify the user."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:59
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:60
-#, fuzzy
-#| msgid "The number of months to be shown in editor."
 msgid "The number of months to be shown in the editor."
 msgstr "The number of months to be shown in the editor."
 
@@ -10519,15 +10487,12 @@ msgstr "A chart's point style."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:388
 #: gnucash/gtkbuilder/dialog-preferences.glade:3511
-#, fuzzy
-#| msgid ""
-#| "Which style should represent a data point. Only applicable to line "
-#| "charts. "
 msgid ""
 "Select the symbol type used to indicate a point in line charts. Only "
 "applicable to line charts."
 msgstr ""
-"Which style should represent a data point. Only applicable to line charts. "
+"Select the symbol type used to indicate a point in line charts. Only "
+"applicable to line charts."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:392
 msgid "A chart's point size."
@@ -10535,16 +10500,12 @@ msgstr "A chart's point size."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:393
 #: gnucash/gtkbuilder/dialog-preferences.glade:3542
-#, fuzzy
-#| msgid ""
-#| "This setting specifies the default point's size (in pixels) displayed in "
-#| "charts. Only applicable to line charts."
 msgid ""
 "Set the symbol size in pixels for default (when the pointer is not within "
 "the hover radius of the point) display. Only applicable to line charts."
 msgstr ""
-"This setting specifies the default point size (in pixels) displayed in "
-"charts. Only applicable to line charts."
+"Set the symbol size in pixels for default (when the pointer is not within "
+"the hover radius of the point) display. Only applicable to line charts."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:397
 msgid "A chart's hovered-point size."
@@ -10552,16 +10513,12 @@ msgstr "A chart's hovered-point size."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:398
 #: gnucash/gtkbuilder/dialog-preferences.glade:3570
-#, fuzzy
-#| msgid ""
-#| "This setting specifies the default point's size (in pixels) displayed in "
-#| "charts. Only applicable to line charts."
 msgid ""
 "Set the symbol size in pixels when the pointer is within the hover-radius of "
 "the point. Only applicable to line charts."
 msgstr ""
-"This setting specifies the default point size (in pixels) displayed in "
-"charts. Only applicable to line charts."
+"Set the symbol size in pixels when the pointer is within the hover-radius of "
+"the point. Only applicable to line charts."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:402
 msgid "A hover radius that would engage a tooltip."
@@ -10573,6 +10530,8 @@ msgid ""
 "Set the distance in pixels from the point that activates the hover symbol "
 "display for that point."
 msgstr ""
+"Set the distance in pixels from the point that activates the hover symbol "
+"display for that point."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:407
 msgid "An arrow size (caret) coming out of a tooltip's body."
@@ -10580,23 +10539,18 @@ msgstr "An arrow size (caret) coming out of a tooltip's body."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:408
 #: gnucash/gtkbuilder/dialog-preferences.glade:3651
-#, fuzzy
-#| msgid ""
-#| "This setting specifies the size (in pixels) of an arrow (caret) that "
-#| "extends from a tooltip's body toward the data point. On a regular basis, "
-#| "a very small value - this setting's default has increased it "
-#| "significantly."
 msgid ""
 "This setting specifies the size (in pixels) of an arrow (caret) that extends "
 "from a tooltip's body toward the data point. On a regular basis, a very "
 "small value."
 msgstr ""
 "This setting specifies the size (in pixels) of an arrow (caret) that extends "
-"from a tooltip's body toward the data point."
+"from a tooltip's body toward the data point. On a regular basis, a very "
+"small value."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:412
 msgid "A choice of two locations for a grouped tooltip."
-msgstr ""
+msgstr "A choice of two locations for a grouped tooltip."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:413
 msgid ""
@@ -10607,6 +10561,12 @@ msgid ""
 "tooltips. The average setting places it in the middle of the values on the "
 "day, nearest places it at the point nearest to the cursor position."
 msgstr ""
+"Some line and bar charts display a tooltip showing numeric values of the "
+"points on a particular date. The tooltip can be a grouped one showing all of "
+"the points on that particular day or not-grouped, showing only the value at "
+"the nearest point. This preference controls the position of grouped "
+"tooltips. The average setting places it in the middle of the values on the "
+"day, nearest places it at the point nearest to the cursor position."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:420
 msgid "PDF export file name format"
@@ -12057,15 +12017,11 @@ msgid "Accounts in %s"
 msgstr "Accounts in %s"
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:476
-#, fuzzy
-#| msgid ""
-#| "If not satisfied with the available templates, please read the wiki page "
-#| "linked below and share your new or improved template."
 msgid ""
 "If not satisfied with the available templates, please read the Wiki page "
 "linked below and share your new or improved template."
 msgstr ""
-"If not satisfied with the available templates, please read the wiki page "
+"If not satisfied with the available templates, please read the Wiki page "
 "linked below and share your new or improved template."
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:489
@@ -16239,8 +16195,6 @@ msgid "Pointing arrow (caret) size"
 msgstr "Pointing arrow (caret) size"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3668
-#, fuzzy
-#| msgid "Position  (for grouped only)"
 msgid "Position (for grouped only)"
 msgstr "Position (for grouped only)"
 
@@ -25144,10 +25098,6 @@ msgstr ""
 
 #: gnucash/report/reports/standard/category-barchart.scm:189
 #: gnucash/report/reports/standard/net-charts.scm:148
-#, fuzzy
-#| msgid ""
-#| "Show all items, along the x-axis, in a grouped tooltip. Otherwise - only "
-#| "a single entry, as per coursor's nearest proximity."
 msgid ""
 "Show all items, along the x-axis, in a grouped tooltip. Otherwise - only a "
 "single entry of the item nearest the cursor."
@@ -25173,16 +25123,16 @@ msgid "Daily Average"
 msgstr "Daily Average"
 
 #: gnucash/report/reports/standard/category-barchart.scm:513
-#, fuzzy
-#| msgid "Negative amount format"
 msgid "Negative amounts detected"
-msgstr "Negative amount format"
+msgstr "Negative amounts detected"
 
 #: gnucash/report/reports/standard/category-barchart.scm:514
 msgid ""
 "Charting ratios cannot occur on accounts with negative balances. Please "
 "deselect the accounts with negative balances."
 msgstr ""
+"Charting ratios cannot occur on accounts with negative balances. Please "
+"deselect the accounts with negative balances."
 
 #: gnucash/report/reports/standard/category-barchart.scm:533
 #, scheme-format
@@ -26670,10 +26620,8 @@ msgid "Show zero balance items"
 msgstr "Show zero balance items"
 
 #: gnucash/report/reports/standard/new-aging.scm:43
-#, fuzzy
-#| msgid "Show full account names (including parent accounts)."
 msgid "Show all owners including inactive"
-msgstr "Show full account names (including parent accounts)."
+msgstr "Show all owners including inactive"
 
 #: gnucash/report/reports/standard/new-aging.scm:44
 #: gnucash/report/reports/standard/new-owner-report.scm:46
@@ -26775,10 +26723,8 @@ msgid "Show all vendors/customers even if they have a zero balance."
 msgstr "Show all vendors/customers even if they have a zero balance."
 
 #: gnucash/report/reports/standard/new-aging.scm:111
-#, fuzzy
-#| msgid "Show all vendors/customers even if they have a zero balance."
 msgid "Show all vendors/customers including inactive ones"
-msgstr "Show all vendors/customers even if they have a zero balance."
+msgstr "Show all vendors/customers including inactive ones"
 
 #: gnucash/report/reports/standard/new-aging.scm:114
 #: gnucash/report/reports/standard/new-owner-report.scm:976
@@ -29895,10 +29841,8 @@ msgstr "Filter accounts"
 
 #: gnucash/ui/gnc-plugin-page-account-tree.ui:217
 #: gnucash/ui/gnc-plugin-page-account-tree.ui:387
-#, fuzzy
-#| msgid "Edit _Account"
 msgid "Edit _Account…"
-msgstr "Edit _Account"
+msgstr "Edit _Account…"
 
 #: gnucash/ui/gnc-plugin-page-account-tree.ui:241
 msgid "Automatically clear individual transactions, given a cleared amount"
@@ -30458,16 +30402,12 @@ msgstr "Sche_dule…"
 #: gnucash/ui/gnc-plugin-page-register.ui:434
 #: gnucash/ui/gnc-plugin-page-register.ui:546
 #: gnucash/ui/gnc-plugin-page-register.ui:849
-#, fuzzy
-#| msgid ""
-#| "Create a Scheduled Transaction with the current transaction as a template "
-#| "or edit the Scheduled Transaction that current transaction was created by."
 msgid ""
 "Create a Scheduled Transaction with the current transaction as a template or "
 "edit the Scheduled Transaction that created the current transaction."
 msgstr ""
 "Create a Scheduled Transaction with the current transaction as a template or "
-"edit the Scheduled Transaction that the current transaction was created by."
+"edit the Scheduled Transaction that created the current transaction."
 
 #. Translators: This is a menu item that will open a register tab for the
 #. account of the first other account in the current transaction's split list
@@ -30653,16 +30593,12 @@ msgstr "Delete the selected scheduled transaction"
 
 #: gnucash/ui/gnc-plugin-page-sx-list.ui:73
 #: gnucash/ui/gnc-plugin-page-sx-list.ui:216
-#, fuzzy
-#| msgid ""
-#| "Run the selected scheduled transaction. If no transactions are scheduled "
-#| "to be entered, the next occurrence is used"
 msgid ""
 "Run the selected scheduled transaction. If no transactions are scheduled to "
 "be entered, the next occurrence is used."
 msgstr ""
 "Run the selected scheduled transaction. If no transactions are scheduled to "
-"be entered, the next occurrence is used"
+"be entered, the next occurrence is used."
 
 #: gnucash/ui/gnc-plugin-page-sx-list.ui:214
 msgid "_Run"
@@ -30705,10 +30641,8 @@ msgid "_Postpone"
 msgstr "_Postpone"
 
 #: gnucash/ui/gnc-reconcile-window.ui:24
-#, fuzzy
-#| msgid "Auto-clear"
 msgid "_Auto-clear"
-msgstr "Auto-clear"
+msgstr "_Auto-clear"
 
 #: gnucash/ui/gnc-reconcile-window.ui:38
 msgid "_Open Account"
@@ -31333,12 +31267,9 @@ msgid "Motley Fool"
 msgstr "Motley Fool"
 
 #: libgnucash/engine/gnc-commodity.cpp:211
-#, fuzzy
-#| msgctxt "FQ Source"
-#| msgid "NSE (National Stock Exchange), IN"
 msgctxt "FQ Source"
 msgid "National Pension Scheme, IN"
-msgstr "NSE (National Stock Exchange), IN"
+msgstr "National Pension Scheme, IN"
 
 #: libgnucash/engine/gnc-commodity.cpp:212
 msgctxt "FQ Source"
@@ -31463,7 +31394,7 @@ msgstr "Europe (ASEGR, Bourso, …)"
 #: libgnucash/engine/gnc-commodity.cpp:241
 msgctxt "FQ Source"
 msgid "Germany (Comdirect, Consorsbank, …)"
-msgstr ""
+msgstr "Germany (Comdirect, Consorsbank, …)"
 
 #: libgnucash/engine/gnc-commodity.cpp:242
 msgctxt "FQ Source"
