@@ -28,6 +28,7 @@
 #endif
 
 #include "gnucash-commands.hpp"
+#include "gnucash-query.hpp"
 #include "gnucash-core-app.hpp"
 
 #include <glib/gi18n.h>
@@ -60,6 +61,8 @@ namespace Gnucash {
 
         std::vector<std::string> m_quotes_cmd;
         boost::optional <std::string> m_namespace;
+        bool m_query = false;
+        std::vector<std::string> m_expressions;
         bool m_verbose = false;
 
         boost::optional <std::string> m_report_cmd;
@@ -91,6 +94,14 @@ Gnucash::GnucashCli::parse_command_line (int argc, char **argv)
 void
 Gnucash::GnucashCli::configure_program_options (void)
 {
+    bpo::options_description query_options (_("Object Query Options"));
+    query_options.add_options ()
+        ("query", bpo::bool_switch (&m_query), _("Open a read-only object query shell"))
+        ("execute,e", bpo::value (&m_expressions)->composing (),
+         _("Execute a query command (repeatable)"));
+    m_opt_desc_display->add (query_options);
+    m_opt_desc_all.add (query_options);
+
     bpo::options_description quotes_options(_("Price Quotes Retrieval Options"));
     quotes_options.add_options()
         ("quotes,Q", bpo::value<std::vector<std::string>> (&m_quotes_cmd)->multitoken(),
@@ -129,7 +140,20 @@ may be specified to describe some saved options.\n"
 int
 Gnucash::GnucashCli::start ([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 {
+    if (m_query)
+        g_set_print_handler ([](const gchar* text) { std::cerr << text; });
     Gnucash::CoreApp::start();
+
+    if (m_query || !m_expressions.empty ())
+    {
+        if (!m_query || !m_file_to_load || m_file_to_load->empty () ||
+            m_report_cmd || !m_quotes_cmd.empty ())
+        {
+            std::cerr << _("Usage: gnucash-cli --query [-e COMMAND] FILE") << '\n';
+            return 2;
+        }
+        return gnc::query::run (*m_file_to_load, m_expressions);
+    }
 
     if (!m_quotes_cmd.empty())
     {
