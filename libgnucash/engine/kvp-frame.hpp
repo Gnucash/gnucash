@@ -232,8 +232,9 @@ struct KvpFrameImpl
     private:
     map_type m_valuemap;
 
-    KvpFrame * get_child_frame_or_nullptr (Path const &) noexcept;
-    KvpFrame * get_child_frame_or_create (Path const &) noexcept;
+    /* Follow the frame keys in [first, last), returning the last frame. */
+    KvpFrame * walk_path (Path::const_iterator first, Path::const_iterator last,
+                          bool create_if_missing) noexcept;
     void flatten_kvp_impl(std::vector <std::string>, std::vector <KvpEntry> &) const noexcept;
     KvpValue * set_impl (std::string const &, KvpValue *) noexcept;
 };

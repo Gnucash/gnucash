@@ -47,6 +47,7 @@
 
 #include <time.h>
 #include <glib.h>
+#include <optional>
 
 #include "gnc-engine.h"   /* for typedefs */
 #include "SplitP.hpp"
@@ -116,6 +117,7 @@ struct transaction_s
      */
     char txn_type;
 
+    mutable std::optional<bool> closing_txn;
 };
 
 struct _TransactionClass

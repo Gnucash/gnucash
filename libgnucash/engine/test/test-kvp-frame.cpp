@@ -231,3 +231,23 @@ TEST (KvpFrameTestForEachPrefix, for_each_prefix_2)
             EXPECT_EQ(value->get_type(), KvpValue::Type::INT64);
         }, count);
 }
+
+TEST (KvpPathWalk, edges)
+{
+    KvpFrame root;
+    EXPECT_EQ (nullptr, root.get_slot ({}));
+    KvpValue unused {INT64_C(0)};
+    EXPECT_EQ (nullptr, root.set_path ({}, &unused));
+    EXPECT_EQ (nullptr, root.set ({"a", "b"}, &unused));
+    EXPECT_TRUE (root.empty ());
+
+    root.set_path ({"a"}, new KvpValue {INT64_C(1)});
+    EXPECT_EQ (nullptr, root.get_slot ({"a", "b"}));
+    EXPECT_EQ (nullptr, root.set ({"a", "b"}, &unused));
+    EXPECT_EQ (1, root.get_slot ({"a"})->get<int64_t> ());
+
+    root.set_path ({"a", "b", "c"}, new KvpValue {INT64_C(2)});
+    EXPECT_EQ (2, root.get_slot ({"a", "b", "c"})->get<int64_t> ());
+    delete root.set ({"a", "b", "c"}, nullptr);
+    EXPECT_EQ (nullptr, root.get_slot ({"a", "b", "c"}));
+}
