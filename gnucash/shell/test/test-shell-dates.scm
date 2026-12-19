@@ -1,0 +1,30 @@
+;; SPDX-License-Identifier: GPL-2.0-or-later
+(use-modules (gnucash engine) (gnucash app-utils)
+             (gnucash shell grammar) (gnucash shell dates) (srfi srfi-64) (tests srfi64-extras))
+
+(define (resolve input)
+  (let ((plan (parse-command input)))
+    (unless plan (shell-error "Invalid syntax"))
+    (cons (caddr plan) (shell-range (shell-period (cadddr plan) (gnc-dmy2time64 4 4 2026))))))
+
+(define (run-test)
+  (test-runner-factory gnc:test-runner)
+  (test-begin "shell-dates")
+  (test-equal '(transactions . "2025-04-04 through 2026-04-04")
+    (resolve "transactions from last 4th april"))
+  (test-equal "2026-04-04 through 2026-04-04" (cdr (resolve "since 4th of apr")))
+  (test-equal "2026-04-03 through 2026-04-04" (cdr (resolve "from last 3rd april")))
+  (test-equal "2024-02-29 through 2026-04-04" (cdr (resolve "from last 29th february")))
+  (test-equal "1970-01-01 through 1970-01-01" (cdr (resolve "from 1970-01-01 to 1970-01-01")))
+  (test-equal "2024-03-10 through 2024-11-03" (cdr (resolve "between 10 march 2024 and 3 nov 2024")))
+  (test-equal '(transactions . "2026-03-23 through 2026-03-29")
+    (resolve "last week transactions"))
+  (test-equal "2026-01-01 through 2026-03-31" (cdr (resolve "last quarter")))
+  (test-equal "2022-01-01 through 2025-12-31" (cdr (resolve "last 4 years")))
+  (for-each (lambda (input)
+              (test-assert input (catch 'book-command
+                                   (lambda () (resolve input) #f)
+                                   (lambda _ #t))))
+            '("from last 31st april" "since 11st april" "from last 4th april 2025"
+              "from 2025-02-29" "between today and yesterday" "from 1/2/03"))
+  (test-end "shell-dates"))

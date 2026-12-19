@@ -63,6 +63,37 @@ command takes the following options:
 Name of the report to run
 .IP --export-type=TYPE
 Specify export type
+.SH Interactive book shell
+.IP "--shell BOOK"
+Open BOOK read-only once. Type help or ? for actions on the current
+object, available row numbers and navigation. Help preserves your
+selection and date range. Type quit to leave.
+With terminal input and a terminal on standard error, the shell uses
+Guile (ice-9 readline) when available. Tab completes common keywords.
+Command history stays in memory for this session. Without the module
+or when reading a pipe, the shell uses plain line input.
+By default, brief describes each object on the first visit. Use verbose
+for every visit or superbrief for headings and contents. Type look to
+repeat the full description or "where am I" to preserve row numbers.
+In a transaction, choose a split by number, "go to the other account"
+or "follow the payment". The latter looks for opposite bank, cash or
+credit card postings and offers a choice when several accounts qualify.
+From a posting or payment, use "follow document" to see linked invoices,
+bills, vouchers or credit notes. From a document use "show entries",
+"entry 1" or "follow posting". From an entry use "go to account",
+"go to owner" or "up". A posting represents the entire document.
+Entering an account lists immediate subaccounts followed by up to five
+recent transactions. Entering an owner lists up to five recent documents.
+Type a listed number to open it or look to refresh the room.
+Account previews include descendants. Lists, summaries and searches use
+the current account alone. Append "including subaccounts" to include
+its descendants, for example "list last week including subaccounts".
+Postings use reverse engine order, newest first.
+Use "go into Expenses:Groceries", "list last week transactions",
+"show from last 4th April" or "go into customer NAME" followed by
+"list their invoices and payments". Dates include both endpoints.
+Last before an ordinal selects the most recent occurrence strictly
+before today. Results are plain text. Prompts go to standard error.
 .SH General Options
 .IP --version
 Show
