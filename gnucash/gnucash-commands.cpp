@@ -99,6 +99,40 @@ report_session_percentage (const char *message, double percent)
     return;
 }
 
+static void
+scm_run_shell (void* data, int, char**)
+{
+    const auto& file = *static_cast<const std::string*>(data);
+    gnc_prefs_init ();
+    scm_c_use_module ("gnucash utilities");
+    scm_c_use_module ("gnucash app-utils");
+    qof_event_suspend ();
+
+    auto session = gnc_get_current_session ();
+    if (!session)
+        scm_cleanup_and_exit_with_failure (nullptr);
+
+    qof_session_begin (session, file.c_str (), SESSION_READ_ONLY);
+    if (qof_session_get_error (session) != ERR_BACKEND_NO_ERR)
+        scm_cleanup_and_exit_with_failure (session);
+
+    qof_session_load (session, report_session_percentage);
+    if (qof_session_get_error (session) != ERR_BACKEND_NO_ERR)
+        scm_cleanup_and_exit_with_failure (session);
+
+    scm_call_0 (scm_c_public_ref ("gnucash shell main", "gnc:book-shell"));
+    qof_session_destroy (session);
+    qof_event_resume ();
+    gnc_shutdown_cli (0);
+}
+
+int
+Gnucash::run_shell (std::string file)
+{
+    scm_boot_guile (0, nullptr, scm_run_shell, &file);
+    return 0;
+}
+
 /* Don't try to use std::string& for the members of the following struct, it
  * results in the values getting corrupted as it passes through initializing
  * Scheme when compiled with Clang.

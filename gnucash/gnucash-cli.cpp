@@ -61,6 +61,7 @@ namespace Gnucash {
         std::vector<std::string> m_quotes_cmd;
         boost::optional <std::string> m_namespace;
         bool m_verbose = false;
+        bool m_shell = false;
 
         boost::optional <std::string> m_report_cmd;
         boost::optional <std::string> m_report_name;
@@ -107,6 +108,13 @@ Gnucash::GnucashCli::configure_program_options (void)
     m_opt_desc_display->add (quotes_options);
     m_opt_desc_all.add (quotes_options);
 
+    bpo::options_description shell_options(_("Interactive Shell Options"));
+    shell_options.add_options()
+    ("shell", bpo::bool_switch (&m_shell),
+     _("Explore a GnuCash book in a read-only interactive shell."));
+    m_opt_desc_display->add (shell_options);
+    m_opt_desc_all.add (shell_options);
+
     bpo::options_description report_options(_("Report Generation Options"));
     report_options.add_options()
     ("report,R", bpo::value (&m_report_cmd),
@@ -130,6 +138,17 @@ int
 Gnucash::GnucashCli::start ([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 {
     Gnucash::CoreApp::start();
+
+    if (m_shell)
+    {
+        if (!m_file_to_load || m_file_to_load->empty() || !m_quotes_cmd.empty() ||
+            m_report_cmd || m_report_name || m_export_type || m_output_file)
+        {
+            std::cerr << _("Usage: gnucash-cli --shell BOOK") << '\n';
+            return 1;
+        }
+        return Gnucash::run_shell (*m_file_to_load);
+    }
 
     if (!m_quotes_cmd.empty())
     {
