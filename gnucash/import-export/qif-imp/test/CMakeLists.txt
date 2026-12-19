@@ -1,6 +1,7 @@
 
 set(scm_qifimp_test_with_srfi64_SOURCES
   test-qif-imp.scm
+  test-qif-file-dates.scm
   test-qif-parse.scm
   test-qif-merge-groups.scm
   )
