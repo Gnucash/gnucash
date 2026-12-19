@@ -18,14 +18,16 @@
 # Takuro Onoue <kusanaginoturugi@gmail.com>, 2020, 2021.
 # TANIGUCHI Yasuaki <yasuakit+weblate@gmail.com>, 2021.
 # soramikan <sora_yana@icloud.com>, 2024.
+# YOSHINO Yoshihito <yyoshino@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: GnuCash 5.18\n"
-"Report-Msgid-Bugs-To: https://bugs.gnucash.org/enter_bug.cgi?"
-"product=GnuCash&component=Translations\n"
+"Report-Msgid-Bugs-To: https://bugs.gnucash.org/"
+"enter_bug.cgi?product=GnuCash&component=Translations\n"
 "POT-Creation-Date: 2026-12-13 09:49-0800\n"
-"PO-Revision-Date: 2026-06-26 04:39+0000\n"
-"Last-Translator: YOSHINO Yoshihito <yy.y.ja.jp@gmail.com>\n"
+"PO-Revision-Date: 2026-12-19 19:31+0000\n"
+"Last-Translator: YOSHINO Yoshihito "
+"<yyoshino@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/gnucash/gnucash/"
 "ja/>\n"
 "Language: ja\n"
@@ -33,7 +35,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.7.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "X-Bugs: Report translation errors to the Language-Team address.\n"
 
 #: bindings/guile/date-utilities.scm:519
@@ -698,11 +700,6 @@ msgstr ""
 
 #. Translators: You can replace the link, if a translated page exists.
 #: doc/tip_of_the_day.list.c:7
-#, fuzzy
-#| msgid ""
-#| "Mailing lists are the preferred form of communication in the GnuCash "
-#| "community. For announcements of new releases, user groups etc. see the "
-#| "table at https://wiki.gnucash.org/wiki/Mailing_Lists"
 msgid ""
 "Mailing lists are the preferred form of communication in the GnuCash "
 "community. For announcements of new releases, user groups etc. see the table "
@@ -871,15 +868,10 @@ msgstr ""
 "切手番号の増減にも同様に利用できます。"
 
 #: doc/tip_of_the_day.list.c:79
-#, fuzzy
-#| msgid ""
-#| "To switch between multiple tabs in the main window, press Control+Page Up/"
-#| "Down."
 msgid ""
 "To switch between multiple tabs in the main window, press Ctrl+Alt+Page Up/"
 "Down."
-msgstr ""
-"メインウィンドウのタブ間を移動するには、Control+Page Up/Down を押します。"
+msgstr "メインウィンドウのタブ間を移動するには、Ctrl+Alt+Page Up/Down を押します。"
 
 #: doc/tip_of_the_day.list.c:82
 msgid ""
@@ -913,19 +905,14 @@ msgstr ""
 "をクリックすると表示を変更できます。"
 
 #: doc/tip_of_the_day.list.c:96
-#, fuzzy
-#| msgid ""
-#| "You can pack multiple reports into a single window, providing all the "
-#| "financial information you want at a glance. To do so, use the Sample & "
-#| "Custom->\"Custom Multicolumn Report\" report."
 msgid ""
 "You can pack multiple reports into a single window, providing all the "
 "financial information you want at a glance. To do so, use the "
 "\"Multicolumn\"->\"Custom Multicolumn Report\" report."
 msgstr ""
 "複数の帳票を一つのウィンドウ内にまとめ、一覧したい財務情報をすべて表示できま"
-"す。これをするには、サンプル・カスタム->\"カスタム複数列帳票\" の帳票を使って"
-"ください。"
+"す。これをするには、\"複数列\"->\"カスタム複数列帳票\" の帳票を使ってください"
+"。"
 
 #: doc/tip_of_the_day.list.c:101
 msgid ""
@@ -1509,15 +1496,6 @@ msgid "Stock split"
 msgstr "株式分割"
 
 #: gnucash/gnome/assistant-stock-transaction.cpp:274
-#, fuzzy
-#| msgid ""
-#| "Company issues additional units, thereby reducing the stock price by a "
-#| "divisor , while keeping the total monetary value of the overall "
-#| "investment constant. \n"
-#| "\n"
-#| "If the split results in a cash in lieu for remainder units, please record "
-#| "the sale using the Stock Transaction Assistant first, then record the "
-#| "split."
 msgid ""
 "Company issues additional units, thereby reducing the stock price by a "
 "divisor, while keeping the total monetary value of the overall investment "
@@ -2910,10 +2888,8 @@ msgid "Online HBCI"
 msgstr "オンライン HBCI"
 
 #: gnucash/gnome/dialog-imap-editor.c:791
-#, fuzzy
-#| msgid "Income Account"
 msgid "OFX Income Account"
-msgstr "収益勘定科目"
+msgstr "OFX 収益勘定科目"
 
 #. Translators: In this context,
 #. 'Billing information' maps to the
@@ -6708,16 +6684,12 @@ msgid "Action/Number"
 msgstr "アクション/番号"
 
 #: gnucash/gnome-utils/dialog-file-access.c:224
-#, fuzzy
-#| msgid "Default"
 msgid "Default: 3306"
-msgstr "デフォルト"
+msgstr "デフォルト: 3306"
 
 #: gnucash/gnome-utils/dialog-file-access.c:224
-#, fuzzy
-#| msgid "Default"
 msgid "Default: 5432"
-msgstr "デフォルト"
+msgstr "デフォルト: 5432"
 
 #: gnucash/gnome-utils/dialog-file-access.c:345
 msgid "Open…"
@@ -7685,8 +7657,6 @@ msgid ""
 msgstr "表示する請求書項目の最小数です。"
 
 #: gnucash/gnome-utils/gnc-main-window.cpp:5490
-#, fuzzy
-#| msgid "(user modifiable)"
 msgid "(User modifiable)"
 msgstr "(ユーザーによる変更可能)"
 
@@ -7757,8 +7727,6 @@ msgid "Select Children"
 msgstr "子勘定科目を選択"
 
 #: gnucash/gnome-utils/gnc-option-gtk-ui.cpp:1010
-#, fuzzy
-#| msgid "Select all descendents of selected account."
 msgid "Select all descendents of selected accounts."
 msgstr "選択した勘定科目のすべての子勘定科目を選択します。"
 
@@ -7928,10 +7896,8 @@ msgid "Reconciled (Report)"
 msgstr "照合済 (帳票)"
 
 #: gnucash/gnome-utils/gnc-tree-view-account.c:901
-#, fuzzy
-#| msgid "_Earliest"
 msgid "Earliest Date"
-msgstr "指定なし(_E)"
+msgstr "最初の日付"
 
 #: gnucash/gnome-utils/gnc-tree-view-account.c:907
 msgid "Last Reconcile Date"
@@ -11413,10 +11379,8 @@ msgstr ""
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:193
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:183
-#, fuzzy
-#| msgid "<b>Load and Save Settings</b>"
 msgid "Load and Save Settings"
-msgstr "<b>設定の読み込みと保存</b>"
+msgstr "設定の読み込みと保存"
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:228
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:217
@@ -11445,9 +11409,8 @@ msgstr "ハイフン (-)"
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:415
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:405
-#, fuzzy
 msgid "Enable escape character (\\)"
-msgstr "折れ線グラフ"
+msgstr "エスケープ文字 (\\) を有効にする"
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:419
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:409
@@ -11540,16 +11503,12 @@ msgstr ""
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:806
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:813
-#, fuzzy
-#| msgid "<b>Miscellaneous</b>"
 msgid "Miscellaneous"
-msgstr "<b>各種設定</b>"
+msgstr "各種設定"
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:869
-#, fuzzy
-#| msgid "<b>Commodity From</b>"
 msgid "Commodity From"
-msgstr "<b>交換元商品</b>"
+msgstr "交換元商品"
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:917
 #: gnucash/import-export/csv-imp/gnc-imp-props-price.cpp:57
@@ -11572,16 +11531,12 @@ msgid "Import Preview"
 msgstr "インポートプレビュー"
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:1045
-#, fuzzy
-#| msgid ""
-#| "<b>Press \"Apply\" to add the Prices.\n"
-#| "\"Cancel\" to abort.</b>"
 msgid ""
 "Press \"Apply\" to add the Prices.\n"
 "\"Cancel\" to abort."
 msgstr ""
-"<b>価格を追加する場合は \"適用\" を押してください。\n"
-"中止する場合は \"キャンセル\" を押してください。</b>"
+"価格を追加する場合は \"適用\" を押してください。\n"
+"中止する場合は \"キャンセル\" を押してください。"
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:1063
 msgid "Import Prices Now"
@@ -11745,28 +11700,6 @@ msgid "Match Import and GnuCash accounts"
 msgstr "インポートデータと GnuCash の勘定科目の対応付け"
 
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:1095
-#, fuzzy
-#| msgid ""
-#| "If you click \"Next\" Gnucash will perform a number of checks.\n"
-#| "\n"
-#| "If one of those <i>checks fails</i> you'll be automatically redirected to "
-#| "the preview page to try and correct.\n"
-#| "\n"
-#| "On the following page you will be able to associate each transaction to a "
-#| "category.\n"
-#| "\n"
-#| "If this is your <i>initial import into a new file</i>, you will first see "
-#| "a dialog for setting book options, since these can affect how imported "
-#| "data are converted to GnuCash transactions. If this is an existing file, "
-#| "the dialog will not be shown.\n"
-#| "\n"
-#| "If this is the <i>first time importing</i>, you will find that all lines "
-#| "may need to be associated. On subsequent imports, the importer will try "
-#| "to associate the transactions based on previous imports.\n"
-#| "\n"
-#| "The confidence of a correct association is displayed as a colored bar.\n"
-#| "\n"
-#| "More information can be displayed by using the help button."
 msgid ""
 "If you click \"Next\" Gnucash will perform a number of checks.\n"
 "\n"
@@ -11789,19 +11722,19 @@ msgid ""
 "\n"
 "More information can be displayed by using the help button."
 msgstr ""
-"\"進む\" をクリックすると Gnucash はさまざまなチェックを行います。\n"
+"\"次へ\" をクリックすると Gnucash はさまざまなチェックを行います。\n"
 "\n"
-"もし一つでもその<i>チェックが失敗</i>した場合は自動的にプレビューページに戻さ"
+"もし一つでもその \"チェックが失敗\" した場合は自動的にプレビューページに戻さ"
 "れ、修正することができます。\n"
 "\n"
 "次のページで、各取引をカテゴリーに関連付けることができます。\n"
 "\n"
-"これが<i>新規作成中のファイルへの初回インポート</i>であれば、先に帳簿オプショ"
-"ン設定ダイアログが表示されます。この設定によってインポートされたデータを "
-"GnuCash の取引にどう変換するかが影響を受けるためです。既存のファイルへのイン"
-"ポート中であればこのダイアログは表示されません。\n"
+"これが \"新規作成中のファイルへの初回インポート\" であれば、先に帳簿"
+"オプション設定ダイアログが表示されます。この設定によってインポートされた"
+"データを GnuCash の取引にどう変換するかが影響を受けるためです。既存のファイル"
+"へのインポート中であればこのダイアログは表示されません。\n"
 "\n"
-"今回が<i>初めてのインポート</i>であれば、すべての行を関連付けする必要があるで"
+"今回が \"初めてのインポート\" であれば、すべての行を関連付けする必要があるで"
 "しょう。その後のインポートでは、このインポート機能は前回のインポート結果に基"
 "づいて取引を関連付けするよう試みます。\n"
 "\n"
@@ -11861,20 +11794,16 @@ msgstr ""
 "さい。各カテゴリーを選ぶといくつかの勘定科目が作成されます。"
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:162
-#, fuzzy
-#| msgid "<b>Categories</b>"
 msgid "Categories"
-msgstr "<b>カテゴリー</b>"
+msgstr "カテゴリー"
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:275
 msgid "C_lear All"
 msgstr "すべて選択解除(_L)"
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:313
-#, fuzzy
-#| msgid "<b>Category Description</b>"
 msgid "Category Description"
-msgstr "<b>カテゴリーの説明</b>"
+msgstr "カテゴリーの説明"
 
 #. %s is an account template
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:382
@@ -11882,15 +11811,11 @@ msgid "Accounts in %s"
 msgstr "%s 内の勘定科目"
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:476
-#, fuzzy
-#| msgid ""
-#| "If not satisfied with the available templates, please read the wiki page "
-#| "linked below and share your new or improved template."
 msgid ""
 "If not satisfied with the available templates, please read the Wiki page "
 "linked below and share your new or improved template."
 msgstr ""
-"利用可能なテンプレートで満足できないときは、下のリンクの wiki ページを読んで"
+"利用可能なテンプレートで満足できないときは、下のリンクの Wiki ページを読んで"
 "新規のもしくは改良したテンプレートを共有してください。"
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:489
@@ -11911,22 +11836,6 @@ msgid "Choose accounts to create"
 msgstr "作成する勘定科目を選択してください"
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:536
-#, fuzzy
-#| msgid ""
-#| "If you would like to change an account's name, click on the row "
-#| "containing the account, then click on the account name and change it.\n"
-#| "\n"
-#| "Some accounts are marked as \"Placeholder\". Placeholder accounts are "
-#| "used to create a hierarchy of accounts and normally do not have "
-#| "transactions or opening balances. If you would like an account to be a "
-#| "placeholder account, click the checkbox for that account.\n"
-#| "\n"
-#| "If you would like an account to have an opening balance, click on the row "
-#| "containing the account, then click on the opening balance field and enter "
-#| "the starting balance.\n"
-#| "\n"
-#| "<b>Note:</b> all accounts except Equity and placeholder accounts may have "
-#| "an opening balance."
 msgid ""
 "If you would like to change an account's name, click on the row containing "
 "the account, then click on the account name and change it.\n"
@@ -11943,28 +11852,25 @@ msgstr ""
 "勘定科目名を変更したい場合は、勘定科目名が含まれる行をクリックしてから次に勘"
 "定科目名をクリックし、名前を変更してください。\n"
 "\n"
-"いくつかの勘定科目は \"プレースホルダー\" として設定されています。プレースホ"
-"ルダー勘定科目は勘定科目階層を作成するためにのみ使用され、取引および開始残高"
-"は通常含まれません。勘定科目をプレースホルダー勘定科目にしたい場合は勘定科目"
-"のチェックボックスにチェックを入れてください。\n"
+"いくつかの勘定科目は \"プレースホルダー\" として設定されています。"
+"プレースホルダー勘定科目は勘定科目階層を作成するためにのみ使用され、取引およ"
+"び開始残高は通常含まれません。勘定科目をプレースホルダー勘定科目にしたい場合"
+"は勘定科目のチェックボックスにチェックを入れてください。\n"
 "\n"
-"勘定科目が開始残高を持つ場合、勘定科目を含む行をクリックし、開始残高列をク"
-"リックして入力してください。\n"
-"\n"
-"<b>備考:</b> 純資産勘定科目およびプレースホルダー勘定科目を除く全ての勘定科目"
-"に開始残高を設定できます。"
+"勘定科目が開始残高を持つ場合、勘定科目を含む行をクリックし、開始残高列を"
+"クリックして入力してください。"
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:559
-#, fuzzy
-#| msgid "Note"
 msgid "Note:"
-msgstr "備考"
+msgstr "備考:"
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:577
 msgid ""
 "All accounts except Equity and placeholder accounts may have an opening "
 "balance."
 msgstr ""
+"純資産勘定科目およびプレースホルダー勘定科目を除く全ての勘定科目に開始残高を"
+"設定できます。"
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:602
 msgid "Setup selected accounts"
@@ -12037,10 +11943,8 @@ msgid "APR (Compounded Quarterly)"
 msgstr "年率 (毎四半期複利)"
 
 #: gnucash/gtkbuilder/assistant-loan.glade:61
-#, fuzzy
-#| msgid "APR (Compounded Annually)"
 msgid "APR (Compounded Semi-annually)"
-msgstr "年率 (毎年複利)"
+msgstr "年率 (半年複利)"
 
 #: gnucash/gtkbuilder/assistant-loan.glade:64
 msgid "APR (Compounded Annually)"
@@ -12129,10 +12033,6 @@ msgid "Loan Account"
 msgstr "ローン勘定科目"
 
 #: gnucash/gtkbuilder/assistant-loan.glade:222
-#, fuzzy
-#| msgid ""
-#| "Enter the number of months still to be paid off. This determines both the "
-#| "remaining principle and the duration of the scheduled transaction."
 msgid ""
 "Enter the number of months still to be paid off. This determines both the "
 "remaining principal and the duration of the scheduled transaction."
@@ -12247,15 +12147,10 @@ msgid "Loan Payment"
 msgstr "ローン支払"
 
 #: gnucash/gtkbuilder/assistant-loan.glade:1084
-#, fuzzy
-#| msgid ""
-#| "Review the details below and if correct press \"Apply\"\" to create the "
-#| "schedule."
 msgid ""
 "Review the details below and if correct press \"Apply\" to create the "
 "schedule."
-msgstr ""
-"以下の詳細を確認して、正しければ \"適用\" を押すと予定取引が作成されます。"
+msgstr "以下の詳細を確認して、正しければ \"適用\" を押すと予定取引が作成されます。"
 
 #: gnucash/gtkbuilder/assistant-loan.glade:1111
 msgid "Range"
@@ -12825,16 +12720,12 @@ msgid "Cash in lieu"
 msgstr "現金の分配"
 
 #: gnucash/gtkbuilder/assistant-stock-split.glade:346
-#, fuzzy
-#| msgid "Income Account"
 msgid "_Income Account"
-msgstr "収益勘定科目"
+msgstr "収益勘定科目(_I)"
 
 #: gnucash/gtkbuilder/assistant-stock-split.glade:362
-#, fuzzy
-#| msgid "Assets Accounts"
 msgid "A_sset Account"
-msgstr "資産勘定科目"
+msgstr "資産勘定科目(_S)"
 
 #. Dialog title for the remains of a stock split
 #: gnucash/gtkbuilder/assistant-stock-split.glade:409
@@ -12996,10 +12887,8 @@ msgstr ""
 "目を入力してください。資本利得は正の値で、資本損失は負の値になります。"
 
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:843
-#, fuzzy
-#| msgid "Capital Gains"
 msgid "Capital Gain/Loss"
-msgstr "資本利得"
+msgstr "資本損益"
 
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:866
 msgid "Capital Gains Account"
@@ -13059,22 +12948,16 @@ msgid "Edit the list of encodings"
 msgstr "エンコーディングの一覧を編集する"
 
 #: gnucash/gtkbuilder/assistant-xml-encoding.glade:239
-#, fuzzy
-#| msgid "<b>S_ystem input encodings</b>"
 msgid "S_ystem input encodings"
-msgstr "<b>システム入力エンコーディング(_Y)</b>"
+msgstr "システム入力エンコーディング(_Y)"
 
 #: gnucash/gtkbuilder/assistant-xml-encoding.glade:328
-#, fuzzy
-#| msgid "<b>_Custom encoding</b>"
 msgid "_Custom encoding"
-msgstr "<b>カスタムエンコーディング(_C)</b>"
+msgstr "カスタムエンコーディング(_C)"
 
 #: gnucash/gtkbuilder/assistant-xml-encoding.glade:414
-#, fuzzy
-#| msgid "<b>_Selected encodings</b>"
 msgid "_Selected encodings"
-msgstr "<b>選択されたエンコーディング(_S)</b>"
+msgstr "選択されたエンコーディング(_S)"
 
 #: gnucash/gtkbuilder/business-prefs.glade:22
 #: gnucash/gtkbuilder/dialog-account-picker.glade:8
@@ -13150,10 +13033,8 @@ msgstr ""
 "リットに累計するかどうかです。この設定は記帳ダイアログに反映されます。"
 
 #: gnucash/gtkbuilder/business-prefs.glade:115
-#, fuzzy
-#| msgid "_Invoices"
 msgid "Invoices"
-msgstr "得意先請求書(_I)"
+msgstr "得意先請求書"
 
 #: gnucash/gtkbuilder/business-prefs.glade:128
 msgid "Not_ify when due"
@@ -13182,8 +13063,6 @@ msgid "_Process payments on posting"
 msgstr "記帳時に支払処理を行う(_P)"
 
 #: gnucash/gtkbuilder/business-prefs.glade:195
-#, fuzzy
-#| msgid "Bill"
 msgid "Bills"
 msgstr "仕入先請求書"
 
@@ -13267,10 +13146,8 @@ msgid "Delete Account"
 msgstr "勘定科目を削除"
 
 #: gnucash/gtkbuilder/dialog-account.glade:447
-#, fuzzy
-#| msgid "<b>Sub-accounts</b>"
 msgid "Sub-accounts"
-msgstr "<b>子勘定科目</b>"
+msgstr "子勘定科目"
 
 #: gnucash/gtkbuilder/dialog-account.glade:472
 msgid "This account has a sub-account. What would you like to do with it?"
@@ -13305,10 +13182,8 @@ msgid "This account contains read-only transactions which may not be deleted."
 msgstr "この勘定科目は削除できない読出し専用取引を含んでいます。"
 
 #: gnucash/gtkbuilder/dialog-account.glade:677
-#, fuzzy
-#| msgid "<b>Sub-account Transactions</b>"
 msgid "Sub-account Transactions"
-msgstr "<b>子勘定科目取引</b>"
+msgstr "子勘定科目取引"
 
 #: gnucash/gtkbuilder/dialog-account.glade:736
 msgid ""
@@ -13332,10 +13207,8 @@ msgstr "フィルター…"
 
 #: gnucash/gtkbuilder/dialog-account.glade:912
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:555
-#, fuzzy
-#| msgid "Clear All"
 msgid "Clear _All"
-msgstr "選択解除"
+msgstr "すべて選択解除(_A)"
 
 #: gnucash/gtkbuilder/dialog-account.glade:928
 msgid "_Default"
@@ -13561,16 +13434,12 @@ msgid "More Properties"
 msgstr "追加プロパティー"
 
 #: gnucash/gtkbuilder/dialog-account.glade:1787
-#, fuzzy
-#| msgid "<b>Balance Information</b>"
 msgid "Balance Information"
-msgstr "<b>残高情報</b>"
+msgstr "残高情報"
 
 #: gnucash/gtkbuilder/dialog-account.glade:1804
-#, fuzzy
-#| msgid "<b>Initial Balance Transfer</b>"
 msgid "Initial Balance Transfer"
-msgstr "<b>初期残高移動</b>"
+msgstr "初期残高移動"
 
 #: gnucash/gtkbuilder/dialog-account.glade:1849
 msgctxt "field label"
@@ -13834,10 +13703,8 @@ msgstr "支払条件を新規作成します。"
 #: gnucash/gtkbuilder/dialog-billterms.glade:546
 #: gnucash/gtkbuilder/dialog-billterms.glade:847
 #: gnucash/gtkbuilder/dialog-billterms.glade:1096
-#, fuzzy
-#| msgid "<b>Term Definition</b>"
 msgid "Term Definition"
-msgstr "<b>支払条件の定義</b>"
+msgstr "支払条件の定義"
 
 #: gnucash/gtkbuilder/dialog-billterms.glade:577
 #: gnucash/gtkbuilder/dialog-billterms.glade:915
@@ -13895,10 +13762,8 @@ msgid "The internal name of the Billing Term."
 msgstr "内部で使う支払条件名です。"
 
 #: gnucash/gtkbuilder/dialog-billterms.glade:1078
-#, fuzzy
-#| msgid "Billing Terms"
 msgid "New Billing Term"
-msgstr "支払条件"
+msgstr "支払条件の新規作成"
 
 #: gnucash/gtkbuilder/dialog-billterms.glade:1132
 #: gnucash/gtkbuilder/dialog-report.glade:795
@@ -13993,10 +13858,8 @@ msgstr ""
 "合は 1 を入力してください。"
 
 #: gnucash/gtkbuilder/dialog-commodity.glade:215
-#, fuzzy
-#| msgid "<b>Quote Source Information</b>"
 msgid "Quote Source Information"
-msgstr "<b>相場表情報源情報</b>"
+msgstr "相場表情報源情報"
 
 #: gnucash/gtkbuilder/dialog-commodity.glade:299
 msgid ""
@@ -14192,10 +14055,8 @@ msgid "For importing vendor lists."
 msgstr "仕入先一覧をインポートします。"
 
 #: gnucash/gtkbuilder/dialog-customer-import-gui.glade:192
-#, fuzzy
-#| msgid "2. Select import type"
 msgid "2. Select Import Type"
-msgstr "2. インポートの種類を選択します"
+msgstr "2. インポートの種類の選択"
 
 #: gnucash/gtkbuilder/dialog-custom-report.glade:52
 msgid "Exit the saved report configurations dialog"
@@ -14349,16 +14210,12 @@ msgid "Access Control"
 msgstr "アクセス権制御"
 
 #: gnucash/gtkbuilder/dialog-file-access.glade:72
-#, fuzzy
-#| msgid "Date Format"
 msgid "Data Format"
-msgstr "日付の書式"
+msgstr "データ形式"
 
 #: gnucash/gtkbuilder/dialog-file-access.glade:143
-#, fuzzy
-#| msgid "_File"
 msgid "File"
-msgstr "ファイル(_F)"
+msgstr "ファイル"
 
 #: gnucash/gtkbuilder/dialog-file-access.glade:177
 msgid "Host"
@@ -14374,16 +14231,12 @@ msgstr "パスワード"
 
 #. The TCP port number for database connection
 #: gnucash/gtkbuilder/dialog-file-access.glade:286
-#, fuzzy
-#| msgid "Portfolio"
 msgid "Port"
-msgstr "ポートフォリオ"
+msgstr "ポート"
 
 #: gnucash/gtkbuilder/dialog-file-access.glade:313
-#, fuzzy
-#| msgid "<b>Database Connection</b>"
 msgid "Database Connection"
-msgstr "<b>データベース接続</b>"
+msgstr "データベース接続"
 
 #: gnucash/gtkbuilder/dialog-fincalc.glade:12
 #: gnucash/gtkbuilder/dialog-fincalc.glade:53
@@ -14465,10 +14318,8 @@ msgid "_Schedule"
 msgstr "予定(_S)"
 
 #: gnucash/gtkbuilder/dialog-fincalc.glade:186
-#, fuzzy
-#| msgid "<b>Calculations</b>"
 msgid "Calculations"
-msgstr "<b>計算</b>"
+msgstr "計算"
 
 #: gnucash/gtkbuilder/dialog-fincalc.glade:210
 msgid "Payment periods"
@@ -14511,10 +14362,8 @@ msgid "Recalculate the (single) blank entry in the above fields."
 msgstr "上の欄の (一つ) の空白項目を再計算します。"
 
 #: gnucash/gtkbuilder/dialog-fincalc.glade:517
-#, fuzzy
-#| msgid "<b>Payment Options</b>"
 msgid "Payment Options"
-msgstr "<b>支払オプション</b>"
+msgstr "支払オプション"
 
 #: gnucash/gtkbuilder/dialog-fincalc.glade:541
 msgid "Payment Total"
@@ -14533,10 +14382,8 @@ msgid "Beginning"
 msgstr "初日"
 
 #: gnucash/gtkbuilder/dialog-fincalc.glade:640
-#, fuzzy
-#| msgid "<b>Compounding</b>"
 msgid "Compounding"
-msgstr "<b>複利</b>"
+msgstr "複利"
 
 #: gnucash/gtkbuilder/dialog-fincalc.glade:789
 msgid "When paid"
@@ -14594,10 +14441,8 @@ msgid "_Remove Invalid Mappings"
 msgstr "無効なマッピングを除去(_R)"
 
 #: gnucash/gtkbuilder/dialog-imap-editor.glade:106
-#, fuzzy
-#| msgid "<b>What type of information to display?</b>"
 msgid "What type of information to display?"
-msgstr "<b>どのタイプの情報を表示しますか?</b>"
+msgstr "どのタイプの情報を表示しますか?"
 
 #: gnucash/gtkbuilder/dialog-imap-editor.glade:142
 msgid "Non-Bayesian"
@@ -14770,10 +14615,8 @@ msgstr "色"
 
 #: gnucash/gtkbuilder/dialog-import.glade:636
 #: gnucash/gtkbuilder/dialog-preferences.glade:2611
-#, fuzzy
-#| msgid "_Actions"
 msgid "Actions"
-msgstr "アクション(_A)"
+msgstr "動作"
 
 #: gnucash/gtkbuilder/dialog-import.glade:651
 msgid "\"A\""
@@ -15006,32 +14849,24 @@ msgid "Enter any notes you want to make about this lot."
 msgstr "このロットに関する備考を入力します。"
 
 #: gnucash/gtkbuilder/dialog-lot-viewer.glade:209
-#, fuzzy
-#| msgid "Title"
 msgid "_Title"
-msgstr "タイトル"
+msgstr "タイトル(_T)"
 
 #: gnucash/gtkbuilder/dialog-lot-viewer.glade:242
-#, fuzzy
-#| msgid "<b>_Lots in This Account</b>"
 msgid "_Lots in This Account"
-msgstr "<b>この勘定科目内のロット(_L)</b>"
+msgstr "この勘定科目内のロット(_L)"
 
 #: gnucash/gtkbuilder/dialog-lot-viewer.glade:280
 msgid "Show only open lots"
 msgstr "締め切っていないロットのみ表示する"
 
 #: gnucash/gtkbuilder/dialog-lot-viewer.glade:324
-#, fuzzy
-#| msgid "<b>Splits _free</b>"
 msgid "Splits _free"
-msgstr "<b>自由なスプリット(_F)</b>"
+msgstr "自由なスプリット(_F)"
 
 #: gnucash/gtkbuilder/dialog-lot-viewer.glade:382
-#, fuzzy
-#| msgid "<b>Splits _in lot</b>"
 msgid "Splits _in lot"
-msgstr "<b>ロット内のスプリット(_I)</b>"
+msgstr "ロット内のスプリット(_I)"
 
 #: gnucash/gtkbuilder/dialog-new-user.glade:25
 msgid "_No"
@@ -15042,48 +14877,34 @@ msgid "_Yes"
 msgstr "はい(_Y)"
 
 #: gnucash/gtkbuilder/dialog-new-user.glade:87
-#, fuzzy
-#| msgid "Display document link?"
 msgid "Display Welcome Dialog Again?"
-msgstr "文書リンクを表示するかどうかを指定します。"
+msgstr "次もようこそダイアログを表示しますか?"
 
 #: gnucash/gtkbuilder/dialog-new-user.glade:104
-#, fuzzy
-#| msgid ""
-#| "If you press the <i>Yes</i> button, the <i>Welcome to GnuCash</i> dialog "
-#| "will be displayed again next time you start GnuCash. If you press the "
-#| "<i>No</i> button, it will not be displayed again."
 msgid ""
 "If you press the \"Yes\" button, the \"Welcome to GnuCash\" dialog will be "
 "displayed again next time you start GnuCash. If you press the \"No\" button, "
 "it will not be displayed again."
 msgstr ""
-"<i>はい</i>のボタンを押すと、次回 GnuCash を起動したときも <i>GnuCash へよう"
-"こそ</i>のダイアログが表示されます。<i>いいえ</i>のボタンを押すと次回以降表示"
-"されなくなります。"
+"\"はい\" のボタンを押すと、次回 GnuCash を起動したときも \"GnuCash へようこ"
+"そ\" のダイアログが表示されます。\"いいえ\" のボタンを押すと次回以降表示され"
+"なくなります。"
 
 #: gnucash/gtkbuilder/dialog-new-user.glade:213
-#, fuzzy
-#| msgid "Welcome to GnuCash"
 msgid "Welcome to GnuCash!"
-msgstr "GnuCash へようこそ"
+msgstr "GnuCash へようこそ!"
 
 #: gnucash/gtkbuilder/dialog-new-user.glade:236
-#, fuzzy
-#| msgid ""
-#| "There are some predefined actions available that most new users prefer to "
-#| "get started with GnuCash. Select one of these actions from below and "
-#| "click the <i>OK</i> button or press the <i>Cancel</i> button if you don't "
-#| "want to perform any of them."
 msgid ""
 "There are some predefined actions available that most new users prefer to "
 "get started with GnuCash. Select one of these actions from below and click "
 "the \"OK\" button or press the \"Cancel\" button if you don't want to "
 "perform any of them."
 msgstr ""
-"ほとんどの新規ユーザーが GnuCash を使い始めるときに実行したいと思われるアク"
-"ションをいくつか用意しました。以下からアクションを一つ選んで <i>OK</i> ボタン"
-"を押すか、どれも実行したくなければ<i>キャンセル</i>ボタンを押してください。"
+"ほとんどの新規ユーザーが GnuCash を使い始めるときに実行したいと思われる"
+"アクションをいくつか用意しました。以下からアクションを一つ選んで \"OK\" "
+"ボタンを押すか、どれも実行したくなければ \"キャンセル\" ボタンを押してくださ"
+"い。"
 
 #: gnucash/gtkbuilder/dialog-new-user.glade:250
 msgid "C_reate a new set of accounts"
@@ -15252,11 +15073,11 @@ msgstr "円"
 #: gnucash/gtkbuilder/dialog-preferences.glade:160
 #: gnucash/report/options-utilities.scm:179
 msgid "Cross"
-msgstr "バツ印"
+msgstr "十字"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:163
 msgid "Cross - rotated"
-msgstr ""
+msgstr "十字 - 回転"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:166
 #: gnucash/report/options-utilities.scm:181
@@ -15270,29 +15091,24 @@ msgid "Line"
 msgstr "行"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:172
-#, fuzzy
 msgid "Rectangle"
-msgstr "回転(_R)"
+msgstr "四角"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:175
 msgid "Rectangle - rounded"
-msgstr ""
+msgstr "四角 - 角丸"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:178
 msgid "Rectangle - rotated"
-msgstr ""
+msgstr "四角 - 回転"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:181
-#, fuzzy
-#| msgid "Start"
 msgid "Star"
-msgstr "範囲先頭日"
+msgstr "星"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:184
-#, fuzzy
-#| msgid "Si_ngle"
 msgid "Triangle"
-msgstr "一箇所(_N)"
+msgstr "三角"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:205
 msgid "_Reset"
@@ -15300,10 +15116,8 @@ msgstr "リセット(_R)"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:250
 #: gnucash/gtkbuilder/dialog-preferences.glade:670
-#, fuzzy
-#| msgid "Select Separator Character"
 msgid "Separator Character"
-msgstr "区切り文字を選択"
+msgstr "区切り文字"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:279
 msgid ""
@@ -15320,10 +15134,8 @@ msgid "GnuCash Preferences"
 msgstr "GnuCash 設定"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:397
-#, fuzzy
-#| msgid "<b>Summarybar Content</b>"
 msgid "Summary Bar Content"
-msgstr "<b>サマリーバーの内容</b>"
+msgstr "サマリーバーの内容"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:410
 msgid "Include _grand total"
@@ -15400,10 +15212,8 @@ msgid "Use only 'debit' and 'credit' instead of informal synonyms."
 msgstr "非公式な同義語の代わりに「借方」と「貸方」だけを使用します。"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:704
-#, fuzzy
-#| msgid "<b>Labels</b>"
 msgid "Labels"
-msgstr "<b>ラベル</b>"
+msgstr "ラベル"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:727
 #: gnucash/gtkbuilder/dialog-price.glade:470
@@ -15419,16 +15229,12 @@ msgid "_Income & expense"
 msgstr "収益・費用(_I)"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:787
-#, fuzzy
-#| msgid "<b>Reverse Balanced Accounts</b>"
 msgid "Reverse Balanced Accounts"
-msgstr "<b>貸借残高の正負を反転する勘定科目</b>"
+msgstr "貸借残高の正負を反転する勘定科目"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:823
-#, fuzzy
-#| msgid "<b>Default Currency</b>"
 msgid "Default Currency"
-msgstr "<b>デフォルトの通貨</b>"
+msgstr "デフォルトの通貨"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:839
 #: gnucash/gtkbuilder/dialog-preferences.glade:3296
@@ -15482,10 +15288,8 @@ msgid "Loc_ale"
 msgstr "ロケール(_A)"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:1144
-#, fuzzy
-#| msgid "File Format"
 msgid "Time Format"
-msgstr "ファイルの書式"
+msgstr "時刻の書式"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:1167
 msgid "U_se 24-hour clock"
@@ -15496,10 +15300,8 @@ msgid "Use a 24 hour (instead of a 12 hour) time format."
 msgstr "12時間形式ではなく、24時間形式で時刻を表示します。"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:1188
-#, fuzzy
-#| msgid "<b>Date Completion</b>"
 msgid "Date Completion"
-msgstr "<b>日付の補完</b>"
+msgstr "日付の補完"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:1204
 msgid "When a date is entered without year, it should be taken"
@@ -15527,10 +15329,8 @@ msgid "Use the date format specified by the system locale."
 msgstr "システムロケールで指定された日付書式を使用します。"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:1304
-#, fuzzy
-#| msgid "Number"
 msgid "Numbers"
-msgstr "番号"
+msgstr "数値"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:1317
 msgid "Force P_rices to display as decimals"
@@ -15597,10 +15397,8 @@ msgid "days"
 msgstr "日"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:1615
-#, fuzzy
-#| msgid "<b>_Retain log/backup files</b>"
 msgid "_Retain log/backup files"
-msgstr "<b>ログ/バックアップファイルの保持期間(_R)</b>"
+msgstr "ログ/バックアップファイルの保持期間(_R)"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:1630
 msgid "Com_press files"
@@ -15611,16 +15409,12 @@ msgid "Compress the data file with gzip when saving it to disk."
 msgstr "データファイルをディスクに保存する際、gzipにより圧縮します。"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:1651
-#, fuzzy
-#| msgid "_File"
 msgid "Files"
-msgstr "ファイル(_F)"
+msgstr "ファイル"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:1687
-#, fuzzy
-#| msgid "Test Search Dialog"
 msgid "Search Dialog"
-msgstr "検索ダイアログをテスト"
+msgstr "検索ダイアログ"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:1703
 msgid "New search _limit"
@@ -15706,10 +15500,8 @@ msgstr ""
 "ページなどです。"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2062
-#, fuzzy
-#| msgid "Linked _File"
 msgid "Linked Files"
-msgstr "リンクされたファイル(_F)"
+msgstr "リンクされたファイル"
 
 #. Preferences->Online Banking:Generic
 #: gnucash/gtkbuilder/dialog-preferences.glade:2161
@@ -15833,8 +15625,6 @@ msgstr ""
 "日です。"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2495
-#, fuzzy
-#| msgid "Check"
 msgid "Checks"
 msgstr "小切手"
 
@@ -15897,7 +15687,7 @@ msgstr "記憶された取引が自動入力されたときに資金移動欄に
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2691
 msgid "<b>Jump action for multiple splits</b>"
-msgstr ""
+msgstr "<b>複数のスプリットに対するジャンプ動作</b>"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2693
 msgid "Transaction jump action when there are more than two splits."
@@ -15905,7 +15695,7 @@ msgstr ""
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2703
 msgid "Do _nothing"
-msgstr ""
+msgstr "何もしない(_N)"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2709
 #, fuzzy
@@ -15915,7 +15705,7 @@ msgstr "表示しない"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2722
 msgid "Go to the first split with the _largest value"
-msgstr ""
+msgstr "価値が最大の最初のスプリットへ移動(_L)"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2728
 msgid ""
@@ -15923,10 +15713,8 @@ msgid ""
 msgstr ""
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2742
-#, fuzzy
-#| msgid "Move to the split at the specified date."
 msgid "Go to the first split with the _smallest value"
-msgstr "指定された日付のスプリットへ移動します。"
+msgstr "価値が最小の最初のスプリットへ移動(_S)"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2748
 msgid ""
@@ -15934,8 +15722,6 @@ msgid ""
 msgstr ""
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2775
-#, fuzzy
-#| msgid "Reconcile"
 msgid "Reconciling"
 msgstr "照合"
 
@@ -15972,10 +15758,8 @@ msgstr ""
 "今日にします。"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2842
-#, fuzzy
-#| msgid "Balancing entry from reconciliation"
 msgid "Enable autoclear tools in reconciliation"
-msgstr "照合時の残高調整のための項目"
+msgstr "照合時の自動清算ツールを有効にする"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2847
 msgid ""
@@ -16062,16 +15846,12 @@ msgstr ""
 "だしソート順序を逆にしている場合は一番上になります。"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3025
-#, fuzzy
-#| msgid "Default Rate"
 msgid "Default Style"
-msgstr "デフォルトのレート"
+msgstr "デフォルトのスタイル"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3051
-#, fuzzy
-#| msgid "<b>Other Defaults</b>"
 msgid "Other Defaults"
-msgstr "<b>その他のデフォルト</b>"
+msgstr "その他のデフォルト"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3064
 msgid "_Basic ledger"
@@ -16137,16 +15917,12 @@ msgid "Register Defaults"
 msgstr "記録簿デフォルト"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3308
-#, fuzzy
-#| msgid "<b>Default Report Currency</b>"
 msgid "Default Report Currency"
-msgstr "<b>デフォルトの帳票通貨</b>"
+msgstr "デフォルトの帳票通貨"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3334
-#, fuzzy
-#| msgid "Action"
 msgid "Location"
-msgstr "アクション"
+msgstr "場所"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3347
 msgid "Report opens in a new _window"
@@ -16166,50 +15942,38 @@ msgid "Default zoom level"
 msgstr "デフォルトの拡大率"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3483
-#, fuzzy
-#| msgid "Line Chart"
 msgid "Line Charts"
 msgstr "折れ線グラフ"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3498
-#, fuzzy
-#| msgid "Points"
 msgid "Point style"
-msgstr "ポイント"
+msgstr "点のスタイル"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3531
-#, fuzzy
-#| msgid "Font size"
 msgid "Point size"
-msgstr "フォントサイズ"
+msgstr "点のサイズ"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3559
 msgid "Point hovered size"
-msgstr ""
+msgstr "カーソルを合わせた時の点のサイズ"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3597
-#, fuzzy
-#| msgid "_Tools"
 msgid "Tooltip"
-msgstr "ツール(_T)"
+msgstr "ツールチップ"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3612
 msgid "Engage within this radius"
-msgstr ""
+msgstr "次の半径内で表示"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3640
 msgid "Pointing arrow (caret) size"
-msgstr ""
+msgstr "矢印のサイズ"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3668
-#, fuzzy
-#| msgid "Position of payee name"
 msgid "Position (for grouped only)"
-msgstr "受取人名の位置"
+msgstr "位置 (グループ化した時のみ)"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3677
-#, fuzzy
-#| msgid "Average"
 msgid "average"
 msgstr "平均"
 
@@ -16220,10 +15984,8 @@ msgid ""
 msgstr ""
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3697
-#, fuzzy
-#| msgid "Interest"
 msgid "nearest"
-msgstr "利子"
+msgstr "もっとも近い"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3703
 msgid ""
@@ -16236,10 +15998,8 @@ msgid "Reports"
 msgstr "帳票"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3763
-#, fuzzy
-#| msgid "Window geometry"
 msgid "Window Geometry"
-msgstr "ウィンドウの位置とサイズ"
+msgstr "ウィンドウの配置"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3786
 msgid "_Save window size and position"
@@ -16254,10 +16014,8 @@ msgid "Bring the most _recent tab to the front"
 msgstr "直近に使ったタブを前面に出す(_R)"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3837
-#, fuzzy
-#| msgid "Tab P_osition"
 msgid "Tab Position"
-msgstr "タブの位置(_O)"
+msgstr "タブの位置"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3850
 #: gnucash/ui/gnc-main-window.ui:195
@@ -16280,10 +16038,8 @@ msgid "_Right"
 msgstr "右(_R)"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3929
-#, fuzzy
-#| msgid "<b>Summary Bar Position</b>"
 msgid "Summary Bar Position"
-msgstr "<b>サマリーバーの位置</b>"
+msgstr "サマリーバーの位置"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3961
 #: gnucash/gtkbuilder/dialog-print-check.glade:267
@@ -16293,7 +16049,7 @@ msgstr "下"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3993
 msgid "Tabs"
-msgstr ""
+msgstr "タブ"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:4006
 msgid "Show close button on _notebook tabs"
@@ -16362,10 +16118,8 @@ msgstr "価格エディター"
 
 #: gnucash/gtkbuilder/dialog-price.glade:139
 #: gnucash/gtkbuilder/dialog-price.glade:814
-#, fuzzy
-#| msgid "Namespace"
 msgid "_Namespace"
-msgstr "名前空間"
+msgstr "名前空間(_N)"
 
 #: gnucash/gtkbuilder/dialog-price.glade:196
 msgid "S_ource"
@@ -16473,10 +16227,8 @@ msgid "If activated, include manually entered prices."
 msgstr "指定すると、手で入力した価格を対象に含めます。"
 
 #: gnucash/gtkbuilder/dialog-price.glade:736
-#, fuzzy
-#| msgid "_Added by the application"
 msgid "Added _by the application"
-msgstr "アプリケーションによって追加されたもの(_A)"
+msgstr "アプリケーションによって追加されたもの(_B)"
 
 #: gnucash/gtkbuilder/dialog-price.glade:740
 msgid ""
@@ -16686,16 +16438,12 @@ msgid "Working…"
 msgstr "処理中…"
 
 #: gnucash/gtkbuilder/dialog-report.glade:55
-#, fuzzy
-#| msgid "<b>A_vailable reports</b>"
 msgid "A_vailable reports"
-msgstr "<b>利用可能な帳票(_V)</b>"
+msgstr "利用可能な帳票(_V)"
 
 #: gnucash/gtkbuilder/dialog-report.glade:74
-#, fuzzy
-#| msgid "<b>_Selected Reports</b>"
 msgid "_Selected Reports"
-msgstr "<b>選択された帳票(_S)</b>"
+msgstr "選択された帳票(_S)"
 
 #: gnucash/gtkbuilder/dialog-report.glade:107
 msgid "A_dd >>"
@@ -16722,16 +16470,12 @@ msgid "HTML Style Sheets"
 msgstr "HTMLスタイルシート"
 
 #: gnucash/gtkbuilder/dialog-report.glade:308
-#, fuzzy
-#| msgid "<b>Available style sheets</b>"
 msgid "Available style sheets"
-msgstr "<b>利用可能なスタイルシート</b>"
+msgstr "利用可能なスタイルシート"
 
 #: gnucash/gtkbuilder/dialog-report.glade:391
-#, fuzzy
-#| msgid "<b>Style sheet options</b>"
 msgid "Style sheet options"
-msgstr "<b>スタイルシートオプション</b>"
+msgstr "スタイルシートオプション"
 
 #: gnucash/gtkbuilder/dialog-report.glade:445
 msgid "Report Size"
@@ -16758,10 +16502,8 @@ msgid "New Style Sheet"
 msgstr "スタイルシートを新規作成"
 
 #: gnucash/gtkbuilder/dialog-report.glade:771
-#, fuzzy
-#| msgid "<b>New style sheet info</b>"
 msgid "New style sheet info"
-msgstr "<b>新規スタイルシートの情報</b>"
+msgstr "新規スタイルシートの情報"
 
 #: gnucash/gtkbuilder/dialog-report.glade:810
 msgid "_Template"
@@ -16814,10 +16556,8 @@ msgid "Search for items where"
 msgstr "検索方法: "
 
 #: gnucash/gtkbuilder/dialog-search.glade:228
-#, fuzzy
-#| msgid "<b>Match all entries</b>"
 msgid "Match all entries"
-msgstr "<b>すべての項目に一致</b>"
+msgstr "すべての項目に一致"
 
 #: gnucash/gtkbuilder/dialog-search.glade:284
 msgid "Search Criteria"
@@ -16901,16 +16641,12 @@ msgid "Number of Occurrences"
 msgstr "日数を指定"
 
 #: gnucash/gtkbuilder/dialog-sx.glade:508
-#, fuzzy
-#| msgid "Since Last Run…"
 msgid "Since Last Run"
-msgstr "前回起動時以降…"
+msgstr "前回起動時以降"
 
 #: gnucash/gtkbuilder/dialog-sx.glade:534
-#, fuzzy
-#| msgid "<b>Transaction Editor Defaults</b>"
 msgid "Transaction Editor Defaults"
-msgstr "<b>取引エディターデフォルト</b>"
+msgstr "取引エディターデフォルト"
 
 #: gnucash/gtkbuilder/dialog-sx.glade:547
 msgid "_Run when data file opened"
@@ -17000,10 +16736,8 @@ msgid "Notify me when created"
 msgstr "作成されたら通知する"
 
 #: gnucash/gtkbuilder/dialog-sx.glade:1157
-#, fuzzy
-#| msgid "occurrences"
 msgid "Occurrences"
-msgstr "回の全繰り返し回数"
+msgstr "繰り返し"
 
 #: gnucash/gtkbuilder/dialog-sx.glade:1183
 msgid "Last Occurred: "
@@ -17114,10 +16848,8 @@ msgid "Tax Tables"
 msgstr "税額表"
 
 #: gnucash/gtkbuilder/dialog-tax-table.glade:142
-#, fuzzy
-#| msgid "<b>Tax Table Entries</b>"
 msgid "Tax Table Entries"
-msgstr "<b>税額表項目</b>"
+msgstr "税額表項目"
 
 #: gnucash/gtkbuilder/dialog-tax-table.glade:200
 msgid "De_lete"
@@ -17136,10 +16868,8 @@ msgid "Percent %"
 msgstr "割合 %"
 
 #: gnucash/gtkbuilder/dialog-tax-table.glade:388
-#, fuzzy
-#| msgid "<b>Tax Table Entry</b>"
 msgid "Tax Table Entry"
-msgstr "<b>税額表項目</b>"
+msgstr "税額表項目"
 
 #: gnucash/gtkbuilder/dialog-tax-table.glade:497
 #: gnucash/register/ledger-core/split-register.c:2180
@@ -17165,10 +16895,8 @@ msgid "_Next"
 msgstr "次へ(_N)"
 
 #: gnucash/gtkbuilder/dialog-totd.glade:95
-#, fuzzy
-#| msgid "<b>Tip of the Day</b>"
 msgid "Tip of the Day"
-msgstr "<b>今日のヒント</b>"
+msgstr "今日のヒント"
 
 #: gnucash/gtkbuilder/dialog-totd.glade:148
 msgid "_Show tips at startup"
@@ -17179,10 +16907,8 @@ msgid "Transfer Funds"
 msgstr "資金移動"
 
 #: gnucash/gtkbuilder/dialog-transfer.glade:80
-#, fuzzy
-#| msgid "Bill Information"
 msgid "Basic Information"
-msgstr "仕入先請求書情報"
+msgstr "基本情報"
 
 #: gnucash/gtkbuilder/dialog-transfer.glade:444
 #: gnucash/gtkbuilder/dialog-transfer.glade:460
@@ -17191,10 +16917,8 @@ msgid "Show Income/Expense"
 msgstr "収益/費用を表示する"
 
 #: gnucash/gtkbuilder/dialog-transfer.glade:494
-#, fuzzy
-#| msgid "<b>Currency Transfer</b>"
 msgid "Currency Transfer"
-msgstr "<b>通貨間資金移動</b>"
+msgstr "通貨間資金移動"
 
 #: gnucash/gtkbuilder/dialog-transfer.glade:526
 msgid "Exchange Rate"
@@ -18178,10 +17902,8 @@ msgstr ""
 "す。"
 
 #: gnucash/gtkbuilder/window-reconcile.glade:71
-#, fuzzy
-#| msgid "_Reconcile Information…"
 msgid "Reconcile Information"
-msgstr "照合情報(_R)…"
+msgstr "照合情報"
 
 #: gnucash/gtkbuilder/window-reconcile.glade:96
 msgid "Statement _Date"
@@ -19104,17 +18826,12 @@ msgid ""
 msgstr "インターネットバンキングのジョブは実行中です。本当に取り消しますか?"
 
 #: gnucash/import-export/aqb/gnc-plugin-aqbanking.ui:6
-#, fuzzy
-#| msgid "Import using AQBanking"
 msgid "Import using AqBanking"
-msgstr "AQBanking を使ってインポート"
+msgstr "AqBanking を使ってインポート"
 
 #: gnucash/import-export/aqb/gnc-plugin-aqbanking.ui:8
-#, fuzzy
-#| msgid "Import into GnuCash any file format supported by AQBanking"
 msgid "Import into GnuCash any file format supported by AqBanking"
-msgstr ""
-"AQBanking のサポートするあらゆるファイル書式を GnuCash にインポートします。"
+msgstr "AqBanking のサポートするあらゆるファイル書式を GnuCash にインポートします。"
 
 #: gnucash/import-export/aqb/gnc-plugin-aqbanking.ui:14
 msgid "_Online Actions"
@@ -19194,16 +18911,12 @@ msgid "_Online Banking Setup…"
 msgstr "インターネットバンキングの設定(_O)…"
 
 #: gnucash/import-export/aqb/gnc-plugin-aqbanking.ui:65
-#, fuzzy
-#| msgid ""
-#| "Initial setup of Online Banking access (HBCI, or OFX DirectConnect, using "
-#| "AqBanking)"
 msgid ""
 "Initial setup of Online Banking access (FinTS or OFX DirectConnect) using "
 "AqBanking"
 msgstr ""
 "インターネットバンキングへのアクセスの設定を初期化します (AqBanking を利用し"
-"た HBCI、OFX DirectConnect)。"
+"た FinTS、OFX DirectConnect)。"
 
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:15
 msgid "Close window when finished"
@@ -19452,10 +19165,8 @@ msgid "Accu-splits"
 msgstr "スプリット累計"
 
 #: gnucash/import-export/bi-import/dialog-bi-import-gui.c:194
-#, fuzzy
-#| msgid "Import Bills or Invoices from csv"
 msgid "Import Bills or Invoices from CSV"
-msgstr "得意先または仕入先請求書を csv からインポート"
+msgstr "得意先または仕入先請求書を CSV からインポート"
 
 #: gnucash/import-export/bi-import/dialog-bi-import-gui.c:222
 #, c-format
@@ -20309,10 +20020,8 @@ msgid "Shipping Email"
 msgstr "納品先 Eメール"
 
 #: gnucash/import-export/customer-import/dialog-customer-import-gui.c:172
-#, fuzzy
-#| msgid "Import Customers from csv"
 msgid "Import Customers from CSV"
-msgstr "得意先を csv からインポート"
+msgstr "得意先を CSV からインポート"
 
 #: gnucash/import-export/customer-import/dialog-customer-import-gui.c:188
 msgid "customers"
@@ -25157,10 +24866,9 @@ msgid ""
 msgstr ""
 
 #: gnucash/report/reports/standard/category-barchart.scm:533
-#, fuzzy, scheme-format
-#| msgid "Balance at ~a"
+#, scheme-format
 msgid "Balances ~a"
-msgstr "~a 現在の残高"
+msgstr "~aの残高"
 
 #: gnucash/report/reports/standard/category-barchart.scm:668
 #: gnucash/report/reports/standard/category-barchart.scm:688
@@ -26240,10 +25948,9 @@ msgid ""
 msgstr ""
 
 #: gnucash/report/reports/standard/investment-lots.scm:2271
-#, fuzzy, scheme-format
-#| msgid "~a, ~a to ~a"
+#, scheme-format
 msgid "~a, ~a"
-msgstr "~a、~a ～ ~a"
+msgstr "~a、~a"
 
 #: gnucash/report/reports/standard/investment-lots.scm:2296
 #, fuzzy
@@ -26471,10 +26178,6 @@ msgid "Use Detailed Tax Summary"
 msgstr "詳細な税額の要約を使う"
 
 #: gnucash/report/reports/standard/invoice.scm:483
-#, fuzzy
-#| msgid ""
-#| "Display all tax categories separately (one per line) instead of one "
-#| "single tax line.?"
 msgid ""
 "Display all tax categories separately (one per line) instead of one single "
 "tax line?"
@@ -29959,10 +29662,8 @@ msgstr "勘定科目のフィルターを行います。"
 
 #: gnucash/ui/gnc-plugin-page-account-tree.ui:217
 #: gnucash/ui/gnc-plugin-page-account-tree.ui:387
-#, fuzzy
-#| msgid "Edit _Account"
 msgid "Edit _Account…"
-msgstr "勘定科目を編集(_A)"
+msgstr "勘定科目を編集(_A)…"
 
 #: gnucash/ui/gnc-plugin-page-account-tree.ui:241
 msgid "Automatically clear individual transactions, given a cleared amount"
@@ -30218,10 +29919,8 @@ msgid "Create a new invoice"
 msgstr "得意先請求書を新規作成します。"
 
 #: gnucash/ui/gnc-plugin-page-owner-tree.ui:164
-#, fuzzy
-#| msgid "Customer's Invoices"
 msgid "Find Customer Invoices…"
-msgstr "得意先の請求書"
+msgstr "得意先請求書を検索…"
 
 #: gnucash/ui/gnc-plugin-page-owner-tree.ui:166
 msgid ""
@@ -30525,10 +30224,6 @@ msgstr "予定取引を作成(_D)…"
 #: gnucash/ui/gnc-plugin-page-register.ui:434
 #: gnucash/ui/gnc-plugin-page-register.ui:546
 #: gnucash/ui/gnc-plugin-page-register.ui:849
-#, fuzzy
-#| msgid ""
-#| "Create a Scheduled Transaction with the current transaction as a template "
-#| "or edit the Scheduled Transaction that current transaction was created by."
 msgid ""
 "Create a Scheduled Transaction with the current transaction as a template or "
 "edit the Scheduled Transaction that created the current transaction."
@@ -30594,20 +30289,14 @@ msgid "Delete the current split."
 msgstr "現在のスプリットを削除します。"
 
 #: gnucash/ui/gnc-plugin-page-register.ui:659
-#, fuzzy
-#| msgid "Save the current file"
 msgid "Save the current file."
 msgstr "現在のファイルを保存します。"
 
 #: gnucash/ui/gnc-plugin-page-register.ui:674
-#, fuzzy
-#| msgid "Close the currently active page"
 msgid "Close the currently active page."
 msgstr "現在アクティブなページを閉じます。"
 
 #: gnucash/ui/gnc-plugin-page-register.ui:699
-#, fuzzy
-#| msgid "Open the New Invoice dialog"
 msgid "Open the New Invoice dialog."
 msgstr "得意先請求書の新規作成ダイアログを開きます。"
 
@@ -30771,10 +30460,8 @@ msgid "_Postpone"
 msgstr "延期(_P)"
 
 #: gnucash/ui/gnc-reconcile-window.ui:24
-#, fuzzy
-#| msgid "Auto-clear"
 msgid "_Auto-clear"
-msgstr "自動清算"
+msgstr "自動清算(_A)"
 
 #: gnucash/ui/gnc-reconcile-window.ui:38
 msgid "_Open Account"
@@ -30797,8 +30484,6 @@ msgid "_Unreconcile Selection"
 msgstr "選択した取引を照合解除(_U)"
 
 #: gnucash/ui/gnc-reconcile-window.ui:134
-#, fuzzy
-#| msgid "Auto-clear"
 msgid "Auto Clear"
 msgstr "自動清算"
 
@@ -30848,7 +30533,7 @@ msgstr "この勘定科目の照合を中止します。"
 
 #: libgnucash/app-utils/gnc-autoclear.cpp:130
 msgid "Cannot uniquely clear splits. Found multiple possibilities."
-msgstr ""
+msgstr "スプリットを一意に特定して清算できません。複数の可能性が見つかりました。"
 
 #: libgnucash/app-utils/gnc-autoclear.cpp:149
 msgid "Auto-clear exceeds allocated time"
@@ -30856,7 +30541,7 @@ msgstr ""
 
 #: libgnucash/app-utils/gnc-autoclear.cpp:205
 msgid "Account is already at Auto-Clear Balance."
-msgstr ""
+msgstr "勘定科目は既に自動清算残高になっています。"
 
 #: libgnucash/app-utils/gnc-autoclear.cpp:239
 #, fuzzy
@@ -32046,8 +31731,6 @@ msgid ""
 msgstr ""
 
 #: libgnucash/engine/gnc-optiondb.cpp:1339
-#, fuzzy
-#| msgid "Default Customer TaxTable"
 msgid "Default Customer Tax Table"
 msgstr "デフォルトの得意先税額表"
 
@@ -32056,8 +31739,6 @@ msgid "The default tax table to apply to customers."
 msgstr "得意先に適用するデフォルト税額表です。"
 
 #: libgnucash/engine/gnc-optiondb.cpp:1343
-#, fuzzy
-#| msgid "Default Vendor TaxTable"
 msgid "Default Vendor Tax Table"
 msgstr "デフォルトの仕入先税額表"
 
