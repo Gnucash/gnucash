@@ -27,6 +27,7 @@ add_subdirectory (import-export)
 add_subdirectory (python)
 add_subdirectory (register)
 add_subdirectory (report)
+add_subdirectory (shell)
 add_subdirectory (ui)
 # gschemas directory goes last to ensure all schema files are installed
 # before glib-compile-schemas is called
@@ -106,7 +107,7 @@ add_executable (gnucash
 target_compile_definitions(gnucash PRIVATE -DG_LOG_DOMAIN=\"gnc.bin\")
 
 target_link_libraries (gnucash
-   gnc-ledger-core gnc-gnome gnc-gnome-utils gnc-app-utils
+   gnc-shell gnc-ledger-core gnc-gnome gnc-gnome-utils gnc-app-utils
    gnc-engine gnc-module gnc-core-utils gnucash-guile
    gnc-qif-import gnc-csv-import gnc-csv-export gnc-log-replay
    gnc-bi-import gnc-customer-import gnc-report
@@ -142,7 +143,7 @@ add_dependencies (gnucash-cli gnucash)
 target_compile_definitions(gnucash-cli PRIVATE -DG_LOG_DOMAIN=\"gnc.bin\")
 
 target_link_libraries (gnucash-cli
-   gnc-app-utils
+   gnc-shell gnc-app-utils
    gnc-engine gnc-core-utils gnucash-guile gnc-report
    ${GUILE_LDFLAGS} PkgConfig::GLIB2
    ${Boost_LIBRARIES}
@@ -280,4 +281,4 @@ set_local_dist(gnucash_DIST_local CMakeLists.txt environment.in generate-gnc-scr
 
 set (gnucash_DIST ${gnucash_DIST_local} ${gnome_DIST} ${gnome_search_DIST} ${gnome_utils_DIST}
     ${gschemas_DIST} ${gtkbuilder_DIST} ${html_DIST} ${import_export_DIST} ${python_DIST} ${register_DIST}
-    ${report_DIST} ${overrides_DIST} ${test_bin_DIST} ${ui_DIST} PARENT_SCOPE)
+    ${report_DIST} ${shell_DIST} ${overrides_DIST} ${test_bin_DIST} ${ui_DIST} PARENT_SCOPE)
