@@ -21,7 +21,7 @@ if (POLICY CMP0177)
 endif()
 
 project (gnucash
-    VERSION 5.17
+    VERSION 5.18
 )
 
 enable_testing()
