@@ -114,9 +114,7 @@ target_link_libraries (gnucash
    ${Boost_LIBRARIES}
 )
 
-set(query_sources gnucash-query.hpp gnucash-query.cpp)
 set(gnucash_cli_SOURCES
-    ${query_sources}
     gnucash-cli.cpp
     gnucash-commands.cpp
     gnucash-core-app.cpp
@@ -140,30 +138,6 @@ if (MINGW)
 endif()
 
 add_dependencies (gnucash-cli gnucash)
-pkg_check_modules (QUERY_READLINE QUIET IMPORTED_TARGET readline)
-if (TARGET PkgConfig::QUERY_READLINE)
-    set (query_readline_target PkgConfig::QUERY_READLINE)
-else()
-    # Some installations provide the headers and library without readline.pc.
-    find_path (QUERY_READLINE_INCLUDE_DIR readline/readline.h
-               HINTS ENV CPATH ENV CPLUS_INCLUDE_PATH)
-    find_library (QUERY_READLINE_LIBRARY NAMES readline HINTS ENV LIBRARY_PATH)
-    if (QUERY_READLINE_INCLUDE_DIR AND QUERY_READLINE_LIBRARY AND
-        EXISTS "${QUERY_READLINE_INCLUDE_DIR}/readline/history.h")
-        target_include_directories (gnucash-cli PRIVATE "${QUERY_READLINE_INCLUDE_DIR}")
-        set (query_readline_target "${QUERY_READLINE_LIBRARY}")
-    endif()
-endif()
-
-if (query_readline_target)
-    target_compile_definitions (gnucash-cli PRIVATE GNC_QUERY_READLINE)
-    target_link_libraries (gnucash-cli ${query_readline_target})
-    message (STATUS "gnucash-cli Readline enabled (${query_readline_target})")
-else()
-    message (STATUS "gnucash-cli Readline disabled (development files not found)")
-endif()
-
-
 
 target_compile_definitions(gnucash-cli PRIVATE -DG_LOG_DOMAIN=\"gnc.bin\")
 
@@ -298,8 +272,6 @@ install(FILES ${ENVIRONMENT_FILE_DIR}/environment DESTINATION
 
 
 set_local_dist(gnucash_DIST_local CMakeLists.txt environment.in generate-gnc-script
-    test-cli-query.py
-    ${query_sources}
     gnucash.cpp gnucash-commands.cpp gnucash-cli.cpp gnucash-core-app.cpp
     gnucash-locale-macos.mm gnucash-locale-windows.c gnucash.rc.in
     gnucash-valgrind.in gnucash-manifest.rc gnucash-utf8.manifest
