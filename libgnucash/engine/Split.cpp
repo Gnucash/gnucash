@@ -780,7 +780,10 @@ xaccFreeSplit (Split *split)
 void mark_split (Split *s)
 {
     if (s->acc)
-        g_object_set(s->acc, "sort-dirty", TRUE, "balance-dirty", TRUE, nullptr);
+    {
+        gnc_account_set_sort_dirty (s->acc);
+        gnc_account_set_balance_dirty (s->acc);
+    }
 
     /* set dirty flag on lot too. */
     if (s->lot)
@@ -1050,7 +1053,8 @@ xaccSplitCommitEdit(Split *s)
 
     if (acc)
     {
-        g_object_set(acc, "sort-dirty", TRUE, "balance-dirty", TRUE, nullptr);
+        gnc_account_set_sort_dirty (acc);
+        gnc_account_set_balance_dirty (acc);
         xaccAccountRecomputeBalance(acc);
     }
 }
@@ -1107,34 +1111,45 @@ void
 xaccSplitDetermineGainStatus (Split *split)
 {
     Split *other;
-    GncGUID *guid = nullptr;
 
     if (GAINS_STATUS_UNKNOWN != split->gains) return;
 
+    /* A gains source has a forward "gains-split" link to the split that
+     * records its gains. */
     other = xaccSplitGetCapGainsSplit (split);
     if (other)
     {
         split->gains = GAINS_STATUS_A_VDIRTY | GAINS_STATUS_DATE_DIRTY;
         split->gains_split = other;
+        /* Resolve the gains-recording split too, so it reuses this link
+         * rather than being re-created if it is processed first. */
+        if (GAINS_STATUS_UNKNOWN == other->gains)
+        {
+            other->gains = GAINS_STATUS_GAINS;
+            other->gains_split = split;
+        }
         return;
     }
 
-    if (auto v = qof_instance_get_path_kvp<GncGUID*> (QOF_INSTANCE (split), {"gains-source"}))
-        guid = const_cast<GncGUID*>(*v);
-
-    if (!guid)
+    /* A gains-recording split has a backward "gains-source" link to the
+     * split whose gains it records. */
+    other = xaccSplitGetGainsSourceSplit (split);
+    if (!other)
     {
         // CHECKME: We leave split->gains_split alone.  Is that correct?
         split->gains = GAINS_STATUS_A_VDIRTY | GAINS_STATUS_DATE_DIRTY;
     }
     else
     {
-        QofCollection *col;
-        col = qof_book_get_collection (qof_instance_get_book(split),
-				       GNC_ID_SPLIT);
         split->gains = GAINS_STATUS_GAINS;
-        other = (Split *) qof_collection_lookup_entity (col, guid);
         split->gains_split = other;
+        /* Resolve the source too, so it reuses this split rather than
+         * creating a duplicate if the source is processed afterward. */
+        if (GAINS_STATUS_UNKNOWN == other->gains)
+        {
+            other->gains = GAINS_STATUS_A_VDIRTY | GAINS_STATUS_DATE_DIRTY;
+            other->gains_split = split;
+        }
     }
 }
 
@@ -1356,7 +1371,6 @@ xaccSplitSetBaseValue (Split *s, gnc_numeric value,
     const gnc_commodity *commodity;
 
     if (!s) return;
-    xaccTransBeginEdit (s->parent);
 
     if (!s->acc)
     {
@@ -1367,6 +1381,8 @@ xaccSplitSetBaseValue (Split *s, gnc_numeric value,
     currency = xaccTransGetCurrency (s->parent);
     commodity = xaccAccountGetCommodity (s->acc);
 
+    std::optional<gnc_numeric> new_amount, new_value;
+
     /* If the base_currency is the transaction's commodity ('currency'),
      * set the value.  If it's the account commodity, set the
      * amount. If both, set both. */
@@ -1374,18 +1390,18 @@ xaccSplitSetBaseValue (Split *s, gnc_numeric value,
     {
         if (gnc_commodity_equiv(commodity, base_currency))
         {
-            s->amount = gnc_numeric_convert(value,
-                                            get_commodity_denom(s),
-                                            GNC_HOW_RND_ROUND_HALF_UP);
+            new_amount = gnc_numeric_convert (value,
+                                              get_commodity_denom(s),
+                                              GNC_HOW_RND_ROUND_HALF_UP);
         }
-        s->value = gnc_numeric_convert(value,
-                                       get_currency_denom(s),
-                                       GNC_HOW_RND_ROUND_HALF_UP);
+        new_value = gnc_numeric_convert (value,
+                                         get_currency_denom(s),
+                                         GNC_HOW_RND_ROUND_HALF_UP);
     }
     else if (gnc_commodity_equiv(commodity, base_currency))
     {
-        s->amount = gnc_numeric_convert(value, get_commodity_denom(s),
-                                        GNC_HOW_RND_ROUND_HALF_UP);
+        new_amount = gnc_numeric_convert (value, get_commodity_denom(s),
+                                          GNC_HOW_RND_ROUND_HALF_UP);
     }
     else
     {
@@ -1397,6 +1413,9 @@ xaccSplitSetBaseValue (Split *s, gnc_numeric value,
         return;
     }
 
+    xaccTransBeginEdit (s->parent);
+    if (new_amount) s->amount = *new_amount;
+    if (new_value) s->value = *new_value;
     SET_GAINS_A_VDIRTY(s);
     mark_split (s);
     qof_instance_set_dirty(QOF_INSTANCE(s));
@@ -1596,22 +1615,14 @@ xaccSplitOrder (const Split *sa, const Split *sb)
 gint
 xaccSplitOrderDateOnly (const Split *sa, const Split *sb)
 {
-    Transaction *ta, *tb;
-
     if (sa == sb) return 0;
     /* nothing is always less than something */
     if (!sa) return -1;
     if (!sb) return +1;
 
-    ta = sa->parent;
-    tb = sb->parent;
-    if ( !ta && !tb ) return 0;
-    if ( !tb ) return -1;
-    if ( !ta ) return +1;
-
-    if (ta->date_posted == tb->date_posted)
-        return -1; // Keep the same order
-    return (ta->date_posted > tb->date_posted) - (ta->date_posted < tb->date_posted);
+    const auto da = sa->parent ? sa->parent->date_posted : INT64_MAX;
+    const auto db = sb->parent ? sb->parent->date_posted : INT64_MAX;
+    return da > db ? 1 : da < db ? -1 : 0;
 }
 
 static gboolean
@@ -1922,6 +1933,7 @@ xaccSplitGetLot (const Split *split)
 void
 xaccSplitSetLot(Split* split, GNCLot* lot)
 {
+    g_return_if_fail (split);
     xaccTransBeginEdit (split->parent);
     split->lot = lot;
     qof_instance_set_dirty(QOF_INSTANCE(split));
@@ -2059,6 +2071,7 @@ xaccSplitGetType(Split *s)
 void
 xaccSplitMakeStockSplit(Split *s)
 {
+    g_return_if_fail (s);
     xaccTransBeginEdit (s->parent);
 
     s->value = gnc_numeric_zero();

@@ -77,6 +77,7 @@ struct _GnucashSheet
     gint window_width;
 
     gint editing;
+    gboolean copying_balance;
 
     gboolean sheet_has_focus;
 

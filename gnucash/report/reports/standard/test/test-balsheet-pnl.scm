@@ -615,36 +615,19 @@
         (sxml->table-row-col sxml 1 #f 4)))
 
     (set-option! multi-bs-options "General" "Period order is most recent first" #t)
-    (let ((sxml (options->sxml multicol-balsheet-uuid multi-bs-options
-                               "testing period reverse chrono order pnl")))
-      (test-equal "pnl-reverse chrono"
-        '("Date" "1980-03-31" "1980-03-01" "1980-02-01" "1980-01-01")
-        (sxml->table-row-col sxml 1 1 #f)))
-
-    (set-option! multi-bs-options "Commodities" "Price Source" 'weighted-average)
-    (let ((sxml (options->sxml multicol-balsheet-uuid multi-bs-options
-                               "multicol pnl weighted-average")))
-      (test-equal "weighted average exchange-rate"
-        '("#1.00 $1.499" "1. FUNDS $235 + 3/7")
-        (sxml->table-row-col sxml 1 -2 -1)))
-
-    (set-option! multi-bs-options "Commodities" "Price Source" 'average-cost)
-    (let ((sxml (options->sxml multicol-balsheet-uuid multi-bs-options
-                               "multicol pnl average-cost")))
-      (test-equal "average-cost exchange-rate"
-        '("#1.00 $1.455" "1. FUNDS $203 + 1/3")
-        (sxml->table-row-col sxml 1 -2 -1)))
-
-    (set-option! multi-bs-options "Commodities" "Price Source" 'pricedb-nearest)
-    (let ((sxml (options->sxml multicol-balsheet-uuid multi-bs-options
-                               "multicol pnl pricedb-nearest")))
-      (test-equal "pricedb-nearest exchange-rate"
-        '("#1.00 $1.70" "1. FUNDS $480 + 85/104")
-        (sxml->table-row-col sxml 1 -2 -1)))
-
-    (set-option! multi-bs-options "Commodities" "Price Source" 'pricedb-latest)
-    (let ((sxml (options->sxml multicol-balsheet-uuid multi-bs-options
-                               "multicol pnl pricedb-latest")))
-      (test-equal "pricedb-latest exchange-rate"
-        '("#1.00 $1.70" "1. FUNDS $480 + 85/104")
-        (sxml->table-row-col sxml 1 -2 -1)))))
+    (for-each
+     (lambda (source rate)
+       (set-option! multi-bs-options "Commodities" "Price Source" source)
+       (let* ((name (format #f "multicol pnl ~a" source))
+              (sxml (options->sxml multicol-pnl-uuid multi-bs-options name)))
+         (test-equal (string-append name " reverse chronology")
+                     '("Period"
+                       "1980-03-01" " to 1980-03-31"
+                       "1980-02-01" " to 1980-02-29"
+                       "1980-01-01" " to 1980-01-31")
+                     (sxml->table-row-col sxml 1 1 #f))
+         (test-equal (string-append name " January exchange rate")
+                     (list rate)
+                     (sxml->table-row-col sxml 1 -2 -1))))
+     '(weighted-average average-cost pricedb-nearest pricedb-latest)
+     '("#1.00 $1.499" "#1.00 $1.455" "#1.00 $1.70" "#1.00 $1.70"))))

@@ -182,7 +182,7 @@ developing over time"))
 
     (gnc-register-simple-boolean-option options
      gnc:pagename-display optname-tooltip-indexed
-     "t1" (N_ "Show all items, along the x-axis, in a grouped tooltip. Otherwise - only a single entry, as per coursor's nearest proximity.")
+     "t1" (N_ "Show all items, along the x-axis, in a grouped tooltip. Otherwise - only a single entry of the item nearest the cursor.")
      #f)
 
     (gnc-register-simple-boolean-option options
@@ -506,9 +506,8 @@ developing over time"))
              document
              (gnc:html-make-generic-warning
               report-title (gnc:report-id report-obj)
-              "Negative amounts detected"
-              "Charting ratios cannot occur on accounts with negative balances. \
-Please deselect the accounts with negative balances."))
+              (G_ "Negative amounts detected")
+              (G_ "Charting ratios cannot occur on accounts with negative balances. Please deselect the accounts with negative balances.")))
 
             (gnc:html-document-add-object!
              document (gnc:make-html-text (gnc:html-markup-ul neg-accounts)))))

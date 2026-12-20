@@ -27,6 +27,7 @@
 #if PLATFORM(WINDOWS)
 //We'd prefer to use std::codecvt, but it's not supported by gcc until 5.0.
 #include <boost/locale/encoding_utf.hpp>
+#include <cwchar>
 #endif
 #include "qoflog.h"
 static const QofLogModule log_module = "gnc-timezone";
@@ -83,26 +84,36 @@ to_string<int>(int num)
 }
 #endif
 
+/* Read a REG_SZ registry value and return it as UTF-8 using
+ * wide-character registry functions and doing the UTF8 recoding
+ * ourselves to avoid code page flakiness in Microsoft's libraries.
+ */
+static bool
+windows_reg_string (HKEY key, const wchar_t* subkey,
+                    const wchar_t* value_name, std::string& value)
+{
+    DWORD size {0};
+    if (RegGetValueW (key, subkey, value_name, RRF_RT_REG_SZ, nullptr,
+                      nullptr, &size) != ERROR_SUCCESS)
+        return false;
+    std::wstring buf (size / sizeof (wchar_t) + 1, L'\0');
+    size = static_cast<DWORD>(buf.size () * sizeof (wchar_t));
+    if (RegGetValueW (key, subkey, value_name, RRF_RT_REG_SZ, nullptr,
+                      &buf[0], &size) != ERROR_SUCCESS)
+        return false;
+    buf.resize (wcslen (buf.c_str ()));
+    value = boost::locale::conv::utf_to_utf<char> (buf);
+    return true;
+}
+
 static std::string
 windows_default_tzname (void)
 {
-  const char *subkey =
-    "SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation";
-  constexpr size_t keysize {128};
-  HKEY key;
-  char key_name[keysize] {};
-  unsigned long tz_keysize = keysize;
-  if (RegOpenKeyExA (HKEY_LOCAL_MACHINE, subkey, 0,
-                     KEY_QUERY_VALUE, &key) == ERROR_SUCCESS)
-    {
-	if (RegQueryValueExA (key, "TimeZoneKeyName", nullptr, nullptr,
-                                (LPBYTE)key_name, &tz_keysize) != ERROR_SUCCESS)
-	{
-	    memset (key_name, 0, tz_keysize);
-        }
-      RegCloseKey (key);
-    }
-  return std::string(key_name);
+    std::string key_name;
+    windows_reg_string (HKEY_LOCAL_MACHINE,
+                        L"SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation",
+                        L"TimeZoneKeyName", key_name);
+    return key_name;
 }
 
 typedef   struct
@@ -117,21 +128,12 @@ typedef   struct
 static time_zone_names
 windows_tz_names (HKEY key)
 {
-    /* The weird sizeof arg is because C++ won't find a type's
-     * element, just an object's.
-     */
-    constexpr auto s_size = sizeof (((TIME_ZONE_INFORMATION*)0)->StandardName);
-    char std_name[s_size];
-    unsigned long size = s_size;
-    if (RegQueryValueExA (key, "Std", NULL, NULL,
-			  (LPBYTE)&(std_name), &size) != ERROR_SUCCESS)
+    std::string std_name;
+    if (!windows_reg_string (key, nullptr, L"Std", std_name))
 	throw std::invalid_argument ("Registry contains no standard name.");
 
-    constexpr auto d_size = sizeof (((TIME_ZONE_INFORMATION*)0)->DaylightName);
-    char dlt_name[d_size];
-    size = d_size;
-    if (RegQueryValueExA (key, "Dlt", NULL, NULL,
-			  (LPBYTE)&(dlt_name), &size) != ERROR_SUCCESS)
+    std::string dlt_name;
+    if (!windows_reg_string (key, nullptr, L"Dlt", dlt_name))
 	throw std::invalid_argument ("Registry contains no daylight name.");
 
     return time_zone_names (std_name, std_name, dlt_name, dlt_name);
@@ -190,12 +192,12 @@ TimeZoneProvider::load_windows_dynamic_tz (HKEY key, time_zone_names names)
     try
     {
 	unsigned long size = sizeof first;
-	if (RegQueryValueExA (key, "FirstEntry", NULL, NULL,
+	if (RegQueryValueExW (key, L"FirstEntry", NULL, NULL,
 			      (LPBYTE) &first, &size) != ERROR_SUCCESS)
 	    throw std::invalid_argument ("No first entry.");
 
 	size = sizeof last;
-	if (RegQueryValueExA (key, "LastEntry", NULL, NULL,
+	if (RegQueryValueExW (key, L"LastEntry", NULL, NULL,
 			      (LPBYTE) &last, &size) != ERROR_SUCCESS)
 	    throw std::invalid_argument ("No last entry.");
 
@@ -203,10 +205,10 @@ TimeZoneProvider::load_windows_dynamic_tz (HKEY key, time_zone_names names)
 	for (unsigned int year = first; year <= last; year++)
 	{
 	    auto s = to_string(year);
-	    auto ystr = s.c_str();
+	    std::wstring ystr (s.begin(), s.end());
 	    RegTZI regtzi {};
 	    size = sizeof regtzi;
-	    auto err_val = RegQueryValueExA (key, ystr, NULL, NULL,
+	    auto err_val = RegQueryValueExW (key, ystr.c_str(), NULL, NULL,
 					     (LPBYTE) &regtzi, &size);
 	    if (err_val != ERROR_SUCCESS)
 	    {
@@ -239,7 +241,7 @@ TimeZoneProvider::load_windows_classic_tz (HKEY key, time_zone_names names)
     unsigned long size = sizeof regtzi;
     try
     {
-	if (RegQueryValueExA (key, "TZI", NULL, NULL,
+	if (RegQueryValueExW (key, L"TZI", NULL, NULL,
 			      (LPBYTE) &regtzi, &size) == ERROR_SUCCESS)
 	{
 	    m_zone_vector.push_back(
@@ -286,6 +288,7 @@ TimeZoneProvider::TimeZoneProvider (const std::string& identifier) :
         return;
     }
     std::string subkey = reg_key + key_name;
+// Time Zone names are always ASCII so narrow-char access is safe.
     if (RegOpenKeyExA (HKEY_LOCAL_MACHINE, subkey.c_str(), 0,
 		       KEY_QUERY_VALUE, &key) != ERROR_SUCCESS)
 	throw std::invalid_argument ("No TZ in registry named " + key_name);
@@ -502,7 +505,7 @@ namespace DSTRule
 
     Transition::Transition(gregorian_date date) :
 	month(date.month()), dow(date.day_of_week()),
-	week(static_cast<week_num>((6 + date.day() - date.day_of_week()) / 7))
+	week(static_cast<week_num>((6 + date.day()) / 7))
     {}
 
     bool
@@ -537,8 +540,10 @@ namespace DSTRule
 
     DSTRule::DSTRule (TZInfoIter info1, TZInfoIter info2,
 		      ptime date1, ptime date2) :
-	to_std(date1.date()), to_dst(date2.date()),
-	to_std_time(date1.time_of_day()), to_dst_time(date2.time_of_day()),
+	to_std((date1 + boost::posix_time::seconds(info2->info.gmtoff)).date()),
+	to_dst((date2 + boost::posix_time::seconds(info1->info.gmtoff)).date()),
+	to_std_time((date1 + boost::posix_time::seconds(info2->info.gmtoff)).time_of_day()),
+	to_dst_time((date2 + boost::posix_time::seconds(info1->info.gmtoff)).time_of_day()),
 	std_info(info1), dst_info(info2)
     {
 	if (info1->info.isdst == info2->info.isdst)
@@ -570,14 +575,19 @@ namespace DSTRule
          * transition occur at the right time; the isstd flag
          * determines whether that should be the standard offset or
          * the daylight offset for the daylight->standard transition.
+         *
+         * The rules are also built from the transition's wall-clock
+         * date, not its UTC date: in zones east of UTC a transition
+         * early on a Sunday morning local time is still Saturday in
+         * UTC, and a rule built from the UTC date picks the wrong
+         * Sunday in other years. date1 and date2 are the UTC times at
+         * which info1 and info2 take effect, so each is converted
+         * with the other info's offset, the one in force until then.
          */
 
-        to_dst_time += boost::posix_time::seconds(std_info->info.gmtoff);
         if (std_info->isstd) //if isstd always use standard time
-            to_std_time += boost::posix_time::seconds(std_info->info.gmtoff);
-        else
-            to_std_time += boost::posix_time::seconds(dst_info->info.gmtoff);
-
+            to_std_time += boost::posix_time::seconds(std_info->info.gmtoff -
+                                                      dst_info->info.gmtoff);
     }
 
     bool

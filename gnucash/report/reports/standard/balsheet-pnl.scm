@@ -731,18 +731,21 @@ also show overall period profit & loss."))
                                                       (gnc:accounts-get-commodities accounts #f)
                                                       #f #f #f)))
 
-         ;; from col-idx, find effective date to retrieve pricedb
-         ;; entry or to limit transactions to calculate average-cost
-         ;; or weighted-average
-         (col-idx->price-date
+         ;; The period end also determines P&L headings and drill-down dates.
+         (col-idx->period-end
           (lambda (col-idx)
             (cond
-             ((eq? price-source 'pricedb-latest) (current-time))
              ((eq? col-idx 'overall-period) enddate)
              ((eq? report-type 'balsheet) (vector-ref report-dates-vec col-idx))
              ((= col-idx (- num-report-dates 2)) enddate)
              ((eq? report-type 'pnl)
               (decdate (vector-ref report-dates-vec (1+ col-idx)) DayDelta)))))
+
+         (col-idx->price-date
+          (lambda (col-idx)
+            (if (eq? price-source 'pricedb-latest)
+                (current-time)
+                (col-idx->period-end col-idx))))
 
          ;; this function will convert the monetary found at col-idx
          ;; into report-currency if the latter exists. The price
@@ -1086,7 +1089,7 @@ also show overall period profit & loss."))
                 (cons (if (eq? idx 'overall-period)
                           startdate
                           (vector-ref report-dates-vec idx))
-                      (col-idx->price-date idx))))
+                      (col-idx->period-end idx))))
 
              (col-idx->monetarypair (lambda (balancelist idx)
                                       (if (eq? idx 'overall-period)

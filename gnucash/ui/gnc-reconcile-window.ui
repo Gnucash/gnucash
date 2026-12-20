@@ -21,7 +21,7 @@
           <attribute name="accel">&lt;Primary&gt;p</attribute>
         </item>
         <item>
-          <attribute name="label" translatable="yes">_Autoclear</attribute>
+          <attribute name="label" translatable="yes">_Auto-clear</attribute>
           <attribute name="action">recwin.RecnAutoClearAction</attribute>
           <attribute name="accel">&lt;Primary&gt;&lt;Shift&gt;c</attribute>
         </item>

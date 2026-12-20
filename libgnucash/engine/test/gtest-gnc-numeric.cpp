@@ -241,6 +241,12 @@ TEST(gncnumeric_constructors, test_string_constructor)
     GncNumeric too_big_denom(".1234567890123456789");
     EXPECT_EQ(123456789012345678, too_big_denom.num());
     EXPECT_EQ(1000000000000000000, too_big_denom.denom());
+    GncNumeric too_big_with_integer("1.1234567890123456789");
+    EXPECT_EQ(1123456789012345678, too_big_with_integer.num());
+    EXPECT_EQ(1000000000000000000, too_big_with_integer.denom());
+    GncNumeric neg_too_big_with_integer("-1.12345678901234567890");
+    EXPECT_EQ(-1123456789012345678, neg_too_big_with_integer.num());
+    EXPECT_EQ(1000000000000000000, neg_too_big_with_integer.denom());
 }
 
 TEST(gncnumeric_output, string_output)
@@ -323,6 +329,29 @@ TEST(gncnumeric_stream, output_stream)
     output.str("");
     output << rational_string;
     EXPECT_EQ("123/456", output.str());
+}
+
+TEST(gncnumeric_stream, output_stream_decimal_places)
+{
+    std::ostringstream output;
+    output << GncNumeric(5, 100);
+    EXPECT_EQ("0.05", output.str());
+    output.str("");
+    output << GncNumeric(105, 100);
+    EXPECT_EQ("1.05", output.str());
+    output.str("");
+    output << GncNumeric(-105, 100);
+    EXPECT_EQ("-1.05", output.str());
+    output.str("");
+    output << GncNumeric(-1, 100);
+    EXPECT_EQ("-0.01", output.str());
+    output.str("");
+    output << GncNumeric(-5, 10);
+    EXPECT_EQ("-0.5", output.str());
+    output.str("");
+    output << GncNumeric(INT64_MIN, 1000);
+    EXPECT_EQ("-9223372036854775.808", output.str());
+    EXPECT_EQ("0.007", GncNumeric(7, 1000).to_string());
 }
 
 TEST(gncnumeric_stream, input_stream)
