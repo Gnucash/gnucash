@@ -616,9 +616,8 @@ gnc_lot_add_split (GNCLot *lot, Split *split)
     {
         gnc_lot_remove_split (split->lot, split);
     }
-    xaccSplitSetLot(split, lot);
-
     priv->splits = g_list_append (priv->splits, split);
+    xaccSplitSetLot(split, lot);
 
     /* for recomputation of is-closed */
     priv->is_closed = LOT_CLOSED_UNKNOWN;
@@ -626,6 +625,56 @@ gnc_lot_add_split (GNCLot *lot, Split *split)
 
     qof_event_gen (QOF_INSTANCE(lot), QOF_EVENT_MODIFY, nullptr);
     LEAVE("added to lot");
+}
+
+void
+gnc_lot_restore_split_membership (Split *split, GNCLot *lot)
+{
+    auto current_lot = split->lot;
+    if (current_lot == lot)
+        return;
+
+    split->lot = lot;
+
+    if (current_lot)
+    {
+        auto priv = GET_PRIVATE(current_lot);
+        priv->splits = g_list_remove (priv->splits, split);
+        priv->is_closed = LOT_CLOSED_UNKNOWN;
+    }
+
+    if (lot)
+    {
+        auto priv = GET_PRIVATE(lot);
+        if (!g_list_find (priv->splits, split))
+            priv->splits = g_list_append (priv->splits, split);
+        priv->is_closed = LOT_CLOSED_UNKNOWN;
+    }
+
+    if (current_lot)
+    {
+        auto priv = GET_PRIVATE(current_lot);
+        if (!priv->splits && priv->account)
+        {
+            xaccAccountRemoveLot (priv->account, current_lot);
+            priv->account = nullptr;
+        }
+        qof_instance_set_dirty (QOF_INSTANCE(current_lot));
+    }
+
+    if (lot)
+    {
+        auto priv = GET_PRIVATE(lot);
+        auto account = xaccSplitGetAccount (split);
+        if (!priv->account && account)
+            xaccAccountInsertLot (account, lot);
+        qof_instance_set_dirty (QOF_INSTANCE(lot));
+    }
+
+    if (current_lot)
+        qof_event_gen (QOF_INSTANCE(current_lot), QOF_EVENT_MODIFY, nullptr);
+    if (lot)
+        qof_event_gen (QOF_INSTANCE(lot), QOF_EVENT_MODIFY, nullptr);
 }
 
 void
