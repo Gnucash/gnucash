@@ -952,6 +952,27 @@ test_book_mark_closed( Fixture *fixture, gconstpointer pData )
 }
 
 static void
+test_book_delayed_dispose (void)
+{
+    auto book = qof_book_new ();
+    auto inst = QOF_INSTANCE (book);
+    auto collection = qof_book_get_collection (book, QOF_ID_BOOK);
+    gpointer weak_book = book;
+    g_object_add_weak_pointer (G_OBJECT (book), &weak_book);
+
+    /* A second reference defers disposal until after book shutdown. */
+    g_object_ref (book);
+    qof_book_destroy (book);
+
+    g_assert_nonnull (weak_book);
+    g_assert_true (qof_book_shutting_down (book));
+    g_assert_true (qof_collection_lookup_entity (collection, qof_instance_get_guid (inst)) == inst);
+
+    g_object_unref (book);
+    g_assert_null (weak_book);
+}
+
+static void
 test_book_new_destroy( void )
 {
     QofBook *book;
@@ -1015,4 +1036,5 @@ test_suite_qofbook ( void )
     GNC_TEST_ADD_FUNC( suitename, "set data finalizers", test_book_set_data_fin );
     GNC_TEST_ADD( suitename, "mark closed", Fixture, NULL, setup, test_book_mark_closed, teardown );
     GNC_TEST_ADD_FUNC( suitename, "book new and destroy", test_book_new_destroy );
+    GNC_TEST_ADD_FUNC (suitename, "book delayed dispose", test_book_delayed_dispose);
 }

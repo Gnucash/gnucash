@@ -316,8 +316,15 @@ qof_book_dispose_real (G_GNUC_UNUSED GObject *bookp)
 }
 
 static void
-qof_book_finalize_real (G_GNUC_UNUSED GObject *bookp)
+qof_book_finalize_real (GObject *bookp)
 {
+    QofBook* book = QOF_BOOK (bookp);
+    g_hash_table_destroy (book->data_table_finalizers);
+    g_hash_table_destroy (book->data_tables);
+    g_hash_table_destroy (book->hash_of_collections);
+    book->data_table_finalizers = nullptr;
+    book->data_tables = nullptr;
+    book->hash_of_collections = nullptr;
 }
 
 static void
@@ -330,9 +337,7 @@ destroy_lot(QofInstance *inst, [[maybe_unused]]void* data)
 void
 qof_book_destroy (QofBook *book)
 {
-    GHashTable* cols;
-
-    if (!book || !book->hash_of_collections) return;
+    if (!book || book->shutting_down) return;
     ENTER ("book=%p", book);
 
     book->shutting_down = TRUE;
@@ -350,21 +355,7 @@ qof_book_destroy (QofBook *book)
     qof_collection_foreach(lots, destroy_lot, nullptr);
     qof_object_book_end (book);
 
-    g_hash_table_destroy (book->data_table_finalizers);
-    book->data_table_finalizers = nullptr;
-    g_hash_table_destroy (book->data_tables);
-    book->data_tables = nullptr;
-
-    /* qof_instance_release (&book->inst); */
-
-    /* Note: we need to save this hashtable until after we remove ourself
-     * from it, otherwise we'll crash in our dispose() function when we
-     * DO remove ourself from the collection but the collection had already
-     * been destroyed.
-     */
-    cols = book->hash_of_collections;
     g_object_unref (book);
-    g_hash_table_destroy (cols);
 
     LEAVE ("book=%p", book);
 }
