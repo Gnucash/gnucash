@@ -235,11 +235,8 @@ set(test_engine_SOURCES_DIST
         gtest-import-map.cpp
         gtest-qofquerycore.cpp
         gtest-qofevent.cpp
-<<<<<<< HEAD
         gtest-qoflog.cpp
-=======
         gtest-scrub.cpp
->>>>>>> stable
         test-account-object.cpp
         test-address.c
         test-business.c
