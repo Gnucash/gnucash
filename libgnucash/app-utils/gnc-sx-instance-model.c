@@ -176,7 +176,9 @@ gnc_sx_scrub_split_numerics (gpointer psplit, gpointer puser)
 static void
 _sx_var_to_raw_numeric(gchar *name, GncSxVariable *var, GHashTable *parser_var_hash)
 {
-    g_hash_table_insert(parser_var_hash, g_strdup(name), &var->value);
+    gnc_numeric *num = g_new (gnc_numeric, 1);
+    *num = var->value;
+    g_hash_table_insert (parser_var_hash, g_strdup(name), num);
 }
 
 static void
@@ -226,7 +228,7 @@ gnc_sx_instance_get_variables_for_parser(GHashTable *instance_var_hash)
 {
     GHashTable *parser_vars;
 
-    parser_vars = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
+    parser_vars = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, g_free);
     g_hash_table_foreach(instance_var_hash, (GHFunc)_sx_var_to_raw_numeric, parser_vars);
     return parser_vars;
 }
