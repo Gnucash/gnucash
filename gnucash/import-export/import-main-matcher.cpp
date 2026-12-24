@@ -68,6 +68,7 @@ using StrStrMap = std::unordered_map<std::string,std::string>;
 struct _main_matcher_info
 {
     GtkWidget *main_widget;
+    GtkWidget* match_picker;
     GtkTreeView *view;
     GNCImportSettings *user_settings;
     int selected_row;
@@ -202,6 +203,9 @@ gnc_gen_trans_list_delete (GNCImportMainMatcher *info)
 
     if (info == NULL)
         return;
+
+    if (info->match_picker)
+        gtk_widget_destroy (info->match_picker);
 
     GtkTreeModel *model = gtk_tree_view_get_model (info->view);
     GtkTreeIter iter;
@@ -673,11 +677,38 @@ on_matcher_help_clicked (GtkButton *button, gpointer user_data)
 }
 
 static void
-run_match_dialog (GNCImportMainMatcher *info,
-                  GNCImportTransInfo *trans_info)
+match_picker_response_cb (GtkDialog* dialog, int response, GNCImportMainMatcher* info)
 {
-    gnc_import_match_picker_run_and_close (info->main_widget,
-                                           trans_info, info->pending_matches);
+    auto ref = static_cast<GtkTreeRowReference*> (g_object_get_data (G_OBJECT (dialog), "import-row"));
+    auto path = gtk_tree_row_reference_get_path (ref);
+    auto model = gtk_tree_view_get_model (info->view);
+    GtkTreeIter iter;
+    if (path && gtk_tree_model_get_iter (model, &iter, path))
+    {
+        auto transaction = gnc_import_match_picker_finish (dialog, response);
+        if (transaction)
+            refresh_model_row (info, model, &iter, transaction);
+    }
+    if (path)
+        gtk_tree_path_free (path);
+    gtk_widget_destroy (GTK_WIDGET (dialog));
+}
+
+static void
+run_match_dialog (GNCImportMainMatcher* info, GNCImportTransInfo* transaction, GtkTreePath* path)
+{
+    if (info->match_picker)
+        return;
+
+    auto parent = GTK_WINDOW (gtk_widget_get_toplevel (GTK_WIDGET (info->view)));
+    auto dialog = gnc_import_match_picker_new (parent, transaction, info->pending_matches);
+    info->match_picker = dialog;
+    auto ref = gtk_tree_row_reference_new (gtk_tree_view_get_model (info->view), path);
+    auto free_ref = +[](gpointer data) { gtk_tree_row_reference_free (static_cast<GtkTreeRowReference*> (data)); };
+    g_object_set_data_full (G_OBJECT (dialog), "import-row", ref, free_ref);
+    g_signal_connect (dialog, "destroy", G_CALLBACK (gtk_widget_destroyed), &info->match_picker);
+    g_signal_connect (dialog, "response", G_CALLBACK (match_picker_response_cb), info);
+    gtk_widget_show_all (dialog);
 }
 
 static void
@@ -796,7 +827,11 @@ gnc_gen_trans_assign_transfer_account (GtkTreeView *treeview,
         case GNCImport_CLEAR:
         case GNCImport_UPDATE:
             if (*first && !is_selection)
-                run_match_dialog (info, trans_info);
+            {
+                run_match_dialog (info, trans_info, path);
+                LEAVE ("");
+                return;
+            }
             break;
         case GNCImport_SKIP:
             break;

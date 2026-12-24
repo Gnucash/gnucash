@@ -16,7 +16,7 @@
 /** @addtogroup Import_Export
     @{ */
 /** @internal
-@file import-match-picker.c
+@file import-match-picker.cpp
    @brief The transaction match picker dialog
    implementation
    @author Copyright (C) 2002 Benoit Grégoire
@@ -32,6 +32,7 @@
 #include "qof.h"
 #include "gnc-ui-util.h"
 #include "dialog-utils.h"
+#include "gnc-choice-list.hpp"
 #include "gnc-prefs.h"
 
 /********************************************************************\
@@ -49,230 +50,20 @@ enum downloaded_cols
     DOWNLOADED_COL_DESCRIPTION,
     DOWNLOADED_COL_MEMO,
     DOWNLOADED_COL_BALANCED,
-    DOWNLOADED_COL_INFO_PTR,
     NUM_DOWNLOADED_COLS
 };
 
-enum matcher_cols
+
+struct MatchPicker
 {
-    MATCHER_COL_CONFIDENCE = 0,
-    MATCHER_COL_CONFIDENCE_PIXBUF,
-    MATCHER_COL_DATE,
-    MATCHER_COL_AMOUNT,
-    MATCHER_COL_DESCRIPTION,
-    MATCHER_COL_MEMO,
-    MATCHER_COL_RECONCILED,
-    MATCHER_COL_PENDING,
-    MATCHER_COL_INFO_PTR,
-    NUM_MATCHER_COLS
+    GtkDialog* dialog;
+    GtkListBox* list;
+    GNCImportTransInfo* transaction;
+    GNCImportPendingMatches* pending;
+    GNCImportSettings* settings = gnc_import_Settings_new ();
+
+    ~MatchPicker () { gnc_import_Settings_delete (settings); }
 };
-
-/* Needs to be commented in again if any DEBUG() macro is used here. */
-/*static short module = MOD_IMPORT;*/
-
-/********************************************************************\
- *               Structures passed between the functions             *
-\********************************************************************/
-
-struct _transpickerdialog
-{
-    GtkWidget * transaction_matcher;
-    GtkTreeView * downloaded_view;
-    GtkTreeView * match_view;
-    GtkCheckButton * reconciled_chk;
-    GNCImportSettings * user_settings;
-    struct _transactioninfo * selected_trans_info;
-    GNCImportMatchInfo * selected_match_info;
-    GNCImportPendingMatches * pending_matches;
-};
-
-
-
-static void
-downloaded_transaction_append(GNCImportMatchPicker * matcher,
-                              GNCImportTransInfo * transaction_info)
-{
-    g_return_if_fail (matcher);
-    g_return_if_fail (transaction_info);
-
-    auto found = false;
-    auto store = GTK_LIST_STORE(gtk_tree_view_get_model(matcher->downloaded_view));
-    auto split = gnc_import_TransInfo_get_fsplit(transaction_info);
-    auto trans = gnc_import_TransInfo_get_trans(transaction_info);
-
-    /* Has the transaction already been added? */
-    GtkTreeIter iter;
-    if (gtk_tree_model_get_iter_first(GTK_TREE_MODEL(store), &iter))
-    {
-        do
-        {
-            GNCImportTransInfo *local_info;
-            gtk_tree_model_get(GTK_TREE_MODEL(store), &iter,
-                               DOWNLOADED_COL_INFO_PTR, &local_info,
-                               -1);
-            if (local_info == transaction_info)
-            {
-                found = TRUE;
-                break;
-            }
-        }
-        while (gtk_tree_model_iter_next(GTK_TREE_MODEL(store), &iter));
-    }
-    if (!found)
-        gtk_list_store_append(store, &iter);
-
-    auto account = xaccAccountGetName(xaccSplitGetAccount(split));
-    auto date = qof_print_date(xaccTransGetDate(trans));
-    auto amount = g_strdup (xaccPrintAmount(xaccSplitGetAmount(split), gnc_split_amount_print_info(split, TRUE)));
-    auto desc = xaccTransGetDescription(trans);
-    auto memo = xaccSplitGetMemo(split);
-
-    /*Imbalance*/
-    /* Assume that the importer won't create a transaction that involves two or more
-       currencies and no non-currency commodity.  In that case can use the simpler
-       value imbalance check. */
-    auto imbalance = g_strdup (xaccPrintAmount (xaccTransGetImbalanceValue(trans),
-                                                gnc_commodity_print_info (xaccTransGetCurrency (trans), TRUE)));
-
-    gtk_list_store_set (store, &iter,
-                        DOWNLOADED_COL_ACCOUNT, account,
-                        DOWNLOADED_COL_DATE, date,
-                        DOWNLOADED_COL_AMOUNT, amount,
-                        DOWNLOADED_COL_DESCRIPTION, desc,
-                        DOWNLOADED_COL_MEMO, memo,
-                        DOWNLOADED_COL_BALANCED, imbalance,
-                        DOWNLOADED_COL_INFO_PTR, transaction_info,
-                        -1);
-
-    gtk_tree_selection_select_iter (gtk_tree_view_get_selection(matcher->downloaded_view), &iter);
-
-    g_free (date);
-    g_free (amount);
-    g_free (imbalance);
-}
-
-static void
-match_update_match_model (GNCImportMatchPicker *matcher)
-{
-    g_return_if_fail (matcher);
-
-    auto show_reconciled = gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON(matcher->reconciled_chk));
-
-    /* Now rewrite the "match" model based on that trans. */
-    auto match_store = GTK_LIST_STORE(gtk_tree_view_get_model(matcher->match_view));
-    gtk_list_store_clear(match_store);
-
-    for (auto n = gnc_import_TransInfo_get_match_list (matcher->selected_trans_info); n; n = g_list_next (n))
-    {
-        auto match_info = static_cast<GNCImportMatchInfo*>(n->data);
-        auto split = gnc_import_MatchInfo_get_split (match_info);
-        auto reconciled = xaccSplitGetReconcile (split);
-
-        /* Skip this match if reconciled and we're not showing those */
-        if (show_reconciled == FALSE && reconciled != NREC)
-            continue;
-
-        auto probability = gnc_import_MatchInfo_get_probability (match_info);
-        auto trans = xaccSplitGetParent (split);
-        auto match_type = gnc_import_PendingMatches_get_match_type (matcher->pending_matches, match_info);
-
-        /* Print fields. */
-        auto confidence = g_strdup_printf ("%d", probability);
-        auto date = qof_print_date (xaccTransGetDate (trans));
-        auto amount = xaccPrintAmount (xaccSplitGetAmount (split), gnc_split_amount_print_info (split, true));
-        auto description = xaccTransGetDescription (trans);
-        auto memo = xaccSplitGetMemo (split);
-        auto pixbuf = probability ? gen_probability_pixbuf (probability, matcher->user_settings,
-                                                            GTK_WIDGET(matcher->match_view)) : nullptr;
-        auto pending_str = (match_type == GNCImportPending_MANUAL || match_type == GNCImportPending_AUTO)
-            ? g_strdup_printf ("%s (%s)", gnc_get_reconcile_str (CREC), gnc_import_PendingMatches_get_type_str (match_type))
-            : nullptr;
-
-        GtkTreeIter iter;
-        gtk_list_store_append (match_store, &iter);
-        gtk_list_store_set (match_store, &iter,
-                            MATCHER_COL_DATE, date,
-                            MATCHER_COL_CONFIDENCE, confidence,
-                            MATCHER_COL_CONFIDENCE_PIXBUF, pixbuf,
-                            MATCHER_COL_AMOUNT, amount,
-                            MATCHER_COL_DESCRIPTION, description,
-                            MATCHER_COL_MEMO, memo,
-                            MATCHER_COL_RECONCILED, gnc_get_reconcile_str (reconciled),
-                            MATCHER_COL_INFO_PTR, match_info,
-                            MATCHER_COL_PENDING, pending_str,
-                            -1);
-
-        if (match_info == gnc_import_TransInfo_get_selected_match (matcher->selected_trans_info))
-            gtk_tree_selection_select_iter (gtk_tree_view_get_selection (matcher->match_view), &iter);
-
-        g_free (confidence);
-        g_free (date);
-        g_free (pending_str);
-    }
-}
-
-/********************************************************************\
- *                                                                   *
- *                       GUI callbacks                               *
- *                                                                   *
-\********************************************************************/
-
-static void
-downloaded_transaction_changed_cb (GtkTreeSelection *selection,
-                                   GNCImportMatchPicker *matcher)
-{
-    GtkTreeModel *dl_model;
-    GtkTreeIter iter;
-    /*DEBUG("row: %d%s%d",row,", column: ",column);*/
-
-    /* Get the transaction info from the "downloaded" model.  */
-    if (!gtk_tree_selection_get_selected(selection, &dl_model, &iter))
-    {
-        matcher->selected_trans_info = NULL;
-        return;
-    }
-    gtk_tree_model_get(dl_model, &iter,
-                       DOWNLOADED_COL_INFO_PTR, &matcher->selected_trans_info,
-                       -1);
-
-    match_update_match_model (matcher);
-}
-
-static void
-match_show_reconciled_changed_cb (GtkCheckButton* checkbox,
-                                  GNCImportMatchPicker *matcher)
-{
-    match_update_match_model (matcher);
-}
-
-static void
-match_transaction_changed_cb (GtkTreeSelection *selection,
-                              GNCImportMatchPicker *matcher)
-{
-    GtkTreeModel *model;
-    GtkTreeIter iter;
-
-    if (!gtk_tree_selection_get_selected (selection, &model, &iter))
-    {
-        matcher->selected_match_info = NULL;
-        return;
-    }
-
-    gtk_tree_model_get(model, &iter,
-                       MATCHER_COL_INFO_PTR, &matcher->selected_match_info,
-                       -1);
-}
-
-static void
-match_transaction_row_activated_cb (GtkTreeView *view, GtkTreePath *path,
-                                    GtkTreeViewColumn *column,
-                                    GNCImportMatchPicker *matcher)
-{
-    g_return_if_fail (matcher && matcher->transaction_matcher);
-
-    gtk_dialog_response (GTK_DIALOG (matcher->transaction_matcher),
-                         GTK_RESPONSE_OK);
-}
 
 static void
 add_column(GtkTreeView *view, const gchar *title, int col_num)
@@ -292,17 +83,11 @@ add_column(GtkTreeView *view, const gchar *title, int col_num)
 }
 
 static void
-gnc_import_match_picker_init_downloaded_view (GNCImportMatchPicker * matcher)
+show_downloaded_transaction (GtkTreeView* view, GNCImportTransInfo* transaction)
 {
-    GtkTreeView *view;
-    GtkListStore *store;
-    GtkTreeSelection *selection;
-
-    view = matcher->downloaded_view;
-    store = gtk_list_store_new(NUM_DOWNLOADED_COLS,
+    auto store = gtk_list_store_new(NUM_DOWNLOADED_COLS,
                                G_TYPE_STRING, G_TYPE_STRING, G_TYPE_STRING,
-                               G_TYPE_STRING, G_TYPE_STRING, G_TYPE_STRING,
-                               G_TYPE_POINTER);
+                               G_TYPE_STRING, G_TYPE_STRING, G_TYPE_STRING);
     gtk_tree_view_set_model(view, GTK_TREE_MODEL(store));
     g_object_unref(store);
 
@@ -313,170 +98,156 @@ gnc_import_match_picker_init_downloaded_view (GNCImportMatchPicker * matcher)
     add_column(view, _("Memo"),        DOWNLOADED_COL_MEMO);
     add_column(view, _("Balanced"),    DOWNLOADED_COL_BALANCED);
 
-    selection = gtk_tree_view_get_selection(view);
-    g_signal_connect(selection, "changed",
-                     G_CALLBACK(downloaded_transaction_changed_cb), matcher);
+    auto split = gnc_import_TransInfo_get_fsplit (transaction);
+    auto trans = gnc_import_TransInfo_get_trans (transaction);
+    auto account = xaccAccountGetName(xaccSplitGetAccount(split));
+    auto date = qof_print_date(xaccTransGetDate(trans));
+    auto amount = g_strdup (xaccPrintAmount(xaccSplitGetAmount(split), gnc_split_amount_print_info(split, TRUE)));
+    auto desc = xaccTransGetDescription(trans);
+    auto memo = xaccSplitGetMemo(split);
+
+    /*Imbalance*/
+    /* Assume that the importer won't create a transaction that involves two or more
+       currencies and no non-currency commodity.  In that case can use the simpler
+       value imbalance check. */
+    auto imbalance = g_strdup (xaccPrintAmount (xaccTransGetImbalanceValue(trans),
+                                                gnc_commodity_print_info (xaccTransGetCurrency (trans), TRUE)));
+
+    gtk_list_store_insert_with_values (store, nullptr, -1,
+                        DOWNLOADED_COL_ACCOUNT, account,
+                        DOWNLOADED_COL_DATE, date,
+                        DOWNLOADED_COL_AMOUNT, amount,
+                        DOWNLOADED_COL_DESCRIPTION, desc,
+                        DOWNLOADED_COL_MEMO, memo,
+                        DOWNLOADED_COL_BALANCED, imbalance,
+                        -1);
+
+    g_free (date);
+    g_free (amount);
+    g_free (imbalance);
+}
+
+static GNCImportMatchInfo*
+selected_match (GtkListBox* list)
+{
+    auto row = gtk_list_box_get_selected_row (list);
+    return row ? static_cast<GNCImportMatchInfo*> (
+        g_object_get_data (G_OBJECT (row), "match-info")) : nullptr;
 }
 
 static void
-gnc_import_match_picker_init_match_view (GNCImportMatchPicker * matcher)
+populate_matches (GtkToggleButton* toggle, MatchPicker* picker)
 {
-    GtkTreeView *view;
-    GtkListStore *store;
-    GtkCellRenderer *renderer;
-    GtkTreeViewColumn *column;
-    GtkTreeSelection *selection;
+    auto list = picker->list;
+    auto show_reconciled = gtk_toggle_button_get_active (toggle);
+    auto current = selected_match (list);
+    if (!current)
+        current = gnc_import_TransInfo_get_selected_match (picker->transaction);
 
-    view = matcher->match_view;
-    store = gtk_list_store_new(NUM_MATCHER_COLS,
-                               G_TYPE_STRING, GDK_TYPE_PIXBUF, G_TYPE_STRING,
-                               G_TYPE_STRING, G_TYPE_STRING, G_TYPE_STRING,
-                               G_TYPE_STRING, G_TYPE_STRING, G_TYPE_POINTER);
-    gtk_tree_view_set_model(view, GTK_TREE_MODEL(store));
-    g_object_unref(store);
-
-    renderer = gtk_cell_renderer_pixbuf_new();
-    g_object_set(renderer, "xalign", 0.0, NULL);
-    column = gtk_tree_view_column_new_with_attributes(_("Confidence"), renderer,
-             "pixbuf", MATCHER_COL_CONFIDENCE_PIXBUF,
-             NULL);
-    renderer = gtk_cell_renderer_text_new();
-    gtk_tree_view_column_pack_start(column, renderer, TRUE);
-    gtk_tree_view_column_set_attributes(column, renderer,
-                                        "text", MATCHER_COL_CONFIDENCE,
-                                        NULL);
-    gtk_tree_view_append_column(view, column);
-
-    add_column(view, _("Date"),           MATCHER_COL_DATE);
-    add_column(view, _("Amount"),         MATCHER_COL_AMOUNT);
-    add_column(view, _("Description"),    MATCHER_COL_DESCRIPTION);
-    add_column(view, _("Memo"),           MATCHER_COL_MEMO);
-    add_column(view, _("Reconciled"),     MATCHER_COL_RECONCILED);
-    add_column(view, _("Pending Action"), MATCHER_COL_PENDING);
-
-    selection = gtk_tree_view_get_selection(view);
-    g_signal_connect(selection, "changed",
-                     G_CALLBACK(match_transaction_changed_cb), matcher);
-    g_signal_connect(view, "row-activated",
-                     G_CALLBACK(match_transaction_row_activated_cb), matcher);
-}
-
-/********************************************************************\
- * init_match_picker_gui()
- * -- GUI initialization for the Match_Picker Dialog
-\********************************************************************/
-static void
-init_match_picker_gui(GtkWidget *parent, GNCImportMatchPicker * matcher)
-{
-    GtkBuilder *builder;
-
-    /* DEBUG("Begin..."); */
-
-    /* Initialize user Settings. */
-    matcher->user_settings = gnc_import_Settings_new ();
-
-    /* load the interface */
-    builder = gtk_builder_new();
-    gnc_builder_add_from_file (builder, "dialog-import.glade", "match_picker_dialog");
-    g_return_if_fail (builder != NULL);
-
-    matcher->transaction_matcher = GTK_WIDGET(gtk_builder_get_object (builder, "match_picker_dialog"));
-    matcher->downloaded_view = (GtkTreeView *)GTK_WIDGET(gtk_builder_get_object (builder, "download_view"));
-    matcher->match_view = (GtkTreeView *)GTK_WIDGET(gtk_builder_get_object (builder, "matched_view"));
-    matcher->reconciled_chk = (GtkCheckButton *)GTK_WIDGET(gtk_builder_get_object(builder, "hide_reconciled_check1"));
-
-    // Set the name for this dialog so it can be easily manipulated with css
-    gtk_widget_set_name (GTK_WIDGET(matcher->transaction_matcher), "gnc-id-import-matcher-picker");
-    gnc_widget_style_context_add_class (GTK_WIDGET(matcher->transaction_matcher), "gnc-class-imports");
-
-    gtk_window_set_transient_for (GTK_WINDOW (matcher->transaction_matcher), GTK_WINDOW(parent));
-
-    gnc_prefs_bind (GNC_PREFS_GROUP, GNC_PREF_DISPLAY_RECONCILED, nullptr,
-                    matcher->reconciled_chk, "active");
-
-    gnc_import_match_picker_init_downloaded_view(matcher);
-    gnc_import_match_picker_init_match_view(matcher);
-
-    /* DEBUG("User prefs:%s%d%s%d%s%d%s%d%s%d",
-       " action_replace_enabled:",matcher->action_replace_enabled,
-       ", action_skip_enabled:",matcher->action_skip_enabled,
-       ", clear_threshold:",matcher->clear_threshold,
-       ", add_threshold:",matcher->add_threshold,
-       ", display_threshold:",matcher->display_threshold); */
-    
-    /* now that we've bound the checkbox appropriately we can hook up the
-     * change callback */
-    g_signal_connect ((GObject *)matcher->reconciled_chk, "toggled",
-                       G_CALLBACK(match_show_reconciled_changed_cb), matcher);
-
-    /* now that we've bound the checkbox appropriately we can hook up the change callback */
-    g_signal_connect((GObject *)matcher->reconciled_chk, "toggled", G_CALLBACK(match_show_reconciled_changed_cb), matcher);
-    
-    gnc_restore_window_size(GNC_PREFS_GROUP,
-                            GTK_WINDOW (matcher->transaction_matcher), GTK_WINDOW(parent));
-    gtk_widget_show(matcher->transaction_matcher);
-
-    g_object_unref(G_OBJECT(builder));
-
-}/* end init_match_picker_gui */
-
-/**
- * Run a match_picker dialog so that the selected-MatchInfo in the
- * given trans_info is updated accordingly. This functions will only
- * return after the user clicked Ok, Cancel, or Window-Close.
- */
-void
-gnc_import_match_picker_run_and_close (GtkWidget *parent, GNCImportTransInfo *transaction_info,
-                                       GNCImportPendingMatches *pending_matches)
-{
-    GNCImportMatchPicker *matcher;
-    gint response;
-    GNCImportMatchInfo *old;
-    gboolean old_selected_manually;
-    g_assert (transaction_info);
-
-    /* Create a new match_picker, even though it's stored in a
-       transmatcher struct :-) */
-    matcher = g_new0(GNCImportMatchPicker, 1);
-    
-    matcher->pending_matches = pending_matches;
-    
-    /* DEBUG("Init match_picker"); */
-    init_match_picker_gui(parent, matcher);
-
-    /* Append this single transaction to the view and select it */
-    downloaded_transaction_append(matcher, transaction_info);
-
-    old = gnc_import_TransInfo_get_selected_match (transaction_info);
-    old_selected_manually = 
-        gnc_import_TransInfo_get_match_selected_manually (transaction_info);
-
-    /* Let this dialog run and close. */
-    /*DEBUG("Right before run and close");*/
-    gtk_window_set_modal(GTK_WINDOW(matcher->transaction_matcher), TRUE);
-    response = gtk_dialog_run (GTK_DIALOG (matcher->transaction_matcher));
-    
-    gnc_save_window_size(GNC_PREFS_GROUP,
-                         GTK_WINDOW (matcher->transaction_matcher));
-    gtk_widget_destroy (matcher->transaction_matcher);
-    /*DEBUG("Right after run and close");*/
-    /* DEBUG("Response was %d.", response); */
-    if (response == GTK_RESPONSE_OK && matcher->selected_match_info != old)
+    gnc_choice_list_clear (list);
+    int selected = 0;
+    int count = 0;
+    for (auto node = gnc_import_TransInfo_get_match_list (picker->transaction);
+         node; node = node->next)
     {
-        /* OK was pressed */
-        gnc_import_TransInfo_set_selected_match_info (transaction_info,
-                matcher->selected_match_info,
-                TRUE);
-        
-        gnc_import_PendingMatches_remove_match (pending_matches,
-                                                old,
-                                                old_selected_manually);
-        gnc_import_PendingMatches_add_match (pending_matches,
-                                             matcher->selected_match_info,
-                                             TRUE);
+        auto match = static_cast<GNCImportMatchInfo*> (node->data);
+        auto split = gnc_import_MatchInfo_get_split (match);
+        auto reconciled = xaccSplitGetReconcile (split);
+        if (!show_reconciled && reconciled != NREC)
+            continue;
+
+        auto trans = xaccSplitGetParent (split);
+        auto score = gnc_import_MatchInfo_get_probability (match);
+        auto type = gnc_import_PendingMatches_get_match_type (picker->pending, match);
+        auto date = qof_print_date (xaccTransGetDate (trans));
+        auto amount = xaccPrintAmount (xaccSplitGetAmount (split),
+                                       gnc_split_amount_print_info (split, TRUE));
+        auto description = xaccTransGetDescription (trans);
+        auto memo = xaccSplitGetMemo (split);
+        auto status = gnc_get_reconcile_str (reconciled);
+        auto pending = type == GNCImportPending_MANUAL || type == GNCImportPending_AUTO
+            ? g_strdup_printf ("%s (%s)", gnc_get_reconcile_str (CREC),
+                               gnc_import_PendingMatches_get_type_str (type)) : nullptr;
+        auto pixbuf = score ? gen_probability_pixbuf (score, picker->settings,
+                                                       GTK_WIDGET (list)) : nullptr;
+        auto icon = pixbuf ? gtk_image_new_from_pixbuf (pixbuf) : nullptr;
+        g_clear_object (&pixbuf);
+
+        auto row = gnc_choice_list_append (list, {std::to_string (score), date ? date : "", amount,
+                                                description ? description : "",
+                                                memo ? memo : "", status ? status : "",
+                                                pending ? pending : ""}, icon);
+        g_object_set_data (G_OBJECT (row), "match-info", match);
+        g_free (date);
+        g_free (pending);
+        if (match == current)
+            selected = count;
+        ++count;
     }
-    gnc_import_Settings_delete (matcher->user_settings);
-    g_free (matcher);
+
+    gtk_dialog_set_response_sensitive (picker->dialog, GTK_RESPONSE_ACCEPT, count > 0);
+    if (count)
+        gnc_choice_list_select (list, selected);
+}
+
+GtkWidget*
+gnc_import_match_picker_new (GtkWindow* parent, GNCImportTransInfo* transaction,
+                             GNCImportPendingMatches* pending_matches)
+{
+    auto builder = gtk_builder_new ();
+    gnc_builder_add_from_file (builder, "dialog-import.glade", "match_picker_dialog");
+    auto dialog = GTK_DIALOG (gtk_builder_get_object (builder, "match_picker_dialog"));
+    auto window = GTK_WINDOW (dialog);
+    gtk_window_set_transient_for (window, parent);
+    gtk_window_set_modal (window, TRUE);
+    gtk_window_set_destroy_with_parent (window, TRUE);
+    gtk_widget_set_name (GTK_WIDGET (dialog), "gnc-id-import-matcher-picker");
+    gnc_widget_style_context_add_class (GTK_WIDGET (dialog), "gnc-class-imports");
+
+    auto view = GTK_TREE_VIEW (gtk_builder_get_object (builder, "download_view"));
+    show_downloaded_transaction (view, transaction);
+    auto box = GTK_BOX (gtk_builder_get_object (builder, "match_choices"));
+    auto list = gnc_choice_list_new (dialog, box, 900,
+        {{_("Confidence")}, {_("Date")}, {_("Amount"), PANGO_ELLIPSIZE_NONE, true},
+         {_("Description"), PANGO_ELLIPSIZE_END}, {_("Memo"), PANGO_ELLIPSIZE_END},
+         {_("Reconciled")}, {_("Pending Action")}});
+    auto empty = gtk_label_new (_("No matching transactions to show."));
+    gtk_widget_set_margin_top (empty, 12);
+    gtk_widget_set_margin_bottom (empty, 12);
+    gtk_list_box_set_placeholder (list, empty);
+
+    auto picker = new MatchPicker {dialog, list, transaction, pending_matches};
+    g_object_set_data_full (G_OBJECT (dialog), "match-picker", picker,
+                            +[](gpointer p) { delete static_cast<MatchPicker*> (p); });
+    auto toggle = GTK_TOGGLE_BUTTON (gtk_builder_get_object (builder, "hide_reconciled_check1"));
+    gnc_prefs_bind (GNC_PREFS_GROUP, GNC_PREF_DISPLAY_RECONCILED, nullptr, toggle, "active");
+    g_signal_connect (toggle, "toggled", G_CALLBACK (populate_matches), picker);
+    populate_matches (toggle, picker);
+    gnc_restore_window_size (GNC_PREFS_GROUP, window, parent);
+    g_object_unref (builder);
+    return GTK_WIDGET (dialog);
+}
+
+GNCImportTransInfo*
+gnc_import_match_picker_finish (GtkDialog* dialog, int response)
+{
+    gnc_save_window_size (GNC_PREFS_GROUP, GTK_WINDOW (dialog));
+    if (response != GTK_RESPONSE_ACCEPT)
+        return nullptr;
+
+    auto picker = static_cast<MatchPicker*> (g_object_get_data (G_OBJECT (dialog), "match-picker"));
+    auto transaction = picker->transaction;
+    auto match = selected_match (picker->list);
+    auto old = gnc_import_TransInfo_get_selected_match (transaction);
+    if (!match || match == old || !g_list_find (gnc_import_TransInfo_get_match_list (transaction), match))
+        return nullptr;
+
+    auto manual = gnc_import_TransInfo_get_match_selected_manually (transaction);
+    if (old)
+        gnc_import_PendingMatches_remove_match (picker->pending, old, manual);
+    gnc_import_TransInfo_set_selected_match_info (transaction, match, TRUE);
+    gnc_import_PendingMatches_add_match (picker->pending, match, TRUE);
+    return transaction;
 }
 
 /** @} */
