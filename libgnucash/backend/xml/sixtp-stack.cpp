@@ -179,6 +179,7 @@ sixtp_context_destroy (sixtp_parser_context* context)
 {
     sixtp_stack_frame_destroy (context->top_frame);
     g_slist_free (context->data.stack);
+    sixtp_destroy (context->data.bad_xml_parser);
     context->data.saxParserCtxt->userData = NULL;
     context->data.saxParserCtxt->sax = NULL;
     xmlFreeParserCtxt (context->data.saxParserCtxt);

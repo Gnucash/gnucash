@@ -298,6 +298,8 @@ sixtp_destroy (sixtp* sp)
     GHashTable* corpses;
     g_return_if_fail (sp);
     corpses = g_hash_table_new (g_direct_hash, g_direct_equal);
+    /* The root may be its own child (SIXTP_MAGIC_CATCHER). */
+    g_hash_table_insert (corpses, sp, (gpointer) 1);
     sixtp_destroy_node (sp, corpses);
     g_hash_table_destroy (corpses);
 }
@@ -711,6 +713,7 @@ sixtp_parse_file_common (sixtp* sixtp,
     }
 
     ctxt->data.saxParserCtxt = xml_context;
+    xmlFree (xml_context->sax); /* replaced by our handler below */
     ctxt->data.saxParserCtxt->sax = &ctxt->handler;
     ctxt->data.saxParserCtxt->userData = &ctxt->data;
     ctxt->data.bad_xml_parser = sixtp_dom_parser_new (gnc_bad_xml_end_handler,
