@@ -16,6 +16,7 @@ set (reports_standard_with_exposed_generator_SCHEME
 )
 
 set (reports_standard_SCHEME
+    standard/account-by-filter.scm
     standard/account-piecharts.scm
     standard/account-summary.scm
     standard/advanced-portfolio.scm

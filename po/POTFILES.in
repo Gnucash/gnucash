@@ -459,6 +459,7 @@ gnucash/report/reports/example/sample-report.scm
 gnucash/report/reports/locale-specific/de_DE/taxtxf.scm
 gnucash/report/reports/locale-specific/us/taxtxf.scm
 gnucash/report/reports/reports.scm
+gnucash/report/reports/standard/account-by-filter.scm
 gnucash/report/reports/standard/account-piecharts.scm
 gnucash/report/reports/standard/account-summary.scm
 gnucash/report/reports/standard/advanced-portfolio.scm
