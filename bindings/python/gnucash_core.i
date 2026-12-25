@@ -302,6 +302,11 @@ static const GncGUID * gncEntryGetGUID(GncEntry *x);
 
 %include <gnc-lot.h>
 
+%inline %{
+static const GncGUID * gncLotGetGUID(GNCLot *x)
+{ return gnc_lot_get_guid(x); }
+%}
+
 //core business includes
 %include <gncOwner.h>
 %include <gncCustomer.h>
