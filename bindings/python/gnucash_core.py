@@ -1151,6 +1151,7 @@ split_dict =    {
                     'VoidFormerValue': GncNumeric,
                     'GetNoclosingBalance': GncNumeric,
                     'GetCapGains': GncNumeric,
+                    'GetLot': GncLot,
                     'GetGUID': GUID
                 }
 methods_return_instance(Split, split_dict)
