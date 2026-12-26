@@ -42,6 +42,7 @@
 #include <TransLog.h>
 #include "Transaction.h"
 #include "Split.h"
+#include "gnc-lot.h"
 #include "gnc-commodity.h"
 #include "gncAddress.h"
 #include "gncCustomer.h"
@@ -591,6 +592,127 @@ test_dbi_reparent_split_keeps_slots (Fixture* fixture, gconstpointer pData)
     qof_session_destroy (session_verify);
 }
 
+static void
+test_dbi_remove_split_from_lot (Fixture* fixture, gconstpointer pData)
+{
+    const gchar* url = (const gchar*)pData;
+    auto msg = "[GncDbiSqlConnection::unlock_database()] There was no lock entry in the Lock table";
+    auto loglevel = static_cast<GLogLevelFlags> (G_LOG_LEVEL_WARNING |
+                                                 G_LOG_FLAG_FATAL);
+    TestErrorStruct* check = test_error_struct_new (nullptr, loglevel, msg);
+    fixture->hdlrs = test_log_set_fatal_handler (fixture->hdlrs, check,
+                                                 (GLogFunc)test_checked_handler);
+    if (fixture->filename)
+        url = fixture->filename;
+
+    GncGUID removed_guid, kept_guid, lot_guid;
+
+    {
+        auto book = qof_session_get_book (fixture->session);
+        auto account = gnc_account_lookup_by_name (
+            gnc_book_get_root_account (book), "Bank 1");
+        g_assert_nonnull (account);
+
+        auto txn = xaccMallocTransaction (book);
+        xaccTransBeginEdit (txn);
+        xaccTransSetCurrency (txn, xaccAccountGetCommodity (account));
+
+        auto first = xaccMallocSplit (book);
+        xaccSplitSetParent (first, txn);
+        xaccSplitSetAccount (first, account);
+        xaccSplitSetAmount (first, gnc_numeric_create (7, 1));
+        xaccSplitSetValue (first, gnc_numeric_create (7, 1));
+
+        auto second = xaccMallocSplit (book);
+        xaccSplitSetParent (second, txn);
+        xaccSplitSetAccount (second, account);
+        xaccSplitSetAmount (second, gnc_numeric_create (-7, 1));
+        xaccSplitSetValue (second, gnc_numeric_create (-7, 1));
+
+        xaccTransCommitEdit (txn);
+
+        auto lot = gnc_lot_new (book);
+        gnc_lot_add_split (lot, first);
+        gnc_lot_add_split (lot, second);
+
+        removed_guid = *qof_instance_get_guid (QOF_INSTANCE (first));
+        kept_guid = *qof_instance_get_guid (QOF_INSTANCE (second));
+        lot_guid = *qof_instance_get_guid (QOF_INSTANCE (lot));
+    }
+
+    /* Save the initial lot and its splits. */
+    auto session_save = qof_session_new (qof_book_new ());
+    qof_session_begin (session_save, url, SESSION_NEW_OVERWRITE);
+    g_assert_cmpint (qof_session_get_error (session_save), ==,
+                     ERR_BACKEND_NO_ERR);
+    qof_session_swap_data (fixture->session, session_save);
+    qof_book_mark_session_dirty (qof_session_get_book (session_save));
+    qof_session_save (session_save, nullptr);
+    g_assert_cmpint (qof_session_get_error (session_save), ==,
+                     ERR_BACKEND_NO_ERR);
+    qof_session_end (session_save);
+    qof_session_destroy (session_save);
+
+    /* Reload and remove one split from the lot. */
+    auto session_edit = qof_session_new (qof_book_new ());
+    qof_session_begin (session_edit, url, SESSION_NORMAL_OPEN);
+    g_assert_cmpint (qof_session_get_error (session_edit), ==,
+                     ERR_BACKEND_NO_ERR);
+    qof_session_load (session_edit, nullptr);
+    g_assert_cmpint (qof_session_get_error (session_edit), ==,
+                     ERR_BACKEND_NO_ERR);
+
+    {
+        auto book = qof_session_get_book (session_edit);
+        auto removed = xaccSplitLookup (&removed_guid, book);
+        auto kept = xaccSplitLookup (&kept_guid, book);
+        auto lot = gnc_lot_lookup (&lot_guid, book);
+
+        g_assert_nonnull (removed);
+        g_assert_nonnull (kept);
+        g_assert_nonnull (lot);
+        g_assert_true (xaccSplitGetLot (removed) == lot);
+        g_assert_true (xaccSplitGetLot (kept) == lot);
+
+        gnc_lot_remove_split (lot, removed);
+
+        g_assert_null (xaccSplitGetLot (removed));
+        g_assert_true (xaccSplitGetLot (kept) == lot);
+        g_assert_cmpint (qof_session_get_error (session_edit), ==,
+                         ERR_BACKEND_NO_ERR);
+    }
+
+    /* Verify the incremental SQL commit without a full save. */
+    qof_session_end (session_edit);
+    qof_session_destroy (session_edit);
+
+    auto session_verify = qof_session_new (qof_book_new ());
+    qof_session_begin (session_verify, url, SESSION_READ_ONLY);
+    g_assert_cmpint (qof_session_get_error (session_verify), ==,
+                     ERR_BACKEND_NO_ERR);
+    qof_session_load (session_verify, nullptr);
+    g_assert_cmpint (qof_session_get_error (session_verify), ==,
+                     ERR_BACKEND_NO_ERR);
+
+    {
+        auto book = qof_session_get_book (session_verify);
+        auto removed = xaccSplitLookup (&removed_guid, book);
+        auto kept = xaccSplitLookup (&kept_guid, book);
+        auto lot = gnc_lot_lookup (&lot_guid, book);
+
+        g_assert_nonnull (removed);
+        g_assert_nonnull (kept);
+        g_assert_nonnull (lot);
+        g_assert_null (xaccSplitGetLot (removed));
+        g_assert_true (xaccSplitGetLot (kept) == lot);
+        g_assert_cmpuint (g_list_length (gnc_lot_get_split_list (lot)),
+                          ==, 1);
+    }
+
+    qof_session_end (session_verify);
+    qof_session_destroy (session_verify);
+}
+
 /** Test the safe_save mechanism.  Beware that this test used on its
  * own doesn't ensure that the resave is done safely, only that the
  * database is intact and unchanged after the save. To observe the
@@ -816,6 +938,8 @@ create_dbi_test_suite (const char* dbm_name, const char* url)
                   setup_memory, test_dbi_new_store_end_releases_lock, teardown);
     GNC_TEST_ADD (subsuite, "reparent_split_keeps_slots", Fixture, url,
                   setup_memory, test_dbi_reparent_split_keeps_slots, teardown);
+    GNC_TEST_ADD (subsuite, "remove_split_from_lot", Fixture, url,
+                  setup_memory, test_dbi_remove_split_from_lot, teardown);
     GNC_TEST_ADD (subsuite, "safe_save", Fixture, url, setup_memory,
                   test_dbi_safe_save, teardown);
     GNC_TEST_ADD (subsuite, "version_control", Fixture, url, setup_memory,

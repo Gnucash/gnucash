@@ -97,7 +97,12 @@ GncSqlColumnTableEntry::add_objectref_guid_to_query (QofIdTypeConst obj_name,
                                                      PairVec& vec) const noexcept
 {
     auto inst = get_row_value_from_object<QofInstance*>(obj_name, pObject);
-    if (inst == nullptr) return;
+    if (inst == nullptr)
+    {
+        // Omitting the column would preserve its previous value on UPDATE.
+        vec.emplace_back (std::make_pair (std::string{m_col_name}, "NULL"));
+        return;
+    }
     auto guid = qof_instance_get_guid (inst);
     if (guid != nullptr) {
         gchar *guid_s = guid_to_string(guid);
