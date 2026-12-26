@@ -36,6 +36,15 @@
 static void gnc_plugin_report_system_finalize (GObject *object);
 
 
+extern void gnc_native_report_dialog (GtkWindow *parent);
+
+static void
+native_report_cb (GSimpleAction *simple, GVariant *parameter, gpointer user_data)
+{
+    GncMainWindowActionData *data = user_data;
+    gnc_native_report_dialog (GTK_WINDOW (data->window));
+}
+
 /* Command callbacks */
 static void gnc_plugin_report_system_cmd_edit_style_sheet (GSimpleAction *simple, GVariant *parameter, gpointer user_data);
 
@@ -45,6 +54,7 @@ static void gnc_plugin_report_system_cmd_edit_style_sheet (GSimpleAction *simple
 
 static GActionEntry gnc_plugin_actions [] =
 {
+    { "NativeReportAction", native_report_cb, NULL, NULL, NULL },
     { "EditStyleSheetsAction", gnc_plugin_report_system_cmd_edit_style_sheet, NULL, NULL, NULL },
 };
 /** The number of actions provided by this plugin. */
@@ -54,6 +64,7 @@ static guint gnc_plugin_n_actions = G_N_ELEMENTS (gnc_plugin_actions);
 static const gchar *gnc_plugin_load_ui_items [] =
 {
     "EditPlaceholder4",
+    "ReportsPlaceholder0",
     NULL,
 };
 

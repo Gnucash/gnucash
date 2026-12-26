@@ -113,6 +113,7 @@ set (gnc_gnome_SOURCES
   gnc-plugin-business.c
   gnc-plugin-register.c
   gnc-plugin-report-system.c
+  dialog-native-report.cpp
   gnc-plugin-page-account-tree.cpp
   gnc-plugin-page-budget.cpp
   gnc-plugin-page-invoice.cpp
@@ -140,6 +141,7 @@ target_link_libraries(gnc-gnome
     gnc-gnome-search
     gnc-ledger-core
     gnc-report
+    gnc-native-reports
     gnc-register-gnome
     gnc-register-core
     gnc-gnome-utils
