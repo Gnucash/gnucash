@@ -222,7 +222,9 @@ convert (Reader generator, Saved& saved, const Options& defaults)
     if (convert_currency)
     {
         if (options.currency.empty ())
-            throw Error ("Common currency depends on the original book");
+            options.currency = defaults.currency;
+        if (options.currency.empty ())
+            throw Error ("Supply the original report currency with --currency");
         options.price_source = price_source.empty () ? "nearest" : price_source;
     }
     else if (!options.currency.empty () || !price_source.empty ())

@@ -63,6 +63,18 @@ math(EXPR net "${net} / ${denom}")
 if(NOT status EQUAL 0 OR NOT rows EQUAL 4 OR NOT net EQUAL 4500)
     message(FATAL_ERROR "Account filter lost or amount changed: ${data}")
 endif()
+set(id 086750b574471db8bf9013a7c4516684)
+execute_process(COMMAND "${CLI}" --report native --name transactions --account-guid "${id}"
+                --start 2001-05-01 --end 2001-05-31 --export-type json "${BOOK}"
+                RESULT_VARIABLE status OUTPUT_VARIABLE direct)
+if(NOT status EQUAL 0 OR NOT direct STREQUAL data)
+    message(FATAL_ERROR "Explicit and migrated account selections differ")
+endif()
+execute_process(COMMAND "${CLI}" --report native --name transactions --account-guid "${id}"
+                --account-guid "${id}" --print-config RESULT_VARIABLE status OUTPUT_QUIET ERROR_QUIET)
+if(status EQUAL 0)
+    message(FATAL_ERROR "Accepted duplicate account selection")
+endif()
 string(JSON missing SET "${config}" accounts 0 "\"11111111111111111111111111111111\"")
 file(WRITE "${output}" "${missing}")
 execute_process(COMMAND "${CLI}" --report native --report-config "${output}" --export-type json "${BOOK}"

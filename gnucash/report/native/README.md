@@ -74,6 +74,53 @@ for printing. Ledger adds alternate row shading and marks negative values
 in red. The style has no effect on CSV, JSON or text data. The native
 loader accepts only the three built-in style names.
 
+## Convert a saved Scheme report
+
+Use `--report migrate` on a copy of `saved-reports-2.8` or on the original.
+The reader never runs Scheme. Without a saved GUID it prints a JSON array
+of saved names, GUIDs, parent templates and the first problem with each
+entry. An empty `problem` means that the settings can be converted.
+
+```sh
+gnucash-cli --report migrate saved-reports-2.8
+gnucash-cli --report migrate --name "$saved_guid" --output-file converted.json saved-reports-2.8
+gnucash-cli --report native --report-config converted.json --export-type html --output-file review.html "$book"
+```
+
+Use the inventory's `guid` for `--name`. The `parent` identifies the built-in
+template. Omitting `--output-file` writes the selected JSON to stdout.
+The converter refuses to overwrite files. Compare the result with the
+original report before switching. The native generators have different
+layouts, account grouping, currency handling and split allocation.
+
+The converter reads the generated template structure in `report-core.scm`
+and the literal option assignments in `bindings/guile/options.scm`. It
+supports the following subset.
+
+* Multicolumn Income Statement and Balance Sheet with period duration
+  disabled. It reads report titles, dates, zero-balance account visibility,
+  common currency and before, nearest or latest prices. The single balance
+  sheet snapshot uses only the end date.
+* Transaction Report with an explicit account list. Each account GUID must
+  exist in the book at render time. Selecting a parent does not implicitly
+  select its descendants. The native CLI also accepts repeated
+  `--account-guid` for transactions, register and ledger.
+* Absolute timestamps use the local calendar. Run the conversion in the
+  original time zone. Today and current or previous calendar month, quarter
+  and year boundaries stay relative and resolve again on refresh.
+
+Only changed options are written by the Scheme serializer. Supply missing
+accounting period boundaries with `--start` and `--end` in YYYY-MM-DD form.
+Use `--currency` for an omitted book currency when Common Currency was
+enabled. These arguments fill missing settings. Explicit saved settings
+take precedence. No book is opened during conversion.
+
+Other templates, embedded reports, queries, unsupported options and
+unrecognised expressions cannot be converted. An invalid outer structure,
+duplicate GUID or truncated file stops the entire operation. Input must be
+UTF-8 and at most 16 MiB. Existing Scheme files remain usable by the full
+application.
+
 ## Reading the results
 
 * Date boundaries are inclusive and use the engine's local calendar. The
@@ -115,9 +162,10 @@ loader accepts only the three built-in style names.
 
 This is an experimental subset. The native GUIDs match corresponding reports
 where applicable, but option schemas and report layouts differ. The loader accepts
-version 1 settings, version 2 with currency and price source, and version 3
-with a stylesheet. Plain configurations still use version 2 for compatibility.
-The loader does not evaluate Scheme or convert legacy saved templates.
+version 1 settings, version 2 with currency and price source, version 3
+with a stylesheet and version 4 with a title, relative dates or selected
+accounts. The writer uses the oldest compatible version from 2 onwards.
+Only the explicit migration command reads saved Scheme templates.
 Keep existing saved reports. Cross-format checks test internal consistency.
 Accounting fixtures test specific expected values. Neither establishes full
 parity with the original reports.
@@ -125,7 +173,6 @@ parity with the original reports.
 Before retiring the Scheme path, compare native and Scheme results for
 multi-currency valuation, trading accounts, account selections and hierarchies,
 relative dates, budgets, lots and cost basis, owner allocations, taxes,
-embedded reports, stylesheets and custom exports. Migrate saved templates
-with a reversible conversion and flag unsupported options. The application
+embedded reports, stylesheets and custom exports. Extend migration coverage as the native option schemas grow. The application
 also uses Guile outside reporting, including startup, menu extensions,
 QIF import, expressions and locale-specific tax code.

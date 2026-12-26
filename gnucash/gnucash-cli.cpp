@@ -121,6 +121,7 @@ may be specified to describe some saved options.\n"
     ("print-config", bpo::bool_switch (&m_print_config), _("Write native report settings as JSON and exit"))
     ("start", bpo::value (&m_native.start), _("Native report start (YYYY-MM-DD)"))
     ("end", bpo::value (&m_native.ends)->composing (), _("Native report end (YYYY-MM-DD), repeat for more columns"))
+    ("account-guid", bpo::value (&m_native.account_guids)->composing (), _("Select a native detail account by GUID. Repeat for multiple accounts."))
     ("currency", bpo::value (&m_native.currency), _("Native statement or chart currency (e.g. AUD)"))
     ("price-source", bpo::value (&m_native.price_source), _("Native price source (before, nearest or latest)"))
     ("stylesheet", bpo::value (&m_native.stylesheet), _("Native HTML stylesheet (plain, compact or ledger)"))
@@ -151,7 +152,7 @@ Gnucash::GnucashCli::native_report ()
     {
         if (m_native_config)
         {
-            if (m_report_name || m_opt_map.count ("start") || m_opt_map.count ("end") ||
+            if (m_report_name || !m_native.account_guids.empty () || m_opt_map.count ("start") || m_opt_map.count ("end") ||
                 m_opt_map.count ("currency") || m_opt_map.count ("price-source") || m_opt_map.count ("stylesheet") || m_native.omit_zero)
                 throw std::invalid_argument (_("Report settings cannot override --report-config."));
             m_native = gnc::report::load_config (*m_native_config);
@@ -188,9 +189,9 @@ Gnucash::GnucashCli::start ([[maybe_unused]] int argc, [[maybe_unused]] char **a
     if (m_report_cmd && *m_report_cmd == "migrate")
     {
         if (m_native_config || m_print_config || m_native.omit_zero || m_export_type || !m_quotes_cmd.empty () ||
-            m_opt_map.count ("currency") || m_opt_map.count ("price-source") || m_opt_map.count ("stylesheet"))
+            !m_native.account_guids.empty () || m_opt_map.count ("price-source") || m_opt_map.count ("stylesheet"))
         {
-            std::cerr << _("Migration only accepts --name, --start, --end and --output-file.") << '\n';
+            std::cerr << _("Migration only accepts --name, --start, --end, --currency and --output-file.") << '\n';
             return 1;
         }
         return gnc::report::migrate (m_file_to_load.value_or (""), m_report_name.value_or (""),
@@ -211,7 +212,7 @@ Gnucash::GnucashCli::start ([[maybe_unused]] int argc, [[maybe_unused]] char **a
     }
 #endif
     if ((!m_report_cmd || *m_report_cmd != "native") &&
-        (m_native_config || m_print_config || m_native.omit_zero || m_opt_map.count ("start") ||
+        (m_native_config || m_print_config || m_native.omit_zero || !m_native.account_guids.empty () || m_opt_map.count ("start") ||
          m_opt_map.count ("end") || m_opt_map.count ("currency") || m_opt_map.count ("price-source") || m_opt_map.count ("stylesheet")))
     {
         std::cerr << _("Native report settings require --report native.") << '\n';
