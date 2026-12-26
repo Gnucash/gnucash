@@ -3,10 +3,12 @@
 #include <boost/json/src.hpp>
 #include <memory>
 #include <ostream>
+#include <sstream>
 #include <stdexcept>
 
 namespace gnc::report
 {
+void write_chart_library (std::ostream&);
 namespace json = boost::json;
 namespace
 {
@@ -44,6 +46,54 @@ escape (const std::string& str)
     std::unique_ptr<char, decltype (&g_free)> escaped {g_markup_escape_text (str.c_str (), str.size ()), g_free};
     return escaped.get ();
 }
+
+class ChartWriter
+{
+    json::array labels;
+    json::array datasets;
+    std::string unit;
+    unsigned index = 0;
+
+public:
+    void flush (std::ostream& out, Chart type)
+    {
+        if (datasets.empty ())
+            return;
+        json::object data {{"labels", labels}, {"datasets", std::move (datasets)}};
+        json::object options {{"animation", false}};
+        auto config = json::serialize (json::object {{"type", type == Chart::bar ? "bar" : "line"},
+                                                   {"data", std::move (data)}, {"options", std::move (options)}});
+        out << "<h2>" << escape (unit) << "</h2><div><canvas id=\"plot" << index << "\"></canvas></div>\n"
+            << "<script>new Chart(document.getElementById('plot" << index << "'),";
+        for (char c : config)
+            if (c == '<')
+                out << "\\u003c";
+            else
+                out << c;
+        out << ");</script>\n";
+        ++index;
+        datasets.clear ();
+    }
+
+    void append (const Row& row, bool header, std::ostream& out, Chart type)
+    {
+        if (header)
+        {
+            for (size_t i = 2; i < row.size (); ++i)
+                labels.emplace_back (text (row[i]));
+            return;
+        }
+        if (unit != text (row[0]))
+        {
+            flush (out, type);
+            unit = text (row[0]);
+        }
+        json::array values;
+        for (size_t i = 2; i < row.size (); ++i)
+            values.emplace_back (gnc_numeric_to_double (std::get<gnc_numeric> (row[i])));
+        datasets.emplace_back (json::object {{"label", text (row[1])}, {"data", std::move (values)}});
+    }
+};
 
 json::value
 json_cell (const Cell& cell)
@@ -131,6 +181,9 @@ render (QofBook* book, const Options& options, const std::string& format, std::o
                "font-variant-numeric:tabular-nums}</style></head><body><h1>" << escape (def.title) << "</h1><table>\n";
     if (json_output)
         out << "{\"template_guid\":\"" << def.guid << "\",\"columns\":";
+    bool chart = html && def.chart != Chart::none;
+    ChartWriter writer;
+    std::ostringstream plots;
     bool header = true, first = true;
     size_t width = 0;
     def.generate (book, dates, options.omit_zero, [&](const Row& row)
@@ -139,6 +192,8 @@ render (QofBook* book, const Options& options, const std::string& format, std::o
             width = row.size ();
         if (row.size () != width)
             throw std::logic_error ("Inconsistent report row width");
+        if (chart)
+            writer.append (row, header, plots, def.chart);
         if (html)
             out << "<tr>";
         if (json_output)
@@ -176,7 +231,16 @@ render (QofBook* book, const Options& options, const std::string& format, std::o
             throw std::runtime_error ("Report output failed");
     });
     if (html)
-        out << "</table></body></html>\n";
+    {
+        out << "</table>\n";
+        if (chart)
+        {
+            writer.flush (plots, def.chart);
+            write_chart_library (out);
+            out << plots.str ();
+        }
+        out << "</body></html>\n";
+    }
     if (json_output)
         out << "]}\n";
     if (!out)

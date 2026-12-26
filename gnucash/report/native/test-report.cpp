@@ -145,6 +145,12 @@ test_book (QofBook* book)
     CHECK (output ("pnl", "text").find ("7.51") != std::string::npos);
     CHECK (output ("journal", "json").find ("\"num\":\"1001\"") != std::string::npos);
     rejects ([&] { output ("pnl", "unknown"); });
+    auto bars = output ("net-worth", "html");
+    CHECK (bars.find ("<canvas id=\"plot1\"") != std::string::npos);
+    CHECK (bars.find ("<canvas id=\"plot2\"") == std::string::npos);
+    CHECK (output ("net-worth-line", "html").find ("{\"type\":\"line\",\"data\":") != std::string::npos);
+    CHECK (output ("income-expense", "text").find ("Net income\t7.51\t6") != std::string::npos);
+
     auto mixed = xaccMallocTransaction (book);
     xaccTransBeginEdit (mixed);
     xaccTransSetCurrency (mixed, aud);

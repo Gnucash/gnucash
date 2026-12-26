@@ -38,12 +38,15 @@ using Cell = std::variant<std::string, Link, gnc_numeric>;
 using Row = std::vector<Cell>;
 using Sink = std::function<void (const Row&)>;
 
+enum class Chart { none, bar, line };
+
 struct Definition
 {
     const char* name;
     const char* guid;
     const char* title;
     void (*generate) (QofBook*, const std::vector<Period>&, bool, const Sink&);
+    Chart chart = Chart::none;
 };
 
 const std::vector<Definition>& registry ();

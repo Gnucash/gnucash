@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// The bundled Chart.js distribution retains its own MIT license.
+#include <ostream>
+
+namespace gnc::report
+{
+void
+write_chart_library (std::ostream& out)
+{
+    out << R"GNCJS(<script>
+@CHART_JS@
+</script>
+)GNCJS";
+}
+}

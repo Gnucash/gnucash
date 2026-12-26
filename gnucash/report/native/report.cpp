@@ -200,6 +200,53 @@ statement (QofBook* book, const std::vector<Period>& dates, bool omit_zero, cons
     }
 }
 
+template<bool profit>
+void
+series (QofBook* book, const std::vector<Period>& dates, bool, const Sink& emit)
+{
+    Row header {"Commodity", "Series"};
+    for (const auto& period : dates)
+        header.emplace_back (profit ? iso_date (period.start) + " to " + period.label : period.label);
+    emit (header);
+    using Pair = std::pair<Amounts, Amounts>;
+    std::map<std::string, Pair> groups;
+    auto list = accounts (book);
+    for (auto node = list.get (); node; node = node->next)
+    {
+        auto acc = static_cast<Account*> (node->data);
+        std::string group = section (xaccAccountGetType (acc));
+        bool first = group == (profit ? "Income" : "Assets");
+        if (!first && group != (profit ? "Expenses" : "Liabilities"))
+            continue;
+        auto unit = xaccAccountGetCommodity (acc);
+        if (!unit)
+            continue;
+        auto& pair = groups[gnc_commodity_get_unique_name (unit)];
+        auto& values = first ? pair.first : pair.second;
+        values.resize (dates.size (), gnc_numeric_zero ());
+        auto current = balances (acc, dates, profit);
+        for (size_t i = 0; i < current.size (); ++i)
+            values[i] = add (values[i], first == profit ? checked (gnc_numeric_neg (current[i])) : current[i]);
+    }
+    for (auto& [unit, pair] : groups)
+    {
+        auto& [left, right] = pair;
+        left.resize (dates.size (), gnc_numeric_zero ());
+        right.resize (dates.size (), gnc_numeric_zero ());
+        auto write = [&](const char* label, const Amounts& values)
+        {
+            Row row {unit, label};
+            row.insert (row.end (), values.begin (), values.end ());
+            emit (row);
+        };
+        write (profit ? "Income" : "Assets", left);
+        write (profit ? "Expenses" : "Liabilities", right);
+        for (size_t i = 0; i < left.size (); ++i)
+            left[i] = add (left[i], checked (gnc_numeric_neg (right[i])));
+        write (profit ? "Net income" : "Net worth", left);
+    }
+}
+
 Link
 transaction_link (Transaction* tx)
 {
@@ -501,6 +548,9 @@ registry ()
         {"receivables", "9cf76bed17f14401b8e3e22d0079cb98", "Receivable Aging", aging<ACCT_TYPE_RECEIVABLE>},
         {"payables", "e57770f2dbca46619d6dac4ac5469b50", "Payable Aging", aging<ACCT_TYPE_PAYABLE>},
         {"invoice-lines", "517b165855154db1a01c11e941f42fe2", "Posted Invoice and Bill Lines", invoice_lines},
+        {"net-worth", "cbba1696c8c24744848062c7f1cf4a72", "Net Worth by Commodity", series<false>, Chart::bar},
+        {"net-worth-line", "d8b63264186b11e19038001558291366", "Net Worth by Commodity", series<false>, Chart::line},
+        {"income-expense", "80769921e87943adade887b9835a7685", "Income and Expenses", series<true>, Chart::bar},
         {"journal", "25455562bd234dd0b048ecc5a8af9e43", "General Journal", journal}
     };
     return reports;

@@ -19,7 +19,11 @@ if(CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
     target_link_libraries(gnc-engine INTERFACE ${ENGINE_LIB} ${CORE_LIB} PkgConfig::GLIB)
 endif()
 
-add_library(gnc-native-reports STATIC report.cpp output.cpp session.cpp report.hpp)
+set(chart_file "${CMAKE_CURRENT_SOURCE_DIR}/../../../borrowed/chartjs-4/chart.umd.js")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${chart_file})
+file(READ "${chart_file}" CHART_JS)
+configure_file(chart.cpp.in chart.cpp @ONLY)
+add_library(gnc-native-reports STATIC ${CMAKE_CURRENT_BINARY_DIR}/chart.cpp report.cpp output.cpp session.cpp report.hpp)
 target_compile_features(gnc-native-reports PUBLIC cxx_std_17)
 target_link_libraries(gnc-native-reports PUBLIC gnc-engine)
 target_include_directories(gnc-native-reports PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/..)
@@ -33,7 +37,7 @@ if(TARGET testbuild)
 endif()
 if(NOT CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
     set_dist_list(native_DIST CMakeLists.txt report.hpp report.cpp output.cpp session.cpp
-                  main.cpp test-report.cpp test-cli.cmake)
+                  main.cpp test-report.cpp test-cli.cmake chart.cpp.in)
 endif()
 add_test(NAME native-report-xml
          COMMAND ${CMAKE_COMMAND} -DPROGRAM=$<TARGET_FILE:gnc-native-report>
