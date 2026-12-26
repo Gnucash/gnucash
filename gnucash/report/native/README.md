@@ -35,7 +35,8 @@ a GncOptionDB editor and a printable preview. The regular CLI provides
 `gnucash-cli --report native` to list reports and, for example,
 
 ```sh
-gnucash-cli --report native --name pnl --start 2001-05-01 --end 2001-05-31 --export-type text doc/examples/reg_doc_example.gnucash
+gnucash-cli --report native --name pnl --start 2001-05-01 --end 2001-05-31 --currency USD --print-config >pnl.json
+gnucash-cli --report native --report-config pnl.json --export-type text doc/examples/reg_doc_example.gnucash
 ```
 
 ## Reading the results

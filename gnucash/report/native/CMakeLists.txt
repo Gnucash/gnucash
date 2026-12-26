@@ -40,8 +40,11 @@ if(NOT CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
     set_dist_list(native_DIST CMakeLists.txt report.hpp report.cpp output.cpp session.cpp
                   main.cpp test-report.cpp test-cli.cmake chart.cpp.in check-exports.py README.md)
 endif()
+if(NOT CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
+    set(native_cli_argument "-DCLI=$<TARGET_FILE:gnucash-cli>")
+endif()
 add_test(NAME native-report-xml
-         COMMAND ${CMAKE_COMMAND} -DPROGRAM=$<TARGET_FILE:gnc-native-report>
+         COMMAND ${CMAKE_COMMAND} ${native_cli_argument} -DPROGRAM=$<TARGET_FILE:gnc-native-report>
                  -DBOOK=${CMAKE_CURRENT_SOURCE_DIR}/../../../doc/examples/reg_doc_example.gnucash
                  -P ${CMAKE_CURRENT_SOURCE_DIR}/test-cli.cmake)
 if(TARGET gncmod-backend-xml)

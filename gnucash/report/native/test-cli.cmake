@@ -85,3 +85,24 @@ execute_process(COMMAND "${PROGRAM}" balance-sheet "${BOOK}" --currency AUD
 if(status EQUAL 0 OR EXISTS "${copy}")
     message(FATAL_ERROR "A missing price must not leave a partial report")
 endif()
+
+if(DEFINED CLI)
+    set(config "${CMAKE_CURRENT_BINARY_DIR}/native-cli-test.json")
+    execute_process(COMMAND "${CLI}" --report native --name pnl --start 2001-05-01
+                    --end 2001-05-27 --end 2001-05-31 --currency USD --price-source nearest
+                    --omit-zero --print-config RESULT_VARIABLE status OUTPUT_FILE "${config}")
+    if(NOT status EQUAL 0)
+        message(FATAL_ERROR "Cannot save the native CLI configuration")
+    endif()
+    execute_process(COMMAND "${CLI}" --report native --report-config "${config}" --export-type json "${BOOK}"
+                    RESULT_VARIABLE integrated_status OUTPUT_VARIABLE integrated)
+    execute_process(COMMAND "${PROGRAM}" --config "${config}" "${BOOK}" --format json
+                    RESULT_VARIABLE standalone_status OUTPUT_VARIABLE standalone)
+    execute_process(COMMAND "${CLI}" --report native --report-config "${config}" --name ledger "${BOOK}"
+                    RESULT_VARIABLE conflict OUTPUT_QUIET ERROR_QUIET)
+    file(REMOVE "${config}")
+    if(NOT integrated_status EQUAL 0 OR NOT standalone_status EQUAL 0 OR conflict EQUAL 0
+       OR NOT integrated STREQUAL standalone OR NOT integrated MATCHES "Net income")
+        message(FATAL_ERROR "Native report replay or conflicting option validation failed")
+    endif()
+endif()

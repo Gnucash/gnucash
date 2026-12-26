@@ -140,6 +140,9 @@ if (MINGW)
 endif()
 
 add_dependencies (gnucash-cli gnucash)
+if(TARGET testbuild)
+  add_dependencies(testbuild gnucash-cli)
+endif()
 
 target_compile_definitions(gnucash-cli PRIVATE -DG_LOG_DOMAIN=\"gnc.bin\")
 

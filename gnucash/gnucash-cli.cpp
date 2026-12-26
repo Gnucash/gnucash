@@ -59,6 +59,9 @@ namespace Gnucash {
         boost::optional <std::string> m_namespace;
         bool m_verbose = false;
         gnc::report::Options m_native;
+        boost::optional<std::string> m_native_config;
+        bool m_print_config = false;
+        int native_report ();
 
         boost::optional <std::string> m_report_cmd;
         boost::optional <std::string> m_report_name;
@@ -114,6 +117,8 @@ Gnucash::GnucashCli::configure_program_options (void)
      "  show: \tDescribe the options modified in the named report. A datafile \
 may be specified to describe some saved options.\n"
      "  run: \tRun the named report in the given GnuCash datafile.\n"))
+    ("report-config", bpo::value (&m_native_config), _("Read a native report configuration from JSON"))
+    ("print-config", bpo::bool_switch (&m_print_config), _("Write native report settings as JSON and exit"))
     ("start", bpo::value (&m_native.start), _("Native report start (YYYY-MM-DD)"))
     ("end", bpo::value (&m_native.ends)->composing (), _("Native report end (YYYY-MM-DD), repeat for more columns"))
     ("currency", bpo::value (&m_native.currency), _("Native statement or chart currency (e.g. AUD)"))
@@ -131,9 +136,52 @@ may be specified to describe some saved options.\n"
 }
 
 int
+Gnucash::GnucashCli::native_report ()
+{
+    try
+    {
+        if (m_native_config)
+        {
+            if (m_report_name || m_opt_map.count ("start") || m_opt_map.count ("end") ||
+                m_opt_map.count ("currency") || m_opt_map.count ("price-source") || m_native.omit_zero)
+                throw std::invalid_argument (_("Report settings cannot override --report-config."));
+            m_native = gnc::report::load_config (*m_native_config);
+        }
+        else if (m_report_name)
+            m_native.report = *m_report_name;
+        else
+        {
+            for (const auto& def : gnc::report::registry ())
+                std::cout << def.name << '\t' << def.guid << '\t' << def.title << '\n';
+            return 0;
+        }
+        if (m_print_config)
+        {
+            std::cout << gnc::report::serialize (m_native) << '\n';
+            return std::cout ? 0 : 1;
+        }
+        return gnc::report::run (m_file_to_load.value_or (""), m_native,
+                                 m_export_type.value_or ("html"), m_output_file.value_or (""));
+    }
+    catch (const std::exception& error)
+    {
+        std::cerr << error.what () << '\n';
+        return 1;
+    }
+}
+
+int
 Gnucash::GnucashCli::start ([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 {
     Gnucash::CoreApp::start();
+
+    if ((!m_report_cmd || *m_report_cmd != "native") &&
+        (m_native_config || m_print_config || m_native.omit_zero || m_opt_map.count ("start") ||
+         m_opt_map.count ("end") || m_opt_map.count ("currency") || m_opt_map.count ("price-source")))
+    {
+        std::cerr << _("Native report settings require --report native.") << '\n';
+        return 1;
+    }
 
     if (!m_quotes_cmd.empty())
     {
@@ -180,17 +228,7 @@ Gnucash::GnucashCli::start ([[maybe_unused]] int argc, [[maybe_unused]] char **a
     if (m_report_cmd)
     {
         if (*m_report_cmd == "native")
-        {
-            if (!m_report_name)
-            {
-                for (const auto& def : gnc::report::registry ())
-                    std::cout << def.name << '\t' << def.guid << '\t' << def.title << '\n';
-                return 0;
-            }
-            m_native.report = *m_report_name;
-            return gnc::report::run (m_file_to_load.value_or (""), m_native,
-                                     m_export_type.value_or ("html"), m_output_file.value_or (""));
-        }
+            return native_report ();
         if (*m_report_cmd == "run")
         {
             if (!m_file_to_load || m_file_to_load->empty())

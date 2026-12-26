@@ -150,6 +150,17 @@ serialize (const Options& options)
 }
 
 Options
+load_config (const std::string& filename)
+{
+    char* data = nullptr;
+    gsize length = 0;
+    if (!g_file_get_contents (filename.c_str (), &data, &length, nullptr))
+        throw std::runtime_error ("Cannot read report configuration: " + filename);
+    std::unique_ptr<char, decltype (&g_free)> contents {data, g_free};
+    return deserialize ({contents.get (), length});
+}
+
+Options
 deserialize (const std::string& input)
 {
     auto parsed = json::parse (input);

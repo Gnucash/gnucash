@@ -52,7 +52,15 @@ only the ones that Gnucash requires.
 
 .SH Report Mode (activated with --report <cmd>)
 This mode has options to work with reports in the given data file.
-It supports the following command:
+.IP native
+List the experimental native reports, or select one with --name=NAME or
+--report-config=FILE. A configuration file is JSON and replaces all report
+settings. Use --print-config to print settings without opening a book.
+Use --start=YYYY-MM-DD and repeat --end=YYYY-MM-DD in ascending order.
+Use --omit-zero to hide zero balances. Statements and charts also accept
+--currency=CODE and --price-source=before, nearest or latest.
+The default uses prices at or before each period end.
+Use --export-type=html, text, csv or json and optionally --output-file=NEWFILE.
 .IP run
 Runs a report on the given data file.
 

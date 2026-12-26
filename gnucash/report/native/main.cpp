@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "report.hpp"
-#include <fstream>
 #include <iostream>
-#include <iterator>
 #include <stdexcept>
 
 int main (int argc, char** argv)
@@ -31,10 +29,7 @@ int main (int argc, char** argv)
         {
             if (argc < 4)
                 throw std::invalid_argument ("Missing book");
-            std::ifstream in (argv[2]);
-            if (!in)
-                throw std::runtime_error ("Cannot open report configuration");
-            options = deserialize ({std::istreambuf_iterator<char> (in), {}});
+            options = load_config (argv[2]);
         }
         else
             options.report = argv[1];
