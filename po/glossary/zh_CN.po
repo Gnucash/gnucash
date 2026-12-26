@@ -22,7 +22,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://bugs.gnucash.org/"
 "enter_bug.cgi?product=GnuCash&component=Translations\n"
 "POT-Creation-Date: 2026-09-08 20:22+0800\n"
-"PO-Revision-Date: 2026-11-01 04:51+0000\n"
+"PO-Revision-Date: 2026-12-26 14:51+0000\n"
 "Last-Translator: Zhaoquan Huang <taoyouh@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/gnucash/glossary/zh_Hans/>\n"
@@ -31,7 +31,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #. "Opening and closing quote symbols and optionally their key combos like [altgr]+[Y]/[X]. Define the preferred style of quotation, see https://en.wikipedia.org/wiki/Quotation_mark#Summary_table"
 msgctxt "quoting convention"
@@ -131,27 +131,21 @@ msgstr "损益"
 # 1. (美国) 任何赚取利息的账户类型
 # 2. (英国) 任何比现金流账户或存款账户利息更高的银行账户
 #. "1. (US) any type of account that earns interest 2. (Brit) any type of bank account that earns a higher level of interest than a current account or deposit account"
-#, fuzzy
-#| msgid "account type: saving"
 msgctxt "account type"
 msgid "saving"
-msgstr "科目类型：定期储蓄"
+msgstr "储蓄"
 
 #. "-"
-#, fuzzy
-#| msgid "account type: Stock"
 msgctxt "account type"
 msgid "stock"
-msgstr "科目类型：股票"
+msgstr "股票"
 
 # 1. (美国) 任何赚取利息的账户类型
 # 2. (英国) 任何比现金流账户或存款账户利息更高的银行账户
 #. "This account type is used when exchanging or trading amounts from one currency into another"
-#, fuzzy
-#| msgid "account type: trading"
 msgctxt "account type"
 msgid "trading"
-msgstr "科目类型：交易"
+msgstr "交易"
 
 #. "-"
 msgctxt "account"
@@ -159,18 +153,14 @@ msgid "parent account"
 msgstr "父科目"
 
 #. "-"
-#, fuzzy
-#| msgid "account: subaccount"
 msgctxt "account"
 msgid "subaccount"
-msgstr "科目：子科目"
+msgstr "子科目"
 
 #. "-"
-#, fuzzy
-#| msgid "account: top level account"
 msgctxt "account"
 msgid "top level account"
-msgstr "科目：顶级科目"
+msgstr "顶级科目"
 
 # 导致一笔交易发生的事情的过程
 #. "The process of doing something that caused a transaction to happen"
@@ -255,11 +245,9 @@ msgid "rebate"
 msgstr "操作：回扣"
 
 #. "-"
-#, fuzzy
-#| msgid "action: sell"
 msgctxt "action"
 msgid "sell"
-msgstr "操作：销售"
+msgstr "出售"
 
 #. "-"
 #, fuzzy
@@ -430,11 +418,9 @@ msgstr "交易单位"
 
 # 如，USD、DEM
 #. "e.g. USD, EUR"
-#, fuzzy
-#| msgid "commodity option: Symbol"
 msgctxt "commodity option"
 msgid "symbol"
-msgstr "商品选项：符号"
+msgstr "符号"
 
 # 借钱的费用，或者对某人的投资所支付的费用
 #. "interest which is earned on both the initial deposit and on any interest that has already been earned but left on deposit."
@@ -987,8 +973,6 @@ msgstr "营业额"
 
 # 写入数据(通常是一个文件)到存储介质，比如磁盘或磁带。
 #. "To write data (typically a file) to a storage medium, such as a disk or tape."
-#, fuzzy
-#| msgid "save, to (to a file)"
 msgctxt "verb, to a file"
 msgid "save"
 msgstr "保存"
@@ -1001,8 +985,6 @@ msgstr "计划交易"
 # 【已废弃】在一个科目树中修复不平衡的交易和孤立的子交易。任何借方不等于贷方的交易，会得到一个用于平衡的子交易(指向一个特殊的新科目，名为“不平衡”)。任何子交易如果没有所属科目都会被放进另一个特殊的科目，名为“孤立的”。
 # 现已废弃，使用术语“检查和修复”。
 #. "DEPRECATED. To repair unbalanced transactions and orphan splits in an account tree. Any transactions that have debits != credits will get a balancing split added (pointing to a special new account called 'Imbalance'). Any splits that do not have accounts are put into another special account called 'Orphan'. Deprecated - use the term 'to check and repair' now."
-#, fuzzy
-#| msgid "scrub, to"
 msgctxt "verb"
 msgid "scrub"
 msgstr "清理"
@@ -1017,11 +999,9 @@ msgid "Sell short"
 msgstr "卖空"
 
 #. "-"
-#, fuzzy
-#| msgid "Share Balance (register)"
 msgctxt "register"
 msgid "share balance"
-msgstr "股份结余（账簿）"
+msgstr "股份余额"
 
 # 一个商业公司的资金被分割为多个等份，任何这一部分会赋予持有者获得利益的一部分。
 #. "Any of the equal parts into which the money of a business company is divided, giving the holder a right to a portion of the profits"
@@ -1127,11 +1107,9 @@ msgstr "冻结"
 
 # 交易已经和银行账单对上帐了。
 #. "A transaction that was reconciled with the bank's statement."
-#, fuzzy
-#| msgid "transaction state: reconciled"
 msgctxt "transaction state"
 msgid "reconciled"
-msgstr "交易状态：对账"
+msgstr "已对账"
 
 # 交易是无效的，既不在有效了。
 #. "A transaction that is void i.e. not valid (anymore)."
@@ -1144,11 +1122,9 @@ msgstr "交易状态：作废"
 # 1. 传输某种东西
 # 2. 见：银行转帐
 #. "1. The action of transferring sth. 2. see: credit transfer"
-#, fuzzy
-#| msgid "transfer (noun)"
 msgctxt "noun"
 msgid "transfer"
-msgstr "转账（名词）"
+msgstr "转账"
 
 # 转帐金额接收的科目
 #. "The account where an amount is transferred to"
@@ -1157,11 +1133,9 @@ msgstr "收款帐户"
 
 # 将资金从一个科目转到另一个科目。将会创建一个交易。
 #. "To move money from one account to another. Will create a transaction."
-#, fuzzy
-#| msgid "transfer, to (register toolbar)"
 msgctxt "register toolbar, verb"
 msgid "transfer"
-msgstr "转账 (交易事项表)"
+msgstr "转账"
 
 # 试算表是一个工作表，在上面您列出所有您的总分类账科目与它们的借、贷余额。这是一个用于对您账簿中的错误报警的工具。它的总借方必须等于总贷方。如果它们不等，您知道您有一个错误必须追踪修正。
 #. "The trial balance is a worksheet on which you list all your general ledger accounts and their debit or credit balance. It is a tool that is used to alert you to errors in your books. The total debits must equal the total credits. If they don't equal, you know you have an error that must be tracked down."
