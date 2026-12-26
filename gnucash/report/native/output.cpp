@@ -162,6 +162,12 @@ serialize (const Options& options)
         if (!options.account_guids.empty ())
             config["accounts"] = json::value_from (options.account_guids);
     }
+    if (const auto& filters = options.transaction_filters)
+    {
+        config["version"] = 5;
+        config["transaction_filters"] = json::object {{"reconcile", filters->reconcile},
+                                                       {"voids", filters->voids}, {"closing", filters->closing}};
+    }
     return json::serialize (config);
 }
 
@@ -183,12 +189,22 @@ deserialize (const std::string& input)
     const auto& obj = parsed.as_object ();
     auto version = obj.at ("version").as_int64 ();
     if (!((version == 1 && obj.size () == 5) || (version == 2 && obj.size () == 7) ||
-          (version == 3 && obj.size () == 8) || (version == 4 && obj.size () == (obj.contains ("accounts") ? 10u : 9u))))
+          (version == 3 && obj.size () == 8) || (version == 4 && obj.size () == (obj.contains ("accounts") ? 10u : 9u)) ||
+          (version == 5 && obj.size () == 11 && obj.contains ("accounts"))))
         throw std::invalid_argument ("Unsupported report configuration");
     Options options;
-    if (version == 4)
+    if (version == 5)
+    {
+        const auto& filters = obj.at ("transaction_filters").as_object ();
+        if (filters.size () != 3)
+            throw std::invalid_argument ("Invalid transaction filters");
+        options.transaction_filters = TransactionFilters {read_string (filters.at ("reconcile")),
+                                                          read_string (filters.at ("voids")),
+                                                          read_string (filters.at ("closing"))};
+    }
+    if (version >= 4)
         options.title = read_string (obj.at ("title"));
-    if (version == 4 && obj.contains ("accounts"))
+    if (version >= 4 && obj.contains ("accounts"))
     {
         for (const auto& id : obj.at ("accounts").as_array ())
             options.account_guids.push_back (read_string (id));

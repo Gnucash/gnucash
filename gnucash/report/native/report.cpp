@@ -457,6 +457,43 @@ can_allocate (Split* source, Transaction* tx)
     return gnc_numeric_zero_p (sum);
 }
 
+// Resolve saved choice strings once per report, outside the split loop.
+struct SplitFilter
+{
+    char reconcile {};
+    std::optional<bool> voided;
+    std::optional<bool> closing;
+
+    explicit SplitFilter (const std::optional<TransactionFilters>& filters)
+    {
+        if (!filters)
+            return;
+        if (filters->reconcile == "unreconciled")
+            reconcile = NREC;
+        else if (filters->reconcile == "cleared")
+            reconcile = CREC;
+        else if (filters->reconcile == "reconciled")
+            reconcile = YREC;
+        else if (filters->reconcile != "all")
+            throw std::invalid_argument ("Invalid Reconciled Status");
+        if (filters->voids == "non-void-only" || filters->voids == "void-only")
+            voided = filters->voids == "void-only";
+        else if (filters->voids != "both")
+            throw std::invalid_argument ("Invalid Void Transactions");
+        if (filters->closing == "exclude-closing" || filters->closing == "closing-only")
+            closing = filters->closing == "closing-only";
+        else if (filters->closing != "include-both")
+            throw std::invalid_argument ("Invalid Closing transactions");
+    }
+
+    bool matches (char state, const Transaction* tx) const
+    {
+        return (!reconcile || state == reconcile) &&
+               (!voided || *voided == (state == VREC)) &&
+               (!closing || *closing == bool (xaccTransGetIsClosingTxn (tx)));
+    }
+};
+
 enum class Detail { ledger, account_register, transactions };
 
 template<Detail kind>
@@ -465,6 +502,8 @@ detail (QofBook* book, const std::vector<Period>& dates, const Options& options,
 {
     constexpr bool allocate = kind == Detail::transactions;
     constexpr bool ledger = kind == Detail::ledger;
+    const auto& filters = options.transaction_filters;
+    const SplitFilter filter {filters};
     std::unordered_set<Account*> selected;
     for (const auto& id : options.account_guids)
     {
@@ -497,18 +536,24 @@ detail (QofBook* book, const std::vector<Period>& dates, const Options& options,
         auto link = account_link (account);
         auto name = gnc_commodity_get_unique_name (unit);
         auto total = gnc_numeric_zero ();
+        bool matched = false;
         for (; first != last; ++first)
         {
             auto split = *first;
             auto tx = xaccSplitGetParent (split);
-            auto amount = checked (xaccSplitGetAmount (split));
+            auto state = xaccSplitGetReconcile (split);
+            if (filters && !filter.matches (state, tx))
+                continue;
+            matched = true;
+            auto amount = checked (filters && state == VREC ? xaccSplitVoidFormerAmount (split)
+                                                           : xaccSplitGetAmount (split));
             total = add (total, amount);
             auto write = [&](Split* other, gnc_numeric value)
             {
                 auto memo = xaccSplitGetMemo (split);
                 Row row {link, iso_date (xaccTransGetDate (tx)), transaction_link (tx),
                          other ? Cell {account_link (xaccSplitGetAccount (other))} : Cell {"Split Transaction"},
-                         memo ? memo : "", std::string (1, xaccSplitGetReconcile (split)), name};
+                         memo ? memo : "", std::string (1, state), name};
                 if (ledger)
                 {
                     bool credit = gnc_numeric_negative_p (value);
@@ -522,7 +567,7 @@ detail (QofBook* book, const std::vector<Period>& dates, const Options& options,
                 emit (row);
             };
             auto other = xaccSplitGetOtherSplit (split);
-            if (!allocate || other || !can_allocate (split, tx))
+            if (!allocate || filters || other || !can_allocate (split, tx))
                 write (other, amount);
             else
                 for (auto item = xaccTransGetSplitList (tx); item; item = item->next)
@@ -532,7 +577,7 @@ detail (QofBook* book, const std::vector<Period>& dates, const Options& options,
                         write (counterpart, checked (gnc_numeric_neg (xaccSplitGetValue (counterpart))));
                 }
         }
-        if (allocate)
+        if (allocate && matched)
             emit ({link, "", "Net change", "", "", "", name, total});
     }
 }
@@ -688,6 +733,12 @@ journal (QofBook* book, const std::vector<Period>& dates, const Options&, const 
 std::vector<Period>
 periods (const Options& options, time64 today)
 {
+    if (const auto& f = options.transaction_filters)
+    {
+        if (lookup (options.report).generate != detail<Detail::transactions> || options.account_guids.empty ())
+            throw std::invalid_argument ("Transaction filters require a Transaction Report with selected accounts");
+        (void)SplitFilter {f};
+    }
     if (!options.account_guids.empty ())
     {
         const auto& def = lookup (options.report);

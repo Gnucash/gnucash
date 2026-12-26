@@ -173,6 +173,8 @@ convert (Reader generator, Saved& saved, const Options& defaults)
     generator.string ();
     generator.expect (")) (new-embedded-report-ids '()))");
 
+    if (transactions)
+        options.transaction_filters.emplace ();
     options.title = saved.name;
     bool convert_currency = false;
     std::string price_source;
@@ -196,6 +198,19 @@ convert (Reader generator, Saved& saved, const Options& defaults)
             generator.expect ("'(");
             while (!generator.accept (")"))
                 options.account_guids.push_back (generator.string ());
+        }
+        else if (transactions && section == "Filter")
+        {
+            auto& filters = *options.transaction_filters;
+            generator.expect ("'");
+            if (name == "Reconciled Status")
+                filters.reconcile = generator.token ();
+            else if (name == "Void Transactions")
+                filters.voids = generator.token ();
+            else if (name == "Closing transactions")
+                filters.closing = generator.token ();
+            else
+                throw Error ("Unsupported option " + section + "/" + name);
         }
         else if (!transactions && section == "Display" && name == "Include accounts with zero total balances")
             options.omit_zero = !boolean (generator);

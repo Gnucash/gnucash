@@ -89,6 +89,7 @@ test_book (QofBook* book)
             xaccSplitSetValue (s, gnc_numeric_create (n, 100));
         }
         xaccTransCommitEdit (tx);
+        return tx;
     };
 
     Options opts {"pnl", "2024-01-01", {"2024-01-31", "2024-02-29"}, true};
@@ -300,6 +301,49 @@ test_book (QofBook* book)
     auto traded = rows ("balance-sheet");
     CHECK (amount (find (traded, "Total Equity", a), 3, 1701));
     rejects ([&] { find (traded, "Unrealized gains", a); });
+
+    auto checking = account ("Checking", ACCT_TYPE_BANK, aud);
+    auto date = dates[0].end;
+    post (date, checking, income, 100);
+    post (date, checking, equity, 200, true);
+    auto cleared = post (date, checking, income, 400);
+    xaccSplitSetReconcile (xaccTransFindSplitByAccount (cleared, checking), CREC);
+    auto reconciled = post (date, checking, income, 800);
+    xaccSplitSetReconcile (xaccTransFindSplitByAccount (reconciled, checking), YREC);
+    xaccTransVoid (post (date, checking, income, 1600), "Test void");
+    char id[GUID_ENCODING_LENGTH + 1];
+    guid_to_string_buff (xaccAccountGetGUID (checking), id);
+    opts = Options {"transactions", "2024-02-01", {"2024-02-29"}};
+    opts.account_guids = {id};
+    auto check_filters = [&](TransactionFilters filters, size_t count, int net)
+    {
+        opts.transaction_filters = filters;
+        opts = deserialize (serialize (opts));
+        auto result = rows ("transactions");
+        CHECK (result.size () == (count ? count + 2 : 1));
+        if (count)
+            CHECK (amount (result.back (), 7, net));
+    };
+    check_filters ({}, 3, 1300);
+    check_filters ({"unreconciled"}, 1, 100);
+    check_filters ({"cleared"}, 1, 400);
+    check_filters ({"reconciled"}, 1, 800);
+    check_filters ({"all", "void-only"}, 1, 1600);
+    check_filters ({"cleared", "void-only"}, 0, 0);
+    check_filters ({"all", "both", "include-both"}, 5, 3100);
+    check_filters ({"all", "non-void-only", "closing-only"}, 1, 200);
+    for (TransactionFilters invalid : {TransactionFilters {"invalid"}, TransactionFilters {"all", "invalid"},
+                                       TransactionFilters {"all", "both", "invalid"}})
+    {
+        opts.transaction_filters = invalid;
+        rejects ([&] { serialize (opts); });
+    }
+    opts.transaction_filters.emplace ();
+    opts.report = "ledger";
+    rejects ([&] { serialize (opts); });
+    opts.report = "transactions";
+    opts.account_guids.clear ();
+    rejects ([&] { serialize (opts); });
 
 }
 

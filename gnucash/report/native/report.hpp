@@ -7,6 +7,7 @@
 #include <functional>
 #include <iosfwd>
 #include <string>
+#include <optional>
 #include <variant>
 #include <vector>
 
@@ -17,6 +18,14 @@ struct Period
     std::string label;
     time64 start;
     time64 end; // inclusive, including transactions posted at 23:59:59
+};
+
+// Settings for the Scheme Transaction Report's single-line split view.
+struct TransactionFilters
+{
+    std::string reconcile {"all"};
+    std::string voids {"non-void-only"};
+    std::string closing {"exclude-closing"};
 };
 
 struct Options
@@ -30,6 +39,7 @@ struct Options
     std::string stylesheet {"plain"};
     std::string title {};
     std::vector<std::string> account_guids {};
+    std::optional<TransactionFilters> transaction_filters {};
 };
 
 struct Link
