@@ -22,7 +22,22 @@ CASES = {
     'cleared': {'Reconciled Status': 'cleared'},
     'void': {'Void Transactions': 'void-only'},
     'closing': {'Closing transactions': 'closing-only'},
+    'register-desc': {'Secondary Sort Order': 'descend'},
+    'amount': {'Primary Key': 'amount'},
+    'description': {'Secondary Key': 'description'},
+    'date-desc': {'Primary Key': 'date', 'Primary Sort Order': 'descend',
+                  'Primary Subtotal for Date Key': 'none'},
+    'monthly-amount': {'Primary Key': 'date', 'Secondary Key': 'amount'},
+    'notes-tie': {'Primary Key': 'notes', 'Secondary Key': 'description'},
+    'status-tie': {'Primary Key': 'reconciled-status', 'Secondary Key': 'amount',
+                   'Secondary Sort Order': 'descend'},
 }
+for key in ('account-code', 'reconciled-date', 'corresponding-acc-name', 'corresponding-acc-code',
+            'number', 't-number', 'memo', 'none'):
+    CASES[key] = {'Secondary Key': key}
+for interval in ('daily', 'weekly', 'quarterly', 'yearly'):
+    CASES[interval] = {'Secondary Key': 'date', 'Secondary Sort Order': 'descend',
+                       'Secondary Subtotal for Date Key': interval}
 DUMP = """(gnc:options-for-each
   (lambda (o)
     (format (current-error-port) "OPTION ~a\t~a\t~s~%"
@@ -76,7 +91,8 @@ def fixture(settings, extra):
     # Only the first, fixed test template is executed by the reference CLI.
     template = (HERE / 'test-saved-reports-2.8').read_text(encoding='utf8').split('\n)\n', 1)[0] + '\n)\n'
     for name, value in settings.items():
-        extra += f"""(let ((option (gnc:lookup-option options "Filter" "{name}")))
+        section = 'Sorting' if name.startswith(('Primary', 'Secondary')) else 'Filter'
+        extra += f"""(let ((option (gnc:lookup-option options "{section}" "{name}")))
   ((lambda (o) (if o (gnc:option-set-value o '{value}))) option))
 """
     return template.replace('; Section: General', extra + '; Section: General', 1)
@@ -114,7 +130,8 @@ def scheme_rows(html):
     table.feed(html)
     result = []
     for row in table.rows:
-        if len(row) == 8 and re.fullmatch(r'\d+/\d+/\d+', row[1]):
+        if len(row) >= 7 and re.fullmatch(r'\d+/\d+/\d+', row[-7]):
+            row = [''] + row[-7:]
             date = datetime.strptime(row[1], '%m/%d/%y').date().isoformat()
             result.append([date, row[3], row[5]])
         elif row[0] == 'Grand Total':
@@ -184,11 +201,22 @@ def compare(args, root):
                     inventory.setdefault(section, {})[name] = value
             if not inventory or inventory != expected.setdefault('defaults', inventory):
                 raise ValueError('Missing or inconsistent Scheme defaults')
-            expected[key] = scheme_rows(result.stdout)
+            try:
+                expected[key] = scheme_rows(result.stdout)
+            except ValueError as error:
+                raise ValueError(f'{key}: {error}') from error
         else:
             config.write_text(run(args.check, '--report', 'migrate', '--name', GUID, saved).stdout,
                               encoding='utf8')
-            filters = json.loads(config.read_text(encoding='utf8'))['transaction_filters']
+            migrated = json.loads(config.read_text(encoding='utf8'))
+            filters = migrated['transaction_filters']
+            for level in ('Primary', 'Secondary'):
+                for field, suffix in [('key', 'Key'), ('order', 'Sort Order'),
+                                      ('interval', 'Subtotal for Date Key')]:
+                    name = f'{level} {suffix}'
+                    value = settings.get(name, expected['defaults']['Sorting'][name])
+                    if migrated[level.lower()][field] != value:
+                        raise ValueError(f'{key}: wrong {name} in migrated settings')
             defaults = expected['defaults']['Filter']
             for field, name in [('reconcile', 'Reconciled Status'), ('voids', 'Void Transactions'),
                                 ('closing', 'Closing transactions')]:

@@ -116,5 +116,347 @@
   ],
   "cleared": [],
   "void": [],
-  "closing": []
+  "closing": [],
+  "register-desc": [
+    [
+      "2001-05-28",
+      "Car Repair",
+      "Split Transaction",
+      "-500"
+    ],
+    [
+      "2001-05-27",
+      "Opening Balance",
+      "Opening Balances",
+      "5000"
+    ],
+    [
+      "Net change",
+      "4500"
+    ]
+  ],
+  "amount": [
+    [
+      "2001-05-28",
+      "Car Repair",
+      "Split Transaction",
+      "-500"
+    ],
+    [
+      "2001-05-27",
+      "Opening Balance",
+      "Opening Balances",
+      "5000"
+    ],
+    [
+      "Net change",
+      "4500"
+    ]
+  ],
+  "description": [
+    [
+      "2001-05-28",
+      "Car Repair",
+      "Split Transaction",
+      "-500"
+    ],
+    [
+      "2001-05-27",
+      "Opening Balance",
+      "Opening Balances",
+      "5000"
+    ],
+    [
+      "Net change",
+      "4500"
+    ]
+  ],
+  "date-desc": [
+    [
+      "2001-05-28",
+      "Car Repair",
+      "Split Transaction",
+      "-500"
+    ],
+    [
+      "2001-05-27",
+      "Opening Balance",
+      "Opening Balances",
+      "5000"
+    ],
+    [
+      "Net change",
+      "4500"
+    ]
+  ],
+  "monthly-amount": [
+    [
+      "2001-05-28",
+      "Car Repair",
+      "Split Transaction",
+      "-500"
+    ],
+    [
+      "2001-05-27",
+      "Opening Balance",
+      "Opening Balances",
+      "5000"
+    ],
+    [
+      "Net change",
+      "4500"
+    ]
+  ],
+  "notes-tie": [
+    [
+      "2001-05-28",
+      "Car Repair",
+      "Split Transaction",
+      "-500"
+    ],
+    [
+      "2001-05-27",
+      "Opening Balance",
+      "Opening Balances",
+      "5000"
+    ],
+    [
+      "Net change",
+      "4500"
+    ]
+  ],
+  "status-tie": [
+    [
+      "2001-05-27",
+      "Opening Balance",
+      "Opening Balances",
+      "5000"
+    ],
+    [
+      "2001-05-28",
+      "Car Repair",
+      "Split Transaction",
+      "-500"
+    ],
+    [
+      "Net change",
+      "4500"
+    ]
+  ],
+  "account-code": [
+    [
+      "2001-05-27",
+      "Opening Balance",
+      "Opening Balances",
+      "5000"
+    ],
+    [
+      "2001-05-28",
+      "Car Repair",
+      "Split Transaction",
+      "-500"
+    ],
+    [
+      "Net change",
+      "4500"
+    ]
+  ],
+  "reconciled-date": [
+    [
+      "2001-05-27",
+      "Opening Balance",
+      "Opening Balances",
+      "5000"
+    ],
+    [
+      "2001-05-28",
+      "Car Repair",
+      "Split Transaction",
+      "-500"
+    ],
+    [
+      "Net change",
+      "4500"
+    ]
+  ],
+  "corresponding-acc-name": [
+    [
+      "2001-05-28",
+      "Car Repair",
+      "Split Transaction",
+      "-500"
+    ],
+    [
+      "2001-05-27",
+      "Opening Balance",
+      "Opening Balances",
+      "5000"
+    ],
+    [
+      "Net change",
+      "4500"
+    ]
+  ],
+  "corresponding-acc-code": [
+    [
+      "2001-05-27",
+      "Opening Balance",
+      "Opening Balances",
+      "5000"
+    ],
+    [
+      "2001-05-28",
+      "Car Repair",
+      "Split Transaction",
+      "-500"
+    ],
+    [
+      "Net change",
+      "4500"
+    ]
+  ],
+  "number": [
+    [
+      "2001-05-27",
+      "Opening Balance",
+      "Opening Balances",
+      "5000"
+    ],
+    [
+      "2001-05-28",
+      "Car Repair",
+      "Split Transaction",
+      "-500"
+    ],
+    [
+      "Net change",
+      "4500"
+    ]
+  ],
+  "t-number": [
+    [
+      "2001-05-27",
+      "Opening Balance",
+      "Opening Balances",
+      "5000"
+    ],
+    [
+      "2001-05-28",
+      "Car Repair",
+      "Split Transaction",
+      "-500"
+    ],
+    [
+      "Net change",
+      "4500"
+    ]
+  ],
+  "memo": [
+    [
+      "2001-05-27",
+      "Opening Balance",
+      "Opening Balances",
+      "5000"
+    ],
+    [
+      "2001-05-28",
+      "Car Repair",
+      "Split Transaction",
+      "-500"
+    ],
+    [
+      "Net change",
+      "4500"
+    ]
+  ],
+  "none": [
+    [
+      "2001-05-27",
+      "Opening Balance",
+      "Opening Balances",
+      "5000"
+    ],
+    [
+      "2001-05-28",
+      "Car Repair",
+      "Split Transaction",
+      "-500"
+    ],
+    [
+      "Net change",
+      "4500"
+    ]
+  ],
+  "daily": [
+    [
+      "2001-05-28",
+      "Car Repair",
+      "Split Transaction",
+      "-500"
+    ],
+    [
+      "2001-05-27",
+      "Opening Balance",
+      "Opening Balances",
+      "5000"
+    ],
+    [
+      "Net change",
+      "4500"
+    ]
+  ],
+  "weekly": [
+    [
+      "2001-05-27",
+      "Opening Balance",
+      "Opening Balances",
+      "5000"
+    ],
+    [
+      "2001-05-28",
+      "Car Repair",
+      "Split Transaction",
+      "-500"
+    ],
+    [
+      "Net change",
+      "4500"
+    ]
+  ],
+  "quarterly": [
+    [
+      "2001-05-27",
+      "Opening Balance",
+      "Opening Balances",
+      "5000"
+    ],
+    [
+      "2001-05-28",
+      "Car Repair",
+      "Split Transaction",
+      "-500"
+    ],
+    [
+      "Net change",
+      "4500"
+    ]
+  ],
+  "yearly": [
+    [
+      "2001-05-27",
+      "Opening Balance",
+      "Opening Balances",
+      "5000"
+    ],
+    [
+      "2001-05-28",
+      "Car Repair",
+      "Split Transaction",
+      "-500"
+    ],
+    [
+      "Net change",
+      "4500"
+    ]
+  ]
 }

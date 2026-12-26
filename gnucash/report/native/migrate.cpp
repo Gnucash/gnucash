@@ -174,7 +174,10 @@ convert (Reader generator, Saved& saved, const Options& defaults)
     generator.expect (")) (new-embedded-report-ids '()))");
 
     if (transactions)
+    {
         options.transaction_filters.emplace ();
+        options.transaction_sort.emplace ();
+    }
     options.title = saved.name;
     bool convert_currency = false;
     std::string price_source;
@@ -198,6 +201,20 @@ convert (Reader generator, Saved& saved, const Options& defaults)
             generator.expect ("'(");
             while (!generator.accept (")"))
                 options.account_guids.push_back (generator.string ());
+        }
+        else if (transactions && section == "Sorting")
+        {
+            auto& sort = *options.transaction_sort;
+            auto& key = name.compare (0, 8, "Primary ") == 0 ? sort.primary : sort.secondary;
+            generator.expect ("'");
+            if (name == "Primary Key" || name == "Secondary Key")
+                key.key = generator.token ();
+            else if (name == "Primary Sort Order" || name == "Secondary Sort Order")
+                key.order = generator.token ();
+            else if (name == "Primary Subtotal for Date Key" || name == "Secondary Subtotal for Date Key")
+                key.interval = generator.token ();
+            else
+                throw Error ("Unsupported option " + section + "/" + name);
         }
         else if (transactions && section == "Filter")
         {

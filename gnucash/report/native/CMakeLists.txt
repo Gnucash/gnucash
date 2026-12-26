@@ -23,7 +23,7 @@ set(chart_file "${CMAKE_CURRENT_SOURCE_DIR}/../../../borrowed/chartjs-4/chart.um
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${chart_file})
 file(READ "${chart_file}" CHART_JS)
 configure_file(chart.cpp.in chart.cpp @ONLY)
-add_library(gnc-native-reports STATIC ${CMAKE_CURRENT_BINARY_DIR}/chart.cpp report.cpp output.cpp migrate.cpp session.cpp report.hpp)
+add_library(gnc-native-reports STATIC ${CMAKE_CURRENT_BINARY_DIR}/chart.cpp report.cpp trep-sort.cpp trep-sort.hpp output.cpp migrate.cpp session.cpp report.hpp)
 set_target_properties(gnc-native-reports PROPERTIES POSITION_INDEPENDENT_CODE ON)
 target_compile_features(gnc-native-reports PUBLIC cxx_std_17)
 target_link_libraries(gnc-native-reports PUBLIC gnc-engine)
@@ -44,7 +44,7 @@ if(NOT CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
     target_link_libraries(test-native-menu PRIVATE gnc-native-menu)
     add_dependencies(testbuild test-native-menu)
     add_test(NAME native-report-menu COMMAND test-native-menu)
-    set_dist_list(native_DIST CMakeLists.txt menu.cpp menu.hpp test-menu.cpp test-migrate.cmake test-saved-reports-2.8 report.hpp report.cpp output.cpp migrate.cpp session.cpp
+    set_dist_list(native_DIST CMakeLists.txt menu.cpp menu.hpp test-menu.cpp test-migrate.cmake test-saved-reports-2.8 report.hpp report.cpp trep-sort.cpp trep-sort.hpp output.cpp migrate.cpp session.cpp
                   main.cpp test-report.cpp test-sqlite.cpp test-cli.cmake chart.cpp.in check-exports.py check-trep.py trep-reference.json README.md)
     add_test(NAME native-report-migration
              COMMAND ${CMAKE_COMMAND} -DCLI=$<TARGET_FILE:gnucash-cli>

@@ -339,6 +339,34 @@ test_book (QofBook* book)
         rejects ([&] { serialize (opts); });
     }
     opts.transaction_filters.emplace ();
+    auto other = account ("Savings", ACCT_TYPE_BANK, aud);
+    post (date, other, income, 300);
+    post (date, other, income, 1000);
+    guid_to_string_buff (xaccAccountGetGUID (other), id);
+    opts.account_guids.push_back (id);
+    opts.transaction_sort.emplace ();
+    auto check_order = [&](SortKey primary, SortKey secondary, std::vector<int> cents)
+    {
+        opts.transaction_sort = TransactionSort {primary, secondary};
+        opts = deserialize (serialize (opts));
+        auto result = rows ("transactions");
+        CHECK (result.size () == cents.size () + 1);
+        for (size_t i = 0; i < cents.size (); ++i)
+            CHECK (amount (result[i + 1], 7, cents[i]));
+    };
+    // Global ordering must allow account changes without introducing extra totals.
+    check_order ({"amount"}, {"none"}, {100, 300, 400, 800, 1000, 2600});
+    check_order ({"account-name", "descend"}, {"amount", "descend"},
+                 {1000, 300, 1300, 800, 400, 100, 1300});
+    check_order ({"reconciled-status"}, {"amount"}, {800, 400, 100, 300, 1000, 2600});
+    check_order ({"date", "ascend", "monthly"}, {"amount", "descend"},
+                 {1000, 800, 400, 300, 100, 2600});
+    for (SortKey invalid : {SortKey {"unknown"}, SortKey {"amount", "up"}, SortKey {"date", "ascend", "bad"}})
+    {
+        opts.transaction_sort->secondary = invalid;
+        rejects ([&] { serialize (opts); });
+    }
+    opts.transaction_sort.reset ();
     opts.report = "ledger";
     rejects ([&] { serialize (opts); });
     opts.report = "transactions";

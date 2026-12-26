@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "report.hpp"
+#include "trep-sort.hpp"
 #include <Account.hpp>
 #include <Split.h>
 #include <gncInvoice.h>
@@ -521,65 +522,94 @@ detail (QofBook* book, const std::vector<Period>& dates, const Options& options,
     if (!allocate)
         header.emplace_back ("Balance");
     emit (header);
-    auto list = accounts (book);
-    for (auto node = list.get (); node; node = node->next)
-    {
-        auto account = static_cast<Account*> (node->data);
-        if (!selected.empty () && !selected.count (account))
-            continue;
-        auto [first, last] = split_range (account, dates);
-        if (first == last)
-            continue;
-        auto unit = xaccAccountGetCommodity (account);
-        if (!unit)
-            throw std::runtime_error ("Missing account commodity");
-        auto link = account_link (account);
-        auto name = gnc_commodity_get_unique_name (unit);
-        auto total = gnc_numeric_zero ();
-        bool matched = false;
-        for (; first != last; ++first)
-        {
-            auto split = *first;
-            auto tx = xaccSplitGetParent (split);
-            auto state = xaccSplitGetReconcile (split);
-            if (filters && !filter.matches (state, tx))
-                continue;
-            matched = true;
-            auto amount = checked (filters && state == VREC ? xaccSplitVoidFormerAmount (split)
-                                                           : xaccSplitGetAmount (split));
-            total = add (total, amount);
-            auto write = [&](Split* other, gnc_numeric value)
-            {
-                auto memo = xaccSplitGetMemo (split);
-                Row row {link, iso_date (xaccTransGetDate (tx)), transaction_link (tx),
-                         other ? Cell {account_link (xaccSplitGetAccount (other))} : Cell {"Split Transaction"},
-                         memo ? memo : "", std::string (1, state), name};
-                if (ledger)
-                {
-                    bool credit = gnc_numeric_negative_p (value);
-                    row.emplace_back (credit ? gnc_numeric_zero () : value);
-                    row.emplace_back (credit ? checked (gnc_numeric_neg (value)) : gnc_numeric_zero ());
-                }
-                else
-                    row.emplace_back (value);
-                if (!allocate)
-                    row.emplace_back (checked (xaccSplitGetBalance (split)));
-                emit (row);
-            };
-            auto other = xaccSplitGetOtherSplit (split);
-            if (!allocate || filters || other || !can_allocate (split, tx))
-                write (other, amount);
-            else
-                for (auto item = xaccTransGetSplitList (tx); item; item = item->next)
-                {
-                    auto counterpart = static_cast<Split*> (item->data);
-                    if (counterpart != split)
-                        write (counterpart, checked (gnc_numeric_neg (xaccSplitGetValue (counterpart))));
-                }
-        }
-        if (allocate && matched)
+    // Sorting by anything other than account name may interleave accounts.
+    // In that case accumulate a single total per commodity, never per run.
+    const auto& sort = options.transaction_sort;
+    const bool by_account = !sort || sort->primary.key == "account-name";
+    std::map<std::string, gnc_numeric> totals;
+    Account* current = nullptr;
+    Link link {};
+    const char* name = nullptr;
+    auto total = gnc_numeric_zero ();
+    auto finish_account = [&] {
+        if (allocate && by_account && current)
             emit ({link, "", "Net change", "", "", "", name, total});
+    };
+    auto visit = [&](Split* split)
+    {
+        auto tx = xaccSplitGetParent (split);
+        auto state = xaccSplitGetReconcile (split);
+        if (filters && !filter.matches (state, tx))
+            return;
+        auto account = xaccSplitGetAccount (split);
+        if (account != current)
+        {
+            finish_account ();
+            auto unit = xaccAccountGetCommodity (account);
+            if (!unit)
+                throw std::runtime_error ("Missing account commodity");
+            current = account;
+            link = account_link (account);
+            name = gnc_commodity_get_unique_name (unit);
+            total = gnc_numeric_zero ();
+        }
+        auto amount = checked (filters && state == VREC ? xaccSplitVoidFormerAmount (split)
+                                                       : xaccSplitGetAmount (split));
+        if (allocate)
+        {
+            auto& sum = by_account ? total : totals.try_emplace (name, gnc_numeric_zero ()).first->second;
+            sum = add (sum, amount);
+        }
+        auto write = [&](Split* other, gnc_numeric value)
+        {
+            auto memo = xaccSplitGetMemo (split);
+            Row row {link, iso_date (xaccTransGetDate (tx)), transaction_link (tx),
+                     other ? Cell {account_link (xaccSplitGetAccount (other))} : Cell {"Split Transaction"},
+                     memo ? memo : "", std::string (1, state), name};
+            if (ledger)
+            {
+                bool credit = gnc_numeric_negative_p (value);
+                row.emplace_back (credit ? gnc_numeric_zero () : value);
+                row.emplace_back (credit ? checked (gnc_numeric_neg (value)) : gnc_numeric_zero ());
+            }
+            else
+                row.emplace_back (value);
+            if (!allocate)
+                row.emplace_back (checked (xaccSplitGetBalance (split)));
+            emit (row);
+        };
+        auto other = xaccSplitGetOtherSplit (split);
+        if (!allocate || filters || other || !can_allocate (split, tx))
+            write (other, amount);
+        else
+            for (auto item = xaccTransGetSplitList (tx); item; item = item->next)
+            {
+                auto counterpart = static_cast<Split*> (item->data);
+                if (counterpart != split)
+                    write (counterpart, checked (gnc_numeric_neg (xaccSplitGetValue (counterpart))));
+            }
+    };
+
+    if (sort)
+    {
+        for (auto split : sorted_splits (book, selected, dates, *sort))
+            visit (split);
     }
+    else
+    {
+        auto list = accounts (book);
+        for (auto node = list.get (); node; node = node->next)
+        {
+            auto account = static_cast<Account*> (node->data);
+            if (!selected.empty () && !selected.count (account))
+                continue;
+            auto [first, last] = split_range (account, dates);
+            std::for_each (first, last, visit);
+        }
+    }
+    finish_account ();
+    for (const auto& [unit, sum] : totals)
+        emit ({"", "", "Net change", "", "", "", unit, sum});
 }
 
 // Reconstruct each lot at the cutoff. Today's paid flag would suppress
@@ -733,6 +763,12 @@ journal (QofBook* book, const std::vector<Period>& dates, const Options&, const 
 std::vector<Period>
 periods (const Options& options, time64 today)
 {
+    if (options.transaction_sort)
+    {
+        if (!options.transaction_filters)
+            throw std::invalid_argument ("Transaction sorting requires transaction filters");
+        validate_sort (*options.transaction_sort);
+    }
     if (const auto& f = options.transaction_filters)
     {
         if (lookup (options.report).generate != detail<Detail::transactions> || options.account_guids.empty ())

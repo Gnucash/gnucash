@@ -28,6 +28,19 @@ struct TransactionFilters
     std::string closing {"exclude-closing"};
 };
 
+struct SortKey
+{
+    std::string key;
+    std::string order {"ascend"};
+    std::string interval {"monthly"};
+};
+
+struct TransactionSort
+{
+    SortKey primary {"account-name"};
+    SortKey secondary {"register-order"};
+};
+
 struct Options
 {
     std::string report;
@@ -40,6 +53,7 @@ struct Options
     std::string title {};
     std::vector<std::string> account_guids {};
     std::optional<TransactionFilters> transaction_filters {};
+    std::optional<TransactionSort> transaction_sort {};
 };
 
 struct Link

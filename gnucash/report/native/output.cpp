@@ -168,6 +168,15 @@ serialize (const Options& options)
         config["transaction_filters"] = json::object {{"reconcile", filters->reconcile},
                                                        {"voids", filters->voids}, {"closing", filters->closing}};
     }
+    if (const auto& sort = options.transaction_sort)
+    {
+        auto encode = [](const SortKey& k) {
+            return json::object {{"key", k.key}, {"order", k.order}, {"interval", k.interval}};
+        };
+        config["version"] = 6;
+        config["primary"] = encode (sort->primary);
+        config["secondary"] = encode (sort->secondary);
+    }
     return json::serialize (config);
 }
 
@@ -190,10 +199,22 @@ deserialize (const std::string& input)
     auto version = obj.at ("version").as_int64 ();
     if (!((version == 1 && obj.size () == 5) || (version == 2 && obj.size () == 7) ||
           (version == 3 && obj.size () == 8) || (version == 4 && obj.size () == (obj.contains ("accounts") ? 10u : 9u)) ||
-          (version == 5 && obj.size () == 11 && obj.contains ("accounts"))))
+          ((version == 5 || version == 6) && obj.size () == (version == 5 ? 11u : 13u) &&
+           obj.contains ("accounts"))))
         throw std::invalid_argument ("Unsupported report configuration");
     Options options;
-    if (version == 5)
+    if (version == 6)
+    {
+        auto decode = [](const json::value& value) {
+            const auto& key = value.as_object ();
+            if (key.size () != 3)
+                throw std::invalid_argument ("Invalid sort settings");
+            return SortKey {read_string (key.at ("key")), read_string (key.at ("order")),
+                            read_string (key.at ("interval"))};
+        };
+        options.transaction_sort = TransactionSort {decode (obj.at ("primary")), decode (obj.at ("secondary"))};
+    }
+    if (version >= 5)
     {
         const auto& filters = obj.at ("transaction_filters").as_object ();
         if (filters.size () != 3)
