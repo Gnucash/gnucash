@@ -116,6 +116,8 @@ may be specified to describe some saved options.\n"
      "  run: \tRun the named report in the given GnuCash datafile.\n"))
     ("start", bpo::value (&m_native.start), _("Native report start (YYYY-MM-DD)"))
     ("end", bpo::value (&m_native.ends)->composing (), _("Native report end (YYYY-MM-DD), repeat for more columns"))
+    ("currency", bpo::value (&m_native.currency), _("Native statement or chart currency (e.g. AUD)"))
+    ("price-source", bpo::value (&m_native.price_source), _("Native price source (before, nearest or latest)"))
     ("omit-zero", bpo::bool_switch (&m_native.omit_zero), _("Hide zero balances in native reports"))
     ("name", bpo::value (&m_report_name),
      _("Name of the report to run\n"))

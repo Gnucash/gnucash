@@ -25,6 +25,8 @@ struct Options
     std::string start;
     std::vector<std::string> ends;
     bool omit_zero = false;
+    std::string currency {};
+    std::string price_source {"before"};
 };
 
 struct Link
@@ -45,7 +47,7 @@ struct Definition
     const char* name;
     const char* guid;
     const char* title;
-    void (*generate) (QofBook*, const std::vector<Period>&, bool, const Sink&);
+    void (*generate) (QofBook*, const std::vector<Period>&, const Options&, const Sink&);
     Chart chart = Chart::none;
 };
 

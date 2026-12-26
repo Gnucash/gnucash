@@ -19,6 +19,8 @@ constexpr auto report_name = N_("Report");
 constexpr auto start_date = N_("Start Date");
 constexpr auto end_date = N_("End Date");
 constexpr auto omit_zero = N_("Omit zero balances");
+constexpr auto currency = N_("Report currency code");
+constexpr auto price_source = N_("Price Source");
 constexpr auto monthly = N_("Show monthly columns");
 
 std::string
@@ -35,6 +37,8 @@ read_options (GncOptionDB* db)
 {
     gnc::report::Options options;
     options.report = db->lookup_string_option (general, report_name);
+    options.currency = db->lookup_string_option (general, currency);
+    options.price_source = db->lookup_string_option (general, price_source);
     options.omit_zero = db->find_option (general, omit_zero)->get_value<bool> ();
     auto start = time64_to_gdate (db->find_option (general, start_date)->get_value<time64> ());
     auto end = time64_to_gdate (db->find_option (general, end_date)->get_value<time64> ());
@@ -123,6 +127,14 @@ gnc_native_report_dialog (GtkWindow* parent)
         gnc_register_end_date_option (db.get (), general, end_date, "c", N_("Last day of the reporting period."));
         gnc_register_simple_boolean_option (db.get (), general, monthly, "d", N_("Show month ends in statements and charts."), false);
         gnc_register_simple_boolean_option (db.get (), general, omit_zero, "e", N_("Hide accounts with zero balances."), true);
+        gnc_register_string_option (db.get (), general, currency, "f",
+                                    N_("Enter a currency such as AUD for statements and charts, or leave blank for original units."), "");
+        using Key = GncOptionMultichoiceKeyType;
+        GncMultichoiceOptionChoices sources {{"before", N_("Last price on or before period end"), Key::STRING},
+                                             {"nearest", N_("Nearest price"), Key::STRING},
+                                             {"latest", N_("Latest price"), Key::STRING}};
+        gnc_register_multichoice_option (db.get (), general, price_source, "g", N_("Price to use when converting amounts."),
+                                         "before", std::move (sources));
         auto editor = new GncOptionsDialog (_("Native Report Preview"), parent);
         editor->set_apply_cb (apply, nullptr);
         editor->set_close_cb (close_editor, nullptr);

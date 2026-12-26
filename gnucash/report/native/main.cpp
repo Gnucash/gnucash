@@ -18,6 +18,7 @@ int main (int argc, char** argv)
     {
         std::cerr << "Usage: gnc-native-report --list\n"
                      "       gnc-native-report NAME BOOK [--start DATE] [--end DATE ...] [--omit-zero]\n"
+                     "       [--currency CODE] [--price-source before|nearest|latest]\n"
                      "       gnc-native-report --config FILE BOOK\n"
                      "       Output: [--format html|text|csv|json] [--output NEW_FILE] or --print-config\n";
         return argc == 2 && std::string (argv[1]) == "--help" ? 0 : 1;
@@ -52,6 +53,8 @@ int main (int argc, char** argv)
             if (arg == "--format") format = value ();
             else if (arg == "--output") output = value ();
             else if (arg == "--print-config") print = true;
+            else if (!config && arg == "--currency") options.currency = value ();
+            else if (!config && arg == "--price-source") options.price_source = value ();
             else if (!config && arg == "--start") options.start = value ();
             else if (!config && arg == "--end") options.ends.emplace_back (value ());
             else if (!config && arg == "--omit-zero") options.omit_zero = true;

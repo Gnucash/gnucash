@@ -74,3 +74,14 @@ file(REMOVE "${copy}")
 if(status EQUAL 0 OR NOT data STREQUAL "")
     message(FATAL_ERROR "Accepted a truncated book")
 endif()
+
+execute_process(COMMAND "${PROGRAM}" balance-sheet "${BOOK}" --currency USD --price-source before
+                --end 2001-05-28 --omit-zero RESULT_VARIABLE status OUTPUT_VARIABLE data)
+if(NOT status EQUAL 0 OR NOT data MATCHES "Total Assets[^\n]+4500")
+    message(FATAL_ERROR "Expected original USD balance after identity conversion")
+endif()
+execute_process(COMMAND "${PROGRAM}" balance-sheet "${BOOK}" --currency AUD
+                --end 2001-05-28 --output "${copy}" RESULT_VARIABLE status ERROR_QUIET)
+if(status EQUAL 0 OR EXISTS "${copy}")
+    message(FATAL_ERROR "A missing price must not leave a partial report")
+endif()

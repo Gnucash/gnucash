@@ -145,7 +145,7 @@ serialize (const Options& options)
     json::array ends;
     for (const auto& date : options.ends)
         ends.emplace_back (date);
-    return json::serialize (json::object {{"version", 1}, {"template_guid", lookup (options.report).guid},
+    return json::serialize (json::object {{"version", 2}, {"currency", options.currency}, {"price_source", options.price_source}, {"template_guid", lookup (options.report).guid},
                                          {"start", options.start}, {"ends", ends}, {"omit_zero", options.omit_zero}});
 }
 
@@ -154,9 +154,15 @@ deserialize (const std::string& input)
 {
     auto parsed = json::parse (input);
     const auto& obj = parsed.as_object ();
-    if (obj.at ("version").as_int64 () != 1 || obj.size () != 5)
+    auto version = obj.at ("version").as_int64 ();
+    if (!((version == 1 && obj.size () == 5) || (version == 2 && obj.size () == 7)))
         throw std::invalid_argument ("Unsupported report configuration");
     Options options;
+    if (version == 2)
+    {
+        options.currency = read_string (obj.at ("currency"));
+        options.price_source = read_string (obj.at ("price_source"));
+    }
     options.report = lookup (read_string (obj.at ("template_guid"))).name;
     options.start = read_string (obj.at ("start"));
     for (const auto& date : obj.at ("ends").as_array ())
@@ -186,7 +192,7 @@ render (QofBook* book, const Options& options, const std::string& format, std::o
     std::ostringstream plots;
     bool header = true, first = true;
     size_t width = 0;
-    def.generate (book, dates, options.omit_zero, [&](const Row& row)
+    def.generate (book, dates, options, [&](const Row& row)
     {
         if (header)
             width = row.size ();

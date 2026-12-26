@@ -8,6 +8,7 @@
 #include <tuple>
 #include <Transaction.h>
 #include <gnc-commodity.h>
+#include <gnc-pricedb.h>
 #include <qof.h>
 #include <algorithm>
 #include <map>
@@ -125,13 +126,131 @@ balances (Account* acc, const std::vector<Period>& dates, bool profit)
     return result;
 }
 
+// Rates are valid only for this render, target currency and price policy.
+// Cache the rate, never a rounded result for a particular account.
+class Valuation
+{
+    GNCPriceDB* db;
+    gnc_commodity* target = nullptr;
+    const Options& options;
+    const std::vector<Period>& dates;
+    std::map<const gnc_commodity*, Amounts> rates;
+
+public:
+    Valuation (QofBook* book, const Options& opts, const std::vector<Period>& periods)
+        : db (gnc_pricedb_get_db (book)), options (opts), dates (periods)
+    {
+        if (opts.currency.empty ())
+            return;
+        target = gnc_commodity_table_lookup (gnc_commodity_table_get_table (book), GNC_COMMODITY_NS_CURRENCY,
+                                             opts.currency.c_str ());
+        if (!target)
+            throw std::invalid_argument ("Unknown report currency: " + opts.currency);
+    }
+
+    const char* unit (const gnc_commodity* source) const
+    {
+        return gnc_commodity_get_unique_name (target ? target : source);
+    }
+
+    gnc_numeric convert (gnc_numeric value, const gnc_commodity* source, size_t column)
+    {
+        if (!target || gnc_numeric_zero_p (value) || gnc_commodity_equiv (target, source))
+            return value;
+        auto& prices = rates.try_emplace (source, dates.size (), gnc_numeric_zero ()).first->second;
+        auto& rate = prices[options.price_source == "latest" ? 0 : column];
+        if (gnc_numeric_zero_p (rate))
+        {
+            auto end = dates[column].end;
+            if (options.price_source == "latest")
+                rate = gnc_pricedb_get_latest_price (db, source, target);
+            else if (options.price_source == "nearest")
+                rate = gnc_pricedb_get_nearest_price (db, source, target, end);
+            else
+                rate = gnc_pricedb_get_nearest_before_price (db, source, target, end);
+            if (!gnc_numeric_positive_p (checked (rate)))
+                throw std::runtime_error ("No usable " + options.price_source + " price for " +
+                                          gnc_commodity_get_unique_name (source) + " in " + options.currency +
+                                          " for " + dates[column].label);
+        }
+        return checked (gnc_numeric_mul (value, rate, GNC_DENOM_AUTO, GNC_HOW_DENOM_REDUCE | GNC_HOW_RND_NEVER));
+    }
+
+    void convert (Amounts& values, const gnc_commodity* source)
+    {
+        if (target)
+            for (size_t i = 0; i < values.size (); ++i)
+                values[i] = convert (values[i], source, i);
+    }
+};
+
+// Collect changes to the difference between holdings and their transaction
+// values. Group before conversion so cancelling amounts need no quote.
+class Revaluation
+{
+    const std::vector<Period>& dates;
+    std::map<const gnc_commodity*, Amounts> changes;
+
+    void record (const gnc_commodity* unit, size_t index, gnc_numeric amount)
+    {
+        if (!unit)
+            throw std::runtime_error ("Missing currency in balance sheet transaction");
+        auto& delta = changes.try_emplace (unit, dates.size (), gnc_numeric_zero ()).first->second;
+        delta[index] = add (delta[index], amount);
+    }
+
+public:
+    explicit Revaluation (const std::vector<Period>& periods) : dates (periods) {}
+
+    void collect (Account* account)
+    {
+        auto unit = xaccAccountGetCommodity (account);
+        size_t column = 0;
+        for (auto split : xaccAccountGetSplits (account))
+        {
+            auto tx = xaccSplitGetParent (split);
+            auto posted = xaccTransGetDate (tx);
+            while (column < dates.size () && posted > dates[column].end)
+                ++column;
+            if (column == dates.size ())
+                break;
+            auto currency = xaccTransGetCurrency (tx);
+            auto amount = checked (xaccSplitGetAmount (split));
+            auto value = checked (xaccSplitGetValue (split));
+            if (unit == currency && gnc_numeric_equal (amount, value))
+                continue;
+            record (unit, column, amount);
+            record (currency, column, checked (gnc_numeric_neg (value)));
+        }
+    }
+
+    Amounts gains (Valuation& valuation) const
+    {
+        Amounts result (dates.size (), gnc_numeric_zero ());
+        for (const auto& [unit, delta] : changes)
+        {
+            auto balance = gnc_numeric_zero ();
+            for (size_t i = 0; i < dates.size (); ++i)
+            {
+                balance = add (balance, delta[i]);
+                result[i] = add (result[i], valuation.convert (balance, unit, i));
+            }
+        }
+        return result;
+    }
+};
+
 template<Statement kind>
 void
-statement (QofBook* book, const std::vector<Period>& dates, bool omit_zero, const Sink& emit)
+statement (QofBook* book, const std::vector<Period>& dates, const Options& options, const Sink& emit)
 {
+    Valuation valuation (book, options, dates);
+    Revaluation revaluation (dates);
     constexpr bool profit = kind == Statement::profit;
     constexpr bool balance = kind == Statement::balance;
     constexpr bool trial = kind == Statement::trial;
+    bool trading = balance && qof_book_use_trading_accounts (book);
+    bool show_gains = balance && !trading && !options.currency.empty ();
     Row header {"Section", "Account", "Commodity"};
     for (const auto& period : dates)
     {
@@ -160,10 +279,19 @@ statement (QofBook* book, const std::vector<Period>& dates, bool omit_zero, cons
         bool flow = type == ACCT_TYPE_INCOME || type == ACCT_TYPE_EXPENSE;
         if ((profit && !flow) || !commodity)
             continue;
-        std::string unit = gnc_commodity_get_unique_name (commodity);
+        std::string unit = valuation.unit (commodity);
         std::string group = section (type);
+        if (balance && group == "Trading")
+        {
+            if (!trading)
+                continue;
+            group = "Equity";
+        }
+        if (show_gains && (group == "Assets" || group == "Liabilities"))
+            revaluation.collect (acc);
         auto values = balances (acc, dates, profit);
-        if (omit_zero && std::all_of (values.begin (), values.end (), gnc_numeric_zero_p))
+        valuation.convert (values, commodity);
+        if (options.omit_zero && std::all_of (values.begin (), values.end (), gnc_numeric_zero_p))
             continue;
         if (balance && flow)
         {
@@ -192,6 +320,12 @@ statement (QofBook* book, const std::vector<Period>& dates, bool omit_zero, cons
         row.insert (row.end (), values.begin (), values.end ());
         emit (row);
     }
+    if (show_gains)
+    {
+        auto gains = revaluation.gains (valuation);
+        if (!options.omit_zero || !std::all_of (gains.begin (), gains.end (), gnc_numeric_zero_p))
+            accumulate ("Unrealized gains", valuation.unit (nullptr), gains, false);
+    }
     for (const auto& [key, values] : totals)
     {
         Row row {key.first, "", key.second};
@@ -202,8 +336,9 @@ statement (QofBook* book, const std::vector<Period>& dates, bool omit_zero, cons
 
 template<bool profit>
 void
-series (QofBook* book, const std::vector<Period>& dates, bool, const Sink& emit)
+series (QofBook* book, const std::vector<Period>& dates, const Options& options, const Sink& emit)
 {
+    Valuation valuation (book, options, dates);
     Row header {"Commodity", "Series"};
     for (const auto& period : dates)
         header.emplace_back (profit ? iso_date (period.start) + " to " + period.label : period.label);
@@ -221,10 +356,11 @@ series (QofBook* book, const std::vector<Period>& dates, bool, const Sink& emit)
         auto unit = xaccAccountGetCommodity (acc);
         if (!unit)
             continue;
-        auto& pair = groups[gnc_commodity_get_unique_name (unit)];
+        auto& pair = groups[valuation.unit (unit)];
         auto& values = first ? pair.first : pair.second;
         values.resize (dates.size (), gnc_numeric_zero ());
         auto current = balances (acc, dates, profit);
+        valuation.convert (current, unit);
         for (size_t i = 0; i < current.size (); ++i)
             values[i] = add (values[i], first == profit ? checked (gnc_numeric_neg (current[i])) : current[i]);
     }
@@ -300,7 +436,7 @@ enum class Detail { ledger, account_register, transactions };
 
 template<Detail kind>
 void
-detail (QofBook* book, const std::vector<Period>& dates, bool, const Sink& emit)
+detail (QofBook* book, const std::vector<Period>& dates, const Options&, const Sink& emit)
 {
     constexpr bool allocate = kind == Detail::transactions;
     constexpr bool ledger = kind == Detail::ledger;
@@ -369,7 +505,7 @@ detail (QofBook* book, const std::vector<Period>& dates, bool, const Sink& emit)
 // invoices paid after a historical reporting date.
 template<GNCAccountType type>
 void
-aging (QofBook* book, const std::vector<Period>& dates, bool omit_zero, const Sink& emit)
+aging (QofBook* book, const std::vector<Period>& dates, const Options& options, const Sink& emit)
 {
     if (dates.size () != 1)
         throw std::invalid_argument ("Aging requires one as-of date");
@@ -421,7 +557,7 @@ aging (QofBook* book, const std::vector<Period>& dates, bool omit_zero, const Si
         }
         for (const auto& [key, buckets] : owners)
         {
-            if (omit_zero && gnc_numeric_zero_p (buckets.back ()))
+            if (options.omit_zero && gnc_numeric_zero_p (buckets.back ()))
                 continue;
             auto commodity = xaccAccountGetCommodity (account);
             if (!commodity)
@@ -434,7 +570,7 @@ aging (QofBook* book, const std::vector<Period>& dates, bool omit_zero, const Si
 }
 
 void
-invoice_lines (QofBook* book, const std::vector<Period>& dates, bool, const Sink& emit)
+invoice_lines (QofBook* book, const std::vector<Period>& dates, const Options&, const Sink& emit)
 {
     emit ({"Posted", "Due", "Type", "ID", "Owner", "Description", "Quantity", "Currency", "Net", "Tax", "Total"});
     auto list = accounts (book);
@@ -482,7 +618,7 @@ invoice_lines (QofBook* book, const std::vector<Period>& dates, bool, const Sink
 }
 
 void
-journal (QofBook* book, const std::vector<Period>& dates, bool, const Sink& emit)
+journal (QofBook* book, const std::vector<Period>& dates, const Options&, const Sink& emit)
 {
     emit ({"Date", "Description", "Account", "Memo", "Commodity", "Amount", "Currency", "Value"});
     std::vector<Split*> selected;
@@ -516,6 +652,19 @@ journal (QofBook* book, const std::vector<Period>& dates, bool, const Sink& emit
 std::vector<Period>
 periods (const Options& options)
 {
+    if (options.price_source != "before" && options.price_source != "nearest" && options.price_source != "latest")
+        throw std::invalid_argument ("Expected price source before, nearest or latest");
+    if (options.currency.empty () && options.price_source != "before")
+        throw std::invalid_argument ("A price source requires a report currency");
+    if (!options.currency.empty ())
+    {
+        const auto& def = lookup (options.report);
+        if (def.generate != statement<Statement::summary> && def.generate != statement<Statement::balance> &&
+            def.generate != statement<Statement::profit> && def.generate != statement<Statement::trial> && def.chart == Chart::none)
+            throw std::invalid_argument ("This report requires original commodities");
+        if (options.currency.find_first_not_of ("ABCDEFGHIJKLMNOPQRSTUVWXYZ") != std::string::npos)
+            throw std::invalid_argument ("Use an uppercase currency mnemonic");
+    }
     auto ends = options.ends;
     if (ends.empty ())
         ends.push_back (iso_date (gnc_time64_get_today_end ()));

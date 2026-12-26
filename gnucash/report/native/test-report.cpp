@@ -8,6 +8,7 @@
 #include <gncOwner.h>
 #include <Transaction.h>
 #include <gnc-commodity.h>
+#include <gnc-pricedb.h>
 #include <qof.h>
 #include <iostream>
 #include <stdexcept>
@@ -94,7 +95,7 @@ test_book (QofBook* book)
     auto rows = [&](const std::string& name)
     {
         std::vector<Row> output;
-        lookup (name).generate (book, dates, true, [&](const Row& row) { output.push_back (row); });
+        lookup (name).generate (book, dates, opts, [&](const Row& row) { output.push_back (row); });
         return output;
     };
     auto amount = [](const Row& row, size_t index, int cents)
@@ -150,6 +151,51 @@ test_book (QofBook* book)
     CHECK (bars.find ("<canvas id=\"plot2\"") == std::string::npos);
     CHECK (output ("net-worth-line", "html").find ("{\"type\":\"line\",\"data\":") != std::string::npos);
     CHECK (output ("income-expense", "text").find ("Net income\t7.51\t6") != std::string::npos);
+
+    auto legacy = deserialize (R"({"version":1,"template_guid":"0e94fd0277ba11e8825d43e27232c9d4","start":"","ends":[],"omit_zero":true})");
+    CHECK (legacy.currency.empty () && legacy.report == "pnl");
+    opts.currency = "AUD";
+    rejects ([&] { output ("journal", "text"); });
+    rejects ([&] { output ("balance-sheet", "text"); });
+    auto quote = [&](time64 date, int numerator, int denominator)
+    {
+        auto price = gnc_price_create (book);
+        gnc_price_begin_edit (price);
+        gnc_price_set_commodity (price, usd);
+        gnc_price_set_currency (price, aud);
+        gnc_price_set_time64 (price, date);
+        gnc_price_set_source (price, PRICE_SOURCE_USER_PRICE);
+        gnc_price_set_typestr (price, "last");
+        gnc_price_set_value (price, gnc_numeric_create (numerator, denominator));
+        gnc_price_commit_edit (price);
+        CHECK (gnc_pricedb_add_price (gnc_pricedb_get_db (book), price));
+        gnc_price_unref (price);
+    };
+    quote (dates[1].end + 3600, 3, 1);
+    rejects ([&] { output ("balance-sheet", "text"); });
+    quote (dates[0].start + 3600, 2, 1);
+    quote (dates[1].start + 3600, 5, 2);
+    auto converted = rows ("balance-sheet");
+    CHECK (amount (find (converted, "Total Assets", a), 4, 2001));
+    CHECK (amount (find (converted, "Unrealized gains", a), 4, 150));
+    CHECK (output ("net-worth", "text").find ("Net worth\t12.51\t20.01") != std::string::npos);
+    opts.currency = "USD";
+    auto inverse = rows ("pnl");
+    CHECK (gnc_numeric_equal (std::get<gnc_numeric> (find (inverse, "Net income", u)[3]), gnc_numeric_create (751, 200)));
+    CHECK (amount (find (inverse, "Net income", u), 4, 240));
+    opts.currency = "AUD";
+    for (auto source : {"nearest", "latest"})
+    {
+        opts.price_source = source;
+        CHECK (amount (find (rows ("balance-sheet"), "Total Assets", a), 4, 2151));
+        CHECK (serialize (deserialize (serialize (opts))) == serialize (opts));
+    }
+    opts.price_source = "invalid";
+    rejects ([&] { output ("pnl", "text"); });
+    opts.price_source = "before";
+    opts.currency = "ZZZ";
+    rejects ([&] { output ("pnl", "text"); });
+    opts.currency.clear ();
 
     auto mixed = xaccMallocTransaction (book);
     xaccTransBeginEdit (mixed);
@@ -208,6 +254,18 @@ test_book (QofBook* book)
     CHECK (payables.size () == 2 && amount (payables.back (), 9, 700));
     dates = periods ({"receivables", "", {"2024-02-01"}});
     CHECK (amount (rows ("receivables").back (), 6, 2500));
+
+    auto trading = account ("Trading", ACCT_TYPE_TRADING, aud);
+    post (dates[0].start, bank, trading, 100);
+    qof_book_begin_edit (book);
+    qof_instance_set (QOF_INSTANCE (book), "trading-accts", "t", nullptr);
+    qof_book_commit_edit (book);
+    CHECK (qof_book_use_trading_accounts (book));
+    opts.currency = "AUD";
+    dates = periods ({"balance-sheet", "", {"2024-02-29"}});
+    auto traded = rows ("balance-sheet");
+    CHECK (amount (find (traded, "Total Equity", a), 3, 1701));
+    rejects ([&] { find (traded, "Unrealized gains", a); });
 
 }
 

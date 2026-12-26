@@ -49,9 +49,19 @@ gnucash-cli --report native --name pnl --start 2001-05-01 --end 2001-05-31 --exp
   of non-closing balances. Trial balance shows debit and credit by commodity.
   Each row uses an account's own splits, without child roll-up.
 * Assets, liabilities and net worth are in **original units**. No market
-  valuation or FX conversion is applied. A portfolio of shares and currencies
+  valuation or FX conversion is applied by default. A portfolio of shares and currencies
   will have separate series. The trial balance need not balance within a
   commodity after an exchange. The journal includes transaction values.
+* Use `--currency AUD` on statements and charts to value each period in AUD.
+  The default `--price-source before` asks the engine for a price at or before
+  the period end. Choose `nearest` to allow a subsequent quote or `latest` to
+  use the most recent price for all periods. A missing or nonpositive rate
+  for a nonzero amount fails the report. Exact rational amounts are retained
+  through aggregation. A converted trial balance can reflect revaluation.
+* For converted balance sheets without trading accounts, unrealised gains
+  are holdings less transaction values, translated at each column date.
+  Books using trading accounts include those balances under equity instead.
+  Unclosed earnings and unrealised gains are separate from Total Equity.
 * The transaction report decomposes a sole debit or credit when opposite
   split values explain it exactly in the account currency. Other ambiguous
   allocations remain labelled Split Transaction. Net change rows are
@@ -68,8 +78,8 @@ gnucash-cli --report native --name pnl --start 2001-05-01 --end 2001-05-31 --exp
 ## Scope
 
 This is an experimental subset. The native GUIDs match corresponding reports
-where applicable, but option schemas and report layouts differ. Version 1
-JSON stores native settings only. It does not execute or migrate Scheme.
+where applicable, but option schemas and report layouts differ. Version 2
+JSON adds currency and price source and still reads version 1 settings. It does not execute or migrate Scheme.
 Keep existing saved reports. Cross-format checks test internal consistency.
 Accounting fixtures test specific expected values. Neither establishes full
 parity with the original reports.

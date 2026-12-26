@@ -13,7 +13,7 @@
     <item>
       <attribute name="label" translatable="yes">Native Report Preview…</attribute>
       <attribute name="action">gnc-plugin-report-system-actions.NativeReportAction</attribute>
-      <attribute name="tooltip" translatable="yes">Preview experimental reports in the original commodities</attribute>
+      <attribute name="tooltip" translatable="yes">Preview native reports and charts</attribute>
     </item>
   </menu>
 
