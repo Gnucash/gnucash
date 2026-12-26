@@ -1008,7 +1008,7 @@ if (WITH_SQL)
 endif()
 
 if (WITH_GNUCASH)
-  list(APPEND _MODULES gnc-gnome gnc-html)
+  list(APPEND _MODULES gnc-gnome gnc-html gnc-html-guile)
 endif()
 
 set_target_properties(${_MODULES} PROPERTIES

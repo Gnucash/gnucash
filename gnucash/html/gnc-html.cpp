@@ -100,6 +100,7 @@ gnc_html_class_init( GncHtmlClass* klass )
 static void
 gnc_html_init( GncHtml* self )
 {
+    gnc_html_initialize ();
     GncHtmlPrivate *priv = self->priv = g_new0( GncHtmlPrivate, 1 );
 
     priv->container = gtk_scrolled_window_new( nullptr, nullptr );
@@ -652,7 +653,7 @@ gnc_html_register_urltype( URLType type, const char *protocol ) noexcept
 void
 gnc_html_initialize( void ) noexcept
 {
-    static struct
+    static const struct
     {
         URLType	type;
         const char *protocol;
@@ -675,10 +676,13 @@ gnc_html_initialize( void ) noexcept
         { URL_TYPE_OTHER, "" }
     };
 
-    for (const auto& elem : types)
-    {
-        (void) gnc_html_register_urltype (elem.type, elem.protocol);
-    }
+    // The first consumer may be a native renderer with no Scheme modules.
+    static const bool initialized = [] {
+        for (const auto& elem : types)
+            gnc_html_register_urltype (elem.type, elem.protocol);
+        return true;
+    } ();
+    (void)initialized;
 }
 
 /**
@@ -692,7 +696,7 @@ gnc_html_initialize( void ) noexcept
 gchar*
 gnc_build_url( URLType type, const gchar* location, const gchar* label ) noexcept
 {
-    DEBUG(" ");
+    gnc_html_initialize ();
     char *lc_type = g_ascii_strdown (type, -1);
     const gpointer p = g_hash_table_lookup (gnc_html_type_to_proto_hash, lc_type);
     const char *type_name = static_cast<const char *>(p);
