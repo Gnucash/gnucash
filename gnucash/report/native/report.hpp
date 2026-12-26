@@ -28,6 +28,7 @@ struct Options
     std::string currency {};
     std::string price_source {"before"};
     std::string stylesheet {"plain"};
+    std::string title {};
 };
 
 struct Link
@@ -54,27 +55,26 @@ struct Definition
 
 const std::vector<Definition>& registry ();
 const Definition& lookup (const std::string&);
-std::vector<Period> periods (const Options&);
+std::vector<Period> periods (const Options&, time64 today = gnc_time64_get_today_end ());
 void save_config (const std::string& filename, const Options&);
 Options load_config (const std::string& filename);
 Options deserialize (const std::string&);
 std::string serialize (const Options&);
 void write_chart_library (std::ostream&);
 
-// A report owns its settings and resolved date boundaries. Each render
+// A report owns its settings. Relative dates resolve on refresh. Each render
 // reads the current book and retains no engine objects between refreshes.
 class Report
 {
 public:
     explicit Report (Options);
-    const char* title () const { return m_definition.title; }
+    const char* title () const { return m_options.title.empty () ? m_definition.title : m_options.title.c_str (); }
     const Options& options () const { return m_options; }
     void render (QofBook*, const std::string& format, std::ostream&) const;
 
 private:
     Options m_options;
     const Definition& m_definition;
-    std::vector<Period> m_dates;
 };
 
 int run (const std::string& file, const Options&, const std::string& format, const std::string& output);

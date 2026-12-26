@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "report.hpp"
 #include <boost/json/src.hpp>
+#include <algorithm>
 #include <memory>
 #include <ostream>
 #include <sstream>
@@ -151,6 +152,14 @@ serialize (const Options& options)
         config["version"] = 3;
         config["stylesheet"] = options.stylesheet;
     }
+    if (!options.title.empty () || options.start.find ("relative:") == 0 ||
+        std::any_of (options.ends.begin (), options.ends.end (),
+                     [] (const auto& end) { return end.find ("relative:") == 0; }))
+    {
+        config["version"] = 4;
+        config["stylesheet"] = options.stylesheet;
+        config["title"] = options.title;
+    }
     return json::serialize (config);
 }
 
@@ -172,10 +181,12 @@ deserialize (const std::string& input)
     const auto& obj = parsed.as_object ();
     auto version = obj.at ("version").as_int64 ();
     if (!((version == 1 && obj.size () == 5) || (version == 2 && obj.size () == 7) ||
-          (version == 3 && obj.size () == 8)))
+          (version == 3 && obj.size () == 8) || (version == 4 && obj.size () == 9)))
         throw std::invalid_argument ("Unsupported report configuration");
     Options options;
-    if (version == 3)
+    if (version == 4)
+        options.title = read_string (obj.at ("title"));
+    if (version >= 3)
         options.stylesheet = read_string (obj.at ("stylesheet"));
     if (version >= 2)
     {
@@ -192,9 +203,9 @@ deserialize (const std::string& input)
 }
 
 Report::Report (Options options)
-    : m_options {std::move (options)}, m_definition {lookup (m_options.report)},
-      m_dates {periods (m_options)}
+    : m_options {std::move (options)}, m_definition {lookup (m_options.report)}
 {
+    periods (m_options);
 }
 
 void
@@ -203,12 +214,13 @@ Report::render (QofBook* book, const std::string& format, std::ostream& out) con
     if (!book)
         throw std::invalid_argument ("Missing report book");
     const auto& def = m_definition;
+    auto dates = periods (m_options);
     bool html = format == "html", csv = format == "csv", json_output = format == "json";
     if (!html && !csv && !json_output && format != "text")
         throw std::invalid_argument ("Expected html, csv, json or text");
     if (html)
     {
-        out << "<!doctype html><html><head><meta charset=\"utf-8\"><title>" << escape (def.title)
+        out << "<!doctype html><html><head><meta charset=\"utf-8\"><title>" << escape (title ())
             << "</title><style>body{font-family:sans-serif}table{border-collapse:collapse}"
                "th,td{padding:.35em .65em;border-bottom:1px solid #ccc}.number{text-align:right;"
                "font-variant-numeric:tabular-nums}tr{break-inside:avoid}";
@@ -218,7 +230,7 @@ Report::render (QofBook* book, const std::string& format, std::ostream& out) con
             out << "th{background:#214658;color:white}tr:nth-child(odd){background:#edf3f5}"
                    "td.number{white-space:nowrap}td.neg{color:#a12222}"
                    "@media print{th{background:white;color:black;border-bottom:2px solid black}}";
-        out << "</style></head><body><h1>" << escape (def.title) << "</h1><table>\n";
+        out << "</style></head><body><h1>" << escape (title ()) << "</h1><table>\n";
     }
     if (json_output)
         out << "{\"template_guid\":\"" << def.guid << "\",\"columns\":";
@@ -227,7 +239,7 @@ Report::render (QofBook* book, const std::string& format, std::ostream& out) con
     std::ostringstream plots;
     bool header = true, first = true;
     size_t width = 0;
-    def.generate (book, m_dates, m_options, [&](const Row& row)
+    def.generate (book, dates, m_options, [&](const Row& row)
     {
         if (header)
             width = row.size ();

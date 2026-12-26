@@ -35,6 +35,13 @@ test_dates ()
     rejects ([] { periods ({"pnl", "2023-02-29", {"2023-03-31"}}); });
     rejects ([] { periods ({"pnl", "", {"2024-02-29", "2024-02-29"}}); });
     rejects ([] { periods ({"pnl", "2024-01-02", {"2024-01-01"}}); });
+    Options monthly {"pnl", "relative:start-prev-month", {"relative:end-prev-month"}};
+    auto saved = deserialize (serialize (monthly));
+    auto feb = periods (saved, gnc_dmy2time64 (3, 3, 2024));
+    CHECK (feb.front ().start == gnc_dmy2time64 (1, 2, 2024));
+    CHECK (feb.front ().label == "2024-02-29");
+    CHECK (periods (saved, gnc_dmy2time64 (1, 1, 2025)).front ().label == "2024-12-31");
+    rejects ([] { periods ({"pnl", "relative:unknown", {}}); });
     auto dates = periods ({"pnl", "2024-02-29", {"2024-02-29", "2024-03-31"}});
     CHECK (dates[0].end + 1 == dates[1].start);
     CHECK (dates[1].start == gnc_dmy2time64 (1, 3, 2024));
@@ -164,6 +171,10 @@ test_book (QofBook* book)
     CHECK (refreshed.str ().find ("7.51") != std::string::npos);
     CHECK (refreshed.str () == restored.str ());
 
+    opts.title = "Saved <title> & name";
+    CHECK (output ("pnl", "html").find ("<h1>Saved &lt;title&gt; &amp; name</h1>") != std::string::npos);
+    CHECK (deserialize (serialize (opts)).title == opts.title);
+    opts.title.clear ();
     auto plain = output ("journal", "json");
     opts.stylesheet = "ledger";
     CHECK (output ("journal", "html").find ("class=\"number neg\"") != std::string::npos);

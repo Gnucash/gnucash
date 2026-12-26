@@ -44,6 +44,30 @@ iso_date (time64 t)
     return buf;
 }
 
+// Use the same calendar operations as the accounting period selector.
+// Resolve every boundary against one local day, even across midnight.
+std::string
+resolve_date (const std::string& value, time64 today)
+{
+    if (value.compare (0, 9, "relative:") != 0)
+        return value;
+    static const std::map<std::string, void (*) (GDate*)> boundaries {
+        {"start-this-month", gnc_gdate_set_month_start}, {"end-this-month", gnc_gdate_set_month_end},
+        {"start-prev-month", gnc_gdate_set_prev_month_start}, {"end-prev-month", gnc_gdate_set_prev_month_end},
+        {"start-current-quarter", gnc_gdate_set_quarter_start}, {"end-current-quarter", gnc_gdate_set_quarter_end},
+        {"start-prev-quarter", gnc_gdate_set_prev_quarter_start}, {"end-prev-quarter", gnc_gdate_set_prev_quarter_end},
+        {"start-cal-year", gnc_gdate_set_year_start}, {"end-cal-year", gnc_gdate_set_year_end},
+        {"start-prev-year", gnc_gdate_set_prev_year_start}, {"end-prev-year", gnc_gdate_set_prev_year_end}};
+    if (value == "relative:today")
+        return iso_date (today);
+    auto boundary = boundaries.find (value.substr (9));
+    if (boundary == boundaries.end ())
+        throw std::invalid_argument ("Unsupported relative date " + value);
+    auto date = time64_to_gdate (today);
+    boundary->second (&date);
+    return iso_date (gnc_time64_get_day_start_gdate (&date));
+}
+
 gnc_numeric
 checked (gnc_numeric n)
 {
@@ -650,8 +674,10 @@ journal (QofBook* book, const std::vector<Period>& dates, const Options&, const 
 }
 
 std::vector<Period>
-periods (const Options& options)
+periods (const Options& options, time64 today)
 {
+    if (options.title.find ('\0') != std::string::npos)
+        throw std::invalid_argument ("Invalid report title");
     if (options.stylesheet != "plain" && options.stylesheet != "compact" && options.stylesheet != "ledger")
         throw std::invalid_argument ("Expected stylesheet plain, compact or ledger");
     if (options.price_source != "before" && options.price_source != "nearest" && options.price_source != "latest")
@@ -669,8 +695,10 @@ periods (const Options& options)
     }
     auto ends = options.ends;
     if (ends.empty ())
-        ends.push_back (iso_date (gnc_time64_get_today_end ()));
-    auto first = parse_date (options.start.empty () ? ends.front ().substr (0, 4) + "-01-01" : options.start);
+        ends.push_back (iso_date (today));
+    for (auto& date : ends)
+        date = resolve_date (date, today);
+    auto first = parse_date (options.start.empty () ? ends.front ().substr (0, 4) + "-01-01" : resolve_date (options.start, today));
     auto start = gnc_time64_get_day_start_gdate (&first);
     std::vector<Period> dates;
     for (const auto& label : ends)
