@@ -196,6 +196,124 @@ statement (QofBook* book, const std::vector<Period>& dates, bool omit_zero, cons
     }
 }
 
+Link
+transaction_link (Transaction* tx)
+{
+    char guid[GUID_ENCODING_LENGTH + 1];
+    guid_to_string_buff (xaccTransGetGUID (tx), guid);
+    auto description = xaccTransGetDescription (tx);
+    return {description ? description : "", guid, Link::Target::transaction};
+}
+
+auto
+split_range (Account* account, const std::vector<Period>& dates)
+{
+    const auto& splits = xaccAccountGetSplits (account);
+    auto first = std::lower_bound (splits.begin (), splits.end (), dates.front ().start, [](auto s, time64 date)
+    {
+        return xaccTransGetDate (xaccSplitGetParent (s)) < date;
+    });
+    auto last = std::upper_bound (first, splits.end (), dates.back ().end, [](time64 date, auto s)
+    {
+        return date < xaccTransGetDate (xaccSplitGetParent (s));
+    });
+    return std::make_pair (first, last);
+}
+
+// Allocate the single side of a one-to-many transaction only when the
+// counterpart values exactly explain the source in the same currency.
+// Never infer allocations between several debits and several credits.
+bool
+can_allocate (Split* source, Transaction* tx)
+{
+    if (!gnc_commodity_equiv (xaccAccountGetCommodity (xaccSplitGetAccount (source)), xaccTransGetCurrency (tx)))
+        return false;
+    auto value = checked (xaccSplitGetValue (source));
+    if (gnc_numeric_zero_p (value) || !gnc_numeric_equal (value, xaccSplitGetAmount (source)))
+        return false;
+    auto sum = value;
+    for (auto node = xaccTransGetSplitList (tx); node; node = node->next)
+    {
+        auto other = static_cast<Split*> (node->data);
+        if (other == source)
+            continue;
+        auto n = checked (xaccSplitGetValue (other));
+        if (gnc_numeric_zero_p (n) || gnc_numeric_negative_p (n) == gnc_numeric_negative_p (value))
+            return false;
+        sum = add (sum, n);
+    }
+    return gnc_numeric_zero_p (sum);
+}
+
+enum class Detail { ledger, account_register, transactions };
+
+template<Detail kind>
+void
+detail (QofBook* book, const std::vector<Period>& dates, bool, const Sink& emit)
+{
+    constexpr bool allocate = kind == Detail::transactions;
+    constexpr bool ledger = kind == Detail::ledger;
+    Row header {"Account", "Date", "Description", "Other account", "Memo", "Reconcile", "Commodity"};
+    if (ledger)
+        header.insert (header.end (), {"Debit", "Credit"});
+    else
+        header.emplace_back ("Amount");
+    if (!allocate)
+        header.emplace_back ("Balance");
+    emit (header);
+    auto list = accounts (book);
+    for (auto node = list.get (); node; node = node->next)
+    {
+        auto account = static_cast<Account*> (node->data);
+        auto [first, last] = split_range (account, dates);
+        if (first == last)
+            continue;
+        auto unit = xaccAccountGetCommodity (account);
+        if (!unit)
+            throw std::runtime_error ("Missing account commodity");
+        auto link = account_link (account);
+        auto name = gnc_commodity_get_unique_name (unit);
+        auto total = gnc_numeric_zero ();
+        for (; first != last; ++first)
+        {
+            auto split = *first;
+            auto tx = xaccSplitGetParent (split);
+            auto amount = checked (xaccSplitGetAmount (split));
+            total = add (total, amount);
+            auto write = [&](Split* other, gnc_numeric value)
+            {
+                auto memo = xaccSplitGetMemo (split);
+                Row row {link, iso_date (xaccTransGetDate (tx)), transaction_link (tx),
+                         other ? Cell {account_link (xaccSplitGetAccount (other))} : Cell {"Split Transaction"},
+                         memo ? memo : "", std::string (1, xaccSplitGetReconcile (split)), name};
+                if (ledger)
+                {
+                    bool credit = gnc_numeric_negative_p (value);
+                    row.emplace_back (credit ? gnc_numeric_zero () : value);
+                    row.emplace_back (credit ? checked (gnc_numeric_neg (value)) : gnc_numeric_zero ());
+                }
+                else
+                    row.emplace_back (value);
+                if (!allocate)
+                    row.emplace_back (checked (xaccSplitGetBalance (split)));
+                emit (row);
+            };
+            auto other = xaccSplitGetOtherSplit (split);
+            if (!allocate || other || !can_allocate (split, tx))
+                write (other, amount);
+            else
+                for (auto item = xaccTransGetSplitList (tx); item; item = item->next)
+                {
+                    auto counterpart = static_cast<Split*> (item->data);
+                    if (counterpart != split)
+                        write (counterpart, checked (gnc_numeric_neg (xaccSplitGetValue (counterpart))));
+                }
+        }
+        if (allocate)
+            emit ({link, "", "Net change", "", "", "", name, total});
+    }
+}
+
 void
 journal (QofBook* book, const std::vector<Period>& dates, bool, const Sink& emit)
 {
@@ -205,12 +323,8 @@ journal (QofBook* book, const std::vector<Period>& dates, bool, const Sink& emit
     for (auto node = list.get (); node; node = node->next)
     {
         auto acc = static_cast<Account*> (node->data);
-        for (auto split : xaccAccountGetSplits (acc))
-        {
-            auto date = xaccTransGetDate (xaccSplitGetParent (split));
-            if (date >= dates.front ().start && date <= dates.back ().end)
-                selected.push_back (split);
-        }
+        auto [first, last] = split_range (acc, dates);
+        selected.insert (selected.end (), first, last);
     }
     std::stable_sort (selected.begin (), selected.end (), [](Split* a, Split* b)
     {
@@ -220,14 +334,13 @@ journal (QofBook* book, const std::vector<Period>& dates, bool, const Sink& emit
     {
         auto tx = xaccSplitGetParent (split);
         auto acc = xaccSplitGetAccount (split);
-        char guid[GUID_ENCODING_LENGTH + 1];
-        guid_to_string_buff (xaccTransGetGUID (tx), guid);
+        auto memo = xaccSplitGetMemo (split);
         auto unit = xaccAccountGetCommodity (acc);
         auto currency = xaccTransGetCurrency (tx);
         if (!unit || !currency)
             throw std::runtime_error ("Missing split commodity or transaction currency");
-        emit ({iso_date (xaccTransGetDate (tx)), Link {xaccTransGetDescription (tx), guid, Link::Target::transaction},
-               account_link (acc), xaccSplitGetMemo (split), gnc_commodity_get_unique_name (unit),
+        emit ({iso_date (xaccTransGetDate (tx)), transaction_link (tx),
+               account_link (acc), memo ? memo : "", gnc_commodity_get_unique_name (unit),
                checked (xaccSplitGetAmount (split)), gnc_commodity_get_unique_name (currency), checked (xaccSplitGetValue (split))});
     }
 }
@@ -262,6 +375,9 @@ registry ()
         {"balance-sheet", "065d5d5a77ba11e8b31e83ada73c5eea", "Balance Sheet (Multicolumn)", statement<Statement::balance>},
         {"pnl", "0e94fd0277ba11e8825d43e27232c9d4", "Income Statement (Multicolumn)", statement<Statement::profit>},
         {"trial-balance", "216cd0cf6931453ebcce85415aba7082", "Trial Balance", statement<Statement::trial>},
+        {"transactions", "2fe3b9833af044abb929a88d5a59620f", "Transaction Report", detail<Detail::transactions>},
+        {"register", "22104e02654c4adba844ee75a3f8d173", "Register", detail<Detail::account_register>},
+        {"ledger", "2e22929e5c5b4b769f615a815ef0c20f", "General Ledger", detail<Detail::ledger>},
         {"journal", "25455562bd234dd0b048ecc5a8af9e43", "General Journal", journal}
     };
     return reports;

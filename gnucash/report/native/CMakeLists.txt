@@ -23,8 +23,8 @@ target_link_libraries(gnc-native-report PRIVATE gnc-native-reports)
 add_executable(test-native-report test-report.cpp)
 target_link_libraries(test-native-report PRIVATE gnc-native-reports)
 add_test(NAME native-report COMMAND test-native-report)
-if(TARGET check)
-    add_dependencies(check test-native-report gnc-native-report)
+if(TARGET testbuild)
+    add_dependencies(testbuild test-native-report gnc-native-report)
 endif()
 if(NOT CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
     set_dist_list(native_DIST CMakeLists.txt report.hpp report.cpp output.cpp session.cpp
@@ -34,3 +34,8 @@ add_test(NAME native-report-xml
          COMMAND ${CMAKE_COMMAND} -DPROGRAM=$<TARGET_FILE:gnc-native-report>
                  -DBOOK=${CMAKE_CURRENT_SOURCE_DIR}/../../../doc/examples/reg_doc_example.gnucash
                  -P ${CMAKE_CURRENT_SOURCE_DIR}/test-cli.cmake)
+if(TARGET gncmod-backend-xml)
+    add_dependencies(gnc-native-report gncmod-backend-xml)
+    set_tests_properties(native-report native-report-xml PROPERTIES
+                         ENVIRONMENT "GNC_UNINSTALLED=YES;GNC_BUILDDIR=${CMAKE_BINARY_DIR}")
+endif()
