@@ -13,10 +13,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GnuCash 5.18\n"
-"Report-Msgid-Bugs-To: https://bugs.gnucash.org/enter_bug.cgi?"
-"product=GnuCash&component=Translations\n"
+"Report-Msgid-Bugs-To: https://bugs.gnucash.org/"
+"enter_bug.cgi?product=GnuCash&component=Translations\n"
 "POT-Creation-Date: 2026-12-13 09:49-0800\n"
-"PO-Revision-Date: 2026-11-30 05:51+0000\n"
+"PO-Revision-Date: 2026-12-25 18:51+0000\n"
 "Last-Translator: Szia Tomi <sziatomi@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/gnucash/"
 "gnucash/hu/>\n"
@@ -25,7 +25,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: bindings/guile/date-utilities.scm:519
 #, scheme-format
@@ -856,11 +856,6 @@ msgstr ""
 
 #. Translators: You can replace the link, if a translated page exists.
 #: doc/tip_of_the_day.list.c:7
-#, fuzzy
-#| msgid ""
-#| "Mailing lists are the preferred form of communication in the GnuCash "
-#| "community. For announcements of new releases, user groups etc. see the "
-#| "table at https://wiki.gnucash.org/wiki/Mailing_Lists"
 msgid ""
 "Mailing lists are the preferred form of communication in the GnuCash "
 "community. For announcements of new releases, user groups etc. see the table "
@@ -1041,15 +1036,11 @@ msgstr ""
 "billentyűket a csekkszámok növelésére és csökkentésére is."
 
 #: doc/tip_of_the_day.list.c:79
-#, fuzzy
-#| msgid ""
-#| "To switch between multiple tabs in the main window, press Control+Page Up/"
-#| "Down."
 msgid ""
 "To switch between multiple tabs in the main window, press Ctrl+Alt+Page Up/"
 "Down."
 msgstr ""
-"A főablak lapjai között a Control + Page Up/Down billentyűkkel válthat."
+"A főablak lapjai között a Ctrl + Alt + Page Up/Down billentyűkkel válthat."
 
 #: doc/tip_of_the_day.list.c:82
 msgid ""
@@ -1086,11 +1077,6 @@ msgstr ""
 "oszlopfejlécek jobb szélén található háromszögre kattintva tudja hozzáadni."
 
 #: doc/tip_of_the_day.list.c:96
-#, fuzzy
-#| msgid ""
-#| "You can pack multiple reports into a single window, providing all the "
-#| "financial information you want at a glance. To do so, use the Sample & "
-#| "Custom->\"Custom Multicolumn Report\" report."
 msgid ""
 "You can pack multiple reports into a single window, providing all the "
 "financial information you want at a glance. To do so, use the "
@@ -1098,7 +1084,7 @@ msgid ""
 msgstr ""
 "Több jelentést egyetlen ablakba helyezhet, biztosítva ezzel azokat a "
 "pénzügyi információkat, amelyeket egyszerre szeretne látni. Ehez használja a "
-"Minta -> Egyéni -> Egyénitöbboszlopos-jelentést."
+"Többoszlopos -> Egyénitöbboszlopos-jelentést."
 
 #: doc/tip_of_the_day.list.c:101
 msgid ""
@@ -4123,11 +4109,6 @@ msgstr ""
 "tartalmaz."
 
 #: gnucash/gnome/dialog-sx-editor.c:892
-#, fuzzy
-#| msgid ""
-#| "The Scheduled Transaction Editor cannot automatically balance all of the "
-#| "transactions in this this Scheduled Transaction.\n"
-#| "Should it still be entered?"
 msgid ""
 "The Scheduled Transaction Editor cannot automatically balance all of the "
 "transactions in this Scheduled Transaction.\n"
@@ -4765,11 +4746,8 @@ msgstr ""
 "jóváíráshoz"
 
 #: gnucash/gnome/gnc-plugin-page-invoice.cpp:208
-#, fuzzy
-#| msgid "_Reset Default Layout for Customer business items"
 msgid "_Reset Default Layout for Customer Business items"
-msgstr ""
-"Az ügyfél üzleti tételei alapértelmezett elrendezésének _visszaállítása"
+msgstr "Az ügyfél üzleti tételei alapértelmezett elrendezésének _visszaállítása"
 
 #: gnucash/gnome/gnc-plugin-page-invoice.cpp:209
 #: gnucash/ui/gnc-plugin-page-invoice.ui:72
@@ -8051,8 +8029,6 @@ msgid "Select Children"
 msgstr "Alszámlák kijelölése"
 
 #: gnucash/gnome-utils/gnc-option-gtk-ui.cpp:1010
-#, fuzzy
-#| msgid "Select all descendents of selected account."
 msgid "Select all descendents of selected accounts."
 msgstr "A kijelölt számlák alszámláinak kijelölése."
 
@@ -9698,10 +9674,8 @@ msgstr ""
 "számlakivonat-dátumként."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.reconcile.gschema.xml.in:25
-#, fuzzy
-#| msgid "Enable autoclear tools in reconciliation"
 msgid "Enable auto-clear tools in reconciliation"
-msgstr "Az automatikus elszámolás engedélyezése az egyeztetés során"
+msgstr "Az automatikus elszámolási eszközök engedélyezése az egyeztetés során"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.reconcile.gschema.xml.in:26
 msgid ""
@@ -9771,8 +9745,6 @@ msgid "Set the sort column in the \"since last run\" dialog."
 msgstr "A rendezési oszlop beállítása „A legutóbbi futás óta” segéd ablakában."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:33
-#, fuzzy
-#| msgid "This settings sets the sort column in the \"since last run\" dialog."
 msgid "This setting sets the sort column in the \"since last run\" dialog."
 msgstr ""
 "Ezzel a rendezési oszlopot állíthatja be „A legutóbbi futás óta” segéd "
@@ -9783,9 +9755,6 @@ msgid "Set the sort direction in the \"since last run\" dialog."
 msgstr "A rendezési irány beállítása „A legutóbbi futás óta” segéd ablakában."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:38
-#, fuzzy
-#| msgid ""
-#| "This settings sets the sort direction in the \"since last run\" dialog."
 msgid "This setting sets the sort direction in the \"since last run\" dialog."
 msgstr ""
 "Ezzel a rendezési irányt állíthatja be „A legutóbbi futás óta” segéd "
@@ -9820,8 +9789,6 @@ msgstr "Hány nappal előtte értesítsen."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:59
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:60
-#, fuzzy
-#| msgid "The number of months to be shown in editor."
 msgid "The number of months to be shown in the editor."
 msgstr "A szerkesztőben megjelenítendő hónapok száma."
 
@@ -10808,16 +10775,12 @@ msgstr "A diagrampont stílusa."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:388
 #: gnucash/gtkbuilder/dialog-preferences.glade:3511
-#, fuzzy
-#| msgid ""
-#| "Which style should represent a data point. Only applicable to line "
-#| "charts. "
 msgid ""
 "Select the symbol type used to indicate a point in line charts. Only "
 "applicable to line charts."
 msgstr ""
-"Egy adatpont melyik pontstílus szerint legyen megjelenítve. Ez csak a "
-"vonaldiagramokra alkalmazható. "
+"Egy adatpont megjelenítésére használt szimbólumtípus kiválasztása . Ez csak "
+"a vonaldiagramokra alkalmazható."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:392
 msgid "A chart's point size."
@@ -10825,16 +10788,13 @@ msgstr "A diagrampont mérete."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:393
 #: gnucash/gtkbuilder/dialog-preferences.glade:3542
-#, fuzzy
-#| msgid ""
-#| "This setting specifies the default point's size (in pixels) displayed in "
-#| "charts. Only applicable to line charts."
 msgid ""
 "Set the symbol size in pixels for default (when the pointer is not within "
 "the hover radius of the point) display. Only applicable to line charts."
 msgstr ""
-"Ez a beállítás határozza meg a diagramokban megjelenő pont alapértelmezett "
-"méretét (pixelben). Ez csak a vonaldiagramokra alkalmazható."
+"Ez a beállítás határozza meg a megjelenített szimbólum alapértelmezett "
+"méretét pixelben (ha a mutató nincs az adatpont lebegtetési sugarán belül). "
+"Ez csak a vonaldiagramokra alkalmazható."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:397
 msgid "A chart's hovered-point size."
@@ -10842,20 +10802,17 @@ msgstr "A diagramon az egérmutatónál megjelenő lebegő pont mérete."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:398
 #: gnucash/gtkbuilder/dialog-preferences.glade:3570
-#, fuzzy
-#| msgid ""
-#| "This setting specifies the default point's size (in pixels) displayed in "
-#| "charts. Only applicable to line charts."
 msgid ""
 "Set the symbol size in pixels when the pointer is within the hover-radius of "
 "the point. Only applicable to line charts."
 msgstr ""
-"Ez a beállítás határozza meg a diagramokban megjelenő pont alapértelmezett "
-"méretét (pixelben). Ez csak a vonaldiagramokra alkalmazható."
+"Ez a beállítás határozza meg a szimbólum méretét pixelben ha a mutató az "
+"adatpont lebegtetési sugarán belül van. Ez csak a vonaldiagramokra "
+"alkalmazható."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:402
 msgid "A hover radius that would engage a tooltip."
-msgstr "A lebegő pont/informácó megjelenítési hatósugara."
+msgstr "A lebegő pont/informácó megjelenítésének hatósugara."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:403
 #: gnucash/gtkbuilder/dialog-preferences.glade:3623
@@ -10863,6 +10820,10 @@ msgid ""
 "Set the distance in pixels from the point that activates the hover symbol "
 "display for that point."
 msgstr ""
+"Ez a beállítás egy adatponttól pixelben mért sugárirányú távolságot határoz "
+"meg, amin belül az egérmutatónál megjelenik a lebegő szimbólum. Ha a "
+"beállítás értéke nulla, akkor a szimbólum megjelenítéséhez pontosan a pont "
+"fölé kell vinni az egérmutatót."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:407
 msgid "An arrow size (caret) coming out of a tooltip's body."
@@ -10870,25 +10831,20 @@ msgstr "A lebegő pont/informácó szövegtörzséből kinyúló nyíl (kurzor) 
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:408
 #: gnucash/gtkbuilder/dialog-preferences.glade:3651
-#, fuzzy
-#| msgid ""
-#| "This setting specifies the size (in pixels) of an arrow (caret) that "
-#| "extends from a tooltip's body toward the data point. On a regular basis, "
-#| "a very small value - this setting's default has increased it "
-#| "significantly."
 msgid ""
 "This setting specifies the size (in pixels) of an arrow (caret) that extends "
 "from a tooltip's body toward the data point. On a regular basis, a very "
 "small value."
 msgstr ""
-"Ez a beállítás határozza meg annak a nyílnak (kurzornak) a méretét "
-"(pixelben), amely a lebegő pont/informácó szövegtörzséből az adatpont felé "
-"nyúlik. Általában nagyon kicsi értékről van szó. E beállítással azonban "
-"jelentősen megnövelheti ezt a méretet."
+"Ez a beállítás határozza meg annak a nyílnak (kurzornak) a méretét (pixelben)"
+", amely a lebegő pont/informácó szövegtörzséből az adatpont felé nyúlik. "
+"Általában nagyon kicsi értékről van szó."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:412
 msgid "A choice of two locations for a grouped tooltip."
 msgstr ""
+"Két hely közül választhatja ki a csoportos lebegő információ "
+"megjelenítésének helyét."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:413
 msgid ""
@@ -10899,6 +10855,14 @@ msgid ""
 "tooltips. The average setting places it in the middle of the values on the "
 "day, nearest places it at the point nearest to the cursor position."
 msgstr ""
+"Egyes vonal- és oszlopdiagramok lebegő információt jelenítenek meg, amely az "
+"adott dátumhoz tartozó adatpontok értékeit mutatja. A lebegő információ "
+"lehet csoportos ilyenkor az adott nap összes adatpontját megjeleníti, vagy "
+"nem csoportos ilyenkor csak az egérmutatatóhoz legközelebb eső adatpont "
+"értékét jeleníti meg. Ez a beállítás a csoportos lebegő információk "
+"elhelyezkedését szabályozza. A középérték beállítás az adott nap értékeinek "
+"középértékénél jeleníti meg, a legközelebbi beállítás pedig az "
+"egérmutatatóhoz legközelebb eső adatpontnál."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:420
 msgid "PDF export file name format"
@@ -11501,6 +11465,8 @@ msgid ""
 "This setting controls whether the given column will be visible in the view. "
 "TRUE means visible, FALSE means hidden."
 msgstr ""
+"Ez a beállítás határozza meg, hogy az adott oszlop látható lesz-e a "
+"nézetben. A TRUE érték láthatóságot, a FALSE érték pedig elrejtést jelenti."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.window.pages.gschema.xml.in:10
 msgid "Width of this column"
@@ -12238,28 +12204,6 @@ msgid "Match Import and GnuCash accounts"
 msgstr "GnuCash számlák hozzárendelése az importálásra kerülő számlákhoz"
 
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:1095
-#, fuzzy
-#| msgid ""
-#| "If you click \"Next\" Gnucash will perform a number of checks.\n"
-#| "\n"
-#| "If one of those <i>checks fails</i> you'll be automatically redirected to "
-#| "the preview page to try and correct.\n"
-#| "\n"
-#| "On the following page you will be able to associate each transaction to a "
-#| "category.\n"
-#| "\n"
-#| "If this is your <i>initial import into a new file</i>, you will first see "
-#| "a dialog for setting book options, since these can affect how imported "
-#| "data are converted to GnuCash transactions. If this is an existing file, "
-#| "the dialog will not be shown.\n"
-#| "\n"
-#| "If this is the <i>first time importing</i>, you will find that all lines "
-#| "may need to be associated. On subsequent imports, the importer will try "
-#| "to associate the transactions based on previous imports.\n"
-#| "\n"
-#| "The confidence of a correct association is displayed as a colored bar.\n"
-#| "\n"
-#| "More information can be displayed by using the help button."
 msgid ""
 "If you click \"Next\" Gnucash will perform a number of checks.\n"
 "\n"
@@ -12282,22 +12226,22 @@ msgid ""
 "\n"
 "More information can be displayed by using the help button."
 msgstr ""
-"Ha a \"Következő\" gombra kattint, a Gnucash számos ellenőrzést fog "
+"Ha a Következő gombra kattint, a Gnucash számos ellenőrzést fog "
 "végrehajtani.\n"
 "\n"
-"Ha <i>az ellenőrzések egyike sikertelen</i>, a rendszer automatikusan "
-"átirányítja az előnézeti oldalra, ahol megpróbálhatja kijavítani a hibákat.\n"
+"Ha az ellenőrzések egyike sikertelen, a rendszer automatikusan átirányítja "
+"az előnézeti oldalra, ahol megpróbálhatja kijavítani a hibákat.\n"
 "\n"
 "A következő oldalon minden tranzakciót egy kategóriához társíthat.\n"
 "\n"
-"Ha <i>üres fájlba importálja</i> a tranzakciókat, akkor meg fog nyílni a "
-"Könyv beállításai ablak, mert az ottani beállítások befolyásolják, hogyan "
-"jönnek létre GnuCash tranzakciók az importált adatokból. Ha a fájl nem üres, "
-"az ablak nem jelenik meg.\n"
+"Ha üres fájlba importálja a tranzakciókat, akkor meg fog nyílni a Könyv "
+"beállításai ablak, mert az ottani beállítások befolyásolják, hogyan jönnek "
+"létre GnuCash tranzakciók az importált adatokból. Ha a fájl nem üres, az "
+"ablak nem jelenik meg.\n"
 "\n"
-"Ha ez az <i>első importálása</i>, akkor előfordulhat, hogy minden sort "
-"társítania kell. A későbbi importálások során megpróbáljuk újrahasználni "
-"ezeket a társításokat.\n"
+"Ha ez az első importálása, akkor előfordulhat, hogy minden sort társítania "
+"kell. A későbbi importálások során megpróbáljuk újrahasználni ezeket a "
+"társításokat.\n"
 "\n"
 "A társítás megbízhatósági szintje színes sávként jelenik meg.\n"
 "\n"
@@ -12375,16 +12319,12 @@ msgid "Accounts in %s"
 msgstr "%s számlái"
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:476
-#, fuzzy
-#| msgid ""
-#| "If not satisfied with the available templates, please read the wiki page "
-#| "linked below and share your new or improved template."
 msgid ""
 "If not satisfied with the available templates, please read the Wiki page "
 "linked below and share your new or improved template."
 msgstr ""
 "Ha nem elégedett a fenti kategóriákkal, kattintson az alábbi linkre és a "
-"wiki oldalon ossza meg az Ön által készített új vagy javított "
+"Wiki oldalon ossza meg az Ön által készített új vagy javított "
 "számlakategóriákat."
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:489
@@ -14145,22 +14085,16 @@ msgid "4. Preview"
 msgstr "4. Előnézet"
 
 #: gnucash/gtkbuilder/dialog-bi-import-gui.glade:374
-#, fuzzy
-#| msgid "Open imported documents in tabs"
 msgid "Open imported business items in tabs"
-msgstr "Importált dokumentumok megnyitása lapokon"
+msgstr "Importált üzleti tételek megnyitása lapokon"
 
 #: gnucash/gtkbuilder/dialog-bi-import-gui.glade:392
-#, fuzzy
-#| msgid "Open not yet posted documents in tabs"
 msgid "Open not yet posted business items in tabs"
-msgstr "A még nem könyvelt dokumentumok megnyitása lapokon"
+msgstr "A még nem könyvelt üzleti tételek megnyitása lapokon"
 
 #: gnucash/gtkbuilder/dialog-bi-import-gui.glade:410
-#, fuzzy
-#| msgid "Don't open imported documents in tabs"
 msgid "Don't open imported business items in tabs"
-msgstr "Ne nyissa meg az importált dokumentumokat lapokon"
+msgstr "Ne nyissa meg az importált üzleti tételek lapokon"
 
 #: gnucash/gtkbuilder/dialog-bi-import-gui.glade:432
 msgid "5. Afterwards"
@@ -14205,9 +14139,8 @@ msgid "Due Day"
 msgstr "Esedékesség napja"
 
 #: gnucash/gtkbuilder/dialog-billterms.glade:225
-#, fuzzy
 msgid "Discount Day"
-msgstr "Engedménynapok"
+msgstr "A kedvezmény napja"
 
 #: gnucash/gtkbuilder/dialog-billterms.glade:251
 msgid "Cutoff Day"
@@ -15615,7 +15548,6 @@ msgstr "U_K"
 
 #. Date format label for 31.07.2013
 #: gnucash/gtkbuilder/dialog-preferences.glade:58
-#, fuzzy
 msgid "Europe"
 msgstr "Európai"
 
@@ -16581,10 +16513,8 @@ msgid "Pointing arrow (caret) size"
 msgstr "A mutató nyíl (kurzor) mérete"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3668
-#, fuzzy
-#| msgid "Position  (for grouped only)"
 msgid "Position (for grouped only)"
-msgstr "Helyzet  (csak csoportosítás esetén)"
+msgstr "Helyzet (csak csoportosítás esetén)"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3677
 msgid "average"
@@ -25517,21 +25447,17 @@ msgid ""
 "period."
 msgstr ""
 "A számlára befizetett összegeket az adott időszak teljes értékéhez "
-"viszonyított százalékos arányban jelenítse meg."
+"viszonyított százalékos arányban jeleníti meg."
 
 #: gnucash/report/reports/standard/category-barchart.scm:189
 #: gnucash/report/reports/standard/net-charts.scm:148
-#, fuzzy
-#| msgid ""
-#| "Show all items, along the x-axis, in a grouped tooltip. Otherwise - only "
-#| "a single entry, as per coursor's nearest proximity."
 msgid ""
 "Show all items, along the x-axis, in a grouped tooltip. Otherwise - only a "
 "single entry of the item nearest the cursor."
 msgstr ""
-"Az összes tételt az x-tengely mentén csoportosított lebegő információban "
-"jelenítse meg. Csak egy bejegyzés esetén a kurzorhoz legközelebb eső tételt "
-"jelenítse meg."
+"Az x-tengely mentén az összes tételt csoportosított lebegő információban "
+"jeleníti meg. Egyébként az egérmutatóhoz (kurzorhoz) legközelebb eső tétel "
+"egy bejegyzését jeleníti meg."
 
 #: gnucash/report/reports/standard/category-barchart.scm:194
 #: gnucash/report/reports/standard/net-charts.scm:153
@@ -25551,22 +25477,21 @@ msgid "Daily Average"
 msgstr "Napi átlag"
 
 #: gnucash/report/reports/standard/category-barchart.scm:513
-#, fuzzy
-#| msgid "No accounts selected"
 msgid "Negative amounts detected"
-msgstr "Nincs kiválasztott számla"
+msgstr "Negatív összegek észlelve"
 
 #: gnucash/report/reports/standard/category-barchart.scm:514
 msgid ""
 "Charting ratios cannot occur on accounts with negative balances. Please "
 "deselect the accounts with negative balances."
 msgstr ""
+"Negatív egyenleggel rendelkező számlák esetén nem lehet az arányokat "
+"ábrázolni. Kérjük, tiltsa le a negatív egyenleggel rendelkező számlákat."
 
 #: gnucash/report/reports/standard/category-barchart.scm:533
-#, fuzzy, scheme-format
-#| msgid "Balance at ~a"
+#, scheme-format
 msgid "Balances ~a"
-msgstr "Egyenleg ~a"
+msgstr "Egyenlegek ~a"
 
 #: gnucash/report/reports/standard/category-barchart.scm:668
 #: gnucash/report/reports/standard/category-barchart.scm:688
@@ -27017,13 +26942,11 @@ msgstr "Rendezés"
 
 #: gnucash/report/reports/standard/new-aging.scm:42
 msgid "Show zero balance items"
-msgstr "Nulla egyenlegű elemek feltüntetése"
+msgstr "Nulla egyenlegű tételek feltüntetése"
 
 #: gnucash/report/reports/standard/new-aging.scm:43
-#, fuzzy
-#| msgid "Show full account names (including parent accounts)."
 msgid "Show all owners including inactive"
-msgstr "Teljes számlanevek megjelenítése (főszámlákat beleértve)."
+msgstr "Minden tulajdonos megjelenítése, beleértve az inaktívakat is"
 
 #: gnucash/report/reports/standard/new-aging.scm:44
 #: gnucash/report/reports/standard/new-owner-report.scm:46
@@ -27124,10 +27047,8 @@ msgid "Show all vendors/customers even if they have a zero balance."
 msgstr "Minden beszállító/ügyfél feltüntetése nulla egyenleg esetén is."
 
 #: gnucash/report/reports/standard/new-aging.scm:111
-#, fuzzy
-#| msgid "Show all vendors/customers even if they have a zero balance."
 msgid "Show all vendors/customers including inactive ones"
-msgstr "Minden beszállító/ügyfél feltüntetése nulla egyenleg esetén is."
+msgstr "Minden beszállító/ügyfél feltüntetése, beleértve az inaktívakat is"
 
 #: gnucash/report/reports/standard/new-aging.scm:114
 #: gnucash/report/reports/standard/new-owner-report.scm:976
@@ -30283,10 +30204,8 @@ msgstr "Számla szűrése"
 
 #: gnucash/ui/gnc-plugin-page-account-tree.ui:217
 #: gnucash/ui/gnc-plugin-page-account-tree.ui:387
-#, fuzzy
-#| msgid "Edit _Account"
 msgid "Edit _Account…"
-msgstr "Számla _szerkesztése"
+msgstr "Számla _szerkesztése…"
 
 #: gnucash/ui/gnc-plugin-page-account-tree.ui:241
 msgid "Automatically clear individual transactions, given a cleared amount"
@@ -30852,10 +30771,6 @@ msgstr "Üteme_zés…"
 #: gnucash/ui/gnc-plugin-page-register.ui:434
 #: gnucash/ui/gnc-plugin-page-register.ui:546
 #: gnucash/ui/gnc-plugin-page-register.ui:849
-#, fuzzy
-#| msgid ""
-#| "Create a Scheduled Transaction with the current transaction as a template "
-#| "or edit the Scheduled Transaction that current transaction was created by."
 msgid ""
 "Create a Scheduled Transaction with the current transaction as a template or "
 "edit the Scheduled Transaction that created the current transaction."
@@ -31047,10 +30962,6 @@ msgstr "A kiválasztott ütemezett tranzakció törlése"
 
 #: gnucash/ui/gnc-plugin-page-sx-list.ui:73
 #: gnucash/ui/gnc-plugin-page-sx-list.ui:216
-#, fuzzy
-#| msgid ""
-#| "Run the selected scheduled transaction. If no transactions are scheduled "
-#| "to be entered, the next occurrence is used"
 msgid ""
 "Run the selected scheduled transaction. If no transactions are scheduled to "
 "be entered, the next occurrence is used."
@@ -31088,7 +30999,7 @@ msgstr "_Egyeztetés"
 
 #: gnucash/ui/gnc-reconcile-window.ui:8
 msgid "_Reconcile Information…"
-msgstr "_Egyeztetés adatai…"
+msgstr "Az egyeztetés _adatai…"
 
 #: gnucash/ui/gnc-reconcile-window.ui:14 gnucash/ui/gnc-reconcile-window.ui:264
 msgid "_Finish"
@@ -31099,10 +31010,8 @@ msgid "_Postpone"
 msgstr "Később _folytat"
 
 #: gnucash/ui/gnc-reconcile-window.ui:24
-#, fuzzy
-#| msgid "Auto-clear"
 msgid "_Auto-clear"
-msgstr "Automatikus elszámolás"
+msgstr "_Automatikus elszámolás"
 
 #: gnucash/ui/gnc-reconcile-window.ui:38
 msgid "_Open Account"
@@ -31722,12 +31631,9 @@ msgid "Motley Fool"
 msgstr "Motley Fool"
 
 #: libgnucash/engine/gnc-commodity.cpp:211
-#, fuzzy
-#| msgctxt "FQ Source"
-#| msgid "NSE (National Stock Exchange), IN"
 msgctxt "FQ Source"
 msgid "National Pension Scheme, IN"
-msgstr "NSE (Nemzeti értéktőzsde), India"
+msgstr "Nemzeti nyugdíjrendszer (NPS), India"
 
 #: libgnucash/engine/gnc-commodity.cpp:212
 msgctxt "FQ Source"
@@ -31854,7 +31760,7 @@ msgstr "Európa (ASEGR, Bourso, …)"
 #: libgnucash/engine/gnc-commodity.cpp:241
 msgctxt "FQ Source"
 msgid "Germany (Comdirect, Consorsbank, …)"
-msgstr ""
+msgstr "Németország (Comdirect, Consorsbank, …)"
 
 #: libgnucash/engine/gnc-commodity.cpp:242
 msgctxt "FQ Source"
