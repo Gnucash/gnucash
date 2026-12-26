@@ -29,6 +29,7 @@ struct Options
     std::string price_source {"before"};
     std::string stylesheet {"plain"};
     std::string title {};
+    std::vector<std::string> account_guids {};
 };
 
 struct Link
@@ -77,5 +78,6 @@ private:
     const Definition& m_definition;
 };
 
+int migrate (const std::string& file, const std::string& guid, const Options& defaults, const std::string& output);
 int run (const std::string& file, const Options&, const std::string& format, const std::string& output);
 }

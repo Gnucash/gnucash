@@ -152,13 +152,15 @@ serialize (const Options& options)
         config["version"] = 3;
         config["stylesheet"] = options.stylesheet;
     }
-    if (!options.title.empty () || options.start.find ("relative:") == 0 ||
+    if (!options.account_guids.empty () || !options.title.empty () || options.start.find ("relative:") == 0 ||
         std::any_of (options.ends.begin (), options.ends.end (),
                      [] (const auto& end) { return end.find ("relative:") == 0; }))
     {
         config["version"] = 4;
         config["stylesheet"] = options.stylesheet;
         config["title"] = options.title;
+        if (!options.account_guids.empty ())
+            config["accounts"] = json::value_from (options.account_guids);
     }
     return json::serialize (config);
 }
@@ -181,11 +183,18 @@ deserialize (const std::string& input)
     const auto& obj = parsed.as_object ();
     auto version = obj.at ("version").as_int64 ();
     if (!((version == 1 && obj.size () == 5) || (version == 2 && obj.size () == 7) ||
-          (version == 3 && obj.size () == 8) || (version == 4 && obj.size () == 9)))
+          (version == 3 && obj.size () == 8) || (version == 4 && obj.size () == (obj.contains ("accounts") ? 10u : 9u))))
         throw std::invalid_argument ("Unsupported report configuration");
     Options options;
     if (version == 4)
         options.title = read_string (obj.at ("title"));
+    if (version == 4 && obj.contains ("accounts"))
+    {
+        for (const auto& id : obj.at ("accounts").as_array ())
+            options.account_guids.push_back (read_string (id));
+        if (options.account_guids.empty ())
+            throw std::invalid_argument ("Empty account selection");
+    }
     if (version >= 3)
         options.stylesheet = read_string (obj.at ("stylesheet"));
     if (version >= 2)

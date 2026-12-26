@@ -12,6 +12,7 @@
 #include <qof.h>
 #include <algorithm>
 #include <map>
+#include <unordered_set>
 #include <memory>
 #include <stdexcept>
 
@@ -460,10 +461,19 @@ enum class Detail { ledger, account_register, transactions };
 
 template<Detail kind>
 void
-detail (QofBook* book, const std::vector<Period>& dates, const Options&, const Sink& emit)
+detail (QofBook* book, const std::vector<Period>& dates, const Options& options, const Sink& emit)
 {
     constexpr bool allocate = kind == Detail::transactions;
     constexpr bool ledger = kind == Detail::ledger;
+    std::unordered_set<Account*> selected;
+    for (const auto& id : options.account_guids)
+    {
+        GncGUID guid {};
+        auto account = string_to_guid (id.c_str (), &guid) ? xaccAccountLookup (&guid, book) : nullptr;
+        if (!account || account == gnc_book_get_root_account (book))
+            throw std::invalid_argument ("Account missing from this book: " + id);
+        selected.insert (account);
+    }
     Row header {"Account", "Date", "Description", "Other account", "Memo", "Reconcile", "Commodity"};
     if (ledger)
         header.insert (header.end (), {"Debit", "Credit"});
@@ -476,6 +486,8 @@ detail (QofBook* book, const std::vector<Period>& dates, const Options&, const S
     for (auto node = list.get (); node; node = node->next)
     {
         auto account = static_cast<Account*> (node->data);
+        if (!selected.empty () && !selected.count (account))
+            continue;
         auto [first, last] = split_range (account, dates);
         if (first == last)
             continue;
@@ -676,6 +688,18 @@ journal (QofBook* book, const std::vector<Period>& dates, const Options&, const 
 std::vector<Period>
 periods (const Options& options, time64 today)
 {
+    if (!options.account_guids.empty ())
+    {
+        const auto& def = lookup (options.report);
+        if (def.generate != detail<Detail::transactions> && def.generate != detail<Detail::ledger> &&
+            def.generate != detail<Detail::account_register>)
+            throw std::invalid_argument ("Account selection requires a detail report");
+        std::unordered_set<std::string> seen;
+        for (const auto& id : options.account_guids)
+            if (id.size () != GUID_ENCODING_LENGTH || id.find_first_not_of ("0123456789abcdef") != std::string::npos ||
+                !seen.insert (id).second)
+                throw std::invalid_argument ("Invalid or duplicate account GUID");
+    }
     if (options.title.find ('\0') != std::string::npos)
         throw std::invalid_argument ("Invalid report title");
     if (options.stylesheet != "plain" && options.stylesheet != "compact" && options.stylesheet != "ledger")

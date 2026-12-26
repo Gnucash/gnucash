@@ -1,0 +1,171 @@
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Options for saved report "May; \"A&B\" (bank)", based on template "2fe3b9833af044abb929a88d5a59620f"
+(let ()
+  (define (options-gen)
+    (let
+         (
+           (options (gnc:report-template-new-options/report-guid "2fe3b9833af044abb929a88d5a59620f" "Transaction Report"))
+           (new-embedded-report-ids '()) ;; only used with Multicolumn View Reports
+         )
+; Section: General
+
+(let ((option (gnc:lookup-option options
+                                 "General"
+                                 "Start Date")))
+  ((lambda (o) (if o (gnc:option-set-value o '(absolute . 988718400)))) option))
+
+
+; Section: General
+
+(let ((option (gnc:lookup-option options
+                                 "General"
+                                 "End Date")))
+  ((lambda (o) (if o (gnc:option-set-value o '(absolute . 991310400)))) option))
+
+
+; Section: Accounts
+
+(let ((option (gnc:lookup-option options
+                                 "Accounts"
+                                 "Accounts")))
+  ((lambda (o) (if o (gnc:option-set-value o '("086750b574471db8bf9013a7c4516684")))) option))
+
+
+      options
+    )
+  )
+  (gnc:define-report
+    'version 1
+    'name "May; \"A&B\" (bank)"
+    'report-guid "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    'parent-type "2fe3b9833af044abb929a88d5a59620f"
+    'options-generator options-gen
+    'menu-path (list gnc:menuname-custom)
+    'renderer (gnc:report-template-renderer/report-guid "2fe3b9833af044abb929a88d5a59620f" "Transaction Report")
+  )
+)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Options for saved report "Prior year", based on template "0e94fd0277ba11e8825d43e27232c9d4"
+(let ()
+  (define (options-gen)
+    (let
+         (
+           (options (gnc:report-template-new-options/report-guid "0e94fd0277ba11e8825d43e27232c9d4" "Income Statement (Multicolumn)"))
+           (new-embedded-report-ids '()) ;; only used with Multicolumn View Reports
+         )
+; Section: General
+
+(let ((option (gnc:lookup-option options
+                                 "General"
+                                 "Start Date")))
+  ((lambda (o) (if o (gnc:option-set-value o '(relative . start-prev-year)))) option))
+
+
+; Section: General
+
+(let ((option (gnc:lookup-option options
+                                 "General"
+                                 "End Date")))
+  ((lambda (o) (if o (gnc:option-set-value o '(relative . end-prev-year)))) option))
+
+
+; Section: Display
+
+(let ((option (gnc:lookup-option options
+                                 "Display"
+                                 "Include accounts with zero total balances")))
+  ((lambda (o) (if o (gnc:option-set-value o #f))) option))
+
+
+; Section: Commodities
+
+(let ((option (gnc:lookup-option options
+                                 "Commodities"
+                                 "Common Currency")))
+  ((lambda (o) (if o (gnc:option-set-value o #t))) option))
+
+
+; Section: Commodities
+
+(let ((option (gnc:lookup-option options
+                                 "Commodities"
+                                 "Report's currency")))
+  ((lambda (o) (if o (gnc:option-set-value o "USD"))) option))
+
+
+; Section: Commodities
+
+(let ((option (gnc:lookup-option options
+                                 "Commodities"
+                                 "Price Source")))
+  ((lambda (o) (if o (gnc:option-set-value o 'pricedb-before))) option))
+
+
+      options
+    )
+  )
+  (gnc:define-report
+    'version 1
+    'name "Prior year"
+    'report-guid "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    'parent-type "0e94fd0277ba11e8825d43e27232c9d4"
+    'options-generator options-gen
+    'menu-path (list gnc:menuname-custom)
+    'renderer (gnc:report-template-renderer/report-guid "0e94fd0277ba11e8825d43e27232c9d4" "Income Statement (Multicolumn)")
+  )
+)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Options for saved report "Unsupported", based on template "2fe3b9833af044abb929a88d5a59620f"
+(let ()
+  (define (options-gen)
+    (let
+         (
+           (options (gnc:report-template-new-options/report-guid "2fe3b9833af044abb929a88d5a59620f" "Transaction Report"))
+           (new-embedded-report-ids '()) ;; only used with Multicolumn View Reports
+         )
+; Section: Accounts
+
+(let ((option (gnc:lookup-option options
+                                 "Accounts"
+                                 "Filter By...")))
+  ((lambda (o) (if o (gnc:option-set-value o '()))) option))
+
+
+      options
+    )
+  )
+  (gnc:define-report
+    'version 1
+    'name "Unsupported"
+    'report-guid "cccccccccccccccccccccccccccccccc"
+    'parent-type "2fe3b9833af044abb929a88d5a59620f"
+    'options-generator options-gen
+    'menu-path (list gnc:menuname-custom)
+    'renderer (gnc:report-template-renderer/report-guid "2fe3b9833af044abb929a88d5a59620f" "Transaction Report")
+  )
+)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Options for saved report "Balance", based on template "065d5d5a77ba11e8b31e83ada73c5eea"
+(let ()
+  (define (options-gen)
+    (let
+         (
+           (options (gnc:report-template-new-options/report-guid "065d5d5a77ba11e8b31e83ada73c5eea" "Balance Sheet (Multicolumn)"))
+           (new-embedded-report-ids '()) ;; only used with Multicolumn View Reports
+         )
+      options
+    )
+  )
+  (gnc:define-report
+    'version 1
+    'name "Balance"
+    'report-guid "dddddddddddddddddddddddddddddddd"
+    'parent-type "065d5d5a77ba11e8b31e83ada73c5eea"
+    'options-generator options-gen
+    'menu-path (list gnc:menuname-custom)
+    'renderer (gnc:report-template-renderer/report-guid "065d5d5a77ba11e8b31e83ada73c5eea" "Balance Sheet (Multicolumn)")
+  )
+)

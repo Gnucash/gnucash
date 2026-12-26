@@ -111,6 +111,7 @@ Gnucash::GnucashCli::configure_program_options (void)
     report_options.add_options()
     ("report,R", bpo::value (&m_report_cmd),
      _("Execute report related commands. The following commands are supported.\n\n"
+     "  migrate: \tInspect saved-reports-2.8 or convert one saved GUID with --name.\n"
      "  native: \tRun a native report by name or GUID. Omit --name to list.\n"
      "  list: \tLists available reports.\n"
      "  show: \tDescribe the options modified in the named report. A datafile \
@@ -184,6 +185,17 @@ Gnucash::GnucashCli::start ([[maybe_unused]] int argc, [[maybe_unused]] char **a
 {
     Gnucash::CoreApp::start();
 
+    if (m_report_cmd && *m_report_cmd == "migrate")
+    {
+        if (m_native_config || m_print_config || m_native.omit_zero || m_export_type || !m_quotes_cmd.empty () ||
+            m_opt_map.count ("currency") || m_opt_map.count ("price-source") || m_opt_map.count ("stylesheet"))
+        {
+            std::cerr << _("Migration only accepts --name, --start, --end and --output-file.") << '\n';
+            return 1;
+        }
+        return gnc::report::migrate (m_file_to_load.value_or (""), m_report_name.value_or (""),
+                                     m_native, m_output_file.value_or (""));
+    }
 #ifdef GNC_WITHOUT_GUILE
     if (m_report_cmd && (*m_report_cmd == "run" || *m_report_cmd == "show" || *m_report_cmd == "list"))
     {
