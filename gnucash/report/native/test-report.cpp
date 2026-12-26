@@ -2,6 +2,10 @@
 #include "report.hpp"
 #include <Account.h>
 #include <Split.h>
+#include <gncInvoice.h>
+#include <gncCustomer.h>
+#include <gncEntry.h>
+#include <gncOwner.h>
 #include <Transaction.h>
 #include <gnc-commodity.h>
 #include <qof.h>
@@ -141,6 +145,64 @@ test_book (QofBook* book)
     CHECK (output ("pnl", "text").find ("7.51") != std::string::npos);
     CHECK (output ("journal", "json").find ("\"num\":\"1001\"") != std::string::npos);
     rejects ([&] { output ("pnl", "unknown"); });
+    auto mixed = xaccMallocTransaction (book);
+    xaccTransBeginEdit (mixed);
+    xaccTransSetCurrency (mixed, aud);
+    xaccTransSetDatePostedSecs (mixed, dates.front ().start);
+    xaccTransSetDescription (mixed, "Ambiguous");
+    for (auto acc : {bank, expense, equity, income})
+    {
+        auto s = xaccMallocSplit (book);
+        xaccSplitSetParent (s, mixed);
+        xaccSplitSetAccount (s, acc);
+        auto n = gnc_numeric_create (acc == bank || acc == expense ? 1 : -1, 1);
+        xaccSplitSetAmount (s, n);
+        xaccSplitSetValue (s, n);
+    }
+    xaccTransCommitEdit (mixed);
+    int ambiguous = 0;
+    for (const auto& row : rows ("transactions"))
+        if (auto link = std::get_if<Link> (&row[2]); link && link->text == "Ambiguous")
+        {
+            CHECK (std::get<std::string> (row[3]) == "Split Transaction");
+            ++ambiguous;
+        }
+    CHECK (ambiguous == 4);
+
+    auto ar = account ("Debtors", ACCT_TYPE_RECEIVABLE, aud);
+    auto ap = account ("Creditors", ACCT_TYPE_PAYABLE, aud);
+    post (dates[0].start, expense, ap, 700);
+    auto customer = gncCustomerCreate (book);
+    gncCustomerSetName (customer, "Test customer");
+    gncCustomerSetID (customer, "C1");
+    gncCustomerSetCurrency (customer, aud);
+    GncOwner owner {};
+    gncOwnerInitCustomer (&owner, customer);
+    auto invoice = gncInvoiceCreate (book);
+    gncInvoiceSetID (invoice, "INV-1");
+    gncInvoiceSetOwner (invoice, &owner);
+    gncInvoiceSetCurrency (invoice, aud);
+    gncInvoiceSetDateOpened (invoice, dates[0].start);
+    auto entry = gncEntryCreate (book);
+    gncEntrySetDescription (entry, "Work");
+    auto day = time64_to_gdate (dates[0].start);
+    gncEntrySetDateGDate (entry, &day);
+    gncEntrySetQuantity (entry, gnc_numeric_create (2, 1));
+    gncEntrySetInvPrice (entry, gnc_numeric_create (1250, 100));
+    gncEntrySetInvAccount (entry, income);
+    gncInvoiceAddEntry (invoice, entry);
+    CHECK (gncInvoicePostToAccount (invoice, ar, dates[0].start, dates[0].start, "", false, false));
+    auto lines = rows ("invoice-lines");
+    CHECK (lines.size () == 2 && amount (lines.back (), 10, 2500));
+    rejects ([&] { rows ("receivables"); });
+    dates.resize (1);
+    auto receivables = rows ("receivables");
+    CHECK (receivables.size () == 2 && amount (receivables.back (), 5, 2500));
+    auto payables = rows ("payables");
+    CHECK (payables.size () == 2 && amount (payables.back (), 9, 700));
+    dates = periods ({"receivables", "", {"2024-02-01"}});
+    CHECK (amount (rows ("receivables").back (), 6, 2500));
+
 }
 
 int main ()

@@ -11,6 +11,11 @@ if(CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
     find_library(CORE_LIB gnc-core-utils PATH_SUFFIXES gnucash REQUIRED)
     add_library(gnc-engine INTERFACE)
     target_include_directories(gnc-engine INTERFACE ${ENGINE_INCLUDE} ${BOOST_INCLUDE})
+    # Some installed engine packages omit this public dependency of gncOwner.h.
+    if(NOT EXISTS "${ENGINE_INCLUDE}/gnc-lot.h")
+        configure_file(../../../libgnucash/engine/gnc-lot.h include/gnc-lot.h COPYONLY)
+        target_include_directories(gnc-engine INTERFACE ${CMAKE_CURRENT_BINARY_DIR}/include)
+    endif()
     target_link_libraries(gnc-engine INTERFACE ${ENGINE_LIB} ${CORE_LIB} PkgConfig::GLIB)
 endif()
 

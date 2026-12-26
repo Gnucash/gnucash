@@ -2,6 +2,10 @@
 #include "report.hpp"
 #include <Account.hpp>
 #include <Split.h>
+#include <gncInvoice.h>
+#include <gncOwner.h>
+#include <gncEntry.h>
+#include <tuple>
 #include <Transaction.h>
 #include <gnc-commodity.h>
 #include <qof.h>
@@ -314,6 +318,122 @@ detail (QofBook* book, const std::vector<Period>& dates, bool, const Sink& emit)
     }
 }
 
+// Reconstruct each lot at the cutoff. Today's paid flag would suppress
+// invoices paid after a historical reporting date.
+template<GNCAccountType type>
+void
+aging (QofBook* book, const std::vector<Period>& dates, bool omit_zero, const Sink& emit)
+{
+    if (dates.size () != 1)
+        throw std::invalid_argument ("Aging requires one as-of date");
+    auto cutoff = dates.back ().end;
+    auto as_of = time64_to_gdate (cutoff);
+    emit ({"Owner", "Owner ID", "Account", "Commodity", "Current", "1-30", "31-60", "61-90", "91+", "Unallocated", dates.back ().label});
+    auto list = accounts (book);
+    for (auto node = list.get (); node; node = node->next)
+    {
+        auto account = static_cast<Account*> (node->data);
+        if (xaccAccountGetType (account) != type)
+            continue;
+        std::map<GNCLot*, gnc_numeric> lots;
+        for (auto split : xaccAccountGetSplits (account))
+        {
+            if (xaccTransGetDate (xaccSplitGetParent (split)) > cutoff)
+                break;
+            auto it = lots.try_emplace (xaccSplitGetLot (split), gnc_numeric_zero ()).first;
+            it->second = add (it->second, checked (xaccSplitGetAmount (split)));
+        }
+        using Key = std::tuple<std::string, std::string, std::string>;
+        std::map<Key, Amounts> owners;
+        for (const auto& [lot, amount] : lots)
+        {
+            if (gnc_numeric_zero_p (amount))
+                continue;
+            auto invoice = lot ? gncInvoiceGetInvoiceFromLot (lot) : nullptr;
+            GncOwner payment {};
+            auto owner = invoice ? gncInvoiceGetOwner (invoice) :
+                         (lot && gncOwnerGetOwnerFromLot (lot, &payment) ? &payment : nullptr);
+            owner = owner ? gncOwnerGetEndOwner (owner) : nullptr;
+            char guid[GUID_ENCODING_LENGTH + 1] {};
+            if (owner)
+                guid_to_string_buff (gncOwnerGetGUID (owner), guid);
+            auto name = owner ? gncOwnerGetName (owner) : nullptr;
+            auto id = owner ? gncOwnerGetID (owner) : nullptr;
+            Key key {name ? name : "Unassigned", id ? id : "", guid};
+            auto& buckets = owners.try_emplace (key, 7, gnc_numeric_zero ()).first->second;
+            int bucket = 5;
+            if (invoice && gncInvoiceGetDatePosted (invoice) <= cutoff)
+            {
+                auto due = time64_to_gdate (gncInvoiceGetDateDue (invoice));
+                auto days = g_date_days_between (&due, &as_of);
+                bucket = days <= 0 ? 0 : std::min (4, 1 + (days - 1) / 30);
+            }
+            auto value = type == ACCT_TYPE_PAYABLE ? checked (gnc_numeric_neg (amount)) : amount;
+            buckets[bucket] = add (buckets[bucket], value);
+            buckets.back () = add (buckets.back (), value);
+        }
+        for (const auto& [key, buckets] : owners)
+        {
+            if (omit_zero && gnc_numeric_zero_p (buckets.back ()))
+                continue;
+            auto commodity = xaccAccountGetCommodity (account);
+            if (!commodity)
+                throw std::runtime_error ("Missing business account commodity");
+            Row row {std::get<0> (key), std::get<1> (key), account_link (account), gnc_commodity_get_unique_name (commodity)};
+            row.insert (row.end (), buckets.begin (), buckets.end ());
+            emit (row);
+        }
+    }
+}
+
+void
+invoice_lines (QofBook* book, const std::vector<Period>& dates, bool, const Sink& emit)
+{
+    emit ({"Posted", "Due", "Type", "ID", "Owner", "Description", "Quantity", "Currency", "Net", "Tax", "Total"});
+    auto list = accounts (book);
+    std::vector<GncInvoice*> documents;
+    for (auto node = list.get (); node; node = node->next)
+    {
+        auto acc = static_cast<Account*> (node->data);
+        auto type = xaccAccountGetType (acc);
+        if (type != ACCT_TYPE_RECEIVABLE && type != ACCT_TYPE_PAYABLE)
+            continue;
+        auto [first, last] = split_range (acc, dates);
+        for (; first != last; ++first)
+        {
+            auto tx = xaccSplitGetParent (*first);
+            auto invoice = gncInvoiceGetInvoiceFromTxn (tx);
+            if (invoice && gncInvoiceGetPostedTxn (invoice) == tx)
+                documents.push_back (invoice);
+        }
+    }
+    std::sort (documents.begin (), documents.end (), [](auto a, auto b)
+    {
+        return xaccTransOrder (gncInvoiceGetPostedTxn (a), gncInvoiceGetPostedTxn (b)) < 0;
+    });
+    documents.erase (std::unique (documents.begin (), documents.end ()), documents.end ());
+    for (auto invoice : documents)
+    {
+        bool customer = gncInvoiceGetOwnerType (invoice) == GNC_OWNER_CUSTOMER;
+        bool credit = gncInvoiceGetIsCreditNote (invoice);
+        auto currency = gncInvoiceGetCurrency (invoice);
+        if (!currency)
+            throw std::runtime_error ("Missing document currency");
+        auto id = transaction_link (gncInvoiceGetPostedTxn (invoice));
+        id.text = gncInvoiceGetID (invoice);
+        for (auto node = gncInvoiceGetEntries (invoice); node; node = node->next)
+        {
+            auto entry = static_cast<GncEntry*> (node->data);
+            auto net = checked (gncEntryGetDocValue (entry, true, customer, credit));
+            auto tax = checked (gncEntryGetDocTaxValue (entry, true, customer, credit));
+            emit ({iso_date (gncInvoiceGetDatePosted (invoice)), iso_date (gncInvoiceGetDateDue (invoice)),
+                   gncInvoiceGetTypeString (invoice), id, gncOwnerGetName (gncInvoiceGetOwner (invoice)),
+                   gncEntryGetDescription (entry), checked (gncEntryGetDocQuantity (entry, credit)),
+                   gnc_commodity_get_unique_name (currency), net, tax, add (net, tax)});
+        }
+    }
+}
+
 void
 journal (QofBook* book, const std::vector<Period>& dates, bool, const Sink& emit)
 {
@@ -378,6 +498,9 @@ registry ()
         {"transactions", "2fe3b9833af044abb929a88d5a59620f", "Transaction Report", detail<Detail::transactions>},
         {"register", "22104e02654c4adba844ee75a3f8d173", "Register", detail<Detail::account_register>},
         {"ledger", "2e22929e5c5b4b769f615a815ef0c20f", "General Ledger", detail<Detail::ledger>},
+        {"receivables", "9cf76bed17f14401b8e3e22d0079cb98", "Receivable Aging", aging<ACCT_TYPE_RECEIVABLE>},
+        {"payables", "e57770f2dbca46619d6dac4ac5469b50", "Payable Aging", aging<ACCT_TYPE_PAYABLE>},
+        {"invoice-lines", "517b165855154db1a01c11e941f42fe2", "Posted Invoice and Bill Lines", invoice_lines},
         {"journal", "25455562bd234dd0b048ecc5a8af9e43", "General Journal", journal}
     };
     return reports;
