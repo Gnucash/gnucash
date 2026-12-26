@@ -182,11 +182,18 @@ deserialize (const std::string& input)
     return options;
 }
 
-void
-render (QofBook* book, const Options& options, const std::string& format, std::ostream& out)
+Report::Report (Options options)
+    : m_options {std::move (options)}, m_definition {lookup (m_options.report)},
+      m_dates {periods (m_options)}
 {
-    const auto& def = lookup (options.report);
-    auto dates = periods (options);
+}
+
+void
+Report::render (QofBook* book, const std::string& format, std::ostream& out) const
+{
+    if (!book)
+        throw std::invalid_argument ("Missing report book");
+    const auto& def = m_definition;
     bool html = format == "html", csv = format == "csv", json_output = format == "json";
     if (!html && !csv && !json_output && format != "text")
         throw std::invalid_argument ("Expected html, csv, json or text");
@@ -202,7 +209,7 @@ render (QofBook* book, const Options& options, const std::string& format, std::o
     std::ostringstream plots;
     bool header = true, first = true;
     size_t width = 0;
-    def.generate (book, dates, options, [&](const Row& row)
+    def.generate (book, m_dates, m_options, [&](const Row& row)
     {
         if (header)
             width = row.size ();

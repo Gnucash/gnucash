@@ -58,6 +58,22 @@ Options load_config (const std::string& filename);
 Options deserialize (const std::string&);
 std::string serialize (const Options&);
 void write_chart_library (std::ostream&);
-void render (QofBook*, const Options&, const std::string& format, std::ostream&);
+
+// A report owns its settings and resolved date boundaries. Each render
+// reads the current book and retains no engine objects between refreshes.
+class Report
+{
+public:
+    explicit Report (Options);
+    const char* title () const { return m_definition.title; }
+    const Options& options () const { return m_options; }
+    void render (QofBook*, const std::string& format, std::ostream&) const;
+
+private:
+    Options m_options;
+    const Definition& m_definition;
+    std::vector<Period> m_dates;
+};
+
 int run (const std::string& file, const Options&, const std::string& format, const std::string& output);
 }

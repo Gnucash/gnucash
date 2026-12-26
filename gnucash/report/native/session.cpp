@@ -51,8 +51,7 @@ run (const std::string& file, const Options& options, const std::string& format,
 {
     try
     {
-        lookup (options.report);
-        periods (options);
+        Report report {options};
         if (file.empty ())
             throw std::invalid_argument ("Missing book filename");
         std::unique_ptr<QofSession, decltype (&qof_session_destroy)> session {qof_session_new (qof_book_new ()), qof_session_destroy};
@@ -67,7 +66,7 @@ run (const std::string& file, const Options& options, const std::string& format,
             throw std::runtime_error ("Book is empty or failed to load");
         if (output.empty ())
         {
-            render (book, options, format, std::cout);
+            report.render (book, format, std::cout);
             if (!std::cout.flush ())
                 throw std::runtime_error ("Cannot flush report");
             return 0;
@@ -80,7 +79,7 @@ run (const std::string& file, const Options& options, const std::string& format,
         {
             FileBuffer buffer (fp.get ());
             std::ostream out (&buffer);
-            render (book, options, format, out);
+            report.render (book, format, out);
             if (!out.flush () || std::fclose (fp.release ()) != 0)
                 throw std::runtime_error ("Cannot finish writing report");
         }

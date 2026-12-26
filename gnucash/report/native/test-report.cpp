@@ -85,6 +85,10 @@ test_book (QofBook* book)
     };
 
     Options opts {"pnl", "2024-01-01", {"2024-01-31", "2024-02-29"}, true};
+    Report report {opts};
+    std::ostringstream before;
+    report.render (book, "text", before);
+    rejects ([&] { report.render (nullptr, "text", before); });
     auto dates = periods (opts);
     post (dates[0].start - 1, bank, income, 500);
     post (dates[0].start, bank, income, 1001);
@@ -137,7 +141,7 @@ test_book (QofBook* book)
     {
         std::ostringstream out;
         opts.report = name;
-        render (book, opts, format, out);
+        Report {opts}.render (book, format, out);
         return out.str ();
     };
     CHECK (output ("summary", "html").find ("A&amp;B &lt;bank&gt;") != std::string::npos);
@@ -151,6 +155,14 @@ test_book (QofBook* book)
     CHECK (bars.find ("<canvas id=\"plot2\"") == std::string::npos);
     CHECK (output ("net-worth-line", "html").find ("{\"type\":\"line\",\"data\":") != std::string::npos);
     CHECK (output ("income-expense", "text").find ("Net income\t7.51\t6") != std::string::npos);
+
+    std::ostringstream refreshed, restored;
+    report.render (book, "text", refreshed);
+    Report {deserialize (serialize (report.options ()))}.render (book, "text", restored);
+    CHECK (report.options ().report == "pnl");
+    CHECK (before.str () != refreshed.str ());
+    CHECK (refreshed.str ().find ("7.51") != std::string::npos);
+    CHECK (refreshed.str () == restored.str ());
 
     auto legacy = deserialize (R"({"version":1,"template_guid":"0e94fd0277ba11e8825d43e27232c9d4","start":"","ends":[],"omit_zero":true})");
     CHECK (legacy.currency.empty () && legacy.report == "pnl");
