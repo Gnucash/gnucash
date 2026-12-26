@@ -61,6 +61,7 @@ public:
         return dbi_conn_error(m_conn, nullptr); }
     QofBackend* qbe () const noexcept { return m_qbe; }
     dbi_conn conn() const noexcept { return m_conn; }
+    bool readonly () const noexcept { return m_readonly; }
     inline void set_error(QofBackendError error, unsigned int repeat,
                           bool retry) noexcept override
     {

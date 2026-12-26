@@ -863,7 +863,8 @@ GncDbiBackend<Type>::load (QofBook* book, QofBackendLoadType loadType)
 
     GncSqlBackend::load(book, loadType);
 
-    if (Type == DbType::DBI_SQLITE)
+    // Setting the feature commits the book and can write slots during a report.
+    if (Type == DbType::DBI_SQLITE && !static_cast<GncDbiSqlConnection*>(m_conn)->readonly ())
         gnc_features_set_used(book, GNC_FEATURE_SQLITE3_ISO_DATES);
 
     if (GNUCASH_RESAVE_VERSION > get_table_version("Gnucash"))
