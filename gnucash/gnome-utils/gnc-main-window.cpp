@@ -33,7 +33,6 @@
 #include <gdk/gdk.h>
 #include <gdk/gdkkeysyms.h>
 #include "dialog-options.hpp"
-#include <libguile.h>
 
 #include <config.h>
 

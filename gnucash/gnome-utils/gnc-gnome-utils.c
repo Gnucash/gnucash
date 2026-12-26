@@ -32,7 +32,6 @@
 #include "gnc-file.h"
 #include "gnc-hooks.h"
 #include "gnc-filepath-utils.h"
-#include "gnc-menu-extensions.h"
 #include "gnc-component-manager.h"
 #include "gnc-splash.h"
 #include "gnc-window.h"
@@ -52,7 +51,8 @@
 #import <Cocoa/Cocoa.h>
 #endif
 
-extern SCM scm_init_sw_gnome_utils_module(void);
+static void (*ui_status_changed) (gboolean);
+static void (*extensions_shutdown) (void);
 
 static QofLogModule log_module = GNC_MOD_GUI;
 static int gnome_is_running = FALSE;
@@ -70,15 +70,12 @@ const gchar *msg_no_help_reason =
 const gchar *msg_no_help_location = N_("Expected location");
 
 void
-gnc_gnome_utils_init (void)
+gnc_gnome_utils_init_with_callbacks (void (*status_changed) (gboolean), void (*shutdown) (void))
 {
     gnc_component_manager_init ();
-
-    scm_init_sw_gnome_utils_module();
-    scm_c_use_module ("sw_gnome_utils");
-    scm_c_use_module("gnucash gnome-utils");
+    ui_status_changed = status_changed;
+    extensions_shutdown = shutdown;
 }
-
 
 /* gnc_configure_date_format
  *    sets dateFormat to the current value on the scheme side
@@ -581,14 +578,16 @@ gnc_ui_start_event_loop (void)
     id = g_timeout_add_full (G_PRIORITY_DEFAULT_IDLE, 10000, /* 10 secs */
                              gnc_ui_check_events, NULL, NULL);
 
-    scm_call_1(scm_c_eval_string("gnc:set-ui-status"), SCM_BOOL_T);
+    if (ui_status_changed)
+        ui_status_changed (TRUE);
 
     /* Enter gnome event loop */
     gtk_main ();
 
     g_source_remove (id);
 
-    scm_call_1(scm_c_eval_string("gnc:set-ui-status"), SCM_BOOL_F);
+    if (ui_status_changed)
+        ui_status_changed (FALSE);
 
     gnome_is_running = FALSE;
     gnome_is_terminating = FALSE;
@@ -722,7 +721,8 @@ gnc_gui_destroy (void)
         gnc_ui_util_remove_registered_prefs ();
         gnc_prefs_remove_registered ();
     }
-    gnc_extensions_shutdown ();
+    if (extensions_shutdown)
+        extensions_shutdown ();
 }
 
 static void

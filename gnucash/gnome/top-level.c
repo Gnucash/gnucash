@@ -44,9 +44,7 @@
 #include "gnc-file.h"
 #include "gnc-hooks.h"
 #include "gncInvoice.h"
-#include "gfec.h"
 #include "gnc-main-window.h"
-#include "gnc-menu-extensions.h"
 #include "gnc-plugin-menu-additions.h" /* FIXME Remove this line*/
 #include "gnc-plugin-account-tree.h" /* FIXME Remove this line*/
 #include "gnc-plugin-basic-commands.h" /* FIXME Remove this line*/
@@ -58,7 +56,7 @@
 #include "gnc-plugin-manager.h" /* FIXME Remove this line*/
 #include "gnc-html.h"
 #include "gnc-gnome-utils.h"
-#include "gnc-report.h"
+#include "gnc-report-core.h"
 #include "gnc-split-reg.h"
 #include "gnc-state.h"
 #include "gnc-ui.h"
@@ -69,7 +67,6 @@
 #include "search-core-type.h"
 #include "search-owner.h"
 #include "top-level.h"
-#include "window-report.h"
 #include "gnc-window.h"
 #include "gnc-gkeyfile-utils.h"
 

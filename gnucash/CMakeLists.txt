@@ -114,6 +114,7 @@ gnc_generate_gresources(BASE gnucash-gresources RESOURCE_FILES ${gnucash_GRESOUR
 
 set (gnucash_SOURCES
   gnucash.cpp
+  gnucash-gui-guile.cpp
   gnucash-commands.cpp
   gnucash-commands-guile.cpp
   gnucash-core-app.cpp
@@ -306,7 +307,7 @@ install(FILES ${ENVIRONMENT_FILE_DIR}/environment DESTINATION
 
 
 set_local_dist(gnucash_DIST_local CMakeLists.txt environment.in generate-gnc-script
-    gnucash.cpp gnucash-commands.cpp gnucash-commands-guile.cpp gnucash-cli.cpp gnucash-core-app.cpp
+    gnucash.cpp gnucash-gui-guile.cpp gnucash-commands.cpp gnucash-commands-guile.cpp gnucash-cli.cpp gnucash-core-app.cpp
     gnucash-locale-macos.mm gnucash-locale-windows.c gnucash.rc.in
     gnucash-valgrind.in gnucash-manifest.rc gnucash-utf8.manifest
     ${gnucash_GRESOURCES}

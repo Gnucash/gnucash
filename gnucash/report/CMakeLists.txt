@@ -6,6 +6,7 @@ add_subdirectory(test)
 
 set (report_HEADERS
   gnc-report.h
+  gnc-report-core.h
 )
 
 # Command to generate the swig-report.c wrapper file
