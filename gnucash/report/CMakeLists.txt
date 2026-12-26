@@ -1,3 +1,4 @@
+add_subdirectory(native)
 
 add_subdirectory(reports)
 add_subdirectory(stylesheets)
@@ -130,4 +131,5 @@ set_local_dist(report_DIST_local CMakeLists.txt
   ${report_eguile_parts_SCHEME} ${report_eguile_SCHEME})
 
 set(report_DIST ${report_DIST_local}
+                ${native_DIST}
                 ${reports_DIST} ${stylesheets_DIST} ${test_report_DIST} PARENT_SCOPE)

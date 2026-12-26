@@ -24,6 +24,7 @@
 #endif
 
 #include "gnucash-commands.hpp"
+#include "native/report.hpp"
 #include "gnucash-core-app.hpp"
 
 #include <glib/gi18n.h>
@@ -57,6 +58,7 @@ namespace Gnucash {
         std::vector<std::string> m_quotes_cmd;
         boost::optional <std::string> m_namespace;
         bool m_verbose = false;
+        gnc::report::Options m_native;
 
         boost::optional <std::string> m_report_cmd;
         boost::optional <std::string> m_report_name;
@@ -107,10 +109,14 @@ Gnucash::GnucashCli::configure_program_options (void)
     report_options.add_options()
     ("report,R", bpo::value (&m_report_cmd),
      _("Execute report related commands. The following commands are supported.\n\n"
+     "  native: \tRun a native report by name or GUID. Omit --name to list.\n"
      "  list: \tLists available reports.\n"
      "  show: \tDescribe the options modified in the named report. A datafile \
 may be specified to describe some saved options.\n"
      "  run: \tRun the named report in the given GnuCash datafile.\n"))
+    ("start", bpo::value (&m_native.start), _("Native report start (YYYY-MM-DD)"))
+    ("end", bpo::value (&m_native.ends)->composing (), _("Native report end (YYYY-MM-DD), repeat for more columns"))
+    ("omit-zero", bpo::bool_switch (&m_native.omit_zero), _("Hide zero balances in native reports"))
     ("name", bpo::value (&m_report_name),
      _("Name of the report to run\n"))
     ("export-type", bpo::value (&m_export_type),
@@ -171,6 +177,18 @@ Gnucash::GnucashCli::start ([[maybe_unused]] int argc, [[maybe_unused]] char **a
 
     if (m_report_cmd)
     {
+        if (*m_report_cmd == "native")
+        {
+            if (!m_report_name)
+            {
+                for (const auto& def : gnc::report::registry ())
+                    std::cout << def.name << '\t' << def.guid << '\t' << def.title << '\n';
+                return 0;
+            }
+            m_native.report = *m_report_name;
+            return gnc::report::run (m_file_to_load.value_or (""), m_native,
+                                     m_export_type.value_or ("html"), m_output_file.value_or (""));
+        }
         if (*m_report_cmd == "run")
         {
             if (!m_file_to_load || m_file_to_load->empty())

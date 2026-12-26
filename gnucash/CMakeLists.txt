@@ -145,7 +145,7 @@ target_compile_definitions(gnucash-cli PRIVATE -DG_LOG_DOMAIN=\"gnc.bin\")
 
 target_link_libraries (gnucash-cli
    gnc-app-utils
-   gnc-engine gnc-core-utils gnucash-guile gnc-report
+   gnc-engine gnc-core-utils gnucash-guile gnc-report gnc-native-reports
    ${GUILE_LDFLAGS} PkgConfig::GLIB2
    ${Boost_LIBRARIES}
 )

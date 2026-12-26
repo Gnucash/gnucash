@@ -1,0 +1,36 @@
+# This directory can also be built against an existing GnuCash installation.
+if(CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
+    cmake_minimum_required(VERSION 3.19)
+    project(gnc-native-report LANGUAGES CXX)
+    enable_testing()
+    find_package(PkgConfig REQUIRED)
+    pkg_check_modules(GLIB REQUIRED IMPORTED_TARGET glib-2.0 gobject-2.0)
+    find_path(ENGINE_INCLUDE Account.hpp PATH_SUFFIXES gnucash REQUIRED)
+    find_path(BOOST_INCLUDE boost/json/src.hpp REQUIRED)
+    find_library(ENGINE_LIB gnc-engine PATH_SUFFIXES gnucash REQUIRED)
+    find_library(CORE_LIB gnc-core-utils PATH_SUFFIXES gnucash REQUIRED)
+    add_library(gnc-engine INTERFACE)
+    target_include_directories(gnc-engine INTERFACE ${ENGINE_INCLUDE} ${BOOST_INCLUDE})
+    target_link_libraries(gnc-engine INTERFACE ${ENGINE_LIB} ${CORE_LIB} PkgConfig::GLIB)
+endif()
+
+add_library(gnc-native-reports STATIC report.cpp output.cpp session.cpp report.hpp)
+target_compile_features(gnc-native-reports PUBLIC cxx_std_17)
+target_link_libraries(gnc-native-reports PUBLIC gnc-engine)
+target_include_directories(gnc-native-reports PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/..)
+add_executable(gnc-native-report main.cpp)
+target_link_libraries(gnc-native-report PRIVATE gnc-native-reports)
+add_executable(test-native-report test-report.cpp)
+target_link_libraries(test-native-report PRIVATE gnc-native-reports)
+add_test(NAME native-report COMMAND test-native-report)
+if(TARGET check)
+    add_dependencies(check test-native-report gnc-native-report)
+endif()
+if(NOT CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
+    set_dist_list(native_DIST CMakeLists.txt report.hpp report.cpp output.cpp session.cpp
+                  main.cpp test-report.cpp test-cli.cmake)
+endif()
+add_test(NAME native-report-xml
+         COMMAND ${CMAKE_COMMAND} -DPROGRAM=$<TARGET_FILE:gnc-native-report>
+                 -DBOOK=${CMAKE_CURRENT_SOURCE_DIR}/../../../doc/examples/reg_doc_example.gnucash
+                 -P ${CMAKE_CURRENT_SOURCE_DIR}/test-cli.cmake)
