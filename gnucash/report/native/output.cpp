@@ -144,8 +144,14 @@ serialize (const Options& options)
     json::array ends;
     for (const auto& date : options.ends)
         ends.emplace_back (date);
-    return json::serialize (json::object {{"version", 2}, {"currency", options.currency}, {"price_source", options.price_source}, {"template_guid", lookup (options.report).guid},
-                                         {"start", options.start}, {"ends", ends}, {"omit_zero", options.omit_zero}});
+    json::object config {{"version", 2}, {"currency", options.currency}, {"price_source", options.price_source}, {"template_guid", lookup (options.report).guid},
+                                         {"start", options.start}, {"ends", ends}, {"omit_zero", options.omit_zero}};
+    if (options.stylesheet != "plain")
+    {
+        config["version"] = 3;
+        config["stylesheet"] = options.stylesheet;
+    }
+    return json::serialize (config);
 }
 
 Options
@@ -165,10 +171,13 @@ deserialize (const std::string& input)
     auto parsed = json::parse (input);
     const auto& obj = parsed.as_object ();
     auto version = obj.at ("version").as_int64 ();
-    if (!((version == 1 && obj.size () == 5) || (version == 2 && obj.size () == 7)))
+    if (!((version == 1 && obj.size () == 5) || (version == 2 && obj.size () == 7) ||
+          (version == 3 && obj.size () == 8)))
         throw std::invalid_argument ("Unsupported report configuration");
     Options options;
-    if (version == 2)
+    if (version == 3)
+        options.stylesheet = read_string (obj.at ("stylesheet"));
+    if (version >= 2)
     {
         options.currency = read_string (obj.at ("currency"));
         options.price_source = read_string (obj.at ("price_source"));
@@ -198,10 +207,19 @@ Report::render (QofBook* book, const std::string& format, std::ostream& out) con
     if (!html && !csv && !json_output && format != "text")
         throw std::invalid_argument ("Expected html, csv, json or text");
     if (html)
+    {
         out << "<!doctype html><html><head><meta charset=\"utf-8\"><title>" << escape (def.title)
             << "</title><style>body{font-family:sans-serif}table{border-collapse:collapse}"
                "th,td{padding:.35em .65em;border-bottom:1px solid #ccc}.number{text-align:right;"
-               "font-variant-numeric:tabular-nums}</style></head><body><h1>" << escape (def.title) << "</h1><table>\n";
+               "font-variant-numeric:tabular-nums}tr{break-inside:avoid}";
+        if (m_options.stylesheet == "compact")
+            out << "body{font-size:10pt}th,td{padding:.1em .35em}h1{font-size:14pt}";
+        else if (m_options.stylesheet == "ledger")
+            out << "th{background:#214658;color:white}tr:nth-child(odd){background:#edf3f5}"
+                   "td.number{white-space:nowrap}td.neg{color:#a12222}"
+                   "@media print{th{background:white;color:black;border-bottom:2px solid black}}";
+        out << "</style></head><body><h1>" << escape (def.title) << "</h1><table>\n";
+    }
     if (json_output)
         out << "{\"template_guid\":\"" << def.guid << "\",\"columns\":";
     bool chart = html && def.chart != Chart::none;
@@ -228,7 +246,13 @@ Report::render (QofBook* book, const std::string& format, std::ostream& out) con
                 out << (csv || json_output ? ',' : '\t');
             if (html)
             {
-                out << (header ? "<th>" : std::holds_alternative<gnc_numeric> (cell) ? "<td class=\"number\">" : "<td>");
+                if (header)
+                    out << "<th>";
+                else if (auto number = std::get_if<gnc_numeric> (&cell))
+                    out << (m_options.stylesheet == "ledger" && gnc_numeric_negative_p (*number) ?
+                            "<td class=\"number neg\">" : "<td class=\"number\">");
+                else
+                    out << "<td>";
                 html_cell (out, cell);
                 out << (header ? "</th>" : "</td>");
             }

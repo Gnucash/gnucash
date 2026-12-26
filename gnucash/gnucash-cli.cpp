@@ -122,6 +122,7 @@ may be specified to describe some saved options.\n"
     ("end", bpo::value (&m_native.ends)->composing (), _("Native report end (YYYY-MM-DD), repeat for more columns"))
     ("currency", bpo::value (&m_native.currency), _("Native statement or chart currency (e.g. AUD)"))
     ("price-source", bpo::value (&m_native.price_source), _("Native price source (before, nearest or latest)"))
+    ("stylesheet", bpo::value (&m_native.stylesheet), _("Native HTML stylesheet (plain, compact or ledger)"))
     ("omit-zero", bpo::bool_switch (&m_native.omit_zero), _("Hide zero balances in native reports"))
     ("name", bpo::value (&m_report_name),
      _("Name of the report to run\n"))
@@ -150,7 +151,7 @@ Gnucash::GnucashCli::native_report ()
         if (m_native_config)
         {
             if (m_report_name || m_opt_map.count ("start") || m_opt_map.count ("end") ||
-                m_opt_map.count ("currency") || m_opt_map.count ("price-source") || m_native.omit_zero)
+                m_opt_map.count ("currency") || m_opt_map.count ("price-source") || m_opt_map.count ("stylesheet") || m_native.omit_zero)
                 throw std::invalid_argument (_("Report settings cannot override --report-config."));
             m_native = gnc::report::load_config (*m_native_config);
         }
@@ -199,7 +200,7 @@ Gnucash::GnucashCli::start ([[maybe_unused]] int argc, [[maybe_unused]] char **a
 #endif
     if ((!m_report_cmd || *m_report_cmd != "native") &&
         (m_native_config || m_print_config || m_native.omit_zero || m_opt_map.count ("start") ||
-         m_opt_map.count ("end") || m_opt_map.count ("currency") || m_opt_map.count ("price-source")))
+         m_opt_map.count ("end") || m_opt_map.count ("currency") || m_opt_map.count ("price-source") || m_opt_map.count ("stylesheet")))
     {
         std::cerr << _("Native report settings require --report native.") << '\n';
         return 1;

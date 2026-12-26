@@ -22,6 +22,7 @@ constexpr auto end_date = N_("End Date");
 constexpr auto omit_zero = N_("Omit zero balances");
 constexpr auto currency = N_("Report currency code");
 constexpr auto price_source = N_("Price Source");
+constexpr auto stylesheet = N_("Style Sheet");
 constexpr auto monthly = N_("Show monthly columns");
 
 std::string
@@ -38,6 +39,7 @@ read_options (GncOptionDB* db)
 {
     gnc::report::Options options;
     options.report = db->lookup_string_option (general, report_name);
+    options.stylesheet = db->lookup_string_option (general, stylesheet);
     options.currency = db->lookup_string_option (general, currency);
     options.price_source = db->lookup_string_option (general, price_source);
     options.omit_zero = db->find_option (general, omit_zero)->get_value<bool> ();
@@ -121,6 +123,11 @@ gnc_native_report_dialog (GtkWindow* parent, const char* guid)
                                              {"latest", N_("Latest price"), Key::STRING}};
         gnc_register_multichoice_option (db.get (), general, price_source, "g", N_("Price to use when converting amounts."),
                                          "before", std::move (sources));
+        GncMultichoiceOptionChoices styles {{"plain", N_("Plain"), Key::STRING},
+                                            {"compact", N_("Compact"), Key::STRING},
+                                            {"ledger", N_("Ledger"), Key::STRING}};
+        gnc_register_multichoice_option (db.get (), general, stylesheet, "h", N_("Style for display and printing."),
+                                         "plain", std::move (styles));
         auto editor = new GncOptionsDialog (_("Native Report"), parent);
         gtk_window_set_transient_for (GTK_WINDOW (editor->get_widget ()), parent);
         editor->set_apply_cb (apply, nullptr);

@@ -164,6 +164,17 @@ test_book (QofBook* book)
     CHECK (refreshed.str ().find ("7.51") != std::string::npos);
     CHECK (refreshed.str () == restored.str ());
 
+    auto plain = output ("journal", "json");
+    opts.stylesheet = "ledger";
+    CHECK (output ("journal", "html").find ("class=\"number neg\"") != std::string::npos);
+    CHECK (deserialize (serialize (opts)).stylesheet == "ledger");
+    CHECK (output ("journal", "json") == plain);
+    opts.stylesheet = "compact";
+    CHECK (output ("journal", "html").find ("font-size:10pt") != std::string::npos);
+    opts.stylesheet = "</style><script>";
+    rejects ([&] { serialize (opts); });
+    rejects ([&] { output ("journal", "html"); });
+    opts.stylesheet = "plain";
     auto legacy = deserialize (R"({"version":1,"template_guid":"0e94fd0277ba11e8825d43e27232c9d4","start":"","ends":[],"omit_zero":true})");
     CHECK (legacy.currency.empty () && legacy.report == "pnl");
     opts.currency = "AUD";

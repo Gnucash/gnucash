@@ -1,4 +1,4 @@
-# Native report preview
+# Native reports
 
 The standalone runner uses the engine and its read-only session API. It does
 not initialise Guile, GTK or WebKit. The normal GnuCash build still needs
@@ -52,16 +52,27 @@ engine must find its own data and loadable backends. In a GnuCash build
 tree use GNC_UNINSTALLED=YES and GNC_BUILDDIR pointing at that tree.
 Use a new output filename. Existing files are refused, including the book.
 
-In a full application build, choose **Reports → Native Report** for
-a GncOptionDB editor. Each application of the settings opens a report tab.
-Use Refresh to read changes from the book and Print for a hard copy. The
-tab saves its configuration as JSON in the window state. The regular CLI provides
-`gnucash-cli --report native` to list reports and, for example,
+## Share report settings between GTK and the CLI
+
+In a full build, select a report under **Reports → Native Reports**.
+The menu passes the template GUID to the options editor. Applying the
+settings opens a tab. Refresh reads the current book again. Print uses
+the displayed HTML. Tabs store their JSON settings in the window state.
+
+Use **File → Save Report Configuration As…** on the tab to create a new
+JSON file. Open it through **Reports → Native Reports → Open Report
+Configuration…** or supply it to the CLI. The file contains settings only.
+The report always runs against the book you open.
 
 ```sh
-gnucash-cli --report native --name pnl --start 2001-05-01 --end 2001-05-31 --currency USD --print-config >pnl.json
-gnucash-cli --report native --report-config pnl.json --export-type text doc/examples/reg_doc_example.gnucash
+gnucash-cli --report native --name pnl --start 2001-05-01 --end 2001-05-31 --currency USD --stylesheet ledger --print-config --output-file pnl.json
+gnucash-cli --report native --report-config pnl.json --export-type html doc/examples/reg_doc_example.gnucash
 ```
+
+The Plain style keeps the original table layout. Compact reduces padding
+for printing. Ledger adds alternate row shading and marks negative values
+in red. The style has no effect on CSV, JSON or text data. The native
+loader accepts only the three built-in style names.
 
 ## Reading the results
 
@@ -103,8 +114,10 @@ gnucash-cli --report native --report-config pnl.json --export-type text doc/exam
 ## Scope
 
 This is an experimental subset. The native GUIDs match corresponding reports
-where applicable, but option schemas and report layouts differ. Version 2
-JSON adds currency and price source and still reads version 1 settings. It does not execute or migrate Scheme.
+where applicable, but option schemas and report layouts differ. The loader accepts
+version 1 settings, version 2 with currency and price source, and version 3
+with a stylesheet. Plain configurations still use version 2 for compatibility.
+The loader does not evaluate Scheme or convert legacy saved templates.
 Keep existing saved reports. Cross-format checks test internal consistency.
 Accounting fixtures test specific expected values. Neither establishes full
 parity with the original reports.

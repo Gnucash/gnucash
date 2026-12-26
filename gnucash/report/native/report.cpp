@@ -652,6 +652,8 @@ journal (QofBook* book, const std::vector<Period>& dates, const Options&, const 
 std::vector<Period>
 periods (const Options& options)
 {
+    if (options.stylesheet != "plain" && options.stylesheet != "compact" && options.stylesheet != "ledger")
+        throw std::invalid_argument ("Expected stylesheet plain, compact or ledger");
     if (options.price_source != "before" && options.price_source != "nearest" && options.price_source != "latest")
         throw std::invalid_argument ("Expected price source before, nearest or latest");
     if (options.currency.empty () && options.price_source != "before")

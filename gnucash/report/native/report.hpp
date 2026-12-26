@@ -27,6 +27,7 @@ struct Options
     bool omit_zero = false;
     std::string currency {};
     std::string price_source {"before"};
+    std::string stylesheet {"plain"};
 };
 
 struct Link
