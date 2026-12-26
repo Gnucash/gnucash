@@ -44,6 +44,37 @@ public:
         return traits_type::eq_int_type (c, traits_type::eof ()) ? traits_type::not_eof (c) : sputc (traits_type::to_char_type (c));
     }
 };
+
+template<typename Writer>
+void
+write_new_file (const std::string& output, Writer write)
+{
+    // Exclusive creation prevents truncating an existing book or a hard link to it.
+    std::unique_ptr<FILE, int (*) (FILE*)> fp {g_fopen (output.c_str (), "wbx"), std::fclose};
+    if (!fp)
+        throw std::runtime_error ("Cannot create report: " + std::string (g_strerror (errno)));
+    try
+    {
+        FileBuffer buffer (fp.get ());
+        std::ostream out (&buffer);
+        write (out);
+        if (!out.flush () || std::fclose (fp.release ()) != 0)
+            throw std::runtime_error ("Cannot finish writing report");
+    }
+    catch (...)
+    {
+        fp.reset ();
+        g_remove (output.c_str ());
+        throw;
+    }
+}
+}
+
+void
+save_config (const std::string& filename, const Options& options)
+{
+    auto json = serialize (options);
+    write_new_file (filename, [&](std::ostream& out) { out << json << '\n'; });
 }
 
 int
@@ -71,24 +102,7 @@ run (const std::string& file, const Options& options, const std::string& format,
                 throw std::runtime_error ("Cannot flush report");
             return 0;
         }
-        // Exclusive creation prevents truncating an existing book or a hard link to it.
-        std::unique_ptr<FILE, int (*) (FILE*)> fp {g_fopen (output.c_str (), "wbx"), std::fclose};
-        if (!fp)
-            throw std::runtime_error ("Cannot create report: " + std::string (g_strerror (errno)));
-        try
-        {
-            FileBuffer buffer (fp.get ());
-            std::ostream out (&buffer);
-            report.render (book, format, out);
-            if (!out.flush () || std::fclose (fp.release ()) != 0)
-                throw std::runtime_error ("Cannot finish writing report");
-        }
-        catch (...)
-        {
-            fp.reset ();
-            g_remove (output.c_str ());
-            throw;
-        }
+        write_new_file (output, [&](std::ostream& out) { report.render (book, format, out); });
         return 0;
     }
     catch (const std::exception& error)

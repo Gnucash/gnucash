@@ -100,12 +100,23 @@ if(DEFINED CLI)
                     RESULT_VARIABLE standalone_status OUTPUT_VARIABLE standalone)
     execute_process(COMMAND "${CLI}" --report native --report-config "${config}" --name ledger "${BOOK}"
                     RESULT_VARIABLE conflict OUTPUT_QUIET ERROR_QUIET)
+    set(saved "${config}.saved")
+    file(REMOVE "${saved}")
+    execute_process(COMMAND "${CLI}" --report native --report-config "${config}" --print-config --output-file "${saved}"
+                    RESULT_VARIABLE saved_status OUTPUT_VARIABLE unexpected)
+    execute_process(COMMAND "${CLI}" --report native --name ledger --print-config --output-file "${saved}"
+                    RESULT_VARIABLE overwritten ERROR_QUIET)
+    file(READ "${saved}" saved_data)
+    file(READ "${config}" original)
+    file(REMOVE "${saved}")
+    if(NOT saved_status EQUAL 0 OR NOT unexpected STREQUAL "" OR overwritten EQUAL 0 OR NOT saved_data STREQUAL original)
+        message(FATAL_ERROR "Saving a native configuration must create a new file without overwriting")
+    endif()
     if(NOT WITH_GUILE)
         execute_process(COMMAND "${CLI}" --report list RESULT_VARIABLE listed OUTPUT_VARIABLE catalog)
         execute_process(COMMAND "${CLI}" --report native OUTPUT_VARIABLE native_catalog)
         execute_process(COMMAND "${CLI}" --report show --report-config "${config}"
                         RESULT_VARIABLE shown OUTPUT_VARIABLE settings)
-        file(READ "${config}" original)
         execute_process(COMMAND "${CLI}" --report run --report-config "${config}" --export-type json "${BOOK}"
                         RESULT_VARIABLE ran OUTPUT_VARIABLE replay)
         execute_process(COMMAND "${CLI}" --report run "${BOOK}" RESULT_VARIABLE missing OUTPUT_QUIET ERROR_QUIET)

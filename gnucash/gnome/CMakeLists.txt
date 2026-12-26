@@ -43,6 +43,7 @@ set (gnc_gnome_noinst_HEADERS
   gnc-plugin-business.h
   gnc-plugin-register.h
   gnc-plugin-report-system.h
+  gnc-plugin-native-reports.h
   gnc-plugin-page-account-tree.h
   gnc-plugin-page-budget.h
   gnc-plugin-page-invoice.h
@@ -115,6 +116,7 @@ set (gnc_gnome_SOURCES
   gnc-plugin-business.c
   gnc-plugin-register.c
   gnc-plugin-report-system.c
+  gnc-plugin-native-reports.cpp
   dialog-native-report.cpp
   gnc-plugin-page-account-tree.cpp
   gnc-plugin-page-budget.cpp
@@ -144,7 +146,7 @@ target_link_libraries(gnc-gnome
     gnc-gnome-search
     gnc-ledger-core
     gnc-report
-    gnc-native-reports
+    gnc-native-menu
     gnc-register-gnome
     gnc-register-core
     gnc-gnome-utils

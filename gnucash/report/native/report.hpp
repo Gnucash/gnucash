@@ -54,6 +54,7 @@ struct Definition
 const std::vector<Definition>& registry ();
 const Definition& lookup (const std::string&);
 std::vector<Period> periods (const Options&);
+void save_config (const std::string& filename, const Options&);
 Options load_config (const std::string& filename);
 Options deserialize (const std::string&);
 std::string serialize (const Options&);

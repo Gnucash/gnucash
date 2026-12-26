@@ -3,6 +3,12 @@
 
   <menu id="FilePlaceholder3">
     <item>
+      <attribute name="label" translatable="yes">Save Report Configuration As…</attribute>
+      <attribute name="action">GncPluginPageNativeReportActions.NativeReportSaveAction</attribute>
+      <attribute name="tooltip" translatable="yes">Save these report settings to a new JSON file</attribute>
+      <attribute name="temp" translatable="no">yes</attribute>
+    </item>
+    <item>
       <attribute name="label" translatable="yes">_Print…</attribute>
       <attribute name="action">GncPluginPageNativeReportActions.NativeReportPrintAction</attribute>
       <attribute name="accel">&lt;Primary&gt;p</attribute>

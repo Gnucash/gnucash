@@ -9,12 +9,4 @@
     </item>
   </menu>
 
-  <menu id="ReportsPlaceholder0">
-    <item>
-      <attribute name="label" translatable="yes">Native Report…</attribute>
-      <attribute name="action">gnc-plugin-report-system-actions.NativeReportAction</attribute>
-      <attribute name="tooltip" translatable="yes">Preview native reports and charts</attribute>
-    </item>
-  </menu>
-
 </interface>

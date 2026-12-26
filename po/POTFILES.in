@@ -109,6 +109,7 @@ gnucash/gnome/gnc-plugin-page-sx-list.cpp
 gnucash/gnome/gnc-plugin-page-tracelog.cpp
 gnucash/gnome/gnc-plugin-page-native-report.cpp
 gnucash/gnome/gnc-plugin-register.c
+gnucash/gnome/gnc-plugin-native-reports.cpp
 gnucash/gnome/gnc-plugin-report-system.c
 gnucash/gnome/gnc-split-reg.c
 gnucash/gnome/gnucash.appdata.xml.in.in

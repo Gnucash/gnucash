@@ -221,7 +221,7 @@ endif()
 set(GTK_MIN_VERSION 3.24.52)
 
 pkg_check_modules (GLIB2 REQUIRED IMPORTED_TARGET glib-2.0>=${GLIB_MIN_VERSION})
-pkg_check_modules (GIO REQUIRED gio-2.0)
+pkg_check_modules (GIO REQUIRED IMPORTED_TARGET gio-2.0)
 pkg_check_modules (GOBJECT REQUIRED gobject-2.0)
 pkg_check_modules (GMODULE REQUIRED gmodule-2.0)
 pkg_check_modules (GTHREAD REQUIRED gthread-2.0)

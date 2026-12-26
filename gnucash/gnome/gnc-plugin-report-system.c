@@ -27,8 +27,6 @@
 #include "gnc-html.h"
 #include "gnc-guile-utils.h"
 #include "gnc-plugin-page-report.h"
-#include "dialog-native-report.h"
-#include "gnc-plugin-page-native-report.h"
 #include "gnc-plugin-report-system.h"
 #include "gnc-plugin-manager.h"
 #include "gnc-report.h"
@@ -36,13 +34,6 @@
 #include "window-report.h"
 
 static void gnc_plugin_report_system_finalize (GObject *object);
-
-static void
-native_report_cb (GSimpleAction *simple, GVariant *parameter, gpointer user_data)
-{
-    GncMainWindowActionData *data = user_data;
-    gnc_native_report_dialog (GTK_WINDOW (data->window));
-}
 
 /* Command callbacks */
 static void gnc_plugin_report_system_cmd_edit_style_sheet (GSimpleAction *simple, GVariant *parameter, gpointer user_data);
@@ -53,7 +44,6 @@ static void gnc_plugin_report_system_cmd_edit_style_sheet (GSimpleAction *simple
 
 static GActionEntry gnc_plugin_actions [] =
 {
-    { "NativeReportAction", native_report_cb, NULL, NULL, NULL },
     { "EditStyleSheetsAction", gnc_plugin_report_system_cmd_edit_style_sheet, NULL, NULL, NULL },
 };
 /** The number of actions provided by this plugin. */
@@ -63,7 +53,6 @@ static guint gnc_plugin_n_actions = G_N_ELEMENTS (gnc_plugin_actions);
 static const gchar *gnc_plugin_load_ui_items [] =
 {
     "EditPlaceholder4",
-    "ReportsPlaceholder0",
     NULL,
 };
 
@@ -251,7 +240,6 @@ gnc_plugin_report_system_new (void)
     /* Reference the report page plugin to ensure it exists in the gtk
      * type system. */
     GNC_TYPE_PLUGIN_PAGE_REPORT;
-    g_type_ensure (gnc_plugin_page_native_report_get_type ());
 
     /* Register html handlers */
     gnc_html_register_stream_handler (URL_TYPE_HELP, gnc_report_system_file_stream_cb);

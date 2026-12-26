@@ -160,6 +160,11 @@ Gnucash::GnucashCli::native_report ()
             return list_native_reports ();
         if (m_print_config)
         {
+            if (m_output_file)
+            {
+                gnc::report::save_config (*m_output_file, m_native);
+                return 0;
+            }
             std::cout << gnc::report::serialize (m_native) << '\n';
             return std::cout ? 0 : 1;
         }

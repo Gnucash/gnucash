@@ -46,6 +46,7 @@
 #include <gnc-plugin-log-replay.h>
 #include <gnc-plugin-qif-import.h>
 #include <gnc-plugin-report-system.h>
+#include <gnc-plugin-native-reports.h>
 #include <gnc-prefs.h>
 #include <gnc-prefs-utils.h>
 #include <gnc-session.h>
@@ -157,6 +158,7 @@ scm_run_gnucash (void *data, [[maybe_unused]] int argc, [[maybe_unused]] char **
 
     /* Setting-up the report menu must come after the module
      loading but before the gui initialization. */
+    gnc_plugin_native_reports_new ();
     gnc_plugin_report_system_new();
 
     /* TODO: After some more guile-extraction, this should happen even

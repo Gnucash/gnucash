@@ -99,7 +99,7 @@ close_editor (GncOptionsDialog* editor, gpointer)
 }
 
 extern "C" void
-gnc_native_report_dialog (GtkWindow* parent)
+gnc_native_report_dialog (GtkWindow* parent, const char* guid)
 {
     try
     {
@@ -108,7 +108,7 @@ gnc_native_report_dialog (GtkWindow* parent)
         for (const auto& def : gnc::report::registry ())
             choices.emplace_back (def.name, def.title, GncOptionMultichoiceKeyType::STRING);
         gnc_register_multichoice_option (db.get (), general, report_name, "a", N_("Choose a native report."),
-                                         "summary", std::move (choices));
+                                         gnc::report::lookup (guid).name, std::move (choices));
         gnc_register_start_date_option (db.get (), general, start_date, "b", N_("First day of the reporting period."));
         gnc_register_end_date_option (db.get (), general, end_date, "c", N_("Last day of the reporting period."));
         gnc_register_simple_boolean_option (db.get (), general, monthly, "d", N_("Show month ends in statements and charts."), false);

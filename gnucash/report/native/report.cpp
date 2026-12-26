@@ -698,7 +698,7 @@ registry ()
         {"payables", "e57770f2dbca46619d6dac4ac5469b50", "Payable Aging", aging<ACCT_TYPE_PAYABLE>},
         {"invoice-lines", "517b165855154db1a01c11e941f42fe2", "Posted Invoice and Bill Lines", invoice_lines},
         {"net-worth", "cbba1696c8c24744848062c7f1cf4a72", "Net Worth by Commodity", series<false>, Chart::bar},
-        {"net-worth-line", "d8b63264186b11e19038001558291366", "Net Worth by Commodity", series<false>, Chart::line},
+        {"net-worth-line", "d8b63264186b11e19038001558291366", "Net Worth by Commodity (Line Chart)", series<false>, Chart::line},
         {"income-expense", "80769921e87943adade887b9835a7685", "Income and Expenses", series<true>, Chart::bar},
         {"journal", "25455562bd234dd0b048ecc5a8af9e43", "General Journal", journal}
     };

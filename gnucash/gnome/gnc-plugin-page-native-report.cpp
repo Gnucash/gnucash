@@ -4,6 +4,7 @@
 #include <gnc-ui-util.h>
 #include "gnc-plugin-page-native-report.h"
 #include "gnc-main-window.h"
+#include "gnc-gui-query.h"
 #include "gnc-html.h"
 #include "gnc-html-factory.hpp"
 #include <memory>
@@ -62,6 +63,37 @@ reload (GSimpleAction*, GVariant*, gpointer data)
         gnc_html_load_html_string (page->html, message);
         g_free (message);
     }
+}
+
+void
+save_config (GSimpleAction*, GVariant*, gpointer data)
+{
+    auto page = static_cast<Page*> (data);
+    auto parent = GTK_WINDOW (page->parent.window);
+    auto dialog = gtk_file_chooser_dialog_new (_("Save Report Configuration As"), parent,
+        GTK_FILE_CHOOSER_ACTION_SAVE, _("_Cancel"), GTK_RESPONSE_CANCEL, _("_Save"), GTK_RESPONSE_ACCEPT, nullptr);
+    auto& options = page->report->options ();
+    auto name = std::string {gnc::report::lookup (options.report).name} + ".json";
+    gtk_file_chooser_set_current_name (GTK_FILE_CHOOSER (dialog), name.c_str ());
+    while (gtk_dialog_run (GTK_DIALOG (dialog)) == GTK_RESPONSE_ACCEPT)
+    {
+        g_autofree gchar* file = gtk_file_chooser_get_filename (GTK_FILE_CHOOSER (dialog));
+        if (!file)
+            break;
+        try
+        {
+            std::string path {file};
+            if (!g_str_has_suffix (file, ".json"))
+                path += ".json";
+            gnc::report::save_config (path, options);
+            break;
+        }
+        catch (const std::exception& error)
+        {
+            gnc_error_dialog (GTK_WINDOW (dialog), "%s", error.what ());
+        }
+    }
+    gtk_widget_destroy (dialog);
 }
 
 void
@@ -163,6 +195,7 @@ gnc_plugin_page_native_report_init (GncPluginPageNativeReport* page)
 {
     static const GActionEntry actions[] {
         {"NativeReportReloadAction", reload, nullptr, nullptr, nullptr},
+        {"NativeReportSaveAction", save_config, nullptr, nullptr, nullptr},
         {"NativeReportPrintAction", print_report, nullptr, nullptr, nullptr}};
     auto group = gnc_plugin_page_create_action_group (&page->parent, "GncPluginPageNativeReportActions");
     g_action_map_add_action_entries (G_ACTION_MAP (group), actions, G_N_ELEMENTS (actions), page);
