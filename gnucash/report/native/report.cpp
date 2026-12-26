@@ -495,6 +495,25 @@ struct SplitFilter
     }
 };
 
+struct Subtotal
+{
+    std::optional<std::string> label;
+    std::map<std::string, gnc_numeric> amounts;
+
+    void accumulate (const char* unit, gnc_numeric amount)
+    {
+        auto& sum = amounts.try_emplace (unit, gnc_numeric_zero ()).first->second;
+        sum = add (sum, amount);
+    }
+
+    void finish (const Sink& emit)
+    {
+        for (const auto& [unit, sum] : amounts)
+            emit ({"", "", label ? "Total For " + *label : "Net change", "", "", "", unit, sum});
+        amounts.clear ();
+    }
+};
+
 enum class Detail { ledger, account_register, transactions };
 
 template<Detail kind>
@@ -522,17 +541,15 @@ detail (QofBook* book, const std::vector<Period>& dates, const Options& options,
     if (!allocate)
         header.emplace_back ("Balance");
     emit (header);
-    // Sorting by anything other than account name may interleave accounts.
-    // In that case accumulate a single total per commodity, never per run.
     const auto& sort = options.transaction_sort;
-    const bool by_account = !sort || sort->primary.key == "account-name";
-    std::map<std::string, gnc_numeric> totals;
+    const bool action = sort && qof_book_use_split_action_for_num_field (book);
+    Subtotal primary, secondary, grand;
     Account* current = nullptr;
     Link link {};
     const char* name = nullptr;
     auto total = gnc_numeric_zero ();
     auto finish_account = [&] {
-        if (allocate && by_account && current)
+        if (allocate && !sort && current)
             emit ({link, "", "Net change", "", "", "", name, total});
     };
     auto visit = [&](Split* split)
@@ -555,11 +572,31 @@ detail (QofBook* book, const std::vector<Period>& dates, const Options& options,
         }
         auto amount = checked (filters && state == VREC ? xaccSplitVoidFormerAmount (split)
                                                        : xaccSplitGetAmount (split));
-        if (allocate)
+        if (sort)
         {
-            auto& sum = by_account ? total : totals.try_emplace (name, gnc_numeric_zero ()).first->second;
-            sum = add (sum, amount);
+            auto first = group_value (split, sort->primary, action);
+            auto second = group_value (split, sort->secondary, action);
+            // A primary boundary also closes the inner group, even when
+            // the next account has the same first month or description.
+            if (first != primary.label || second != secondary.label)
+            {
+                secondary.finish (emit);
+                secondary.label = std::move (second);
+            }
+            if (first != primary.label)
+            {
+                primary.finish (emit);
+                primary.label = std::move (first);
+            }
+            if (primary.label)
+                primary.accumulate (name, amount);
+            if (secondary.label)
+                secondary.accumulate (name, amount);
+            if (sort->grand_total)
+                grand.accumulate (name, amount);
         }
+        else if (allocate)
+            total = add (total, amount);
         auto write = [&](Split* other, gnc_numeric value)
         {
             auto memo = xaccSplitGetMemo (split);
@@ -608,8 +645,9 @@ detail (QofBook* book, const std::vector<Period>& dates, const Options& options,
         }
     }
     finish_account ();
-    for (const auto& [unit, sum] : totals)
-        emit ({"", "", "Net change", "", "", "", unit, sum});
+    secondary.finish (emit);
+    primary.finish (emit);
+    grand.finish (emit);
 }
 
 // Reconstruct each lot at the cutoff. Today's paid flag would suppress

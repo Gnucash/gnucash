@@ -107,6 +107,10 @@ supports the following subset.
   split and support Reconciled Status, Void Transactions and Closing
   transactions. The defaults include all reconciliation states and exclude
   voids and closing entries. Included voids use their former amounts.
+  Sorting supports the primary and secondary keys, directions, subtotal
+  switches and date intervals. The Grand Total switch controls the final
+  net change rows. Subtotals and grand totals are separate per commodity.
+  Native subtotal labels use full account names, codes or ISO-style dates.
   The native CLI also accepts repeated
   `--account-guid` for transactions, register and ledger.
 * Absolute timestamps use the local calendar. Run the conversion in the
@@ -169,9 +173,9 @@ where applicable, but option schemas and report layouts differ. The loader accep
 version 1 settings, version 2 with currency and price source, version 3
 with a stylesheet and version 4 with a title, relative dates or selected
 accounts. Version 5 adds transaction_filters to a Transaction Report with
-explicit accounts. Versions 1 through 4 retain native split allocation and
-filter behaviour. Reimport earlier conversions from the Scheme original to
-use version 5. The writer uses the oldest compatible version from 2 onwards.
+explicit accounts. Version 6 adds primary and secondary sorting and
+grouping settings and the grand total switch. Older settings retain their
+previous ordering and totals. Reimport the Scheme original for version 6. The writer uses the oldest compatible version from 2 onwards.
 Only the explicit migration command reads saved Scheme templates.
 Keep existing saved reports. Cross-format checks test internal consistency.
 Accounting fixtures test specific expected values. Neither establishes full
@@ -205,12 +209,21 @@ The inventory does not describe widget dependencies or enumerate choices.
 
 Review changes before updating the reference. Its defaults come from the
 Transaction Report option generator before applying fixture overrides.
-The five cases compare the three saved filter settings, row order, dates,
-descriptions, other account leaf names, signed USD amounts and the total
-for one checking account. The comparison ignores headings, links, styles,
+The 28 cases compare saved filters and sorting choices, row order, dates,
+descriptions, other account leaf names, signed USD amounts, subtotal
+positions and amounts, and grand totals for one checking account.
+They exercise all 15 sort keys, including None, and the date intervals.
+The comparison ignores subtotal labels, headings, links, styles,
 column presentation and no-match messages. It does not cover multiple
 account groups or currencies. Engine tests separately exercise positive
-matches for voided, closing, cleared and reconciled splits.
+matches for voided, closing, cleared and reconciled splits, multiple
+accounts, nested totals and mixed currencies.
+
+The engine handles ordinary sort keys through QOF. Notes, reconciliation
+status and grouped dates trigger the stable sort used by the Transaction
+Report. Standalone builds against older engines without gnc-unicode.h
+fall back to GLib collation for custom text comparisons. Locale-sensitive
+ordering may differ in those builds.
 
 The initial capture used this branch's Transaction Report and report
 utilities with GnuCash 5.10 libraries. A local substitute for the missing

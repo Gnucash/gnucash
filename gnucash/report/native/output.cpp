@@ -171,9 +171,11 @@ serialize (const Options& options)
     if (const auto& sort = options.transaction_sort)
     {
         auto encode = [](const SortKey& k) {
-            return json::object {{"key", k.key}, {"order", k.order}, {"interval", k.interval}};
+            return json::object {{"key", k.key}, {"order", k.order}, {"interval", k.interval},
+                                 {"subtotal", k.subtotal}};
         };
         config["version"] = 6;
+        config["grand_total"] = sort->grand_total;
         config["primary"] = encode (sort->primary);
         config["secondary"] = encode (sort->secondary);
     }
@@ -199,7 +201,7 @@ deserialize (const std::string& input)
     auto version = obj.at ("version").as_int64 ();
     if (!((version == 1 && obj.size () == 5) || (version == 2 && obj.size () == 7) ||
           (version == 3 && obj.size () == 8) || (version == 4 && obj.size () == (obj.contains ("accounts") ? 10u : 9u)) ||
-          ((version == 5 || version == 6) && obj.size () == (version == 5 ? 11u : 13u) &&
+          ((version == 5 || version == 6) && obj.size () == (version == 5 ? 11u : 14u) &&
            obj.contains ("accounts"))))
         throw std::invalid_argument ("Unsupported report configuration");
     Options options;
@@ -207,12 +209,13 @@ deserialize (const std::string& input)
     {
         auto decode = [](const json::value& value) {
             const auto& key = value.as_object ();
-            if (key.size () != 3)
+            if (key.size () != 4)
                 throw std::invalid_argument ("Invalid sort settings");
             return SortKey {read_string (key.at ("key")), read_string (key.at ("order")),
-                            read_string (key.at ("interval"))};
+                            read_string (key.at ("interval")), key.at ("subtotal").as_bool ()};
         };
-        options.transaction_sort = TransactionSort {decode (obj.at ("primary")), decode (obj.at ("secondary"))};
+        options.transaction_sort = TransactionSort {decode (obj.at ("primary")), decode (obj.at ("secondary")),
+                                                     obj.at ("grand_total").as_bool ()};
     }
     if (version >= 5)
     {

@@ -33,12 +33,14 @@ struct SortKey
     std::string key;
     std::string order {"ascend"};
     std::string interval {"monthly"};
+    bool subtotal = false;
 };
 
 struct TransactionSort
 {
-    SortKey primary {"account-name"};
+    SortKey primary {"account-name", "ascend", "monthly", true};
     SortKey secondary {"register-order"};
+    bool grand_total = true;
 };
 
 struct Options

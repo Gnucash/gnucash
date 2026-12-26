@@ -202,19 +202,31 @@ convert (Reader generator, Saved& saved, const Options& defaults)
             while (!generator.accept (")"))
                 options.account_guids.push_back (generator.string ());
         }
+        else if (transactions && section == "Display" && name == "Grand Total")
+            options.transaction_sort->grand_total = boolean (generator);
         else if (transactions && section == "Sorting")
         {
             auto& sort = *options.transaction_sort;
-            auto& key = name.compare (0, 8, "Primary ") == 0 ? sort.primary : sort.secondary;
-            generator.expect ("'");
-            if (name == "Primary Key" || name == "Secondary Key")
-                key.key = generator.token ();
-            else if (name == "Primary Sort Order" || name == "Secondary Sort Order")
-                key.order = generator.token ();
-            else if (name == "Primary Subtotal for Date Key" || name == "Secondary Subtotal for Date Key")
-                key.interval = generator.token ();
-            else
+            View suffix = name;
+            bool primary = suffix.substr (0, 8) == "Primary ";
+            if (!primary && suffix.substr (0, 10) != "Secondary ")
                 throw Error ("Unsupported option " + section + "/" + name);
+            suffix.remove_prefix (primary ? 8 : 10);
+            auto& key = primary ? sort.primary : sort.secondary;
+            if (suffix == "Subtotal")
+                key.subtotal = boolean (generator);
+            else
+            {
+                generator.expect ("'");
+                if (suffix == "Key")
+                    key.key = generator.token ();
+                else if (suffix == "Sort Order")
+                    key.order = generator.token ();
+                else if (suffix == "Subtotal for Date Key")
+                    key.interval = generator.token ();
+                else
+                    throw Error ("Unsupported option " + section + "/" + name);
+            }
         }
         else if (transactions && section == "Filter")
         {

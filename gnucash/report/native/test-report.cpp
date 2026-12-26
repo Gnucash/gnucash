@@ -304,9 +304,9 @@ test_book (QofBook* book)
 
     auto checking = account ("Checking", ACCT_TYPE_BANK, aud);
     auto date = dates[0].end;
-    post (date, checking, income, 100);
+    post (gnc_dmy2time64 (1, 2, 2024), checking, income, 100);
     post (date, checking, equity, 200, true);
-    auto cleared = post (date, checking, income, 400);
+    auto cleared = post (gnc_dmy2time64 (2, 2, 2024), checking, income, 400);
     xaccSplitSetReconcile (xaccTransFindSplitByAccount (cleared, checking), CREC);
     auto reconciled = post (date, checking, income, 800);
     xaccSplitSetReconcile (xaccTransFindSplitByAccount (reconciled, checking), YREC);
@@ -340,7 +340,7 @@ test_book (QofBook* book)
     }
     opts.transaction_filters.emplace ();
     auto other = account ("Savings", ACCT_TYPE_BANK, aud);
-    post (date, other, income, 300);
+    post (gnc_dmy2time64 (3, 2, 2024), other, income, 300);
     post (date, other, income, 1000);
     guid_to_string_buff (xaccAccountGetGUID (other), id);
     opts.account_guids.push_back (id);
@@ -352,15 +352,29 @@ test_book (QofBook* book)
         auto result = rows ("transactions");
         CHECK (result.size () == cents.size () + 1);
         for (size_t i = 0; i < cents.size (); ++i)
-            CHECK (amount (result[i + 1], 7, cents[i]));
+            if (!amount (result[i + 1], 7, cents[i]))
+                throw std::runtime_error (primary.key + "/" + secondary.key + " amount mismatch at row " +
+                                          std::to_string (i + 1));
     };
     // Global ordering must allow account changes without introducing extra totals.
     check_order ({"amount"}, {"none"}, {100, 300, 400, 800, 1000, 2600});
-    check_order ({"account-name", "descend"}, {"amount", "descend"},
-                 {1000, 300, 1300, 800, 400, 100, 1300});
+    check_order ({"account-name", "descend", "monthly", true}, {"amount", "descend"},
+                 {1000, 300, 1300, 800, 400, 100, 1300, 2600});
     check_order ({"reconciled-status"}, {"amount"}, {800, 400, 100, 300, 1000, 2600});
     check_order ({"date", "ascend", "monthly"}, {"amount", "descend"},
-                 {1000, 800, 400, 300, 100, 2600});
+                 {1000, 800, 400, 300, 100, 2600, 2600});
+    check_order ({"account-name", "ascend", "monthly", true}, {"date"},
+                 {100, 400, 800, 1300, 1300, 300, 1000, 1300, 1300, 2600});
+    // A global total must never combine AUD and USD.
+    guid_to_string_buff (xaccAccountGetGUID (overseas), id);
+    opts.account_guids.push_back (id);
+    opts.transaction_sort = TransactionSort {{"amount"}, {"none"}};
+    auto mixed_units = rows ("transactions");
+    CHECK (mixed_units.size () == 9);
+    CHECK (std::get<std::string> (mixed_units[7][6]) == "CURRENCY::AUD" && amount (mixed_units[7], 7, 2600));
+    CHECK (std::get<std::string> (mixed_units[8][6]) == "CURRENCY::USD" && amount (mixed_units[8], 7, 300));
+    opts.transaction_sort->grand_total = false;
+    CHECK (rows ("transactions").size () == 7);
     for (SortKey invalid : {SortKey {"unknown"}, SortKey {"amount", "up"}, SortKey {"date", "ascend", "bad"}})
     {
         opts.transaction_sort->secondary = invalid;

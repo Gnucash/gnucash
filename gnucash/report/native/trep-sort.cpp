@@ -160,6 +160,51 @@ stable_sort_by (std::vector<Split*>& splits, Key key, const SortKey& sort, bool 
 }
 }
 
+// The Scheme subtotal comparator uses posted dates even when the sort
+// projection uses reconciled dates. Keep grouping separate from ordering.
+std::optional<std::string>
+group_value (Split* split, const SortKey& sort, bool action)
+{
+    auto key = field (sort).key;
+    if (key == Key::date || key == Key::reconciled)
+    {
+        if (sort.interval == "none")
+            return {};
+        auto t = xaccTransGetDate (xaccSplitGetParent (split));
+        GDate date {};
+        gnc_gdate_set_time64 (&date, t);
+        auto year = std::to_string (g_date_get_year (&date));
+        if (sort.interval == "yearly")
+            return year;
+        if (sort.interval == "quarterly")
+            return year + " Q" + std::to_string (1 + (g_date_get_month (&date) - 1) / 3);
+        if (sort.interval == "weekly")
+        {
+            auto week = date_bucket (t, sort.interval);
+            auto start = std::max (1, gnc_start_of_week ());
+            gnc_gdate_set_time64 (&date, (7LL * week + 1 + start) * 86400 + 43200);
+        }
+        char label[32];
+        g_date_strftime (label, sizeof label, sort.interval == "monthly" ? "%Y-%m" : "%Y-%m-%d", &date);
+        return sort.interval == "weekly" ? std::string {"Week of "} + label : std::string {label};
+    }
+    if (!sort.subtotal || key == Key::amount || key == Key::reg || key == Key::none)
+        return {};
+    if (key == Key::status)
+    {
+        switch (xaccSplitGetReconcile (split))
+        {
+        case NREC: return "Unreconciled";
+        case CREC: return "Cleared";
+        case YREC: return "Reconciled";
+        case FREC: return "Frozen";
+        case VREC: return "Voided";
+        default: return "Unknown";
+        }
+    }
+    return std::get<std::string> (value (split, key, sort, action));
+}
+
 void
 validate_sort (const TransactionSort& sort)
 {

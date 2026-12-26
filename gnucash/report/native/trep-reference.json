@@ -92,6 +92,10 @@
       "-500"
     ],
     [
+      "Subtotal",
+      "4500"
+    ],
+    [
       "Net change",
       "4500"
     ]
@@ -110,6 +114,10 @@
       "-500"
     ],
     [
+      "Subtotal",
+      "4500"
+    ],
+    [
       "Net change",
       "4500"
     ]
@@ -117,6 +125,102 @@
   "cleared": [],
   "void": [],
   "closing": [],
+  "no-subtotal": [
+    [
+      "2001-05-27",
+      "Opening Balance",
+      "Opening Balances",
+      "5000"
+    ],
+    [
+      "2001-05-28",
+      "Car Repair",
+      "Split Transaction",
+      "-500"
+    ],
+    [
+      "Net change",
+      "4500"
+    ]
+  ],
+  "nested": [
+    [
+      "2001-05-28",
+      "Car Repair",
+      "Split Transaction",
+      "-500"
+    ],
+    [
+      "Subtotal",
+      "-500"
+    ],
+    [
+      "2001-05-27",
+      "Opening Balance",
+      "Opening Balances",
+      "5000"
+    ],
+    [
+      "Subtotal",
+      "5000"
+    ],
+    [
+      "Subtotal",
+      "4500"
+    ],
+    [
+      "Net change",
+      "4500"
+    ]
+  ],
+  "nested-date": [
+    [
+      "2001-05-27",
+      "Opening Balance",
+      "Opening Balances",
+      "5000"
+    ],
+    [
+      "Subtotal",
+      "5000"
+    ],
+    [
+      "2001-05-28",
+      "Car Repair",
+      "Split Transaction",
+      "-500"
+    ],
+    [
+      "Subtotal",
+      "-500"
+    ],
+    [
+      "Subtotal",
+      "4500"
+    ],
+    [
+      "Net change",
+      "4500"
+    ]
+  ],
+  "no-grand": [
+    [
+      "2001-05-27",
+      "Opening Balance",
+      "Opening Balances",
+      "5000"
+    ],
+    [
+      "2001-05-28",
+      "Car Repair",
+      "Split Transaction",
+      "-500"
+    ],
+    [
+      "Subtotal",
+      "4500"
+    ]
+  ],
   "register-desc": [
     [
       "2001-05-28",
@@ -129,6 +233,10 @@
       "Opening Balance",
       "Opening Balances",
       "5000"
+    ],
+    [
+      "Subtotal",
+      "4500"
     ],
     [
       "Net change",
@@ -167,6 +275,10 @@
       "5000"
     ],
     [
+      "Subtotal",
+      "4500"
+    ],
+    [
       "Net change",
       "4500"
     ]
@@ -203,6 +315,10 @@
       "5000"
     ],
     [
+      "Subtotal",
+      "4500"
+    ],
+    [
       "Net change",
       "4500"
     ]
@@ -219,6 +335,10 @@
       "Opening Balance",
       "Opening Balances",
       "5000"
+    ],
+    [
+      "Subtotal",
+      "4500"
     ],
     [
       "Net change",
@@ -239,6 +359,10 @@
       "-500"
     ],
     [
+      "Subtotal",
+      "4500"
+    ],
+    [
       "Net change",
       "4500"
     ]
@@ -255,6 +379,10 @@
       "Car Repair",
       "Split Transaction",
       "-500"
+    ],
+    [
+      "Subtotal",
+      "4500"
     ],
     [
       "Net change",
@@ -275,6 +403,14 @@
       "-500"
     ],
     [
+      "Subtotal",
+      "4500"
+    ],
+    [
+      "Subtotal",
+      "4500"
+    ],
+    [
       "Net change",
       "4500"
     ]
@@ -291,6 +427,10 @@
       "Opening Balance",
       "Opening Balances",
       "5000"
+    ],
+    [
+      "Subtotal",
+      "4500"
     ],
     [
       "Net change",
@@ -311,6 +451,10 @@
       "-500"
     ],
     [
+      "Subtotal",
+      "4500"
+    ],
+    [
       "Net change",
       "4500"
     ]
@@ -327,6 +471,10 @@
       "Car Repair",
       "Split Transaction",
       "-500"
+    ],
+    [
+      "Subtotal",
+      "4500"
     ],
     [
       "Net change",
@@ -347,6 +495,10 @@
       "-500"
     ],
     [
+      "Subtotal",
+      "4500"
+    ],
+    [
       "Net change",
       "4500"
     ]
@@ -363,6 +515,10 @@
       "Car Repair",
       "Split Transaction",
       "-500"
+    ],
+    [
+      "Subtotal",
+      "4500"
     ],
     [
       "Net change",
@@ -383,6 +539,10 @@
       "-500"
     ],
     [
+      "Subtotal",
+      "4500"
+    ],
+    [
       "Net change",
       "4500"
     ]
@@ -395,10 +555,22 @@
       "-500"
     ],
     [
+      "Subtotal",
+      "-500"
+    ],
+    [
       "2001-05-27",
       "Opening Balance",
       "Opening Balances",
       "5000"
+    ],
+    [
+      "Subtotal",
+      "5000"
+    ],
+    [
+      "Subtotal",
+      "4500"
     ],
     [
       "Net change",
@@ -419,6 +591,14 @@
       "-500"
     ],
     [
+      "Subtotal",
+      "4500"
+    ],
+    [
+      "Subtotal",
+      "4500"
+    ],
+    [
       "Net change",
       "4500"
     ]
@@ -437,6 +617,14 @@
       "-500"
     ],
     [
+      "Subtotal",
+      "4500"
+    ],
+    [
+      "Subtotal",
+      "4500"
+    ],
+    [
       "Net change",
       "4500"
     ]
@@ -453,6 +641,14 @@
       "Car Repair",
       "Split Transaction",
       "-500"
+    ],
+    [
+      "Subtotal",
+      "4500"
+    ],
+    [
+      "Subtotal",
+      "4500"
     ],
     [
       "Net change",

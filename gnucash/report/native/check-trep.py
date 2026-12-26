@@ -22,6 +22,10 @@ CASES = {
     'cleared': {'Reconciled Status': 'cleared'},
     'void': {'Void Transactions': 'void-only'},
     'closing': {'Closing transactions': 'closing-only'},
+    'no-subtotal': {'Primary Subtotal': '#f'},
+    'nested': {'Secondary Key': 'description', 'Secondary Subtotal': '#t'},
+    'nested-date': {'Secondary Key': 'date', 'Secondary Subtotal for Date Key': 'daily'},
+    'no-grand': {'Grand Total': '#f'},
     'register-desc': {'Secondary Sort Order': 'descend'},
     'amount': {'Primary Key': 'amount'},
     'description': {'Secondary Key': 'description'},
@@ -92,8 +96,11 @@ def fixture(settings, extra):
     template = (HERE / 'test-saved-reports-2.8').read_text(encoding='utf8').split('\n)\n', 1)[0] + '\n)\n'
     for name, value in settings.items():
         section = 'Sorting' if name.startswith(('Primary', 'Secondary')) else 'Filter'
+        if name == 'Grand Total':
+            section = 'Display'
+        literal = value if value.startswith('#') else "'" + value
         extra += f"""(let ((option (gnc:lookup-option options "{section}" "{name}")))
-  ((lambda (o) (if o (gnc:option-set-value o '{value}))) option))
+  ((lambda (o) (if o (gnc:option-set-value o {literal}))) option))
 """
     return template.replace('; Section: General', extra + '; Section: General', 1)
 
@@ -134,13 +141,15 @@ def scheme_rows(html):
             row = [''] + row[-7:]
             date = datetime.strptime(row[1], '%m/%d/%y').date().isoformat()
             result.append([date, row[3], row[5]])
+        elif any(cell.startswith('Total For') for cell in row):
+            result.append(['Subtotal'])
         elif row[0] == 'Grand Total':
             result.append(['Net change'])
         else:
             continue
         debit, credit = [Fraction(s.replace('$', '').replace(',', '') or '0') for s in row[-2:]]
         result[-1].append(str(debit - credit))
-    if len(result) < 2 or result[-1][0] != 'Net change':
+    if not result:
         raise ValueError('Missing Scheme detail or total. Check report layout and locale.')
     return result
 
@@ -150,7 +159,9 @@ def native_rows(data):
     for row in json.loads(data)['rows']:
         value = row[7]
         amount = str(Fraction(int(value['num']), int(value['denom'])))
-        if row[2] == 'Net change':
+        if isinstance(row[2], str) and row[2].startswith('Total For'):
+            result.append(['Subtotal', amount])
+        elif row[2] == 'Net change':
             result.append([row[2], amount])
         else:
             other = row[3]
@@ -210,7 +221,14 @@ def compare(args, root):
                               encoding='utf8')
             migrated = json.loads(config.read_text(encoding='utf8'))
             filters = migrated['transaction_filters']
+            grand = settings.get('Grand Total', expected['defaults']['Display']['Grand Total'])
+            if migrated['grand_total'] != (grand == '#t'):
+                raise ValueError(f'{key}: wrong grand total setting')
             for level in ('Primary', 'Secondary'):
+                subtotal = f'{level} Subtotal'
+                enabled = settings.get(subtotal, expected['defaults']['Sorting'][subtotal])
+                if migrated[level.lower()]['subtotal'] != (enabled == '#t'):
+                    raise ValueError(f'{key}: wrong {subtotal} setting')
                 for field, suffix in [('key', 'Key'), ('order', 'Sort Order'),
                                       ('interval', 'Subtotal for Date Key')]:
                     name = f'{level} {suffix}'
