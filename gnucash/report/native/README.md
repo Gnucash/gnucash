@@ -15,6 +15,7 @@ cmake -S . -B build-cli -DWITH_GUILE=OFF
 cmake --build build-cli --target check --parallel
 export GNC_UNINSTALLED=1 GNC_BUILDDIR="$PWD/build-cli"
 export GSETTINGS_SCHEMA_DIR="$GNC_BUILDDIR/share/glib-2.0/schemas"
+python3 gnucash/report/native/check-exports.py build-cli/bin/gnucash-cli
 build-cli/bin/gnucash-cli --report list
 build-cli/bin/gnucash-cli --report show --name pnl --start 2001-05-01 --end 2001-05-31 > settings.json
 build-cli/bin/gnucash-cli --report run --report-config settings.json --export-type text doc/examples/reg_doc_example.gnucash
@@ -51,8 +52,10 @@ engine must find its own data and loadable backends. In a GnuCash build
 tree use GNC_UNINSTALLED=YES and GNC_BUILDDIR pointing at that tree.
 Use a new output filename. Existing files are refused, including the book.
 
-In a full application build, choose **Reports → Native Report Preview** for
-a GncOptionDB editor and a printable preview. The regular CLI provides
+In a full application build, choose **Reports → Native Report** for
+a GncOptionDB editor. Each application of the settings opens a report tab.
+Use Refresh to read changes from the book and Print for a hard copy. The
+tab saves its configuration as JSON in the window state. The regular CLI provides
 `gnucash-cli --report native` to list reports and, for example,
 
 ```sh

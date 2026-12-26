@@ -18,6 +18,17 @@ BOOKS = [
 
 
 def run(*args):
+    if PROGRAM.stem == "gnucash-cli":
+        if args[0] == "--list":
+            args = ["--report", "list"]
+        else:
+            command = "show" if "--print-config" in args else "run"
+            if args[0] == "--config":
+                selector, rest = ["--report-config", args[1]], args[2:]
+            else:
+                selector, rest = ["--name", args[0]], args[1:]
+            args = ["--report", command, *selector,
+                    *("--export-type" if arg == "--format" else arg for arg in rest if arg != "--print-config")]
     return subprocess.check_output([PROGRAM, *args], encoding="utf-8")
 
 
