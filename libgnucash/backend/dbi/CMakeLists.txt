@@ -1,6 +1,8 @@
 # CMakeLists.txt for libgnucash/backend/dbi
 
-add_subdirectory(test)
+if(WITH_GUILE)
+  add_subdirectory(test)
+endif()
 
 set (backend_dbi_SOURCES
   gnc-backend-dbi.cpp

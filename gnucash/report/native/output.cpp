@@ -8,7 +8,6 @@
 
 namespace gnc::report
 {
-void write_chart_library (std::ostream&);
 namespace json = boost::json;
 namespace
 {

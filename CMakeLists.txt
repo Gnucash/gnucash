@@ -61,7 +61,8 @@ include (CheckStructHasMember)
 # These options are settable from the CMake command line. For example, to disable
 # SQL, put -D WITH_SQL=OFF on the command line.
 
-option (WITH_SQL "Build this project with SQL (libdbi) support" ON)
+option (WITH_GUILE "Build Scheme support and the graphical application" ON)
+option (WITH_SQL "Build this project with SQL (libdbi) support" ${WITH_GUILE})
 option (WITH_AQBANKING "Build this project with aqbanking (online banking and a variety of file import formats) support" ON)
 option (WITH_GNUCASH "Build all of GnuCash, not just the library" ON)
 option (WITH_OFX "compile with ofx support (needs LibOFX)" ON)
@@ -203,7 +204,20 @@ if (NOT PKG_CONFIG_FOUND)
  endif()
 
 # glib et al.
-set(GLIB_MIN_VERSION 2.88.0)
+if(WITH_GUILE)
+  set(GLIB_MIN_VERSION 2.88.0)
+  set(GNC_XML_MIN 2.15.0)
+  set(GNC_ICU_MIN 78.0)
+else()
+  message(STATUS "Building the native report CLI and libraries without Guile or GTK")
+  set(WITH_GNUCASH OFF)
+  set(WITH_AQBANKING OFF)
+  set(WITH_OFX OFF)
+  set(WITH_PYTHON OFF)
+  set(GLIB_MIN_VERSION 2.84.0)
+  set(GNC_XML_MIN 2.9.14)
+  set(GNC_ICU_MIN 76.0)
+endif()
 set(GTK_MIN_VERSION 3.24.52)
 
 pkg_check_modules (GLIB2 REQUIRED IMPORTED_TARGET glib-2.0>=${GLIB_MIN_VERSION})
@@ -212,7 +226,7 @@ pkg_check_modules (GOBJECT REQUIRED gobject-2.0)
 pkg_check_modules (GMODULE REQUIRED gmodule-2.0)
 pkg_check_modules (GTHREAD REQUIRED gthread-2.0)
 
-pkg_check_modules (LIBXML2 REQUIRED libxml-2.0>=2.15.0)
+pkg_check_modules (LIBXML2 REQUIRED libxml-2.0>=${GNC_XML_MIN})
 pkg_check_modules (LIBXSLT REQUIRED libxslt)
 if (WITH_GNUCASH)
   if (WIN32)
@@ -267,7 +281,9 @@ find_library (REGEX_LIBRARY NAMES regex)
 # Potfile generation will only be enabled if building from a git worktree
 set (BUILD_GNUCASH_POT ${BUILDING_FROM_VCS})
 
-find_package (Gettext 0.23.2 REQUIRED)
+if(WITH_GUILE)
+  find_package (Gettext 0.23.2 REQUIRED)
+endif()
 
 find_path (LIBINTL_INCLUDE_PATH NAMES libintl.h
 		  PATHS /usr/include /opt/gnome/include)
@@ -282,6 +298,7 @@ endif()
 
 # ############################################################
 
+if(WITH_GUILE)
 # SWIG
 find_package (SWIG 4.4.0 REQUIRED)
 include (${SWIG_USE_FILE})
@@ -383,6 +400,7 @@ endif()
 
 # Determine where to install our guile modules libraries.
 find_guile_dirs()
+endif()
 
 # ############################################################
 if (WITH_AQBANKING)
@@ -559,7 +577,7 @@ get_filename_component(PERL_DIR ${PERL_EXECUTABLE} DIRECTORY)
 find_program(POD2MAN_EXECUTABLE pod2man HINTS ${PERL_DIR})
 
 #ICU
-find_package(ICU 78.0 REQUIRED COMPONENTS uc i18n)
+find_package(ICU ${GNC_ICU_MIN} REQUIRED COMPONENTS uc i18n)
 
 pkg_check_modules (LIBSECRET libsecret-1>=0.21)
 IF (LIBSECRET_FOUND)
@@ -573,7 +591,11 @@ set (Boost_FIND_QUIETLY ON)
 if (NOT DEFINED ${BOOST_ROOT})
   set(BOOST_ROOT $ENV{BOOST_ROOT})
 endif()
-find_package(Boost 1.90.0  REQUIRED COMPONENTS atomic charconv chrono container date_time filesystem locale program_options regex thread)
+if(WITH_GUILE)
+  find_package(Boost 1.90.0 REQUIRED COMPONENTS atomic charconv chrono container date_time filesystem locale program_options regex thread)
+else()
+  find_package(Boost 1.83.0 REQUIRED COMPONENTS date_time filesystem locale program_options regex)
+endif()
 
 
 if (Boost_FOUND)
@@ -703,7 +725,9 @@ if (XCODE_VERSION)
 endif()
 # ############################################################
 
-gnc_gtest_configure()
+if(WITH_GUILE)
+  gnc_gtest_configure()
+endif()
 
 # There are targets that need to build before tests will run
 add_custom_target(testbuild)
@@ -795,7 +819,7 @@ endif()
 
 if (UNIX OR MINGW)
 set (HAVE_GETTIMEOFDAY 1)
-set (HAVE_GUILE 1)
+set (HAVE_GUILE ${WITH_GUILE})
 set (HAVE_LIBM 1)
 set (STDC_HEADERS 1)
 set (_ALL_SOURCE 1)
@@ -885,6 +909,25 @@ if (NOT ${DOXYGEN} STREQUAL "DOXYGEN-NOTFOUND")
   endif()
   configure_file(doxygen.cfg.in doxygen.cfg)
   add_custom_target(doc ${DOXYGEN} doxygen.cfg)
+endif()
+
+# Keep the headless target on the same engine, backends and CLI sources.
+if(NOT WITH_GUILE)
+  add_subdirectory(borrowed/ctre)
+  add_subdirectory(libgnucash/core-utils)
+  add_subdirectory(libgnucash/engine)
+  add_subdirectory(libgnucash/app-utils)
+  add_subdirectory(libgnucash/backend/xml)
+  if(WITH_SQL)
+    add_subdirectory(libgnucash/backend/sql)
+    add_subdirectory(libgnucash/backend/dbi)
+    set_target_properties(gnc-backend-sql PROPERTIES LIBRARY_OUTPUT_DIRECTORY "${LIBDIR_BUILD}")
+  endif()
+  add_subdirectory(libgnucash/quotes)
+  add_subdirectory(gnucash)
+  set_target_properties(gnc-engine gnc-core-utils gnc-app-utils gnc-backend-xml-utils
+                        PROPERTIES LIBRARY_OUTPUT_DIRECTORY "${LIBDIR_BUILD}")
+  return()
 endif()
 
 # The subdirectories

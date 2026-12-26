@@ -1,7 +1,9 @@
 # CMakeLists.txt for libgnucash/backend/xml
 
-add_subdirectory(DTD)
-add_subdirectory(test)
+if(WITH_GUILE)
+  add_subdirectory(DTD)
+  add_subdirectory(test)
+endif()
 
 set (backend_xml_utils_noinst_HEADERS
   gnc-backend-xml.h

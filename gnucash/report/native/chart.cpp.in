@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // The bundled Chart.js distribution retains its own MIT license.
 #include <ostream>
+#include "native/report.hpp"
 
 namespace gnc::report
 {

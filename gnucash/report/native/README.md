@@ -5,6 +5,27 @@ not initialise Guile, GTK or WebKit. The normal GnuCash build still needs
 Guile. The native registry is separate so existing Scheme reports, saved
 configurations and embedded report references keep their meaning.
 
+## Build the CLI from source without Guile
+
+The top-level build defaults to the full application. For a headless build
+with the XML backend, use a separate build directory.
+
+```sh
+cmake -S . -B build-cli -DWITH_GUILE=OFF
+cmake --build build-cli --target check --parallel
+export GNC_UNINSTALLED=1 GNC_BUILDDIR="$PWD/build-cli"
+export GSETTINGS_SCHEMA_DIR="$GNC_BUILDDIR/share/glib-2.0/schemas"
+build-cli/bin/gnucash-cli --report list
+build-cli/bin/gnucash-cli --report show --name pnl --start 2001-05-01 --end 2001-05-31 > settings.json
+build-cli/bin/gnucash-cli --report run --report-config settings.json --export-type text doc/examples/reg_doc_example.gnucash
+```
+
+Add `-DWITH_SQL=ON` to include libdbi backends. With the SQLite driver
+installed, the tests compare a SQLite copy against the XML original.
+This build omits GTK, Scheme reports and bindings. The commands `list`,
+`show` and `run` use the native registry. In a full build they retain
+their Scheme behaviour. Both builds support `--report native`.
+
 ## Run against an installed engine
 
 From the root of a source checkout with CMake 3.19+, a C++17 compiler,

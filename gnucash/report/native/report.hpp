@@ -57,6 +57,7 @@ std::vector<Period> periods (const Options&);
 Options load_config (const std::string& filename);
 Options deserialize (const std::string&);
 std::string serialize (const Options&);
+void write_chart_library (std::ostream&);
 void render (QofBook*, const Options&, const std::string& format, std::ostream&);
 int run (const std::string& file, const Options&, const std::string& format, const std::string& output);
 }

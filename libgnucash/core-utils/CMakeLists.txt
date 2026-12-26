@@ -1,6 +1,8 @@
 # CMakeLists.txt for libgnucash/core-utils
 
-add_subdirectory(test)
+if(WITH_GUILE)
+  add_subdirectory(test)
+endif()
 
 
 ### libgnc-core-utils

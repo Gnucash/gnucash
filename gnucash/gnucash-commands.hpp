@@ -21,6 +21,7 @@
 #ifndef GNUCASH_COMMANDS_HPP
 #define GNUCASH_COMMANDS_HPP
 
+#include <gnc-engine.h>
 #include <functional>
 #include <string>
 #include <vector>
@@ -34,6 +35,7 @@ namespace Gnucash {
     using MessageCb = std::function<void(const char*)>;
     void gnc_load_scm_config (MessageCb update_message);
 
+    int cleanup_and_exit_with_failure (QofSession* session);
     int check_finance_quote (void);
     int add_quotes (const bo_str& uri);
     int report_quotes (const char* source,

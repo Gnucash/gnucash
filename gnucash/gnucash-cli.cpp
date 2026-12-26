@@ -37,7 +37,6 @@
 #include <boost/nowide/args.hpp>
 #endif
 #include <iostream>
-#include <gnc-quotes.hpp>
 
 namespace bl = boost::locale;
 
@@ -135,6 +134,14 @@ may be specified to describe some saved options.\n"
 
 }
 
+static int
+list_native_reports ()
+{
+    for (const auto& def : gnc::report::registry ())
+        std::cout << def.name << '\t' << def.guid << '\t' << def.title << '\n';
+    return std::cout ? 0 : 1;
+}
+
 int
 Gnucash::GnucashCli::native_report ()
 {
@@ -150,11 +157,7 @@ Gnucash::GnucashCli::native_report ()
         else if (m_report_name)
             m_native.report = *m_report_name;
         else
-        {
-            for (const auto& def : gnc::report::registry ())
-                std::cout << def.name << '\t' << def.guid << '\t' << def.title << '\n';
-            return 0;
-        }
+            return list_native_reports ();
         if (m_print_config)
         {
             std::cout << gnc::report::serialize (m_native) << '\n';
@@ -175,6 +178,20 @@ Gnucash::GnucashCli::start ([[maybe_unused]] int argc, [[maybe_unused]] char **a
 {
     Gnucash::CoreApp::start();
 
+#ifdef GNC_WITHOUT_GUILE
+    if (m_report_cmd && (*m_report_cmd == "run" || *m_report_cmd == "show" || *m_report_cmd == "list"))
+    {
+        if (*m_report_cmd == "list")
+            return list_native_reports ();
+        if (!m_report_name && !m_native_config)
+        {
+            std::cerr << _("Specify --name or --report-config.") << '\n';
+            return 1;
+        }
+        m_print_config = m_print_config || *m_report_cmd == "show";
+        m_report_cmd = std::string {"native"};
+    }
+#endif
     if ((!m_report_cmd || *m_report_cmd != "native") &&
         (m_native_config || m_print_config || m_native.omit_zero || m_opt_map.count ("start") ||
          m_opt_map.count ("end") || m_opt_map.count ("currency") || m_opt_map.count ("price-source")))
@@ -229,6 +246,7 @@ Gnucash::GnucashCli::start ([[maybe_unused]] int argc, [[maybe_unused]] char **a
     {
         if (*m_report_cmd == "native")
             return native_report ();
+#ifndef GNC_WITHOUT_GUILE
         if (*m_report_cmd == "run")
         {
             if (!m_file_to_load || m_file_to_load->empty())
@@ -264,6 +282,7 @@ Gnucash::GnucashCli::start ([[maybe_unused]] int argc, [[maybe_unused]] char **a
             else
                 return Gnucash::report_show (m_file_to_load, m_report_name);
         else
+#endif
         {
             std::cerr << bl::format (std::string{_("Unknown report command '{1}'")}) % *m_report_cmd << "\n\n"
                       << *m_opt_desc_display.get();

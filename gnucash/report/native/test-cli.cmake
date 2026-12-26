@@ -100,6 +100,38 @@ if(DEFINED CLI)
                     RESULT_VARIABLE standalone_status OUTPUT_VARIABLE standalone)
     execute_process(COMMAND "${CLI}" --report native --report-config "${config}" --name ledger "${BOOK}"
                     RESULT_VARIABLE conflict OUTPUT_QUIET ERROR_QUIET)
+    if(NOT WITH_GUILE)
+        execute_process(COMMAND "${CLI}" --report list RESULT_VARIABLE listed OUTPUT_VARIABLE catalog)
+        execute_process(COMMAND "${CLI}" --report native OUTPUT_VARIABLE native_catalog)
+        execute_process(COMMAND "${CLI}" --report show --report-config "${config}"
+                        RESULT_VARIABLE shown OUTPUT_VARIABLE settings)
+        file(READ "${config}" original)
+        execute_process(COMMAND "${CLI}" --report run --report-config "${config}" --export-type json "${BOOK}"
+                        RESULT_VARIABLE ran OUTPUT_VARIABLE replay)
+        execute_process(COMMAND "${CLI}" --report run "${BOOK}" RESULT_VARIABLE missing OUTPUT_QUIET ERROR_QUIET)
+        execute_process(COMMAND "${CLI}" --report show --name invalid RESULT_VARIABLE bad OUTPUT_QUIET ERROR_QUIET)
+        if(DEFINED SQLITE_COPY)
+            string(RANDOM suffix)
+            set(db "${CMAKE_CURRENT_BINARY_DIR}/native-${suffix}.sqlite")
+            execute_process(COMMAND "${SQLITE_COPY}" "${BOOK}" "sqlite3://${db}" RESULT_VARIABLE copied)
+            if(NOT copied EQUAL 0)
+                message(FATAL_ERROR "Cannot create SQLite fixture")
+            endif()
+            file(SHA256 "${db}" initial)
+            execute_process(COMMAND "${CLI}" --report run --report-config "${config}" --export-type json "sqlite3://${db}"
+                            RESULT_VARIABLE sql_status OUTPUT_VARIABLE sql)
+            file(SHA256 "${db}" final)
+            file(REMOVE "${db}")
+            if(NOT sql_status EQUAL 0 OR NOT sql STREQUAL standalone OR NOT initial STREQUAL final)
+                message(FATAL_ERROR "SQLite report differs from XML or changed the book")
+            endif()
+        endif()
+        if(NOT listed EQUAL 0 OR NOT catalog STREQUAL native_catalog OR NOT catalog MATCHES "pnl"
+           OR NOT shown EQUAL 0 OR NOT settings STREQUAL original OR NOT ran EQUAL 0
+           OR NOT replay STREQUAL standalone OR missing EQUAL 0 OR bad EQUAL 0)
+            message(FATAL_ERROR "Guile-free list/show/run command regression")
+        endif()
+    endif()
     file(REMOVE "${config}")
     if(NOT integrated_status EQUAL 0 OR NOT standalone_status EQUAL 0 OR conflict EQUAL 0
        OR NOT integrated STREQUAL standalone OR NOT integrated MATCHES "Net income")
