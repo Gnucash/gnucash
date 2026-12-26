@@ -45,13 +45,21 @@ if(NOT CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
     add_dependencies(testbuild test-native-menu)
     add_test(NAME native-report-menu COMMAND test-native-menu)
     set_dist_list(native_DIST CMakeLists.txt menu.cpp menu.hpp test-menu.cpp test-migrate.cmake test-saved-reports-2.8 report.hpp report.cpp output.cpp migrate.cpp session.cpp
-                  main.cpp test-report.cpp test-sqlite.cpp test-cli.cmake chart.cpp.in check-exports.py README.md)
+                  main.cpp test-report.cpp test-sqlite.cpp test-cli.cmake chart.cpp.in check-exports.py check-trep.py trep-reference.json README.md)
     add_test(NAME native-report-migration
              COMMAND ${CMAKE_COMMAND} -DCLI=$<TARGET_FILE:gnucash-cli>
                      -DBOOK=${CMAKE_CURRENT_SOURCE_DIR}/../../../doc/examples/reg_doc_example.gnucash
                      -P ${CMAKE_CURRENT_SOURCE_DIR}/test-migrate.cmake)
     set_tests_properties(native-report-migration PROPERTIES
                          ENVIRONMENT "TZ=UTC;GNC_UNINSTALLED=YES;GNC_BUILDDIR=${CMAKE_BINARY_DIR}")
+    find_package(Python3 3.8 QUIET COMPONENTS Interpreter)
+    if(Python3_Interpreter_FOUND)
+        add_test(NAME native-report-trep
+                 COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check-trep.py"
+                         --check $<TARGET_FILE:gnucash-cli>)
+        set_tests_properties(native-report-trep PROPERTIES
+                             ENVIRONMENT "GNC_UNINSTALLED=YES;GNC_BUILDDIR=${CMAKE_BINARY_DIR}")
+    endif()
     set(native_cli_argument "-DCLI=$<TARGET_FILE:gnucash-cli>" "-DWITH_GUILE=${WITH_GUILE}")
 endif()
 if(TARGET gncmod-backend-dbi AND NOT WITH_GUILE)

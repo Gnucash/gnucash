@@ -1,0 +1,120 @@
+{
+  "defaults": {
+    "Accounts": {
+      "Accounts": "()",
+      "Filter Type": "none",
+      "Filter By…": "()"
+    },
+    "Currency": {
+      "Common Currency": "#f",
+      "Show original currency amount": "#f",
+      "Report's currency": "<book currency>",
+      "Price Source": "pricedb-nearest"
+    },
+    "Display": {
+      "Date": "#t",
+      "Reconciled Date": "#f",
+      "Date Entered": "#f",
+      "Num": "#t",
+      "Description": "#t",
+      "Memo": "#t",
+      "Notes": "#t",
+      "Invoice": "#f",
+      "Account Name": "#f",
+      "Use Full Account Name": "#t",
+      "Account Code": "#f",
+      "Detail Level": "single",
+      "Other Account Name": "#t",
+      "Use Full Other Account Name": "#f",
+      "Other Account Code": "#f",
+      "Shares": "#f",
+      "Price": "#f",
+      "Link": "#f",
+      "Amount": "double",
+      "Sign Reverses": "global",
+      "Enable Links": "#t",
+      "Subtotal Table": "#f",
+      "Account Balance": "#f",
+      "Grand Total": "#t",
+      "Running Totals": "none"
+    },
+    "Filter": {
+      "Account Name Filter": "\"\"",
+      "Use regular expressions for account name filter": "#f",
+      "Account Name Filter excludes matched strings": "#f",
+      "Transaction Filter": "\"\"",
+      "Use regular expressions for transaction filter": "#f",
+      "Transaction Filter excludes matched strings": "#f",
+      "Transaction Filter is case insensitive": "#f",
+      "Reconciled Status": "all",
+      "Void Transactions": "non-void-only",
+      "Closing transactions": "exclude-closing"
+    },
+    "General": {
+      "Report name": "\"Transaction Report\"",
+      "Stylesheet": "Default",
+      "Date Filter": "posted",
+      "Start Date": "(relative . start-accounting-period)",
+      "End Date": "(relative . end-accounting-period)",
+      "Table for Exporting": "#f"
+    },
+    "Sorting": {
+      "Primary Key": "account-name",
+      "Primary Sort Order": "ascend",
+      "Primary Subtotal for Date Key": "monthly",
+      "Primary Subtotal": "#t",
+      "Secondary Key": "register-order",
+      "Secondary Sort Order": "ascend",
+      "Secondary Subtotal for Date Key": "monthly",
+      "Secondary Subtotal": "#f",
+      "Show Full Account Name": "#f",
+      "Show Account Code": "#f",
+      "Show Account Description": "#f",
+      "Show Informal Debit/Credit Headers": "#f",
+      "Add indenting columns": "#t",
+      "Show subtotals only (hide transactional data)": "#f"
+    },
+    "__trep": {
+      "unique-transactions": "#f"
+    }
+  },
+  "default": [
+    [
+      "2001-05-27",
+      "Opening Balance",
+      "Opening Balances",
+      "5000"
+    ],
+    [
+      "2001-05-28",
+      "Car Repair",
+      "Split Transaction",
+      "-500"
+    ],
+    [
+      "Net change",
+      "4500"
+    ]
+  ],
+  "unreconciled": [
+    [
+      "2001-05-27",
+      "Opening Balance",
+      "Opening Balances",
+      "5000"
+    ],
+    [
+      "2001-05-28",
+      "Car Repair",
+      "Split Transaction",
+      "-500"
+    ],
+    [
+      "Net change",
+      "4500"
+    ]
+  ],
+  "cleared": [],
+  "void": [],
+  "closing": []
+}

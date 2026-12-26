@@ -103,7 +103,11 @@ supports the following subset.
   sheet snapshot uses only the end date.
 * Transaction Report with an explicit account list. Each account GUID must
   exist in the book at render time. Selecting a parent does not implicitly
-  select its descendants. The native CLI also accepts repeated
+  select its descendants. Migrated reports preserve one row per selected
+  split and support Reconciled Status, Void Transactions and Closing
+  transactions. The defaults include all reconciliation states and exclude
+  voids and closing entries. Included voids use their former amounts.
+  The native CLI also accepts repeated
   `--account-guid` for transactions, register and ledger.
 * Absolute timestamps use the local calendar. Run the conversion in the
   original time zone. Today and current or previous calendar month, quarter
@@ -145,10 +149,10 @@ application.
   are holdings less transaction values, translated at each column date.
   Books using trading accounts include those balances under equity instead.
   Unclosed earnings and unrealised gains are separate from Total Equity.
-* The transaction report decomposes a sole debit or credit when opposite
+* The original native transaction report decomposes a sole debit or credit when opposite
   split values explain it exactly in the account currency. Other ambiguous
   allocations remain labelled Split Transaction. Net change rows are
-  subtotals. Use the journal for one record per original split.
+  subtotals. Migrated reports skip decomposition. Use the journal for one record per original split.
 * Aging sums lot movements through the cutoff using the current lot links.
   Unallocated amounts are separate. Historical changes to lots cannot be
   reconstructed. Invoice lines list posted documents in the selected period.
@@ -164,7 +168,10 @@ This is an experimental subset. The native GUIDs match corresponding reports
 where applicable, but option schemas and report layouts differ. The loader accepts
 version 1 settings, version 2 with currency and price source, version 3
 with a stylesheet and version 4 with a title, relative dates or selected
-accounts. The writer uses the oldest compatible version from 2 onwards.
+accounts. Version 5 adds transaction_filters to a Transaction Report with
+explicit accounts. Versions 1 through 4 retain native split allocation and
+filter behaviour. Reimport earlier conversions from the Scheme original to
+use version 5. The writer uses the oldest compatible version from 2 onwards.
 Only the explicit migration command reads saved Scheme templates.
 Keep existing saved reports. Cross-format checks test internal consistency.
 Accounting fixtures test specific expected values. Neither establishes full
@@ -176,3 +183,36 @@ relative dates, budgets, lots and cost basis, owner allocations, taxes,
 embedded reports, stylesheets and custom exports. Extend migration coverage as the native option schemas grow. The application
 also uses Guile outside reporting, including startup, menu extensions,
 QIF import, expressions and locale-specific tax code.
+
+## Comparing Transaction Reports
+
+From this directory run the following in the respective CLI environments.
+The Scheme CLI only runs a fixed test template from this checkout with
+temporary user directories. The native check requires Python 3.8 or newer
+and runs under CTest when an interpreter is available.
+
+```sh
+python3 check-trep.py --inventory /path/to/scheme/gnucash-cli > inventory.json
+python3 check-trep.py --capture /path/to/scheme/gnucash-cli > candidate.json
+diff -u trep-reference.json candidate.json
+python3 check-trep.py --check /path/to/native/gnucash-cli
+```
+
+The inventory lists loaded built-in templates by GUID with effective initial
+values for the example book. Locale, preferences, time and installed modules
+affect the result. A type of `#f` means the Scheme accessor provided no type.
+The inventory does not describe widget dependencies or enumerate choices.
+
+Review changes before updating the reference. Its defaults come from the
+Transaction Report option generator before applying fixture overrides.
+The five cases compare the three saved filter settings, row order, dates,
+descriptions, other account leaf names, signed USD amounts and the total
+for one checking account. The comparison ignores headings, links, styles,
+column presentation and no-match messages. It does not cover multiple
+account groups or currencies. Engine tests separately exercise positive
+matches for voided, closing, cleared and reconciled splits.
+
+The initial capture used this branch's Transaction Report and report
+utilities with GnuCash 5.10 libraries. A local substitute for the missing
+gnc-date-interval-format formatted the heading only. Repeat the capture
+with a matching full build before treating it as a release baseline.
