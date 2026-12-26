@@ -61,6 +61,10 @@ run (const std::string& file, const Options& options, const std::string& format,
         qof_session_load (session.get (), nullptr);
         check_session (session.get ());
         auto book = qof_session_get_book (session.get ());
+        // A failed XML load can replace the book and discard the backend
+        // even on engine versions that clear the corresponding error.
+        if (!book || !qof_session_get_backend (session.get ()) || qof_book_empty (book))
+            throw std::runtime_error ("Book is empty or failed to load");
         if (output.empty ())
         {
             render (book, options, format, std::cout);

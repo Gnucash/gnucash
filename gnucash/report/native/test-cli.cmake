@@ -64,3 +64,13 @@ foreach(name register ledger)
         message(FATAL_ERROR "Expected five unallocated splits")
     endif()
 endforeach()
+
+# Unreadable input must never turn into an apparently successful empty statement.
+file(READ "${BOOK}" prefix LIMIT 1200)
+file(WRITE "${copy}" "${prefix}")
+execute_process(COMMAND "${PROGRAM}" summary "${copy}" RESULT_VARIABLE status
+                OUTPUT_VARIABLE data ERROR_QUIET)
+file(REMOVE "${copy}")
+if(status EQUAL 0 OR NOT data STREQUAL "")
+    message(FATAL_ERROR "Accepted a truncated book")
+endif()
