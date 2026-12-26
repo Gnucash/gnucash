@@ -27,6 +27,8 @@
 #include "gnc-html.h"
 #include "gnc-guile-utils.h"
 #include "gnc-plugin-page-report.h"
+#include "dialog-native-report.h"
+#include "gnc-plugin-page-native-report.h"
 #include "gnc-plugin-report-system.h"
 #include "gnc-plugin-manager.h"
 #include "gnc-report.h"
@@ -34,9 +36,6 @@
 #include "window-report.h"
 
 static void gnc_plugin_report_system_finalize (GObject *object);
-
-
-extern void gnc_native_report_dialog (GtkWindow *parent);
 
 static void
 native_report_cb (GSimpleAction *simple, GVariant *parameter, gpointer user_data)
@@ -252,6 +251,7 @@ gnc_plugin_report_system_new (void)
     /* Reference the report page plugin to ensure it exists in the gtk
      * type system. */
     GNC_TYPE_PLUGIN_PAGE_REPORT;
+    g_type_ensure (gnc_plugin_page_native_report_get_type ());
 
     /* Register html handlers */
     gnc_html_register_stream_handler (URL_TYPE_HELP, gnc_report_system_file_stream_cb);

@@ -11,6 +11,7 @@ set (gnc_gnome_noinst_HEADERS
   business-urls.h
   business-gnome-utils.h
   dialog-doclink.h
+  dialog-native-report.h
   dialog-billterms.h
   dialog-choose-owner.h
   dialog-customer.h
@@ -52,6 +53,7 @@ set (gnc_gnome_noinst_HEADERS
   gnc-plugin-page-report.h
   gnc-plugin-page-sx-list.h
   gnc-plugin-page-tracelog.h
+  gnc-plugin-page-native-report.h
   gnc-plugin-page-invoices-owner.h
   gnc-split-reg.h
   reconcile-view.h
@@ -124,6 +126,7 @@ set (gnc_gnome_SOURCES
   gnc-plugin-page-report.cpp
   gnc-plugin-page-sx-list.cpp
   gnc-plugin-page-tracelog.cpp
+  gnc-plugin-page-native-report.cpp
   gnc-plugin-page-invoices-owner.cpp
   gnc-split-reg.c
   reconcile-view.c

@@ -5,11 +5,12 @@
 #include <gnc-optiondb-impl.hpp>
 #include <gnc-optiondb.h>
 #include <gnc-ui-util.h>
+#include "dialog-native-report.h"
 #include "dialog-options.hpp"
-#include "gnc-html.h"
-#include "gnc-html-factory.hpp"
-#include "native/report.hpp"
-#include <sstream>
+#include "gnc-main-window.h"
+#include "gnc-plugin-page-native-report.h"
+#include <memory>
+#include <utility>
 #include <stdexcept>
 
 namespace
@@ -79,23 +80,8 @@ apply (GncOptionsDialog* editor, gpointer)
             g_list_free (errors);
             throw std::invalid_argument (_("Check the report options."));
         }
-        auto options = read_options (db);
-        std::ostringstream output;
-        gnc::report::render (gnc_get_current_book (), options, "html", output);
-        auto title = gnc::report::lookup (options.report).title;
-        auto preview = gtk_dialog_new_with_buttons (title, parent, GTK_DIALOG_MODAL, _("_Print"), GTK_RESPONSE_APPLY,
-                                                    _("_Close"), GTK_RESPONSE_CLOSE, nullptr);
-        auto html = gnc_html_factory_create_html ();
-        gnc_html_set_parent (html, GTK_WINDOW (preview));
-        gtk_window_set_default_size (GTK_WINDOW (preview), 960, 640);
-        gtk_box_pack_start (GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (preview))),
-                            gnc_html_get_widget (html), TRUE, TRUE, 0);
-        gtk_widget_show_all (preview);
-        gnc_html_load_html_string (html, output.str ().c_str ());
-        while (gtk_dialog_run (GTK_DIALOG (preview)) == GTK_RESPONSE_APPLY)
-            gnc_html_print (html, title);
-        gnc_html_destroy (html);
-        gtk_widget_destroy (preview);
+        auto window = gtk_window_get_transient_for (parent);
+        gnc_main_window_open_page (GNC_MAIN_WINDOW (window), gnc_plugin_page_native_report_new (read_options (db)));
     }
     catch (const std::exception& error)
     {
@@ -135,7 +121,8 @@ gnc_native_report_dialog (GtkWindow* parent)
                                              {"latest", N_("Latest price"), Key::STRING}};
         gnc_register_multichoice_option (db.get (), general, price_source, "g", N_("Price to use when converting amounts."),
                                          "before", std::move (sources));
-        auto editor = new GncOptionsDialog (_("Native Report Preview"), parent);
+        auto editor = new GncOptionsDialog (_("Native Report"), parent);
+        gtk_window_set_transient_for (GTK_WINDOW (editor->get_widget ()), parent);
         editor->set_apply_cb (apply, nullptr);
         editor->set_close_cb (close_editor, nullptr);
         editor->build_contents (db.release ());

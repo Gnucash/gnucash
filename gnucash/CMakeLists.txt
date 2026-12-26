@@ -104,6 +104,7 @@ set(gnucash_GRESOURCES
   ui/gnc-plugin-page-report.ui
   ui/gnc-plugin-page-sx-list.ui
   ui/gnc-plugin-page-tracelog.ui
+  ui/gnc-plugin-page-native-report.ui
   ui/gnc-plugin-qif-import.ui
   ui/gnc-reconcile-window.ui
 )
