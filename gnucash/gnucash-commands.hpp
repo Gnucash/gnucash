@@ -21,6 +21,7 @@
 #ifndef GNUCASH_COMMANDS_HPP
 #define GNUCASH_COMMANDS_HPP
 
+#include <functional>
 #include <string>
 #include <vector>
 #include <boost/optional.hpp>
@@ -29,6 +30,9 @@ using bo_str = boost::optional <std::string>;
 using StrVec = std::vector<std::string>;
 
 namespace Gnucash {
+
+    using MessageCb = std::function<void(const char*)>;
+    void gnc_load_scm_config (MessageCb update_message);
 
     int check_finance_quote (void);
     int add_quotes (const bo_str& uri);

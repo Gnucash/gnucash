@@ -29,6 +29,8 @@
 #include "gnucash-core-app.hpp"
 
 #include <gnc-filepath-utils.h>
+#include <gnc-path.h>
+#include <gfec.h>
 #include <gnc-engine-guile.h>
 #include <gnc-prefs.h>
 #include <gnc-prefs-utils.h>
@@ -43,6 +45,33 @@
 #include <gnc-quotes.hpp>
 
 namespace bl = boost::locale;
+
+void
+Gnucash::gnc_load_scm_config (MessageCb update_message_cb)
+{
+    static auto is_system_config_loaded = false;
+    if (!is_system_config_loaded)
+    {
+        /* Translators: Guile is the programming language of the reports */
+        auto msg = _("Loading system wide Guile extensions…");
+        update_message_cb (msg);
+        auto system_config_dir = gnc_path_get_pkgsysconfdir ();
+        auto system_config = g_build_filename (system_config_dir, "config", nullptr);
+        is_system_config_loaded = gfec_try_load (system_config);
+        g_free (system_config_dir);
+        g_free (system_config);
+    }
+
+    static auto is_user_config_loaded = false;
+    if (!is_user_config_loaded)
+    {
+        auto msg = _("Loading user specific Guile extensions…");
+        update_message_cb (msg);
+        auto config_filename = g_build_filename (gnc_userconfig_dir (), "config-user.scm", nullptr);
+        is_user_config_loaded = gfec_try_load (config_filename);
+        g_free (config_filename);
+    }
+}
 
 static std::string empty_string{};
 

@@ -18,8 +18,6 @@
  */
 #include <config.h>
 
-#include <libguile.h>
-#include <guile-mappings.h>
 #ifdef __MINGW32__
 #include <Windows.h>
 #include <fcntl.h>
@@ -30,7 +28,6 @@
 #include <glib/gi18n.h>
 #include <binreloc.h>
 #include <gnc-engine.h>
-#include <gfec.h>
 #include <gnc-environment.h>
 #include <gnc-filepath-utils.h>
 #include <gnc-locale-utils.h>
@@ -44,7 +41,6 @@
 #include <iostream>
 #include <string>
 #include <vector>
-#include <gnc-report.h>
 
 namespace bl = boost::locale;
 
@@ -76,33 +72,6 @@ gnc_print_unstable_message(void)
               << bl::format (std::string{_("You can also lookup and file bug reports at {1}")}) % PACKAGE_BUGREPORT << "\n"
               /* Translators: {1} will be replaced with an URL*/
               << bl::format (std::string{_("To find the last stable version, please refer to {1}")}) % PACKAGE_URL << "\n";
-}
-
-void
-Gnucash::gnc_load_scm_config (MessageCb update_message_cb)
-{
-    static auto is_system_config_loaded = false;
-    if (!is_system_config_loaded)
-    {
-        /* Translators: Guile is the programming language of the reports */
-        auto msg = _("Loading system wide Guile extensions…");
-        update_message_cb (msg);
-        auto system_config_dir = gnc_path_get_pkgsysconfdir ();
-        auto system_config = g_build_filename (system_config_dir, "config", nullptr);
-        is_system_config_loaded = gfec_try_load (system_config);
-        g_free (system_config_dir);
-        g_free (system_config);
-    }
-
-    static auto is_user_config_loaded = false;
-    if (!is_user_config_loaded)
-    {
-        auto msg = _("Loading user specific Guile extensions…");
-        update_message_cb (msg);
-        auto config_filename = g_build_filename (gnc_userconfig_dir (), "config-user.scm", nullptr);
-        is_user_config_loaded = gfec_try_load (config_filename);
-        g_free (config_filename);
-    }
 }
 
 static void
