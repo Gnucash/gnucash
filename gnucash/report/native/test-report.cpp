@@ -124,6 +124,23 @@ test_book (QofBook* book)
         if (std::get<std::string> (row[4]) == u)
             foreign = amount (row, 5, 300) && amount (row, 7, 600);
     CHECK (foreign);
+
+    CHECK (serialize (deserialize (serialize (opts))) == serialize (opts));
+    rejects ([] { deserialize ("{}"); });
+    rejects ([] { deserialize ("(gnc:define-report)"); });
+    auto output = [&](const std::string& name, const std::string& format)
+    {
+        std::ostringstream out;
+        opts.report = name;
+        render (book, opts, format, out);
+        return out.str ();
+    };
+    CHECK (output ("summary", "html").find ("A&amp;B &lt;bank&gt;") != std::string::npos);
+    CHECK (output ("journal", "html").find ("gnc-register:trans-guid=") != std::string::npos);
+    CHECK (output ("journal", "csv").find ("\"Sale, \"\"one\"\"\"") != std::string::npos);
+    CHECK (output ("pnl", "text").find ("7.51") != std::string::npos);
+    CHECK (output ("journal", "json").find ("\"num\":\"1001\"") != std::string::npos);
+    rejects ([&] { output ("pnl", "unknown"); });
 }
 
 int main ()
