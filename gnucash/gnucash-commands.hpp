@@ -39,6 +39,7 @@ namespace Gnucash {
     int report_quotes (const char* source,
                        const StrVec& commodities,
                        bool verbose);
+    int run_shell (std::string file);
     int run_report (const bo_str& file_to_load,
                     const bo_str& run_report,
                     const bo_str& export_type,

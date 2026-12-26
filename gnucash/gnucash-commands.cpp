@@ -27,19 +27,25 @@
 #ifdef __MINGW32__
 #include <Windows.h>
 #include <fcntl.h>
+#include <io.h>
+#else
+#include <sys/ioctl.h>
+#include <termios.h>
+#include <unistd.h>
 #endif
 
 #include "gnucash-commands.hpp"
 #include "gnucash-core-app.hpp"
 
 #include <gnc-filepath-utils.h>
-#include <gnc-engine-guile.h>
+#include <gnc-hooks.h>
 #include <gnc-prefs.h>
 #include <gnc-prefs-utils.h>
 #include <gnc-session.h>
 #include <qoflog.h>
 
 #include <boost/locale.hpp>
+#include <book.hpp>
 #include <fstream>
 #include <iostream>
 #include <iomanip>
@@ -97,6 +103,80 @@ report_session_percentage (const char *message, double percent)
     PINFO ("\r%3.0f%% complete...", percent);
     previous = percent;
     return;
+}
+
+static bool
+shell_interactive ()
+{
+#ifdef __MINGW32__
+    return _isatty (0) && _isatty (1) && _isatty (2);
+#else
+    return isatty (STDIN_FILENO) && isatty (STDOUT_FILENO) && isatty (STDERR_FILENO);
+#endif
+}
+
+static void
+shell_progress (const char*, double percent)
+{
+    // Some backends report every object, others only the start and end.
+    static int previous = -1;
+    if (!(percent >= 0 && percent <= 100) || static_cast<int> (percent) <= previous)
+        return;
+    previous = static_cast<int> (percent);
+    const auto size = gnc::shell::terminal_size ();
+    const int width = size ? CLAMP (size->first - 16, 0, 20) : 20;
+    const int filled = previous * width / 100;
+    std::cerr << "\rLoading ";
+    if (width)
+        std::cerr << '[' << std::string (filled, '#') << std::string (width - filled, ' ') << "] ";
+    std::cerr << std::setw (3) << previous << '%';
+}
+
+static int
+shell_load_failed (QofSession* session)
+{
+    if (const char* message = qof_session_get_error_message (session); message && *message)
+        std::cerr << message << '\n';
+    else
+        std::cerr << "Failed to open the data file: error "
+                  << qof_session_get_error (session) << '\n';
+    qof_session_destroy (session);
+    qof_event_resume ();
+    return 1;
+}
+
+int
+Gnucash::run_shell (std::string file)
+{
+    gnc_prefs_init ();
+    qof_event_suspend ();
+
+    auto session = gnc_get_current_session ();
+    if (!session)
+        return 1;
+
+    qof_session_begin (session, file.c_str (), SESSION_READ_ONLY);
+    if (qof_session_get_error (session) != ERR_BACKEND_NO_ERR)
+        return shell_load_failed (session);
+
+    const bool interactive = shell_interactive ();
+    if (interactive)
+        shell_progress (nullptr, 0);
+    qof_session_load (session, interactive ? shell_progress : report_session_percentage);
+    const auto error = qof_session_get_error (session);
+    if (interactive)
+    {
+        if (error == ERR_BACKEND_NO_ERR)
+            shell_progress (nullptr, 100);
+        std::cerr << '\n';
+    }
+    if (error != ERR_BACKEND_NO_ERR)
+        return shell_load_failed (session);
+
+    gnc::shell::run_book_shell ();
+    qof_session_destroy (session);
+    qof_event_resume ();
+    return 0;
 }
 
 /* Don't try to use std::string& for the members of the following struct, it

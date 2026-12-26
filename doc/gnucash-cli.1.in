@@ -63,6 +63,192 @@ command takes the following options:
 Name of the report to run
 .IP --export-type=TYPE
 Specify export type
+.SH Interactive book shell
+.IP "--shell BOOK"
+Open BOOK read-only. A progress bar on the terminal shows loading progress
+when the backend reports it. Redirecting any standard stream suppresses the bar.
+The interactive shell shows "Commands for" the
+current object and "Global Commands" at startup and whenever the available
+commands change. Each cleared screen and each change of period repeats
+the object heading and both menus. Further prompts on the same screen
+omit unchanged menus. Type "look" to repeat the view and both menus.
+If the terminal is too short for both menus, the shell shows a reminder
+under each heading. Type "?" or "help" for the full list.
+Piped input and redirected output omit automatic menus. Type "help" or "?" for
+details. Use "help COMMAND" or "? COMMAND" to explain a command without
+running it. For example, open an account and type "help register".
+Help shows the arguments accepted in the current view. For dated
+listings it also explains which dates apply when you omit the period.
+Square brackets mark optional parameters. Use a unique prefix
+for a command, setting or preset. Type "quit" to leave.
+.PP
+For example, type "account Expenses:Groceries" then "register".
+Each numbered row shows a transaction's date and description alongside
+one split's account, amount and value. A transaction with several matching
+splits has one row per split. Type "1" to open the first row's transaction.
+A single-account register shows the balance after each split.
+If the table is too wide, the shell prints labelled fields on separate
+lines to keep monetary amounts intact. The register omits
+Value when every value equals its amount in the same commodity.
+A single-account transaction listing shows the balance after the last
+split of each transaction. Both include activity before the displayed
+period. Searches and listings spanning multiple accounts omit running balances.
+An asterisk marks the exact split selected in a register or payment list,
+even when several splits use the same account. From an account's grouped
+transaction list or search, all splits in that account are marked.
+A book-wide search has no originating account.
+The shell warns when a balanced transaction includes a split in an
+account named "Imbalance-CURRENCY" using its commodity mnemonic.
+The R column shows reconciliation status. Type a split number in the
+transaction to open that account. After listing linked documents,
+type "look" to restore the transaction and its numbered splits.
+The transaction prompt shows the posting date. Use "back" to return
+to the listing and its date controls.
+Use "next" and "previous" to move through the original list.
+One "back" returns to that list with its original numbering and date range.
+If a row, sibling or page is unavailable, the current selection and
+navigation history stay unchanged.
+For example, after opening a register row and then a split account,
+type "back" once to see the transaction with the same split marked,
+and again to return to the register.
+Use "up" for the parent, "home" for the book, "where" for the
+current location and "look" to repeat the full description.
+.PP
+Within an account, "find TEXT" searches descriptions and shows signed
+amounts for that account. Elsewhere it searches across all accounts
+and shows the sum of positive split values in the transaction currency.
+.PP
+From any view, "accounts", "customers" and "invoices" open book-wide
+lists. Empty business directories are hidden. A date filter can leave
+a list empty without hiding the command. On an owner, use "documents"
+for that owner's documents and payments. Use "statement all" to show
+postings and payments in date order. Each currency has its own opening
+balance, running balance after each posting or payment, and closing balance.
+.PP
+Use "acc Expenses:Auto" to open an account from anywhere.
+A bare abbreviation or singular follows a local link when available.
+For example, "acc" lists an account's children, and "cus" opens an
+invoice's customer. Otherwise "acc" lists the top-level accounts.
+The same convention applies to customers, vendors, employees and jobs.
+Singular and plural spellings work, as do unambiguous prefixes.
+.PP
+A transaction names its linked documents and their owners. Type
+"invoice" or "bill" to follow the corresponding link. If several match,
+choose a numbered row. Use "invoices" for the book-wide list or
+"inv 123" to find invoice IDs containing 123, such as 000123 or AB123C.
+Owner searches also match any part of a name or ID.
+These searches ignore case. A single match opens directly. If several
+match, choose a numbered row, even when one ID matches exactly.
+Only the full words "status" and "date" introduce filters.
+For example, "inv overdue" searches for invoice IDs containing overdue,
+while "inv status overdue" lists overdue invoices. Then type
+"period last-month" to restrict that list to the previous month.
+Use "inv date last-month" to list all invoices for that month.
+Bills, credits and vouchers accept the same parameters.
+Each entry shows its assigned account alongside the description.
+Entries and payment allocations are numbered together. A line number opens its assigned account and a
+payment number opens its transaction. Posted documents show the due date,
+amount posted, net applied, outstanding balance and settlement status.
+Only the portion allocated to this document counts toward its settlement.
+A fully settled bill or invoice shows the last payment date when every
+nonzero allocation reduced the debt through a bank or cash account.
+A lot offset or other noncash allocation can close a document without
+establishing a cash settlement date.
+Use "posting" to visit the posting transaction. Type "up" or the displayed
+owner type, such as "customer" or "vendor", to open the owner and use
+"payments", "balance" or "statement".
+Links are displayed without opening files or URLs.
+.PP
+Type "set" for current settings and "set NAME" for choices.
+Settings apply throughout the session. Changing a setting preserves the
+current numbered list. Going back restores the listing and its dates
+while keeping your current settings.
+.IP "set verbosity brief|verbose|superbrief"
+Describe objects on first visit (default), every visit or only on
+request. Notes, split memos and document links remain available.
+.IP "set screen auto|on|off"
+Clear the terminal on navigation (default), also before query results,
+or keep scrolling. Type "clear" or press Ctrl-L to discard pending input
+and redraw the current view and both command menus.
+Commands such as "where", "help register" and "debug history" print
+their answers without clearing the screen or changing the current listing.
+.IP "set colour auto|on|off"
+Respect NO_COLOR (default), enable colour or disable it. Styling
+requires three terminals and a TERM other than dumb.
+.SS Browsing dates
+Use "period" on an account, register, search result, owner activity
+list, statement or document list. It changes only the current listing.
+The book root, owner directories, individual transactions and individual
+documents have no period. Type "help period" anywhere for examples.
+.PP
+Use "period last-month" for the entire previous month or
+"period this-month" for the first of this month through today.
+Weeks start on Monday. Supply one ISO date to run through today
+or two inclusive endpoints, as in "period 2025-04-01 2025-06-30".
+.PP
+Account splits, transactions, search results and business documents
+appear oldest first.
+Posted documents use the posting date and drafts use the opening date.
+Accounts, owner activity lists and statements initially show the full month containing their
+latest activity, or the current month if empty. Owner lists include
+documents and payments. Interactive searches and document directories
+also start in the latest matching month. Piped searches and directories
+retain their all-date default.
+.PP
+Type "<" or ">" to step one period, including empty periods.
+A calendar month advances by one month. A custom 28-day range continues
+in 28-day steps even if one step covers exactly the month of February.
+Use "<<" or ">>" to jump to the nearest period containing a match.
+The shell remembers matching activity dates for one listing at a time.
+Changing the object or filters, or crossing into a new day, causes the
+next jump or automatic date selection to refresh those dates.
+The shell keeps the query, status and subaccount scope. For example,
+after "register tree", type ">" to advance one period and "<<" to
+return to the nearest earlier period with matching activity. An owner
+statement for an empty period still shows opening and closing balances.
+Type "period month"
+to show the whole current month, "period 2025-06" for a specific
+month, or use "period week", "period quarter" or "period year".
+Use "period all" to remove the limit. The stepping commands reappear
+when you select a range. Use "period auto" to return to the latest
+month with activity in the current listing.
+.PP
+Long interactive listings are divided into pages sized to the terminal.
+Type "]" for the next page or "[" for the previous page and press Enter.
+The shell sorts all matching transactions up front, then calculates
+row amounts and running balances as you display or select each row.
+It formats numbered listings a page at a time, so column widths
+can vary between pages. On narrow terminals a page may span several
+screens. Use the same keys to move between them. The register balance
+appears at the end. Row numbers refer to the entire list, so you can
+open a row on another page directly. Type "back" to restore the page
+you left. Piped output is never paginated.
+.PP
+A register opened from an account overview inherits its dates, even
+when the month is empty. Override them with "register this-month" or
+"register all". Opening another account starts at its own latest activity.
+Use "back" to restore the original listing and dates. Append "tree"
+to include descendants in account activity. Account overviews include
+descendants by default. Transaction splits and document details always
+include the entire transaction or document. Outstanding balances
+include allocations through today.
+.PP
+When available, Guile readline provides Tab completion and in-memory
+history. At the prompt, Tab completes commands available in the current
+view. After a command, Tab suggests relevant arguments, including account
+paths, owner names and IDs, document IDs, filters, periods and settings.
+For example, type "account Expenses:Au" or "register last-m" and press
+Tab. Within an account you can also complete direct subaccount names.
+Names containing spaces need no quotes. Completion matches prefixes
+without regard to case. Suggestions may display private book data.
+Prompts go to standard error. Piped commands use plain text
+without automatic menus or terminal control sequences.
+.PP
+Type "debug" in full to inspect the current view, selection, listing dates,
+pagination and terminal settings. Use "debug history" for the navigation
+stack, "debug rows" for numbered row types and labels, and "debug commands"
+for command mappings. These read-only commands are omitted from menus and
+completion. Row labels can contain private financial data.
 .SH General Options
 .IP --version
 Show
