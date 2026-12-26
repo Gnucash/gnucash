@@ -119,11 +119,6 @@ GncOptionGtkUIItem::set_widget(GtkWidget* widget)
     m_widget = static_cast<GtkWidget*>(g_object_ref(widget));
 }
 
-SCM
-GncOptionGtkUIItem::get_widget_scm_value(const GncOption& option) const
-{
-    return SCM_BOOL_F;
-}
 /* ****************************************************************/
 /* Option Widgets                                      */
 /* ***************************************************************/
@@ -166,11 +161,10 @@ public:
         auto widget{GTK_TOGGLE_BUTTON(get_widget())};
         option.set_value(static_cast<bool>(gtk_toggle_button_get_active(widget)));
     }
-    SCM get_widget_scm_value(const GncOption& option) const override
+    void notify_changed (const GncOption& option, const GncOption::WidgetCallback& callback) const override
     {
         auto widget{GTK_TOGGLE_BUTTON(get_widget())};
-        return gtk_toggle_button_get_active(widget) ?
-               SCM_BOOL_T : SCM_BOOL_F;
+        callback (static_cast<bool> (gtk_toggle_button_get_active (widget)));
     }
 };
 
@@ -408,12 +402,12 @@ public:
         auto widget{GTK_COMBO_BOX(get_widget())};
         option.set_value<uint16_t>(static_cast<uint16_t>(gtk_combo_box_get_active(widget)));
     }
-    SCM get_widget_scm_value(const GncOption& option) const override
+    void notify_changed (const GncOption& option, const GncOption::WidgetCallback& callback) const override
     {
         auto widget{GTK_COMBO_BOX(get_widget())};
         auto id{gtk_combo_box_get_active(widget)};
-        auto value{option.permissible_value(id)};
-        return scm_from_utf8_symbol(value);
+        if (id >= 0)
+            callback (std::string {option.permissible_value (id)});
     }
 };
 

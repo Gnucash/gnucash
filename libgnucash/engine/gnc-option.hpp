@@ -31,7 +31,8 @@
 #define GNC_OPTION_HPP_
 
 #include <glib.h>
-#include <any>
+#include <functional>
+#include <utility>
 #include <string>
 #include <iostream>
 #include <iomanip>
@@ -206,13 +207,16 @@ public:
  */
     std::istream& in_stream(std::istream& iss);
     friend GncOptionVariant& swig_get_option(GncOption*);
-    void set_widget_changed (std::any cb) { m_widget_changed = cb; }
-    std::any& get_widget_changed () { return m_widget_changed; }
+    // Changes describe the pending widget value, before the user clicks Apply.
+    using WidgetValue = std::variant<bool, std::string>;
+    using WidgetCallback = std::function<void (const WidgetValue&)>;
+    void set_widget_changed (WidgetCallback cb) { m_widget_changed = std::move (cb); }
+    const WidgetCallback& get_widget_changed () const { return m_widget_changed; }
 private:
     inline static const std::string c_empty_string{""};
     GncOptionVariantPtr m_option;
     GncOptionUIItemPtr m_ui_item{nullptr};
-    std::any m_widget_changed{};
+    WidgetCallback m_widget_changed{};
 };
 
 inline bool

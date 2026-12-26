@@ -1159,6 +1159,8 @@ inline SCM return_scm_value(ValueType value)
 
 %}
 %ignore GncOptionDBCallback;
+%ignore GncOption::set_widget_changed;
+%ignore GncOption::get_widget_changed;
 %ignore operator<(const GncOption&, const GncOption&);
 %ignore operator<(const GncOptionSectionPtr&, const GncOptionSectionPtr&);
 
@@ -1626,27 +1628,26 @@ inline SCM return_scm_value(ValueType value)
 
 };
 
-%ignore SCMDeleter;
-%ignore SCMCalbackWrapper;
+%{
+class SCMCallbackWrapper
+{
+    SCM m_callback;
+public:
+    explicit SCMCallbackWrapper (SCM cb) : m_callback {scm_gc_protect_object (cb)} {}
+    SCMCallbackWrapper (const SCMCallbackWrapper& other) : SCMCallbackWrapper (other.m_callback) {}
+    SCMCallbackWrapper& operator= (const SCMCallbackWrapper&) = delete;
+    ~SCMCallbackWrapper () { scm_gc_unprotect_object (m_callback); }
+
+    void operator() (const GncOption::WidgetValue& value) const
+    {
+        auto flag = std::get_if<bool> (&value);
+        auto arg = flag ? scm_from_bool (*flag) : scm_from_utf8_symbol (std::get<std::string> (value).c_str ());
+        scm_call_1 (m_callback, arg);
+    }
+};
+%}
 
 %inline %{
-
-    struct SCMDeleter
-    {
-        void operator()(SCM cb) {
-            scm_gc_unprotect_object(cb);
-        }
-    };
-
-    class SCMCallbackWrapper
-    {
-        std::unique_ptr<scm_unused_struct, SCMDeleter> m_callback;
-    public:
-    SCMCallbackWrapper(SCM cb) : m_callback{scm_gc_protect_object(cb)} {}
-    SCMCallbackWrapper(const SCMCallbackWrapper& cbw) : m_callback{scm_gc_protect_object(cbw.get())} {}
-        SCM get() const { return m_callback.get(); }
-    };
-
 /**
  * Create a new complex boolean option and register it in the options database.
  *
@@ -1665,7 +1666,7 @@ void gnc_register_complex_boolean_option(GncOptionDBPtr& db,
 {
     GncOption option{section, name, key, doc_string, value,
             GncOptionUIType::BOOLEAN};
-    option.set_widget_changed(std::make_any<SCMCallbackWrapper>(widget_changed_cb));
+    option.set_widget_changed(SCMCallbackWrapper {widget_changed_cb});
     db->register_option(section, std::move(option));
 }
 
@@ -1698,7 +1699,7 @@ gnc_register_multichoice_callback_option(GncOptionDBPtr& db,
                   std::get<0>(choices.at(0)));
     GncOption option{GncOptionMultichoiceValue{section, name, key, doc_string,
                 defval.c_str(), std::move(choices)}};
-    option.set_widget_changed(std::make_any<SCMCallbackWrapper>(widget_changed_cb));
+    option.set_widget_changed(SCMCallbackWrapper {widget_changed_cb});
     db->register_option(section, std::move(option));
 }
 
