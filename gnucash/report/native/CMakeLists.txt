@@ -38,7 +38,7 @@ if(TARGET testbuild)
 endif()
 if(NOT CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
     set_dist_list(native_DIST CMakeLists.txt report.hpp report.cpp output.cpp session.cpp
-                  main.cpp test-report.cpp test-cli.cmake chart.cpp.in)
+                  main.cpp test-report.cpp test-cli.cmake chart.cpp.in check-exports.py README.md)
 endif()
 add_test(NAME native-report-xml
          COMMAND ${CMAKE_COMMAND} -DPROGRAM=$<TARGET_FILE:gnc-native-report>

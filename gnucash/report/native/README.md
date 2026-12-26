@@ -1,0 +1,83 @@
+# Native report preview
+
+The standalone runner uses the engine and its read-only session API. It does
+not initialise Guile, GTK or WebKit. The normal GnuCash build still needs
+Guile. The native registry is separate so existing Scheme reports, saved
+configurations and embedded report references keep their meaning.
+
+## Run against an installed engine
+
+From the root of a source checkout with CMake 3.19+, a C++17 compiler,
+pkg-config, GLib and GObject development files, Boost.JSON headers, GnuCash
+development headers, engine libraries and matching backend modules, run
+
+```sh
+cmake -S gnucash/report/native -B build-native -DCMAKE_BUILD_TYPE=Release
+cmake --build build-native --parallel
+ctest --test-dir build-native --output-on-failure
+python3 gnucash/report/native/check-exports.py build-native/gnc-native-report
+build-native/gnc-native-report --list
+book=doc/examples/reg_doc_example.gnucash
+build-native/gnc-native-report pnl "$book" --start 2001-05-27 --end 2001-05-27 --end 2001-05-28 --omit-zero
+build-native/gnc-native-report transactions "$book" --start 2001-05-01 --end 2001-05-31 --format csv
+build-native/gnc-native-report net-worth "$book" --end 2001-05-27 --end 2001-05-28 --format html --output worth.html
+build-native/gnc-native-report journal "$book" --end 2001-12-31 --print-config >journal.json
+build-native/gnc-native-report --config journal.json "$book" --format json
+```
+
+Set CMAKE_PREFIX_PATH for a nonstandard engine installation. The linked
+engine must find its own data and loadable backends. In a GnuCash build
+tree use GNC_UNINSTALLED=YES and GNC_BUILDDIR pointing at that tree.
+Use a new output filename. Existing files are refused, including the book.
+
+In a full application build, choose **Reports → Native Report Preview** for
+a GncOptionDB editor and a printable preview. The regular CLI provides
+`gnucash-cli --report native` to list reports and, for example,
+
+```sh
+gnucash-cli --report native --name pnl --start 2001-05-01 --end 2001-05-31 --export-type text doc/examples/reg_doc_example.gnucash
+```
+
+## Reading the results
+
+* Date boundaries are inclusive and use the engine's local calendar. The
+  default end is today. The default start is January 1 of the first end year.
+  Repeated ends generate consecutive periods for flows and snapshots for
+  balances. Detail reports span the full range. Aging takes one end date.
+* Summary uses signed book balances. The balance sheet reverses liabilities
+  and equity for display, and includes unclosed earnings. P&L uses differences
+  of non-closing balances. Trial balance shows debit and credit by commodity.
+  Each row uses an account's own splits, without child roll-up.
+* Assets, liabilities and net worth are in **original units**. No market
+  valuation or FX conversion is applied. A portfolio of shares and currencies
+  will have separate series. The trial balance need not balance within a
+  commodity after an exchange. The journal includes transaction values.
+* The transaction report decomposes a sole debit or credit when opposite
+  split values explain it exactly in the account currency. Other ambiguous
+  allocations remain labelled Split Transaction. Net change rows are
+  subtotals. Use the journal for one record per original split.
+* Aging sums lot movements through the cutoff using the current lot links.
+  Unallocated amounts are separate. Historical changes to lots cannot be
+  reconstructed. Invoice lines list posted documents in the selected period.
+  These are not customer-facing invoice templates.
+* HTML includes links for GnuCash and embeds Chart.js where needed. JSON
+  encodes both rational components as strings. CSV quotes the original text.
+  Import untrusted book descriptions as text in spreadsheet applications.
+  Text output is tab-separated. Output to stdout can be partial on failure.
+
+## Scope
+
+This is an experimental subset. The native GUIDs match corresponding reports
+where applicable, but option schemas and report layouts differ. Version 1
+JSON stores native settings only. It does not execute or migrate Scheme.
+Keep existing saved reports. Cross-format checks test internal consistency.
+Accounting fixtures test specific expected values. Neither establishes full
+parity with the original reports.
+
+Before retiring the Scheme path, compare native and Scheme results for
+multi-currency valuation, trading accounts, account selections and hierarchies,
+relative dates, budgets, lots and cost basis, owner allocations, taxes,
+embedded reports, stylesheets and custom exports. Migrate saved templates
+with a reversible conversion and flag unsupported options. The application
+also uses Guile outside reporting, including startup, menu extensions,
+QIF import, expressions and locale-specific tax code.
