@@ -6,6 +6,32 @@ file(MAKE_DIRECTORY ${SCHEMADIR_BUILD})
 unset(gschema_depends CACHE)
 unset(gschema_preftrans_files CACHE)
 
+if(NOT WITH_GUILE)
+  file(MAKE_DIRECTORY "${DATADIR_BUILD}/${PROJECT_NAME}")
+  add_subdirectory(report/native)
+  add_subdirectory(gschemas)
+  add_executable(gnucash-cli gnucash-cli.cpp gnucash-commands.cpp gnucash-core-app.cpp)
+  target_compile_definitions(gnucash-cli PRIVATE GNC_WITHOUT_GUILE G_LOG_DOMAIN="gnc.bin")
+  target_link_libraries(gnucash-cli PRIVATE gnc-native-reports gnc-app-utils ${Boost_LIBRARIES})
+  if(MINGW)
+    target_sources(gnucash-cli PRIVATE gnucash-locale-windows.c gnucash-manifest.rc)
+    target_link_options(gnucash-cli PRIVATE -mconsole)
+  elseif(APPLE)
+    target_sources(gnucash-cli PRIVATE gnucash-locale-macos.mm)
+  endif()
+  add_dependencies(gnucash-cli gncmod-backend-xml pref_transformations quotes-bin)
+  if(WITH_SQL)
+    add_dependencies(gnucash-cli gncmod-backend-dbi)
+    add_dependencies(gnc-native-report gncmod-backend-dbi)
+  endif()
+  if(TARGET compiled-schemas)
+    add_dependencies(gnucash-cli compiled-schemas)
+  endif()
+  add_dependencies(testbuild gnucash-cli)
+  install(TARGETS gnucash-cli RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+  return()
+endif()
+
 # Get glib executable for generating the gresource file
 execute_process(
   COMMAND
@@ -78,6 +104,7 @@ set(gnucash_GRESOURCES
   ui/gnc-plugin-page-report.ui
   ui/gnc-plugin-page-sx-list.ui
   ui/gnc-plugin-page-tracelog.ui
+  ui/gnc-plugin-page-native-report.ui
   ui/gnc-plugin-qif-import.ui
   ui/gnc-reconcile-window.ui
 )
@@ -87,7 +114,9 @@ gnc_generate_gresources(BASE gnucash-gresources RESOURCE_FILES ${gnucash_GRESOUR
 
 set (gnucash_SOURCES
   gnucash.cpp
+  gnucash-gui-guile.cpp
   gnucash-commands.cpp
+  gnucash-commands-guile.cpp
   gnucash-core-app.cpp
   ${CMAKE_CURRENT_BINARY_DIR}/gnucash-gresources.c
   ${GNUCASH_RESOURCE_FILE}
@@ -119,6 +148,7 @@ target_link_libraries (gnucash
 set(gnucash_cli_SOURCES
     gnucash-cli.cpp
     gnucash-commands.cpp
+    gnucash-commands-guile.cpp
     gnucash-core-app.cpp
     )
 
@@ -140,12 +170,15 @@ if (MINGW)
 endif()
 
 add_dependencies (gnucash-cli gnucash)
+if(TARGET testbuild)
+  add_dependencies(testbuild gnucash-cli)
+endif()
 
 target_compile_definitions(gnucash-cli PRIVATE -DG_LOG_DOMAIN=\"gnc.bin\")
 
 target_link_libraries (gnucash-cli
    gnc-app-utils
-   gnc-engine gnc-core-utils gnucash-guile gnc-report
+   gnc-engine gnc-core-utils gnucash-guile gnc-report gnc-native-reports
    ${GUILE_LDFLAGS} PkgConfig::GLIB2
    ${Boost_LIBRARIES}
 )
@@ -274,7 +307,7 @@ install(FILES ${ENVIRONMENT_FILE_DIR}/environment DESTINATION
 
 
 set_local_dist(gnucash_DIST_local CMakeLists.txt environment.in generate-gnc-script
-    gnucash.cpp gnucash-commands.cpp gnucash-cli.cpp gnucash-core-app.cpp
+    gnucash.cpp gnucash-gui-guile.cpp gnucash-commands.cpp gnucash-commands-guile.cpp gnucash-cli.cpp gnucash-core-app.cpp
     gnucash-locale-macos.mm gnucash-locale-windows.c gnucash.rc.in
     gnucash-valgrind.in gnucash-manifest.rc gnucash-utf8.manifest
     ${gnucash_GRESOURCES}

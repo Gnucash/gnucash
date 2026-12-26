@@ -1,6 +1,8 @@
 # NB: Unit tests which require GSchemas should be made conditional on COMPILE_GSCHEMAS.
-add_subdirectory(test)
-add_subdirectory(mocks)
+if(WITH_GUILE)
+  add_subdirectory(test)
+  add_subdirectory(mocks)
+endif()
 
 include (GncFindLibm)
 
@@ -95,6 +97,11 @@ install (TARGETS gnc-app-utils
   ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
   RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
+
+if(NOT WITH_GUILE)
+  install(FILES ${app_utils_HEADERS} DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/gnucash)
+  return()
+endif()
 
 set(expressions_SOURCES
         calculation/expression_parser.c

@@ -26,7 +26,6 @@
 #include <gnc-option.hpp>
 #include <gnc-option-uitype.hpp>
 #include <gnc-option-ui.hpp>
-#include <libguile.h>
 
 /** @fn WidgetCreateFunc
 *  Function pointer for per-option-type GtkWidget constructors.
@@ -81,7 +80,7 @@ public:
     void clear_ui_item() override;
     void set_widget(GtkWidget* widget);
     virtual GtkWidget* get_widget() const { return m_widget; }
-    virtual SCM get_widget_scm_value(const GncOption&) const;
+    virtual void notify_changed (const GncOption&, const GncOption::WidgetCallback&) const {}
 private:
     GtkWidget* m_widget;
 };

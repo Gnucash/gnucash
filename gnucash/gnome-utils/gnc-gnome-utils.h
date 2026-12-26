@@ -43,6 +43,10 @@ extern "C" {
  */
 void gnc_gnome_utils_init (void);
 
+/** Initialize the component manager with optional UI lifecycle callbacks. */
+void gnc_gnome_utils_init_with_callbacks (void (*status_changed) (gboolean),
+                                          void (*shutdown) (void));
+
 /** Load a gtk resource configuration file to customize gtk
  *  appearance and behaviour.
  */

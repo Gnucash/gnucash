@@ -68,6 +68,7 @@ set (gnome_utils_SOURCES
   gnc-recurrence.c
   gnc-general-select.c
   gnc-gnome-utils.c
+  gnc-gnome-utils-guile.c
   gnc-gobject-utils.c
   gnc-gtk-utils.cpp
   gnc-gui-query.c

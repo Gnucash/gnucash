@@ -18,8 +18,6 @@
  */
 #include <config.h>
 
-#include <libguile.h>
-#include <guile-mappings.h>
 #ifdef __MINGW32__
 #include <Windows.h>
 #include <fcntl.h>
@@ -30,7 +28,6 @@
 
 #include <glib/gi18n.h>
 #include <dialog-new-user.h>
-#include <gfec.h>
 #include <gnc-engine.h> // For define GNC_MOD_GUI
 #include <gnc-file.h>
 #include <gnc-filepath-utils.h>
@@ -46,6 +43,7 @@
 #include <gnc-plugin-log-replay.h>
 #include <gnc-plugin-qif-import.h>
 #include <gnc-plugin-report-system.h>
+#include <gnc-plugin-native-reports.h>
 #include <gnc-prefs.h>
 #include <gnc-prefs-utils.h>
 #include <gnc-session.h>
@@ -60,7 +58,7 @@
 #include <boost/nowide/args.hpp>
 #endif
 #include <iostream>
-#include <gnc-report.h>
+#include <gnc-report-core.h>
 #include <gnc-locale-utils.hpp>
 #include <gnc-quotes.hpp>
 
@@ -119,24 +117,9 @@ get_file_to_load (const char* file_to_load)
         return gnc_history_get_last();
 }
 
-extern SCM scm_init_sw_gnome_module(void);
-
-struct t_file_spec {
-    int nofile;
-    const char *file_to_load;
-};
-
 static void
-scm_run_gnucash (void *data, [[maybe_unused]] int argc, [[maybe_unused]] char **argv)
+run_gnucash (bool nofile, const char* file_to_load)
 {
-    auto user_file_spec = static_cast<t_file_spec*>(data);
-
-    scm_c_eval_string("(debug-set! stack 200000)");
-
-    auto main_mod = scm_c_resolve_module("gnucash utilities");
-    scm_set_current_module(main_mod);
-    scm_c_use_module("gnucash app-utils");
-
     gnc_gnome_utils_init();
     gnc_search_core_initialize ();
     gnc_hook_add_dangler(HOOK_UI_SHUTDOWN, (GFunc)gnc_search_core_finalize, NULL, NULL);
@@ -157,6 +140,7 @@ scm_run_gnucash (void *data, [[maybe_unused]] int argc, [[maybe_unused]] char **
 
     /* Setting-up the report menu must come after the module
      loading but before the gui initialization. */
+    gnc_plugin_native_reports_new ();
     gnc_plugin_report_system_new();
 
     /* TODO: After some more guile-extraction, this should happen even
@@ -188,7 +172,7 @@ scm_run_gnucash (void *data, [[maybe_unused]] int argc, [[maybe_unused]] char **
     gnc_hook_run(HOOK_STARTUP, NULL);
 
     char* fn = nullptr;
-    if (!user_file_spec->nofile && (fn = get_file_to_load (user_file_spec->file_to_load)) && *fn )
+    if (!nofile && (fn = get_file_to_load (file_to_load)) && *fn )
     {
         auto msg = _("Loading data…");
         gnc_update_splash_screen (msg, GNC_SPLASH_PERCENTAGE_UNKNOWN);
@@ -270,11 +254,9 @@ Gnucash::Gnucash::start ([[maybe_unused]] int argc, [[maybe_unused]] char **argv
 
     gnc_gui_init();
 
-    auto user_file_spec = t_file_spec {
-        m_nofile,
-        m_file_to_load ? m_file_to_load->c_str() : ""};
-    scm_boot_guile (argc, argv, scm_run_gnucash, &user_file_spec);
-
+    boot_gui (argc, argv, [this] {
+        run_gnucash (m_nofile, m_file_to_load ? m_file_to_load->c_str () : "");
+    });
     return 0;
 }
 

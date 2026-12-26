@@ -35,7 +35,6 @@
 
 static void gnc_plugin_report_system_finalize (GObject *object);
 
-
 /* Command callbacks */
 static void gnc_plugin_report_system_cmd_edit_style_sheet (GSimpleAction *simple, GVariant *parameter, gpointer user_data);
 

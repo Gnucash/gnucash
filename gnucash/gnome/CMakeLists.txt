@@ -11,6 +11,7 @@ set (gnc_gnome_noinst_HEADERS
   business-urls.h
   business-gnome-utils.h
   dialog-doclink.h
+  dialog-native-report.h
   dialog-billterms.h
   dialog-choose-owner.h
   dialog-customer.h
@@ -42,6 +43,7 @@ set (gnc_gnome_noinst_HEADERS
   gnc-plugin-business.h
   gnc-plugin-register.h
   gnc-plugin-report-system.h
+  gnc-plugin-native-reports.h
   gnc-plugin-page-account-tree.h
   gnc-plugin-page-budget.h
   gnc-plugin-page-invoice.h
@@ -52,6 +54,7 @@ set (gnc_gnome_noinst_HEADERS
   gnc-plugin-page-report.h
   gnc-plugin-page-sx-list.h
   gnc-plugin-page-tracelog.h
+  gnc-plugin-page-native-report.h
   gnc-plugin-page-invoices-owner.h
   gnc-split-reg.h
   reconcile-view.h
@@ -113,6 +116,8 @@ set (gnc_gnome_SOURCES
   gnc-plugin-business.c
   gnc-plugin-register.c
   gnc-plugin-report-system.c
+  gnc-plugin-native-reports.cpp
+  dialog-native-report.cpp
   gnc-plugin-page-account-tree.cpp
   gnc-plugin-page-budget.cpp
   gnc-plugin-page-invoice.cpp
@@ -123,6 +128,7 @@ set (gnc_gnome_SOURCES
   gnc-plugin-page-report.cpp
   gnc-plugin-page-sx-list.cpp
   gnc-plugin-page-tracelog.cpp
+  gnc-plugin-page-native-report.cpp
   gnc-plugin-page-invoices-owner.cpp
   gnc-split-reg.c
   reconcile-view.c
@@ -140,6 +146,7 @@ target_link_libraries(gnc-gnome
     gnc-gnome-search
     gnc-ledger-core
     gnc-report
+    gnc-native-menu
     gnc-register-gnome
     gnc-register-core
     gnc-gnome-utils

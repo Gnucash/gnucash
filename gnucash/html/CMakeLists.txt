@@ -39,7 +39,7 @@ endif()
 set (gnc_html_SCHEME html.scm)
 
 set(GUILE_OUTPUT_DIR   gnucash)
-set(GUILE_DEPENDS      gnc-html gnucash-guile scm-core-utils)
+set(GUILE_DEPENDS      gnc-html-guile gnucash-guile scm-core-utils)
 
 gnc_add_scheme_targets(scm-gnc-html
     SOURCES "${gnc_html_SCHEME}"
@@ -47,11 +47,10 @@ gnc_add_scheme_targets(scm-gnc-html
     DEPENDS "${GUILE_DEPENDS}"
     MAKE_LINKS)
 
-set_dist_list(html_DIST CMakeLists.txt ${html_HEADERS} ${html_SOURCES} gnc-html.i ${html_EXTRA_DIST} html.scm)
+set_dist_list(html_DIST CMakeLists.txt test-html-url.cpp ${html_HEADERS} ${html_SOURCES} gnc-html.i ${html_EXTRA_DIST} html.scm)
 
 add_library (gnc-html
   ${html_SOURCES}
-  ${SWIG_GNC_HTML_CPP}
   ${html_HEADERS}
 )
 
@@ -59,8 +58,12 @@ target_link_libraries(gnc-html
     PRIVATE
         gnc-engine
         gnc-gnome-utils
-        PkgConfig::GTK3
-        ${GUILE_LDFLAGS})
+        PkgConfig::GTK3)
+
+# Only legacy Scheme consumers load the extension.
+add_library(gnc-html-guile ${SWIG_GNC_HTML_CPP})
+target_link_libraries(gnc-html-guile PRIVATE gnc-html PkgConfig::GLIB2 ${GUILE_LDFLAGS})
+target_include_directories(gnc-html-guile PRIVATE ${GUILE_INCLUDE_DIRS} ${CMAKE_SOURCE_DIR}/common ${CMAKE_BINARY_DIR}/common)
 
 if (WEBVIEW2)
 # The MSYS2 webview2-loader package doesn't include a link (.dll.a)
@@ -80,18 +83,22 @@ PUBLIC
 )
 
 if (APPLE)
-  set_target_properties (gnc-html PROPERTIES INSTALL_NAME_DIR "${CMAKE_INSTALL_FULL_LIBDIR}/gnucash")
+  set_target_properties (gnc-html gnc-html-guile PROPERTIES INSTALL_NAME_DIR "${CMAKE_INSTALL_FULL_LIBDIR}/gnucash")
 endif()
 
-add_dependencies(gnc-html swig-gnc-html-cpp)
+add_dependencies(gnc-html-guile swig-gnc-html-cpp)
 
 if (COVERAGE)
   add_coverage_target(gnc-html)
 endif()
 
-install(TARGETS gnc-html
+install(TARGETS gnc-html gnc-html-guile
   LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}/gnucash
   ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}/gnucash
   RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 
 install(FILES ${html_HEADERS} DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/gnucash)
+
+set(html_url_test_includes ${CMAKE_BINARY_DIR}/common)
+set(html_url_test_libs gnc-html PkgConfig::GTK3)
+gnc_add_test(test-html-url test-html-url.cpp html_url_test_includes html_url_test_libs)

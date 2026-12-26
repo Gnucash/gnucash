@@ -19,15 +19,9 @@
 %{
 /* Includes the header in the wrapper code */
 #include <config.h>
-#include <gtk/gtk.h>
-#include <glib-object.h>
-#include <dialog-utils.h>
-#include <gnc-amount-edit.h>
-#include <gnc-date-edit.h>
-#include <gnc-file.h>
-#include <gnc-gnome-utils.h>
-#include <gnc-gui-query.h>
-#include <gnc-html.h>
+#include <glib.h>
+#include <gnc-html-extras.h>
+extern "C" void gnc_html_initialize (void) noexcept;
 #include <cstdio>
 %}
 #if defined(SWIGGUILE)

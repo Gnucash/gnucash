@@ -1,0 +1,86 @@
+# This directory can also be built against an existing GnuCash installation.
+if(CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
+    cmake_minimum_required(VERSION 3.19)
+    project(gnc-native-report LANGUAGES CXX)
+    enable_testing()
+    find_package(PkgConfig REQUIRED)
+    pkg_check_modules(GLIB REQUIRED IMPORTED_TARGET glib-2.0 gobject-2.0)
+    find_path(ENGINE_INCLUDE Account.hpp PATH_SUFFIXES gnucash REQUIRED)
+    find_path(BOOST_INCLUDE boost/json/src.hpp REQUIRED)
+    find_library(ENGINE_LIB gnc-engine PATH_SUFFIXES gnucash REQUIRED)
+    find_library(CORE_LIB gnc-core-utils PATH_SUFFIXES gnucash REQUIRED)
+    add_library(gnc-engine INTERFACE)
+    target_include_directories(gnc-engine INTERFACE ${ENGINE_INCLUDE} ${BOOST_INCLUDE})
+    # Some installed engine packages omit this public dependency of gncOwner.h.
+    if(NOT EXISTS "${ENGINE_INCLUDE}/gnc-lot.h")
+        configure_file(../../../libgnucash/engine/gnc-lot.h include/gnc-lot.h COPYONLY)
+        target_include_directories(gnc-engine INTERFACE ${CMAKE_CURRENT_BINARY_DIR}/include)
+    endif()
+    target_link_libraries(gnc-engine INTERFACE ${ENGINE_LIB} ${CORE_LIB} PkgConfig::GLIB)
+endif()
+
+set(chart_file "${CMAKE_CURRENT_SOURCE_DIR}/../../../borrowed/chartjs-4/chart.umd.js")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${chart_file})
+file(READ "${chart_file}" CHART_JS)
+configure_file(chart.cpp.in chart.cpp @ONLY)
+add_library(gnc-native-reports STATIC ${CMAKE_CURRENT_BINARY_DIR}/chart.cpp report.cpp trep-sort.cpp trep-sort.hpp output.cpp migrate.cpp session.cpp report.hpp)
+set_target_properties(gnc-native-reports PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_compile_features(gnc-native-reports PUBLIC cxx_std_17)
+target_link_libraries(gnc-native-reports PUBLIC gnc-engine)
+target_include_directories(gnc-native-reports PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/..)
+add_executable(gnc-native-report main.cpp)
+target_link_libraries(gnc-native-report PRIVATE gnc-native-reports)
+add_executable(test-native-report test-report.cpp)
+target_link_libraries(test-native-report PRIVATE gnc-native-reports)
+add_test(NAME native-report COMMAND test-native-report)
+if(TARGET testbuild)
+    add_dependencies(testbuild test-native-report gnc-native-report)
+endif()
+if(NOT CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
+    add_library(gnc-native-menu STATIC menu.cpp menu.hpp)
+    set_target_properties(gnc-native-menu PROPERTIES POSITION_INDEPENDENT_CODE ON)
+    target_link_libraries(gnc-native-menu PUBLIC gnc-native-reports PkgConfig::GIO)
+    add_executable(test-native-menu test-menu.cpp)
+    target_link_libraries(test-native-menu PRIVATE gnc-native-menu)
+    add_dependencies(testbuild test-native-menu)
+    add_test(NAME native-report-menu COMMAND test-native-menu)
+    set_dist_list(native_DIST CMakeLists.txt menu.cpp menu.hpp test-menu.cpp test-migrate.cmake test-saved-reports-2.8 report.hpp report.cpp trep-sort.cpp trep-sort.hpp output.cpp migrate.cpp session.cpp
+                  main.cpp test-report.cpp test-sqlite.cpp test-cli.cmake chart.cpp.in check-exports.py check-trep.py trep-reference.json README.md)
+    add_test(NAME native-report-migration
+             COMMAND ${CMAKE_COMMAND} -DCLI=$<TARGET_FILE:gnucash-cli>
+                     -DBOOK=${CMAKE_CURRENT_SOURCE_DIR}/../../../doc/examples/reg_doc_example.gnucash
+                     -P ${CMAKE_CURRENT_SOURCE_DIR}/test-migrate.cmake)
+    set_tests_properties(native-report-migration PROPERTIES
+                         ENVIRONMENT "TZ=UTC;GNC_UNINSTALLED=YES;GNC_BUILDDIR=${CMAKE_BINARY_DIR}")
+    find_package(Python3 3.8 QUIET COMPONENTS Interpreter)
+    if(Python3_Interpreter_FOUND)
+        add_test(NAME native-report-trep
+                 COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check-trep.py"
+                         --check $<TARGET_FILE:gnucash-cli>)
+        set_tests_properties(native-report-trep PROPERTIES
+                             ENVIRONMENT "GNC_UNINSTALLED=YES;GNC_BUILDDIR=${CMAKE_BINARY_DIR}")
+    endif()
+    set(native_cli_argument "-DCLI=$<TARGET_FILE:gnucash-cli>" "-DWITH_GUILE=${WITH_GUILE}")
+endif()
+if(TARGET gncmod-backend-dbi AND NOT WITH_GUILE)
+    find_library(NATIVE_SQLITE_DRIVER dbdsqlite3 PATHS "${LIBDBI_DRIVERS_DIR}" NO_DEFAULT_PATH)
+    if(NATIVE_SQLITE_DRIVER)
+        add_executable(test-native-sqlite test-sqlite.cpp)
+        target_link_libraries(test-native-sqlite PRIVATE gnc-engine)
+        add_dependencies(testbuild test-native-sqlite)
+        list(APPEND native_cli_argument "-DSQLITE_COPY=$<TARGET_FILE:test-native-sqlite>")
+    endif()
+endif()
+add_test(NAME native-report-xml
+         COMMAND ${CMAKE_COMMAND} ${native_cli_argument} -DPROGRAM=$<TARGET_FILE:gnc-native-report>
+                 -DBOOK=${CMAKE_CURRENT_SOURCE_DIR}/../../../doc/examples/reg_doc_example.gnucash
+                 -P ${CMAKE_CURRENT_SOURCE_DIR}/test-cli.cmake)
+if(TARGET gncmod-backend-xml)
+    add_dependencies(gnc-native-report gncmod-backend-xml)
+    set_tests_properties(native-report native-report-xml PROPERTIES
+                         ENVIRONMENT "GNC_UNINSTALLED=YES;GNC_BUILDDIR=${CMAKE_BINARY_DIR}")
+endif()
+
+if(TARGET test-native-sqlite)
+    set_property(TEST native-report-xml APPEND PROPERTY ENVIRONMENT "GNC_DBD_DIR=${LIBDBI_DRIVERS_DIR}")
+endif()

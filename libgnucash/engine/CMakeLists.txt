@@ -1,8 +1,10 @@
 # CMakeLists.txt for libgnucash/engine
 
-add_subdirectory(test-core)
-add_subdirectory(test)
-add_subdirectory(mocks)
+if(WITH_GUILE)
+  add_subdirectory(test-core)
+  add_subdirectory(test)
+  add_subdirectory(mocks)
+endif()
 
 set(engine_noinst_HEADERS
   AccountP.hpp
