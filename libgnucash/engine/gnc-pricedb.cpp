@@ -29,6 +29,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <algorithm>
+#include <boost/intrusive_ptr.hpp>
 #include <iterator>
 #include <unordered_map>
 #include <utility>
@@ -42,16 +43,22 @@
 /* This static indicates the debugging module that this .o belongs to.  */
 static QofLogModule log_module = GNC_MOD_PRICE;
 
-/* The currency maps own a PriceVec per currency. Each holds one reference on
- * every price in it, is sorted by compare_prices_by_date (newest first) and is
- * never left empty in the map. PriceVecs that are passed around inside this
- * file borrow their prices; references are taken only for what is returned to
- * callers. The public API still speaks PriceList (GList). */
+/* boost::intrusive_ptr finds these by ADL to use GNCPrice's own refcount. */
+static inline void intrusive_ptr_add_ref (GNCPrice *p) { gnc_price_ref (p); }
+static inline void intrusive_ptr_release (GNCPrice *p) { gnc_price_unref (p); }
+
+/* A counted reference. To take over a reference that's already been counted,
+ * such as a lookup result, construct it with "false". */
+using GncPricePtr = boost::intrusive_ptr<GNCPrice>;
+
+/* The currency maps own a StoredPrices per currency. It is sorted by
+ * compare_prices_by_date (newest first) and is never left empty in the map.
+ * A PriceVec borrows its prices and is used for temporary results. The public
+ * API still speaks PriceList (GList). */
+using StoredPrices = std::vector<GncPricePtr>;
 using PriceVec = std::vector<GNCPrice*>;
-
 /* keyed by the currency the prices are expressed in */
-using CurrencyMap = std::unordered_map<const gnc_commodity*, PriceVec>;
-
+using CurrencyMap = std::unordered_map<const gnc_commodity*, StoredPrices>;
 /* keyed by the commodity being priced */
 using CommodityMap = std::unordered_map<const gnc_commodity*, CurrencyMap>;
 
@@ -67,6 +74,16 @@ map_find (Map& map, const gnc_commodity *key) -> decltype (&map.begin()->second)
 {
     auto it = map.find (key);
     return it == map.end() ? nullptr : &it->second;
+}
+
+static PriceVec
+borrow (const StoredPrices& prices)
+{
+    PriceVec result;
+    result.reserve (prices.size());
+    for (const auto& p : prices)
+        result.push_back (p.get());
+    return result;
 }
 
 static gboolean add_price(GNCPriceDB *db, GNCPrice *p);
@@ -472,14 +489,13 @@ gnc_price_set_commodity(GNCPrice *p, gnc_commodity *c)
         /* Changing the commodity requires the hash table
          * position to be modified. The easiest way of doing
          * this is to remove and reinsert. */
-        gnc_price_ref (p);
+        GncPricePtr keep_alive {p};
         remove_price (p->db, p, TRUE);
         gnc_price_begin_edit (p);
         p->commodity = c;
         gnc_price_set_dirty(p);
         gnc_price_commit_edit (p);
         add_price (p->db, p);
-        gnc_price_unref (p);
     }
 }
 
@@ -494,14 +510,13 @@ gnc_price_set_currency(GNCPrice *p, gnc_commodity *c)
         /* Changing the currency requires the hash table
          * position to be modified. The easiest way of doing
          * this is to remove and reinsert. */
-        gnc_price_ref (p);
+        GncPricePtr keep_alive {p};
         remove_price (p->db, p, TRUE);
         gnc_price_begin_edit (p);
         p->currency = c;
         gnc_price_set_dirty(p);
         gnc_price_commit_edit (p);
         add_price (p->db, p);
-        gnc_price_unref (p);
     }
 }
 
@@ -514,14 +529,13 @@ gnc_price_set_time64(GNCPrice *p, time64 t)
         /* Changing the datestamp requires the hash table
          * position to be modified. The easiest way of doing
          * this is to remove and reinsert. */
-        gnc_price_ref (p);
+        GncPricePtr keep_alive {p};
         remove_price (p->db, p, FALSE);
         gnc_price_begin_edit (p);
         p->tmspec = t;
         gnc_price_set_dirty(p);
         gnc_price_commit_edit (p);
         add_price (p->db, p);
-        gnc_price_unref (p);
     }
 }
 
@@ -867,11 +881,8 @@ gnc_pricedb_destroy(GNCPriceDB *db)
     {
         for (const auto& [commodity, currencies] : db->contents->commodities)
             for (const auto& [currency, prices] : currencies)
-                for (auto p : prices)
-                {
+                for (const auto& p : prices)
                     p->db = nullptr;
-                    gnc_price_unref (p);
-                }
     }
     delete db->contents;
     db->contents = nullptr;
@@ -951,10 +962,10 @@ static PriceVec pricedb_get_prices_internal (GNCPriceDB *db,
                                              gboolean bidi);
 
 static bool
-price_vecs_equal (const PriceVec& a, const PriceVec& b)
+price_vecs_equal (const StoredPrices& a, const PriceVec& b)
 {
     return std::equal (a.begin(), a.end(), b.begin(), b.end(),
-                       [](auto p1, auto p2) { return gnc_price_equal (p1, p2); });
+                       [](const auto& p1, auto p2) { return gnc_price_equal (p1.get(), p2); });
 }
 
 gboolean
@@ -977,20 +988,20 @@ gnc_pricedb_equal (GNCPriceDB *db1, GNCPriceDB *db2)
     return equal;
 }
 
-/* Same semantics as gnc_price_list_insert: a reference is taken even if the
- * price turns out to be a duplicate and is not stored. */
-static void
-price_vec_insert (PriceVec& prices, GNCPrice *p, bool check_dupl)
+/* Returns false, without taking a reference, if p duplicates a stored price. */
+static bool
+price_vec_insert (StoredPrices& prices, GNCPrice *p, bool check_dupl)
 {
-    gnc_price_ref (p);
-
     if (check_dupl &&
-        std::any_of (prices.begin(), prices.end(),
-                     [p](auto other) { return !price_is_duplicate (other, p); }))
-        return;
+        std::any_of (prices.begin(), prices.end(), [p](const auto& other)
+                     { return !price_is_duplicate (other.get(), p); }))
+        return false;
 
-    auto pos = std::lower_bound (prices.begin(), prices.end(), p, price_is_newer);
-    prices.insert (pos, p);
+    auto pos = std::lower_bound (prices.begin(), prices.end(), p,
+                                 [](const auto& a, const GNCPrice *b)
+                                 { return price_is_newer (a.get(), b); });
+    prices.insert (pos, GncPricePtr {p});
+    return true;
 }
 
 /* ==================================================================== */
@@ -1042,9 +1053,10 @@ add_price(GNCPriceDB *db, GNCPrice *p)
  */
     if (!db->bulk_update)
     {
-        GNCPrice *old_price = gnc_pricedb_lookup_day_t64(db, p->commodity,
-                                                         p->currency, p->tmspec);
-        if (old_price != nullptr)
+        GncPricePtr old_price {gnc_pricedb_lookup_day_t64(db, p->commodity,
+                                                          p->currency, p->tmspec),
+                               false};
+        if (old_price)
         {
             if (p->source > old_price->source)
             {
@@ -1052,12 +1064,16 @@ add_price(GNCPriceDB *db, GNCPrice *p)
                 LEAVE ("Better price already in DB.");
                 return FALSE;
             }
-            gnc_pricedb_remove_price(db, old_price);
+            gnc_pricedb_remove_price(db, old_price.get());
         }
     }
 
     auto& prices = db->contents->commodities[commodity][currency];
-    price_vec_insert (prices, p, !db->bulk_update);
+    if (!price_vec_insert (prices, p, !db->bulk_update))
+    {
+        LEAVE ("duplicate price, not stored");
+        return TRUE;
+    }
     p->db = db;
 
     qof_event_gen (&p->inst, QOF_EVENT_ADD, nullptr);
@@ -1142,14 +1158,13 @@ remove_price(GNCPriceDB *db, GNCPrice *p, gboolean cleanup)
     }
 
     qof_event_gen (&p->inst, QOF_EVENT_REMOVE, nullptr);
-    gnc_price_ref(p);
+    GncPricePtr keep_alive {p};
     if (auto prices = map_find (*currencies, currency))
     {
         auto pos = std::find (prices->begin(), prices->end(), p);
         if (pos != prices->end())
         {
             prices->erase (pos);
-            gnc_price_unref (p);
         }
 
         /* if the price list is empty, then remove this currency */
@@ -1165,7 +1180,6 @@ remove_price(GNCPriceDB *db, GNCPrice *p, gboolean cleanup)
         }
     }
 
-    gnc_price_unref(p);
     LEAVE ("db=%p, pr=%p", db, p);
     return TRUE;
 }
@@ -1181,7 +1195,7 @@ gnc_pricedb_remove_price(GNCPriceDB *db, GNCPrice *p)
            db, p, qof_instance_get_dirty_flag(p),
            qof_instance_get_destroying(p));
 
-    gnc_price_ref(p);
+    GncPricePtr keep_alive {p};
     qof_print_date_buff(datebuff, sizeof(datebuff), gnc_price_get_time64 (p));
     DEBUG("Remove Date is %s, Commodity is %s, Source is %s", datebuff,
           gnc_commodity_get_fullname (gnc_price_get_commodity (p)),
@@ -1197,7 +1211,6 @@ gnc_pricedb_remove_price(GNCPriceDB *db, GNCPrice *p)
     qof_instance_set_destroying(p, TRUE);
     gnc_price_commit_edit (p);
     p->db = nullptr;
-    gnc_price_unref(p);
     LEAVE ("db=%p, pr=%p", db, p);
     return rc;
 }
@@ -1328,19 +1341,14 @@ gnc_pricedb_remove_old_prices_pinfo (GNCPrice *price, gboolean keep_message)
 }
 
 static void
-clone_price (GNCPrice **price, GNCPrice *source_price)
+clone_price (GncPricePtr& price, GNCPrice *source_price)
 {
     QofBook *book;
 
     if (!source_price) return;
-    if (price == nullptr) return;
-
     book = qof_instance_get_book (QOF_INSTANCE(source_price));
 
-    if (*price)
-        gnc_price_unref (*price);
-
-    *price = gnc_price_clone (source_price, book);
+    price = {gnc_price_clone (source_price, book), false};
 
     gnc_pricedb_remove_old_prices_pinfo (source_price, TRUE);
 }
@@ -1377,7 +1385,7 @@ gnc_pricedb_process_removal_list (GNCPriceDB *db, GDate *fiscal_end_date,
 {
     gboolean save_first_price = FALSE;
     gint saved_test_value = 0, next_test_value = 0;
-    GNCPrice *cloned_price = nullptr;
+    GncPricePtr cloned_price;
     GDateMonth fiscal_month_start;
     GDate *tmp_date = g_date_new_dmy (g_date_get_day (fiscal_end_date),
                                       g_date_get_month (fiscal_end_date),
@@ -1406,15 +1414,15 @@ gnc_pricedb_process_removal_list (GNCPriceDB *db, GDate *fiscal_end_date,
             continue;
         }
 
-        save_first_price = !price_commodity_and_currency_equal (price, cloned_price); // Not Equal
+        save_first_price = !price_commodity_and_currency_equal (price, cloned_price.get()); // Not Equal
         if (save_first_price == TRUE)
         {
-            clone_price (&cloned_price, price);
+            clone_price (cloned_price, price);
             continue;
         }
 
         // get the price dates
-        saved_price_date = time64_to_gdate (gnc_price_get_time64 (cloned_price));
+        saved_price_date = time64_to_gdate (gnc_price_get_time64 (cloned_price.get()));
         next_price_date = time64_to_gdate (gnc_price_get_time64 (price));
 
         // Keep last price in fiscal year
@@ -1474,10 +1482,8 @@ gnc_pricedb_process_removal_list (GNCPriceDB *db, GDate *fiscal_end_date,
             gnc_pricedb_remove_price (db, price);
         }
         else
-            clone_price (&cloned_price, price);
+            clone_price (cloned_price, price);
     }
-    if (cloned_price)
-        gnc_price_unref (cloned_price);
 }
 
 gboolean
@@ -1516,8 +1522,8 @@ gnc_pricedb_remove_old_prices (GNCPriceDB *db, GList *comm_list,
                                     static_cast<gnc_commodity*>(node->data));
         if (!currencies) continue;
         for (const auto& [currency, prices] : *currencies)
-            for (auto price : prices)
-                check_one_price_date (price, &data);
+            for (const auto& price : prices)
+                check_one_price_date (price.get(), &data);
     }
 
     if (data.prices.empty())
@@ -1564,12 +1570,12 @@ price_vec_from_map (const CurrencyMap& currencies, const gnc_commodity *currency
     if (currency)
     {
         auto prices = map_find (currencies, currency);
-        return prices ? *prices : PriceVec{};
+        return prices ? borrow (*prices) : PriceVec{};
     }
 
     PriceVec result;
     for (const auto& entry : currencies)
-        result = price_vec_merge (result, entry.second);
+        result = price_vec_merge (result, borrow (entry.second));
     return result;
 }
 
@@ -1644,26 +1650,26 @@ scan_any_currency (GNCPriceDB *db, const gnc_commodity *com, time64 t)
 {
     PriceVec result;
 
-    auto scan = [&](const PriceVec& prices)
+    auto scan = [&](const StoredPrices& prices)
     {
         if (prices.empty()) return;
 
         /* if this price list isn't for the commodity we are interested in,
            ignore it. */
-        if (gnc_price_get_commodity (prices.front()) != com &&
-            gnc_price_get_currency (prices.front()) != com)
+        if (gnc_price_get_commodity (prices.front().get()) != com &&
+            gnc_price_get_currency (prices.front().get()) != com)
             return;
 
-        auto older = std::find_if (prices.begin(), prices.end(), [t](auto p)
-                                   { return gnc_price_get_time64 (p) < t; });
+        auto older = std::find_if (prices.begin(), prices.end(), [t](const auto& p)
+                                   { return gnc_price_get_time64 (p.get()) < t; });
         if (older == prices.end())
         {
-            result.push_back (prices.back());
+            result.push_back (prices.back().get());
             return;
         }
         if (older != prices.begin())
-            result.push_back (*std::prev (older));
-        result.push_back (*older);
+            result.push_back (std::prev (older)->get());
+        result.push_back (older->get());
     };
 
     if (db->contents)
@@ -1878,7 +1884,8 @@ gnc_pricedb_num_prices(GNCPriceDB *db,
 /* gnc-tree-model-price.c uses gnc_pricedb_nth_price to iterate through all of a
  * commodity's prices, in every currency. The order is arbitrary because the view
  * sorts them itself. The combined list is cached to avoid rebuilding it on every
- * call. It borrows its prices, and is only refreshed when asked for another
+ * call. It holds a reference on each price, so one removed from the db stays
+ * valid until the cache is refreshed. That only happens when asked for another
  * commodity or after gnc_pricedb_nth_price_reset_cache: the tree model relies on
  * the old indices until it has deleted the rows of removed prices.
  * This is GUI-only, so there is no concern about concurrency.
@@ -1887,15 +1894,16 @@ struct NthPriceCache
 {
     const GNCPriceDB *db = nullptr;
     const gnc_commodity *commodity = nullptr;
-    PriceVec prices;
+    StoredPrices prices;
 };
 
-static NthPriceCache nth_price_cache;
+/* Never destroyed, so that no price is released during static destruction. */
+static NthPriceCache& nth_price_cache = *new NthPriceCache;
 
-static PriceVec
+static StoredPrices
 all_prices_of (GNCPriceDB *db, const gnc_commodity *c)
 {
-    PriceVec result;
+    StoredPrices result;
     if (auto currencies = map_find (db->contents->commodities, c))
         for (const auto& [currency, prices] : *currencies)
             result.insert (result.end(), prices.begin(), prices.end());
@@ -1917,7 +1925,7 @@ gnc_pricedb_nth_price (GNCPriceDB *db,
         cache = {db, c, all_prices_of (db, c)};
 
     auto index = static_cast<size_t>(n);
-    auto result = index < cache.prices.size() ? cache.prices[index] : nullptr;
+    auto result = index < cache.prices.size() ? cache.prices[index].get() : nullptr;
 
     LEAVE ("price=%p", result);
     return result;
@@ -2172,26 +2180,27 @@ static gnc_numeric
 direct_price_conversion (GNCPriceDB *db, const gnc_commodity *from,
                          const gnc_commodity *to, time64 t, gboolean before_date)
 {
-    GNCPrice *price;
     gnc_numeric retval = gnc_numeric_zero();
 
     if (!from || !to) return retval;
 
+    GNCPrice *found;
     if (t == INT64_MAX)
-        price = gnc_pricedb_lookup_latest(db, from, to);
+        found = gnc_pricedb_lookup_latest(db, from, to);
     else if (before_date)
-        price = gnc_pricedb_lookup_nearest_before_t64(db, from, to, t);
+        found = gnc_pricedb_lookup_nearest_before_t64(db, from, to, t);
     else
-        price = gnc_pricedb_lookup_nearest_in_time64(db, from, to, t);
+        found = gnc_pricedb_lookup_nearest_in_time64(db, from, to, t);
+
+    GncPricePtr price {found, false};
 
     if (!price) return retval;
 
-    retval = gnc_price_get_value (price);
+    retval = gnc_price_get_value (price.get());
 
-    if (gnc_price_get_commodity (price) != from)
+    if (gnc_price_get_commodity (price.get()) != from)
         retval = gnc_numeric_invert (retval);
 
-    gnc_price_unref (price);
     return retval;
 }
 
@@ -2321,7 +2330,7 @@ unstable_price_traversal(GNCPriceDB *db,
     for (const auto& [commodity, currencies] : db->contents->commodities)
         for (const auto& [currency, prices] : currencies)
             result = !std::all_of (prices.begin(), prices.end(),
-                                   [f, user_data](auto p) { return f (p, user_data); });
+                                   [f, user_data](const auto& p) { return f (p.get(), user_data); });
 
     return result;
 }
@@ -2369,7 +2378,7 @@ stable_price_traversal(GNCPriceDB *db,
         {
             const auto& prices = currency_entry->second;
             if (!std::all_of (prices.begin(), prices.end(),
-                              [f, user_data](auto p) { return f (p, user_data); }))
+                              [f, user_data](const auto& p) { return f (p.get(), user_data); }))
                 return false;
         }
 
@@ -2513,8 +2522,8 @@ void_unstable_price_traversal(GNCPriceDB *db,
      * the last one in its list: that would invalidate the map iterators. */
     for (const auto& [commodity, currencies] : db->contents->commodities)
         for (const auto& [currency, prices] : currencies)
-            for (auto p : PriceVec (prices))
-                f (p, user_data);
+            for (const auto& p : StoredPrices (prices))
+                f (p.get(), user_data);
 }
 
 static void
