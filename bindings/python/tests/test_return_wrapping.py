@@ -25,7 +25,8 @@ EXTRA_TYPES = {
     'gnc_commodity_namespace': 'GncCommodityNamespace',
 }
 
-# Classes whose constructor function doesn't return a type of their own.
+# Classes whose constructor function doesn't return a type of their own. They
+# aren't checked: the predicates' prefix scans only repeat Query's methods.
 NO_OWN_TYPE = {
     'GUIDString', 'QueryBooleanPredicate', 'QueryDatePredicate',
     'QueryGuidPredicate', 'QueryInt32Predicate', 'QueryNumericPredicate',
@@ -47,12 +48,18 @@ TODO_FIX_UNWRAPPED = {
     'Account.GetNoclosingBalanceChangeForPeriod',
     'Account.GetNoclosingBalanceChangeInCurrencyForPeriod',
     'Account.GetReconciledBalanceAsOfDate',
+    'Account.create_root',
     'Account.get_map_guid_entry',
     'Account.imap_find_account',
+    'Account.imap_find_any',
     'Account.lookup_by_opening_balance',
     'Account.lookup_by_type_and_commodity',
+    'BillTerm.GetTerms',
+    'BillTerm.Lookup',
     'Customer.GetJoblist',
+    'Customer.Lookup',
     'Employee.GetCCard',
+    'Employee.Lookup',
     'Entry.GetBalDiscountValue',
     'Entry.GetBalTaxValue',
     'Entry.GetBalValue',
@@ -61,13 +68,22 @@ TODO_FIX_UNWRAPPED = {
     'Entry.GetDocTaxValue',
     'Entry.GetDocValue',
     'Entry.GetPrice',
+    'Entry.Lookup',
+    'GncCommodity.find_commodity_by_guid',
     'GncLot.get_cached_invoice',
     'GncPrice.invert',
+    'GncPrice.lookup',
+    'GncPriceDB.get_db',
+    'GnuCashBusinessEntity.FindOffsettingSplit',
     'GnuCashBusinessEntity.GetEndGUID',
     'GnuCashBusinessEntity.RetGUID',
     'Invoice.Copy',
+    'Invoice.GetInvoiceFromLot',
+    'Invoice.GetInvoiceFromTxn',
     'Invoice.GetPrice',
+    'Invoice.Lookup',
     'Job.GetRate',
+    'Job.Lookup',
     'Query.copy',
     'Query.invert',
     'Query.merge',
@@ -76,6 +92,10 @@ TODO_FIX_UNWRAPPED = {
     'Split.GetCapGainsSplit',
     'Split.GetGainsSourceSplit',
     'Split.GetLot',
+    'TaxTable.GetDefault',
+    'TaxTable.GetTables',
+    'TaxTable.Lookup',
+    'TaxTable.LookupByName',
     'TaxTable.ReturnChild',
     'TaxTableEntry.GetAccount',
     'TaxTableEntry.GetAmount',
@@ -84,11 +104,14 @@ TODO_FIX_UNWRAPPED = {
     'Transaction.GetFirstAPARAcctSplit',
     'Transaction.GetFirstPaymentAcctSplit',
     'Transaction.GetPaymentAcctSplitList',
+    'Transaction.Lookup',
+    'Vendor.Lookup',
 }
 
 # These need more than that, or shouldn't be in the bindings at all.
 NEEDS_TRIAGE_UNWRAPPED = {
-    # The list holds account type numbers, not objects, so this crashes.
+    # These lists hold strings or numbers, not objects, so reading them crashes.
+    'Account.list_name_violations',
     'GnuCashBusinessEntity.GetAccountTypesList',
     # Lists of C structs that have no Python class.
     'Account.imap_get_info',
@@ -109,6 +132,39 @@ NEEDS_TRIAGE_UNWRAPPED = {
     'Query.last_run',
     'Query.run',
     'Query.run_subquery',
+    # These don't take an object first, so calling them always fails.
+    'GUID.malloc',
+    'GUID.new',
+    'GUID.null',
+    'GncNumeric.error',
+    'GncNumeric.from_string',
+    'GncNumeric.zero',
+    'GnuCashBusinessEntity.New',
+    'Invoice.GetTypeListForOwnerType',
+    'Query.build_param_list',
+    'Query.create_for',
+    # The prefix scan put these on the wrong class.
+    'Bill.TermCreate',
+    'Bill.TermGetDiscount',
+    'Bill.TermGetParent',
+    'Bill.TermGetTerms',
+    'Bill.TermLookup',
+    'Bill.TermLookupByName',
+    'Bill.TermReturnChild',
+    'GncCommodity.namespace_get_commodity_list',
+    'GncCommodity.table_add_namespace',
+    'GncCommodity.table_find_full',
+    'GncCommodity.table_find_namespace',
+    'GncCommodity.table_get_commodities',
+    'GncCommodity.table_get_namespaces',
+    'GncCommodity.table_get_namespaces_list',
+    'GncCommodity.table_get_quotable_commodities',
+    'GncCommodity.table_insert',
+    'GncCommodity.table_lookup',
+    'GncCommodity.table_lookup_unique',
+    'TaxTable.EntryCreate',
+    'TaxTable.EntryGetAccount',
+    'TaxTable.EntryGetAmount',
     # Unused since Register2 was removed; delete it rather than wrap it.
     'Transaction.CopyToClipBoard',
 }
@@ -116,21 +172,11 @@ NEEDS_TRIAGE_UNWRAPPED = {
 LISTED = TODO_FIX_UNWRAPPED | NEEDS_TRIAGE_UNWRAPPED
 
 
-def signature(function_name):
-    """Return a C function's (first argument type, return type).
-
-    Types are bare names, without const or *, and '' if there isn't one.
-    """
+def return_type(function_name):
+    """Return a C function's return type, without const or *, or ''."""
     doc = getattr(gnucash_core_c, function_name).__doc__ or ''
-    match = re.match(r'\w+\((.*)\)(?: -> (.+))?$', doc.partition('\n')[0])
-    if not match:
-        return '', ''
-    first_arg = match[1].split(',')[0].rpartition(' ')[0]
-    return bare_type(first_arg), bare_type(match[2])
-
-
-def bare_type(c_type):
-    return re.sub(r'\bconst\b|[*\s]', '', c_type or '')
+    match = re.match(r'\w+\(.*\) -> (.+)$', doc.partition('\n')[0])
+    return re.sub(r'\bconst\b|[*\s]', '', match[1]) if match else ''
 
 
 def binding_classes():
@@ -147,7 +193,7 @@ def python_class_names():
     for name, cls in binding_classes():
         constructor = vars(cls).get('_new_instance')
         if constructor and name not in NO_OWN_TYPE:
-            types[signature(constructor)[1]] = name
+            types[return_type(constructor)] = name
     return types
 
 
@@ -155,17 +201,17 @@ def unwrapped_methods():
     types = python_class_names()
     found = set()
     for name, cls in binding_classes():
+        if name in NO_OWN_TYPE:
+            continue
         for method_name in vars(cls):
             # Wrapping replaces the function, so only raw methods have this.
             function_name = getattr(getattr(cls, method_name),
                                     'c_function_name', None)
-            if not hasattr(gnucash_core_c, function_name or ''):
+            if (not hasattr(gnucash_core_c, function_name or '')
+                    or function_name == vars(cls).get('_new_instance')):
                 continue
-            first_arg, returned = signature(function_name)
-            # Prefix matching also picks up constructors and functions that
-            # act on some other type. They aren't really methods of cls.
-            if (types.get(first_arg) == name
-                    and (returned in types or returned.endswith('List'))):
+            returned = return_type(function_name)
+            if returned in types or returned.endswith('List'):
                 found.add(f'{name}.{method_name}')
     return found
 
@@ -173,10 +219,9 @@ def unwrapped_methods():
 class TestReturnWrapping(TestCase):
     def test_signatures_are_readable(self):
         """Fail if SWIG's format changes, rather than checking nothing."""
-        self.assertEqual(signature('gnc_lot_get_account'),
-                         ('GNCLot', 'Account'))
-        self.assertEqual(signature('xaccAccountGetSplitList'),
-                         ('Account', 'SplitList'))
+        self.assertEqual(return_type('gnc_lot_get_account'), 'Account')
+        self.assertEqual(return_type('xaccAccountGetSplitList'),
+                         'SplitList')
         self.assertEqual(python_class_names()['GNCLot'], 'GncLot')
 
     def test_no_new_unwrapped_methods(self):
