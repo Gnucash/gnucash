@@ -1206,7 +1206,8 @@ methods_return_instance_lists(
 Account.name = property( Account.GetName, Account.SetName )
 
 #GUID
-GUID.add_methods_with_prefix('guid_')
+# A GLib hash-table factory is not a GUID instance method.
+GUID.add_methods_with_prefix('guid_', exclude=['guid_hash_table_new'])
 GUID.add_method('xaccAccountLookup', 'AccountLookup')
 GUID.add_method('xaccTransLookup', 'TransLookup')
 GUID.add_method('xaccSplitLookup', 'SplitLookup')

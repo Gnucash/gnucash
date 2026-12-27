@@ -52,3 +52,7 @@ class TestGUIDHash(TestCase):
         with self.assertRaises(TypeError):
             gnucash_core_c.guid_g_hash_table_equal(
                 guid.instance, numeric.instance)
+
+    def test_hash_table_factory_not_exposed_on_guid(self):
+        self.assertFalse(hasattr(GUID, "hash_table_new"))
+        self.assertTrue(callable(gnucash_core_c.guid_hash_table_new))
