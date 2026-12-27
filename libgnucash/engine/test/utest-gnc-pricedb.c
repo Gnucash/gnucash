@@ -575,13 +575,19 @@ create_some_prices (PriceDBFixture *fixture)
 }
 
 static void
-setup(PriceDBFixture *fixture, gconstpointer data)
+setup_empty (PriceDBFixture *fixture, gconstpointer data)
 {
     QofBook *book = NULL;
     gnc_pricedb_register();
     book = qof_book_new();
     fixture->com = setup_commodities(book);
     fixture->pricedb = gnc_pricedb_get_db(book);
+}
+
+static void
+setup (PriceDBFixture *fixture, gconstpointer data)
+{
+    setup_empty (fixture, data);
     create_some_prices(fixture);
 }
 
@@ -1685,9 +1691,825 @@ test_gnc_pricedb_register (Fixture *fixture, gconstpointer pData)
 }*/
 
 
+/* Return a borrowed price, owned by the database. */
+static GNCPrice *
+add_quote (GNCPriceDB *db, gnc_commodity *base, gnc_commodity *currency,
+           time64 when, int value)
+{
+    GNCPrice *price = construct_price (qof_instance_get_book (db), base, currency,
+                                       when, PRICE_SOURCE_FQ, gnc_numeric_create (value, 1));
+    g_assert_true (gnc_pricedb_add_price (db, price));
+    gnc_price_unref (price);
+    return price;
+}
+
+static void
+test_price_identity (PriceDBFixture *fixture, gconstpointer data)
+{
+    GNCPriceDB *db = fixture->pricedb;
+    QofBook *book = qof_instance_get_book (db);
+    Commodities *c = fixture->com;
+    time64 t = gnc_dmy2time64 (12, 3, 2024);
+    GNCPrice *price = add_quote (db, c->amzn, c->usd, t, 12);
+    gnc_price_set_typestr (price, "bid");
+    GNCPrice *copy = gnc_price_clone (price, book);
+    GNCPrice *inverse = gnc_price_invert (price);
+
+    g_assert_true (gnc_price_equal (price, copy));
+    g_assert_false (guid_equal (gnc_price_get_guid (price), gnc_price_get_guid (copy)));
+    g_assert_true (gnc_price_lookup (gnc_price_get_guid (copy), book) == copy);
+    g_assert_null (gnc_price_lookup (guid_null (), book));
+    g_assert_true (gnc_price_get_commodity (inverse) == c->usd);
+    g_assert_true (gnc_price_get_currency (inverse) == c->amzn);
+    g_assert_cmpint (gnc_price_get_time64 (inverse), ==, t);
+    g_assert_cmpstr (gnc_price_get_typestr (inverse), ==, "bid");
+    g_assert_cmpint (gnc_price_get_source (inverse), ==, PRICE_SOURCE_TEMP);
+    g_assert_true (gnc_numeric_equal (gnc_price_get_value (inverse), gnc_numeric_create (1, 12)));
+    g_assert_cmpuint (gnc_pricedb_get_num_prices (db), ==, 1);
+
+    gnc_price_set_commodity (copy, c->aud);
+    g_assert_false (gnc_price_equal (price, copy));
+    gnc_price_set_commodity (copy, c->amzn);
+    gnc_price_set_currency (copy, c->eur);
+    g_assert_false (gnc_price_equal (price, copy));
+    gnc_price_set_currency (copy, c->usd);
+    gnc_price_set_time64 (copy, t + 1);
+    g_assert_false (gnc_price_equal (price, copy));
+    gnc_price_set_time64 (copy, t);
+    gnc_price_set_source (copy, PRICE_SOURCE_TEMP);
+    g_assert_false (gnc_price_equal (price, copy));
+    gnc_price_set_source (copy, PRICE_SOURCE_FQ);
+    gnc_price_set_typestr (copy, "ask");
+    g_assert_false (gnc_price_equal (price, copy));
+    gnc_price_set_typestr (copy, "bid");
+    gnc_price_set_value (copy, gnc_numeric_zero ());
+    g_assert_false (gnc_price_equal (price, copy));
+    gnc_price_set_value (copy, gnc_numeric_create (12, 1));
+    g_assert_true (gnc_price_equal (price, copy));
+    gnc_price_unref (copy);
+    gnc_price_unref (inverse);
+}
+
+static void
+test_price_properties (PriceDBFixture *fixture, gconstpointer data)
+{
+    QofBook *book = qof_instance_get_book (fixture->pricedb);
+    Commodities *c = fixture->com;
+    GNCPrice *price = qof_object_new_instance (GNC_ID_PRICE, book);
+    gnc_numeric value = gnc_numeric_create (23, 4);
+    gnc_numeric *result = NULL;
+    gchar *type = NULL, *source = NULL;
+    gnc_commodity *base = NULL, *currency = NULL;
+
+    g_assert_cmpint (gnc_price_get_source (price), ==, PRICE_SOURCE_INVALID);
+    gnc_price_begin_edit (price);
+    g_object_set (price, "commodity", c->amzn, "currency", c->usd,
+                  "source", "Finance::Quote", "type", "last", "value", &value, NULL);
+    gnc_price_commit_edit (price);
+    g_object_get (price, "commodity", &base, "currency", &currency,
+                  "source", &source, "type", &type, "value", &result, NULL);
+    g_assert_true (base == c->amzn);
+    g_assert_true (currency == c->usd);
+    g_assert_cmpstr (source, ==, "Finance::Quote");
+    g_assert_cmpstr (type, ==, "last");
+    g_assert_true (gnc_numeric_eq (*result, value));
+    g_boxed_free (GNC_TYPE_NUMERIC, result);
+    g_free (source);
+    g_free (type);
+    gnc_price_unref (price);
+}
+
+static void
+test_price_sources (PriceDBFixture *fixture, gconstpointer data)
+{
+    static const char *names[] = {
+        "user:price-editor", "Finance::Quote", "user:price", "user:xfer-dialog",
+        "user:split-register", "user:split-import", "user:stock-split",
+        "user:stock-transaction", "user:invoice-post", "temporary"
+    };
+    GNCPrice *price = gnc_price_create (qof_instance_get_book (fixture->pricedb));
+
+    G_STATIC_ASSERT (G_N_ELEMENTS (names) == PRICE_SOURCE_INVALID);
+    for (guint i = 0; i < G_N_ELEMENTS (names); ++i)
+    {
+        gnc_price_set_source_string (price, names[i]);
+        g_assert_cmpint (gnc_price_get_source (price), ==, i);
+        g_assert_cmpstr (gnc_price_get_source_string (price), ==, names[i]);
+    }
+    g_test_expect_message (GNC_MOD_PRICE, G_LOG_LEVEL_WARNING, "*unknown price source*invalid*");
+    gnc_price_set_source_string (price, "invalid");
+    g_test_assert_expected_messages ();
+    g_assert_cmpint (gnc_price_get_source (price), ==, PRICE_SOURCE_TEMP);
+    gnc_price_set_commodity (price, fixture->com->amzn);
+    gnc_price_set_currency (price, fixture->com->usd);
+    g_test_expect_message (GNC_MOD_PRICE, G_LOG_LEVEL_WARNING, "*unknown price source*bogus*AMZN*USD*");
+    gnc_price_set_source_string (price, "bogus");
+    g_test_assert_expected_messages ();
+    g_assert_cmpint (gnc_price_get_source (price), ==, PRICE_SOURCE_TEMP);
+    gnc_price_unref (price);
+}
+
+static void
+test_indexed_prices (PriceDBFixture *fixture, gconstpointer data)
+{
+    GNCPriceDB *db = fixture->pricedb;
+    Commodities *c = fixture->com;
+    time64 t = gnc_dmy2time64 (12, 3, 2024);
+    gnc_pricedb_nth_price_reset_cache (db);
+    g_assert_null (gnc_pricedb_nth_price (db, c->amzn, 0));
+    GNCPrice *first = add_quote (db, c->amzn, c->usd, t, 10);
+    GNCPrice *last = add_quote (db, c->amzn, c->usd, t + 172800, 12);
+    GNCPrice *middle = add_quote (db, c->amzn, c->eur, t + 86400, 11);
+    GNCPrice *other = add_quote (db, c->gbp, c->usd, t, 2);
+    PriceList *all = gnc_pricedb_get_prices (db, c->amzn, NULL);
+    g_assert_cmpuint (g_list_length (all), ==, 3);
+    g_assert_true (all->data == last);
+    g_assert_true (all->next->data == middle);
+    g_assert_true (all->next->next->data == first);
+
+    /* Currency groups can appear in either order in the tree model. */
+    GList *remaining = g_list_copy (all);
+    gnc_pricedb_nth_price_reset_cache (db);
+    g_assert_null (gnc_pricedb_nth_price (db, c->amzn, -1));
+    for (int i = 2; i >= 0; --i)
+    {
+        GNCPrice *p = gnc_pricedb_nth_price (db, c->amzn, i);
+        g_assert_nonnull (g_list_find (remaining, p));
+        remaining = g_list_remove (remaining, p);
+        g_assert_true (gnc_pricedb_nth_price (db, c->amzn, i) == p);
+    }
+    g_assert_null (remaining);
+    g_assert_null (gnc_pricedb_nth_price (db, c->amzn, 3));
+    g_assert_true (gnc_pricedb_nth_price (db, c->gbp, 0) == other);
+    g_assert_nonnull (gnc_pricedb_nth_price (db, c->amzn, 0));
+    g_assert_true (gnc_pricedb_remove_price (db, middle));
+    gnc_pricedb_nth_price_reset_cache (db);
+    g_assert_true (gnc_pricedb_nth_price (db, c->amzn, 0) == last);
+    g_assert_true (gnc_pricedb_nth_price (db, c->amzn, 1) == first);
+    g_assert_null (gnc_pricedb_nth_price (db, c->amzn, 2));
+    g_assert_null (gnc_pricedb_nth_price (db, c->aud, 0));
+    gnc_price_list_destroy (all);
+}
+
+static void
+test_intraday_lookup (PriceDBFixture *fixture, gconstpointer data)
+{
+    GNCPriceDB *db = fixture->pricedb;
+    Commodities *c = fixture->com;
+    time64 t = gnc_dmy2time64 (12, 3, 2024) + 36000;
+    gnc_pricedb_set_bulk_update (db, TRUE);
+    GNCPrice *late = add_quote (db, c->aud, c->usd, t + 7200, 3);
+    GNCPrice *early = add_quote (db, c->aud, c->usd, t, 2);
+    GNCPrice *prior = add_quote (db, c->usd, c->aud, t - 172800, 1);
+    gnc_pricedb_set_bulk_update (db, FALSE);
+    const struct { int offset; GNCPrice *expected; } cases[] = {
+        {-259200, NULL}, {-172801, prior}, {-86400, NULL}, {-1, early},
+        {0, early}, {3599, early}, {3600, early}, {3601, late},
+        {7200, late}, {7201, late}, {86400, NULL}
+    };
+    for (guint i = 0; i < G_N_ELEMENTS (cases); ++i)
+    {
+        GNCPrice *p = gnc_pricedb_lookup_day_t64 (db, c->aud, c->usd, t + cases[i].offset);
+        g_assert_true (p == cases[i].expected);
+        gnc_price_unref (p);
+    }
+    GNCPrice *p = gnc_pricedb_lookup_nearest_in_time64 (db, c->usd, c->aud, t + 3600);
+    g_assert_true (p == early);
+    gnc_price_unref (p);
+    g_assert_null (gnc_pricedb_lookup_nearest_in_time64 (db, c->aud, c->usd, G_MAXINT64));
+    g_assert_null (gnc_pricedb_lookup_nearest_before_t64 (db, c->aud, c->usd, t - 259200));
+    PriceList *prices = gnc_pricedb_lookup_nearest_in_time_any_currency_t64 (db, c->aud, t - 259200);
+    g_assert_cmpuint (g_list_length (prices), ==, 1);
+    g_assert_true (prices->data == prior);
+    gnc_price_list_destroy (prices);
+    prices = gnc_pricedb_lookup_nearest_in_time_any_currency_t64 (db, c->aud, t + 86400);
+    g_assert_cmpuint (g_list_length (prices), ==, 1);
+    g_assert_true (prices->data == late);
+    gnc_price_list_destroy (prices);
+}
+
+static void
+test_reindex_price (PriceDBFixture *fixture, gconstpointer data)
+{
+    GNCPriceDB *db = fixture->pricedb;
+    Commodities *c = fixture->com;
+    time64 t = gnc_dmy2time64 (12, 3, 2024);
+    GNCPrice *price = add_quote (db, c->amzn, c->usd, t, 12);
+    GNCPrice *second = add_quote (db, c->amzn, c->usd, t + 86400, 15);
+    gnc_price_set_time64 (price, t + 172800);
+    g_assert_null (gnc_pricedb_lookup_day_t64 (db, c->amzn, c->usd, t));
+    GNCPrice *latest = gnc_pricedb_lookup_latest (db, c->amzn, c->usd);
+    g_assert_true (latest == price);
+    gnc_price_unref (latest);
+    gnc_price_set_currency (price, c->eur);
+    latest = gnc_pricedb_lookup_latest (db, c->amzn, c->usd);
+    g_assert_true (latest == second);
+    gnc_price_unref (latest);
+    g_assert_true (gnc_pricedb_has_prices (db, c->amzn, c->eur));
+    gnc_price_set_commodity (price, c->gbp);
+    g_assert_false (gnc_pricedb_has_prices (db, c->amzn, c->eur));
+    g_assert_true (gnc_pricedb_has_prices (db, c->gbp, NULL));
+    g_assert_false (gnc_pricedb_has_prices (db, c->eur, c->gbp));
+    g_assert_cmpuint (gnc_pricedb_get_num_prices (db), ==, 2);
+    g_assert_true (gnc_pricedb_remove_price (db, price));
+    g_assert_false (gnc_pricedb_has_prices (db, c->gbp, NULL));
+    g_assert_null (gnc_pricedb_get_prices (db, c->gbp, NULL));
+    g_assert_cmpuint (gnc_pricedb_get_num_prices (db), ==, 1);
+}
+
+static void
+test_source_precedence (PriceDBFixture *fixture, gconstpointer data)
+{
+    GNCPriceDB *db = fixture->pricedb;
+    QofBook *book = qof_instance_get_book (db);
+    Commodities *c = fixture->com;
+    time64 t = gnc_dmy2time64 (12, 3, 2024) + 36000;
+    add_quote (db, c->gbp, c->usd, t, 2);
+    GNCPrice *replacement = add_quote (db, c->gbp, c->usd, t + 1, 3);
+    GNCPrice *latest = gnc_pricedb_lookup_latest (db, c->gbp, c->usd);
+    g_assert_true (latest == replacement);
+    gnc_price_unref (latest);
+
+    GNCPrice *edit = construct_price (book, c->usd, c->gbp, t + 2,
+                                      PRICE_SOURCE_EDIT_DLG, gnc_numeric_create (1, 4));
+    g_assert_true (gnc_pricedb_add_price (db, edit));
+    GNCPrice *lower = construct_price (book, c->gbp, c->usd, t + 3,
+                                       PRICE_SOURCE_FQ, gnc_numeric_create (5, 1));
+    g_assert_false (gnc_pricedb_add_price (db, lower));
+    g_assert_cmpuint (gnc_pricedb_get_num_prices (db), ==, 1);
+    latest = gnc_pricedb_lookup_latest (db, c->gbp, c->usd);
+    g_assert_true (latest == edit);
+    gnc_price_unref (latest);
+    gnc_price_unref (edit);
+}
+
+static void
+test_price_validation (PriceDBFixture *fixture, gconstpointer data)
+{
+    GNCPriceDB *db = fixture->pricedb;
+    QofBook *book = qof_instance_get_book (db);
+    QofBook *other = qof_book_new ();
+    GNCPrice *price = gnc_price_create (book);
+    g_test_expect_message (GNC_MOD_PRICE, G_LOG_LEVEL_WARNING, "*no commodity*");
+    g_assert_false (gnc_pricedb_add_price (db, price));
+    g_test_assert_expected_messages ();
+    gnc_price_set_commodity (price, fixture->com->amzn);
+    g_test_expect_message (GNC_MOD_PRICE, G_LOG_LEVEL_WARNING, "*no currency*");
+    g_assert_false (gnc_pricedb_add_price (db, price));
+    g_test_assert_expected_messages ();
+    gnc_price_set_currency (price, fixture->com->usd);
+    g_test_expect_message (GNC_MOD_PRICE, G_LOG_LEVEL_CRITICAL, "*different books*");
+    g_assert_false (gnc_pricedb_add_price (gnc_pricedb_get_db (other), price));
+    g_test_assert_expected_messages ();
+    g_assert_cmpuint (gnc_pricedb_get_num_prices (db), ==, 0);
+    g_assert_cmpuint (gnc_pricedb_get_num_prices (gnc_pricedb_get_db (other)), ==, 0);
+    gnc_price_unref (price);
+    qof_book_destroy (other);
+}
+
+static void
+test_database_equality (PriceDBFixture *fixture, gconstpointer data)
+{
+    GNCPriceDB *db = fixture->pricedb;
+    QofBook *book = qof_book_new ();
+    GNCPriceDB *other = gnc_pricedb_get_db (book);
+    Commodities *c = fixture->com;
+    time64 t = gnc_dmy2time64 (12, 3, 2024);
+    g_assert_true (gnc_pricedb_equal (db, db));
+    g_assert_true (gnc_pricedb_equal (db, other));
+    GNCPrice *price = add_quote (db, c->amzn, c->usd, t, 12);
+    g_assert_false (gnc_pricedb_equal (db, other));
+    GNCPrice *copy = gnc_price_clone (price, book);
+    g_assert_true (gnc_pricedb_add_price (other, copy));
+    g_assert_true (gnc_pricedb_equal (db, other));
+    g_assert_true (gnc_pricedb_equal (other, db));
+    gnc_price_set_value (copy, gnc_numeric_create (13, 1));
+    g_assert_false (gnc_pricedb_equal (db, other));
+    gnc_price_unref (copy);
+    qof_book_destroy (book);
+}
+
+static void
+test_conversion_paths (PriceDBFixture *fixture, gconstpointer data)
+{
+    GNCPriceDB *db = fixture->pricedb;
+    Commodities *c = fixture->com;
+    time64 t = gnc_dmy2time64 (12, 3, 2024);
+    gnc_numeric zero = gnc_numeric_zero ();
+    g_assert_true (gnc_numeric_equal (gnc_pricedb_get_latest_price (db, c->aud, c->aud), gnc_numeric_create (1, 1)));
+    g_assert_true (gnc_numeric_zero_p (gnc_pricedb_get_latest_price (db, c->aud, c->eur)));
+    add_quote (db, c->aud, c->usd, t, 2);
+    add_quote (db, c->eur, c->gbp, t, 3);
+    g_assert_true (gnc_numeric_zero_p (gnc_pricedb_get_latest_price (db, c->aud, c->eur)));
+    add_quote (db, c->usd, c->eur, t, 4);
+    g_assert_true (gnc_numeric_equal (gnc_pricedb_get_latest_price (db, c->aud, c->eur), gnc_numeric_create (8, 1)));
+    g_assert_true (gnc_numeric_equal (gnc_pricedb_get_latest_price (db, c->eur, c->aud), gnc_numeric_create (1, 8)));
+    g_assert_true (gnc_numeric_zero_p (gnc_pricedb_convert_balance_latest_price (db, zero, c->aud, c->eur)));
+    /* A direct quote takes precedence over the two-leg route. */
+    add_quote (db, c->aud, c->eur, t, 7);
+    g_assert_true (gnc_numeric_equal (gnc_pricedb_get_latest_price (db, c->aud, c->eur), gnc_numeric_create (7, 1)));
+    gnc_numeric amount = gnc_numeric_create (-1, 1);
+    gnc_numeric converted = gnc_pricedb_convert_balance_latest_price (db, amount, c->eur, c->aud);
+    g_assert_true (gnc_numeric_eq (converted, gnc_numeric_create (-14, 100)));
+}
+
+static void
+test_removal_cutoff (PriceDBFixture *fixture, gconstpointer data)
+{
+    GNCPriceDB *db = fixture->pricedb;
+    Commodities *c = fixture->com;
+    time64 t = gnc_dmy2time64 (12, 3, 2024);
+    GList commodities = {c->amzn, NULL, NULL};
+    gnc_pricedb_set_bulk_update (db, TRUE);
+    GNCPrice *old = add_quote (db, c->amzn, c->usd, t - 1, 12);
+    GNCPrice *same_time = add_quote (db, c->amzn, c->usd, t - 1, 13);
+    GNCPrice *boundary = add_quote (db, c->amzn, c->usd, t, 14);
+    GNCPrice *quote = add_quote (db, c->amzn, c->eur, t - 1, 10);
+    GNCPrice *other = add_quote (db, c->gbp, c->usd, t - 1, 2);
+    gnc_pricedb_set_bulk_update (db, FALSE);
+    gnc_price_set_source (old, PRICE_SOURCE_SPLIT_IMPORT);
+    gnc_price_set_source (same_time, PRICE_SOURCE_SPLIT_REG);
+    gnc_price_set_source (boundary, PRICE_SOURCE_SPLIT_REG);
+    gnc_price_set_source (other, PRICE_SOURCE_SPLIT_REG);
+
+    g_assert_true (gnc_pricedb_remove_old_prices (db, &commodities, NULL, t,
+                                                 PRICE_REMOVE_SOURCE_APP, PRICE_REMOVE_KEEP_NONE));
+    g_assert_cmpuint (gnc_pricedb_get_num_prices (db), ==, 3);
+    PriceList *kept = gnc_pricedb_get_prices (db, c->amzn, NULL);
+    g_assert_cmpuint (g_list_length (kept), ==, 2);
+    g_assert_true (kept->data == boundary);
+    g_assert_true (kept->next->data == quote);
+    gnc_price_list_destroy (kept);
+    g_assert_true (gnc_pricedb_has_prices (db, c->gbp, c->usd));
+    g_assert_false (gnc_pricedb_remove_old_prices (db, &commodities, NULL, t,
+                                                  PRICE_REMOVE_SOURCE_APP, PRICE_REMOVE_KEEP_NONE));
+}
+
+static gboolean
+stop_at_first (GNCPrice *price, gpointer data)
+{
+    GNCPrice **first = data;
+    g_assert_null (*first);
+    *first = price;
+    return FALSE;
+}
+
+static void
+collect_price (QofInstance *instance, gpointer data)
+{
+    GList **prices = data;
+    *prices = g_list_prepend (*prices, instance);
+}
+
+static void
+test_price_traversal (PriceDBFixture *fixture, gconstpointer data)
+{
+    GNCPriceDB *db = fixture->pricedb;
+    QofBook *book = qof_instance_get_book (db);
+    Commodities *c = fixture->com;
+    time64 t = gnc_dmy2time64 (12, 3, 2024);
+    GNCPrice *gbp = add_quote (db, c->gbp, c->usd, t, 12);
+    GNCPrice *fx = add_quote (db, c->aud, c->usd, t, 2);
+    GNCPrice *first = NULL;
+    g_assert_false (gnc_pricedb_foreach_price (db, stop_at_first, &first, TRUE));
+    g_assert_true (first == fx);
+
+    const QofObject *object = qof_object_lookup (GNC_ID_PRICE);
+    QofCollection *collection = qof_book_get_collection (book, GNC_ID_PRICEDB);
+    GList *prices = NULL;
+    object->foreach (collection, collect_price, &prices);
+    g_assert_cmpuint (g_list_length (prices), ==, 2);
+    g_assert_nonnull (g_list_find (prices, gbp));
+    g_assert_nonnull (g_list_find (prices, fx));
+    g_list_free (prices);
+}
+
+static void
+test_price_output (PriceDBFixture *fixture, gconstpointer data)
+{
+    GNCPriceDB *db = fixture->pricedb;
+    Commodities *c = fixture->com;
+    GNCPrice *price = add_quote (db, c->amzn, c->usd, gnc_dmy2time64 (12, 3, 2024), 12);
+    gnc_price_set_typestr (price, "ask");
+    const char *description = qof_object_printable (GNC_ID_PRICE, price);
+    g_assert_nonnull (strstr (description, "AMZN"));
+    g_assert_nonnull (strstr (description, "USD"));
+
+    FILE *file = tmpfile ();
+    g_assert_nonnull (file);
+    gnc_pricedb_print_contents (db, file);
+    rewind (file);
+    char buf[2048] = {0};
+    size_t n = fread (buf, 1, sizeof (buf) - 1, file);
+    g_assert_cmpuint (n, >, 0);
+    g_assert_true (feof (file));
+    fclose (file);
+    g_assert_true (g_str_has_prefix (buf, "<gnc:pricedb>"));
+    g_assert_nonnull (strstr (buf, "AMZN"));
+    g_assert_nonnull (strstr (buf, "USD"));
+    g_assert_nonnull (strstr (buf, "Finance::Quote"));
+    g_assert_nonnull (strstr (buf, "ask"));
+    g_assert_true (g_str_has_suffix (buf, "</gnc:pricedb>\n"));
+}
+
+static void
+test_price_list_membership (PriceDBFixture *fixture, gconstpointer data)
+{
+    QofBook *book = qof_instance_get_book (fixture->pricedb);
+    Commodities *c = fixture->com;
+    time64 t = gnc_dmy2time64 (12, 3, 2024) + 36000;
+    GNCPrice *p = construct_price (book, c->gbp, c->usd, t, PRICE_SOURCE_FQ,
+                                   gnc_numeric_create (2, 1));
+    GNCPrice *copy = gnc_price_clone (p, book);
+    PriceList *list = NULL;
+    gnc_price_set_time64 (copy, t + 1);
+    gnc_price_set_value (copy, gnc_numeric_create (4, 2));
+    g_assert_true (gnc_price_list_insert (&list, p, TRUE));
+    g_assert_true (gnc_price_list_insert (&list, copy, TRUE));
+    g_assert_cmpuint (g_list_length (list), ==, 1);
+    g_assert_true (list->data == p);
+    g_assert_false (gnc_price_list_equal (NULL, list));
+    g_assert_true (gnc_price_list_remove (&list, copy));
+    g_assert_true (list->data == p);
+    /* The duplicate check takes a reference even when it skips insertion. */
+    if (copy->refcount > 1)
+        gnc_price_unref (copy);
+    gnc_price_set_value (copy, gnc_numeric_create (3, 1));
+    g_assert_true (gnc_price_list_insert (&list, copy, TRUE));
+    g_assert_cmpuint (g_list_length (list), ==, 2);
+    g_assert_true (list->data == copy);
+    g_assert_true (gnc_price_list_remove (&list, p));
+    g_assert_cmpuint (g_list_length (list), ==, 1);
+    gnc_price_list_destroy (list);
+    gnc_price_unref (copy);
+    gnc_price_unref (p);
+}
+
+static void
+test_missing_price (PriceDBFixture *fixture, gconstpointer data)
+{
+    GNCPriceDB *db = fixture->pricedb;
+    QofBook *book = qof_instance_get_book (db);
+    Commodities *c = fixture->com;
+    GNCPrice *p = gnc_pricedb_lookup_latest (db, c->aud, c->usd);
+    g_assert_null (p);
+    g_assert_null (gnc_price_clone (p, book));
+    g_assert_null (gnc_price_get_commodity (p));
+    g_assert_null (gnc_price_get_currency (p));
+    g_assert_null (gnc_price_get_typestr (p));
+    g_assert_null (gnc_price_get_source_string (p));
+    g_assert_cmpint (gnc_price_get_time64 (p), ==, 0);
+    g_assert_cmpint (gnc_price_get_source (p), ==, PRICE_SOURCE_INVALID);
+    g_test_expect_message (GNC_MOD_PRICE, G_LOG_LEVEL_CRITICAL, "*price nullptr*");
+    g_assert_true (gnc_numeric_zero_p (gnc_price_get_value (p)));
+    g_test_assert_expected_messages ();
+    g_assert_false (gnc_pricedb_add_price (db, p));
+    g_assert_false (gnc_pricedb_remove_price (db, p));
+    g_assert_null (gnc_price_lookup (NULL, book));
+    g_assert_null (gnc_pricedb_lookup_day_t64 (db, c->aud, c->usd, 0));
+    g_assert_null (gnc_pricedb_lookup_nearest_before_t64 (db, c->aud, c->usd, 0));
+    g_assert_null (gnc_pricedb_lookup_latest_any_currency (db, c->aud));
+    g_assert_null (gnc_pricedb_lookup_nearest_in_time_any_currency_t64 (db, c->aud, 0));
+    g_assert_null (gnc_pricedb_lookup_nearest_before_any_currency_t64 (db, c->aud, 0));
+    g_assert_true (gnc_numeric_zero_p (gnc_pricedb_get_latest_price (db, c->aud, NULL)));
+    g_assert_true (gnc_numeric_zero_p (gnc_pricedb_get_latest_price (db, NULL, c->usd)));
+}
+
+static void
+test_invalid_rate (PriceDBFixture *fixture, gconstpointer data)
+{
+    GNCPriceDB *db = fixture->pricedb;
+    Commodities *c = fixture->com;
+    GNCPrice *price = add_quote (db, c->aud, c->usd, gnc_dmy2time64 (12, 3, 2024), 2);
+    gnc_price_set_value (price, gnc_numeric_error (GNC_ERROR_OVERFLOW));
+    gnc_numeric amount = gnc_numeric_create (100, 1);
+    gnc_numeric result = gnc_pricedb_convert_balance_latest_price (db, amount, c->aud, c->usd);
+    g_assert_true (gnc_numeric_zero_p (result));
+}
+
+static void
+test_equal_timestamps (PriceDBFixture *fixture, gconstpointer data)
+{
+    GNCPriceDB *db = fixture->pricedb;
+    Commodities *c = fixture->com;
+    time64 t = gnc_dmy2time64 (12, 3, 2024);
+    gnc_pricedb_set_bulk_update (db, TRUE);
+    GNCPrice *a = add_quote (db, c->aud, c->usd, t, 2);
+    GNCPrice *b = add_quote (db, c->usd, c->aud, t, 3);
+    gnc_pricedb_set_bulk_update (db, FALSE);
+
+    /* Both lookup directions must see the same GUID tie-break order. */
+    gboolean a_first = guid_compare (gnc_price_get_guid (a), gnc_price_get_guid (b)) < 0;
+    GNCPrice *first = a_first ? a : b;
+    GNCPrice *last = a_first ? b : a;
+    GNCPrice *price = gnc_pricedb_lookup_latest (db, c->aud, c->usd);
+    g_assert_true (price == first);
+    gnc_price_unref (price);
+    price = gnc_pricedb_lookup_nearest_in_time64 (db, c->usd, c->aud, t);
+    g_assert_true (price == first);
+    gnc_price_unref (price);
+    price = gnc_pricedb_lookup_nearest_in_time64 (db, c->aud, c->usd, t - 1);
+    g_assert_true (price == last);
+    gnc_price_unref (price);
+}
+
+static void
+test_remove_unstored_price (PriceDBFixture *fixture, gconstpointer data)
+{
+    GNCPriceDB *db = fixture->pricedb;
+    QofBook *book = qof_instance_get_book (db);
+    Commodities *c = fixture->com;
+    GNCPrice *price = gnc_price_create (book);
+    g_assert_false (gnc_pricedb_remove_price (db, price));
+    gnc_price_unref (price);
+    price = gnc_price_create (book);
+    gnc_price_set_commodity (price, c->amzn);
+    g_assert_false (gnc_pricedb_remove_price (db, price));
+    gnc_price_unref (price);
+    price = construct_price (book, c->amzn, c->usd, gnc_dmy2time64 (12, 3, 2024),
+                             PRICE_SOURCE_FQ, gnc_numeric_create (10, 1));
+    g_assert_false (gnc_pricedb_remove_price (db, price));
+    gnc_price_unref (price);
+    g_assert_cmpuint (gnc_pricedb_get_num_prices (db), ==, 0);
+}
+
+static void
+test_database_guards (PriceDBFixture *fixture, gconstpointer data)
+{
+    GNCPriceDB *db = fixture->pricedb;
+    QofBook *book = qof_instance_get_book (db);
+    const QofObject *object = qof_object_lookup (GNC_ID_PRICEDB);
+    g_test_expect_message (GNC_MOD_PRICE, G_LOG_LEVEL_WARNING, "*already exists*");
+    object->book_begin (book);
+    g_test_assert_expected_messages ();
+    g_assert_true (gnc_pricedb_get_db (book) == db);
+    g_test_expect_message (GNC_MOD_PRICE, G_LOG_LEVEL_WARNING, "*one is nullptr*");
+    g_assert_false (gnc_pricedb_equal (db, NULL));
+    g_test_assert_expected_messages ();
+    g_test_expect_message (GNC_MOD_PRICE, G_LOG_LEVEL_CRITICAL, "*nullptr PriceDB*");
+    gnc_pricedb_print_contents (NULL, stdout);
+    g_test_assert_expected_messages ();
+    g_test_expect_message (GNC_MOD_PRICE, G_LOG_LEVEL_CRITICAL, "*nullptr FILE*");
+    gnc_pricedb_print_contents (db, NULL);
+    g_test_assert_expected_messages ();
+}
+
+
+/* Stress tests for the storage of long price lists. They use only the public API
+ * and a pair of commodities that create_some_prices doesn't touch. Run them
+ * under AddressSanitizer to catch stale references into reallocated storage.
+ */
+#define STRESS_DAYS 3000
+
+/* live[day] is the price stored for that day, or NULL */
+static time64
+stress_time (int day)
+{
+    return gnc_dmy2time64_neutral (1, 1, 2000) + (time64)day * 86400;
+}
+
+static GNCPrice *
+stress_add (GNCPriceDB *db, gnc_commodity *com, gnc_commodity *cur, int day)
+{
+    QofBook *book = qof_instance_get_book (QOF_INSTANCE (db));
+    GNCPrice *p = construct_price (book, com, cur, stress_time (day),
+                                   PRICE_SOURCE_FQ,
+                                   gnc_numeric_create (day + 1, 100));
+    g_assert_true (gnc_pricedb_add_price (db, p));
+    gnc_price_unref (p); /* the db holds its own reference */
+    return p;
+}
+
+/* The db must hold exactly the live prices, newest first. */
+static void
+stress_verify (PriceDBFixture *fixture, GNCPrice **live)
+{
+    GNCPriceDB *db = fixture->pricedb;
+    gnc_commodity *com = fixture->com->bgn, *cur = fixture->com->dkk;
+    PriceList *list = gnc_pricedb_get_prices (db, com, cur);
+    PriceList *node = list;
+    int count = 0;
+
+    for (int day = STRESS_DAYS - 1; day >= 0; --day)
+    {
+        if (!live[day]) continue;
+        g_assert_nonnull (node);
+        g_assert_true (node->data == live[day]);
+        g_assert_cmpint (gnc_price_get_time64 (live[day]), ==, stress_time (day));
+        node = node->next;
+        ++count;
+    }
+    g_assert_null (node);
+    g_assert_cmpint (gnc_pricedb_num_prices (db, com), ==, count);
+    g_assert_true (gnc_pricedb_has_prices (db, com, cur) == (count > 0));
+    gnc_price_list_destroy (list);
+
+    gnc_pricedb_nth_price_reset_cache (db);
+    for (int n = 0; n < count; ++n)
+        g_assert_nonnull (gnc_pricedb_nth_price (db, com, n));
+    g_assert_null (gnc_pricedb_nth_price (db, com, count));
+}
+
+static void
+stress_remove_all (PriceDBFixture *fixture, GNCPrice **live)
+{
+    for (int day = 0; day < STRESS_DAYS; ++day)
+        if (live[day])
+        {
+            g_assert_true (gnc_pricedb_remove_price (fixture->pricedb, live[day]));
+            live[day] = NULL;
+        }
+    stress_verify (fixture, live);
+}
+
+/* Grow one list by inserting at its front, its back, and in random places. */
+static void
+test_stress_insert_order (PriceDBFixture *fixture, gconstpointer pData)
+{
+    GNCPriceDB *db = fixture->pricedb;
+    GNCPrice **live = g_new0 (GNCPrice *, STRESS_DAYS);
+    int *order = g_new (int, STRESS_DAYS);
+    GRand *rand = g_rand_new_with_seed (42);
+
+    gnc_pricedb_set_bulk_update (db, TRUE);
+    for (int pass = 0; pass < 3; ++pass)
+    {
+        for (int i = 0; i < STRESS_DAYS; ++i)
+            order[i] = pass == 1 ? STRESS_DAYS - 1 - i : i;
+        if (pass == 2)
+            for (int i = STRESS_DAYS - 1; i > 0; --i)
+            {
+                int j = g_rand_int_range (rand, 0, i + 1);
+                int tmp = order[i];
+                order[i] = order[j];
+                order[j] = tmp;
+            }
+
+        for (int i = 0; i < STRESS_DAYS; ++i)
+            live[order[i]] = stress_add (db, fixture->com->bgn,
+                                         fixture->com->dkk, order[i]);
+        stress_verify (fixture, live);
+
+        for (int day = 0; day < STRESS_DAYS; day += 97)
+        {
+            GNCPrice *p = gnc_pricedb_lookup_day_t64 (db, fixture->com->bgn,
+                                                      fixture->com->dkk,
+                                                      stress_time (day));
+            g_assert_true (p == live[day]);
+            gnc_price_unref (p);
+        }
+        /* also erases the currency entry, which the next pass recreates */
+        stress_remove_all (fixture, live);
+    }
+
+    g_rand_free (rand);
+    g_free (order);
+    g_free (live);
+}
+
+/* Random adds, removes and date changes, which move a price within the list. */
+static void
+test_stress_churn (PriceDBFixture *fixture, gconstpointer pData)
+{
+    GNCPriceDB *db = fixture->pricedb;
+    GNCPrice **live = g_new0 (GNCPrice *, STRESS_DAYS);
+    GRand *rand = g_rand_new_with_seed (1234);
+
+    /* bulk update skips the same-day checks, which are very slow on long lists */
+    gnc_pricedb_set_bulk_update (db, TRUE);
+    for (int op = 1; op <= 6000; ++op)
+    {
+        int day = g_rand_int_range (rand, 0, STRESS_DAYS);
+        int other = g_rand_int_range (rand, 0, STRESS_DAYS);
+
+        if (!live[day])
+            live[day] = stress_add (db, fixture->com->bgn, fixture->com->dkk, day);
+        else if (!live[other] && g_rand_boolean (rand))
+        {
+            gnc_price_begin_edit (live[day]);
+            gnc_price_set_time64 (live[day], stress_time (other));
+            gnc_price_commit_edit (live[day]);
+            live[other] = live[day];
+            live[day] = NULL;
+        }
+        else
+        {
+            g_assert_true (gnc_pricedb_remove_price (db, live[day]));
+            live[day] = NULL;
+        }
+
+        if (op % 500 == 0)
+            stress_verify (fixture, live);
+    }
+
+    stress_remove_all (fixture, live);
+    g_rand_free (rand);
+    g_free (live);
+}
+
+/* Enough commodities to make the outer container grow several times. */
+static void
+test_stress_many_commodities (PriceDBFixture *fixture, gconstpointer pData)
+{
+    enum { COUNT = 500 };
+    GNCPriceDB *db = fixture->pricedb;
+    QofBook *book = qof_instance_get_book (QOF_INSTANCE (db));
+    gnc_commodity *com[COUNT];
+    GNCPrice *price[COUNT];
+
+    gnc_pricedb_set_bulk_update (db, TRUE);
+    for (int i = 0; i < COUNT; ++i)
+    {
+        gchar *name = g_strdup_printf ("STRESS%d", i);
+        com[i] = gnc_commodity_new (book, name, "NASDAQ", name, "", 100);
+        g_free (name);
+        price[i] = stress_add (db, com[i], fixture->com->dkk, i);
+    }
+
+    for (int i = 0; i < COUNT; ++i)
+    {
+        GNCPrice *p = gnc_pricedb_lookup_latest (db, com[i], fixture->com->dkk);
+        g_assert_true (p == price[i]);
+        gnc_price_unref (p);
+        g_assert_true (gnc_pricedb_remove_price (db, price[i]));
+        g_assert_false (gnc_pricedb_has_prices (db, com[i], NULL));
+        gnc_commodity_destroy (com[i]);
+    }
+}
+
+/* A returned list keeps its prices alive and in place while the storage it was
+ * copied from shrinks and grows. */
+static void
+test_stress_snapshot (PriceDBFixture *fixture, gconstpointer pData)
+{
+    GNCPriceDB *db = fixture->pricedb;
+    gnc_commodity *com = fixture->com->bgn, *cur = fixture->com->dkk;
+    GNCPrice **live = g_new0 (GNCPrice *, STRESS_DAYS);
+
+    gnc_pricedb_set_bulk_update (db, TRUE);
+    for (int day = 0; day < STRESS_DAYS / 2; ++day)
+        live[day] = stress_add (db, com, cur, day);
+
+    PriceList *snapshot = gnc_pricedb_get_prices (db, com, cur);
+    for (int day = 0; day < STRESS_DAYS / 2; day += 2)
+    {
+        g_assert_true (gnc_pricedb_remove_price (db, live[day]));
+        live[day] = NULL;
+    }
+    for (int day = STRESS_DAYS / 2; day < STRESS_DAYS; ++day)
+        live[day] = stress_add (db, com, cur, day);
+    stress_verify (fixture, live);
+
+    int day = STRESS_DAYS / 2;
+    for (PriceList *node = snapshot; node; node = node->next)
+        g_assert_cmpint (gnc_price_get_time64 (node->data), ==, stress_time (--day));
+    g_assert_cmpint (day, ==, 0);
+
+    gnc_price_list_destroy (snapshot);
+    stress_remove_all (fixture, live);
+    g_free (live);
+}
+
+
+/* The nth price cache keeps its prices alive until it is reset. */
+static void
+test_stress_nth_after_remove (PriceDBFixture *fixture, gconstpointer pData)
+{
+    GNCPriceDB *db = fixture->pricedb;
+    gnc_commodity *com = fixture->com->bgn;
+
+    gnc_pricedb_set_bulk_update (db, TRUE);
+    stress_add (db, com, fixture->com->dkk, 0);
+    GNCPrice *p = gnc_pricedb_nth_price (db, com, 0);
+    g_assert_true (gnc_pricedb_remove_price (db, p));
+    g_assert_true (gnc_pricedb_nth_price (db, com, 0) == p);
+    g_assert_cmpint (gnc_price_get_time64 (p), ==, stress_time (0));
+    gnc_pricedb_nth_price_reset_cache (db);
+    g_assert_null (gnc_pricedb_nth_price (db, com, 0));
+}
+
 void
 test_suite_gnc_pricedb (void)
 {
+    GNC_TEST_ADD (suitename, "price identity", PriceDBFixture, NULL, setup_empty, test_price_identity, teardown);
+    GNC_TEST_ADD (suitename, "price properties", PriceDBFixture, NULL, setup_empty, test_price_properties, teardown);
+    GNC_TEST_ADD (suitename, "price sources", PriceDBFixture, NULL, setup_empty, test_price_sources, teardown);
+    GNC_TEST_ADD (suitename, "indexed prices", PriceDBFixture, NULL, setup_empty, test_indexed_prices, teardown);
+    GNC_TEST_ADD (suitename, "intraday lookup", PriceDBFixture, NULL, setup_empty, test_intraday_lookup, teardown);
+    GNC_TEST_ADD (suitename, "reindex price", PriceDBFixture, NULL, setup_empty, test_reindex_price, teardown);
+    GNC_TEST_ADD (suitename, "source precedence", PriceDBFixture, NULL, setup_empty, test_source_precedence, teardown);
+    GNC_TEST_ADD (suitename, "price validation", PriceDBFixture, NULL, setup_empty, test_price_validation, teardown);
+    GNC_TEST_ADD (suitename, "database equality", PriceDBFixture, NULL, setup_empty, test_database_equality, teardown);
+    GNC_TEST_ADD (suitename, "conversion paths", PriceDBFixture, NULL, setup_empty, test_conversion_paths, teardown);
+    GNC_TEST_ADD (suitename, "removal cutoff", PriceDBFixture, NULL, setup_empty, test_removal_cutoff, teardown);
+    GNC_TEST_ADD (suitename, "price traversal", PriceDBFixture, NULL, setup_empty, test_price_traversal, teardown);
+    GNC_TEST_ADD (suitename, "price output", PriceDBFixture, NULL, setup_empty, test_price_output, teardown);
+    GNC_TEST_ADD (suitename, "price list membership", PriceDBFixture, NULL, setup_empty, test_price_list_membership, teardown);
+    GNC_TEST_ADD (suitename, "missing price", PriceDBFixture, NULL, setup_empty, test_missing_price, teardown);
+    GNC_TEST_ADD (suitename, "invalid rate", PriceDBFixture, NULL, setup_empty, test_invalid_rate, teardown);
+    GNC_TEST_ADD (suitename, "equal timestamps", PriceDBFixture, NULL, setup_empty, test_equal_timestamps, teardown);
+    GNC_TEST_ADD (suitename, "remove unstored price", PriceDBFixture, NULL, setup_empty, test_remove_unstored_price, teardown);
+    GNC_TEST_ADD (suitename, "database guards", PriceDBFixture, NULL, setup_empty, test_database_guards, teardown);
 
 // GNC_TEST_ADD (suitename, "gnc price init", Fixture, NULL, setup, test_gnc_price_init, teardown);
 // GNC_TEST_ADD (suitename, "gnc price dispose", Fixture, NULL, setup, test_gnc_price_dispose, teardown);
@@ -1800,4 +2622,9 @@ GNC_TEST_ADD (suitename, "gnc pricedb foreach price", PriceDBFixture, NULL, setu
 // GNC_TEST_ADD (suitename, "price printable", Fixture, NULL, setup, test_price_printable, teardown);
 // GNC_TEST_ADD (suitename, "gnc pricedb register", Fixture, NULL, setup, test_gnc_pricedb_register, teardown);
 
+    GNC_TEST_ADD (suitename, "stress insert order", PriceDBFixture, NULL, setup, test_stress_insert_order, teardown);
+    GNC_TEST_ADD (suitename, "stress churn", PriceDBFixture, NULL, setup, test_stress_churn, teardown);
+    GNC_TEST_ADD (suitename, "stress many commodities", PriceDBFixture, NULL, setup, test_stress_many_commodities, teardown);
+    GNC_TEST_ADD (suitename, "stress snapshot", PriceDBFixture, NULL, setup, test_stress_snapshot, teardown);
+    GNC_TEST_ADD (suitename, "stress nth after remove", PriceDBFixture, NULL, setup, test_stress_nth_after_remove, teardown);
 }
