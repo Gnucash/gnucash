@@ -84,6 +84,31 @@ TEST(gncrational_operators, test_addition)
         });
 }
 
+TEST(gncrational_operators, test_addition_equal_denominators)
+{
+    auto a = GncRational(325, 100);
+    auto b = GncRational(-125, 100);
+    auto c = a + b;
+    EXPECT_EQ(200, c.num());
+    EXPECT_EQ(100, c.denom());
+
+    c = GncRational(-325, 100) + b;
+    EXPECT_EQ(-450, c.num());
+    EXPECT_EQ(100, c.denom());
+
+    c = a + GncRational(-325, 100);
+    EXPECT_EQ(0, c.num());
+    EXPECT_EQ(100, c.denom());
+
+    // A sum outside int64 is still represented exactly in GncRational.
+    c = GncRational(INT64_MAX, 100) + GncRational(1, 100);
+    EXPECT_EQ(GncInt128{INT64_MAX} + GncInt128{1}, c.num());
+    EXPECT_EQ(100, c.denom());
+
+    const GncInt128 max{UINT64_C(0x1fffffffffffffff), UINT64_MAX};
+    EXPECT_THROW(GncRational(max, 100) + GncRational(1, 100), std::overflow_error);
+}
+
 TEST(gncrational_operators, test_subtraction)
 {
     EXPECT_NO_THROW({

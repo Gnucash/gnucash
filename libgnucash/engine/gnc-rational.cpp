@@ -259,6 +259,13 @@ operator+(GncRational a, GncRational b)
 {
     if (!(a.valid() && b.valid()))
         throw std::range_error("Operator+ called with out-of-range operand.");
+    if (a.denom() == b.denom() && a.denom() > GncInt128{0})
+    {
+        auto num = a.num() + b.num();
+        if (!num.valid())
+            throw std::overflow_error("Operator+ overflowed.");
+        return GncRational(num, a.denom());
+    }
     GncInt128 lcm = a.denom().lcm(b.denom());
     GncInt128 num(a.num() * lcm / a.denom() + b.num() * lcm / b.denom());
     if (!(lcm.valid() && num.valid()))
