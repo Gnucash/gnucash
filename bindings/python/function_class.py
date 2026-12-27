@@ -120,6 +120,7 @@ class ClassFromFunctions(object):
 
         setattr(cls, method_name, method_function)
         setattr(method_function, "__name__", method_name)
+        setattr(method_function, "c_function_name", function_name)
         return method_function
 
     @classmethod

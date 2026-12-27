@@ -27,6 +27,7 @@ from test_price_and_wrapping import (
     TestGetPriceReturnsGncNumeric,
     TestDoubleWrapProtection,
 )
+from test_return_wrapping import TestReturnWrapping
 
 if __name__ == '__main__':
     unittest.main()

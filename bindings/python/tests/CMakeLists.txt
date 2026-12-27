@@ -27,6 +27,7 @@ set(test_python_bindings_DATA
         test_transaction.py
         test_query.py
         test_function_class.py
-        test_price_and_wrapping.py)
+        test_price_and_wrapping.py
+        test_return_wrapping.py)
 
 set_dist_list(test_python_bindings_DIST CMakeLists.txt ${test_python_bindings_DATA})
