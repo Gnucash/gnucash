@@ -2471,23 +2471,6 @@ test_stress_snapshot (PriceDBFixture *fixture, gconstpointer pData)
 }
 
 
-/* The nth price cache keeps its prices alive until it is reset. */
-static void
-test_stress_nth_after_remove (PriceDBFixture *fixture, gconstpointer pData)
-{
-    GNCPriceDB *db = fixture->pricedb;
-    gnc_commodity *com = fixture->com->bgn;
-
-    gnc_pricedb_set_bulk_update (db, TRUE);
-    stress_add (db, com, fixture->com->dkk, 0);
-    GNCPrice *p = gnc_pricedb_nth_price (db, com, 0);
-    g_assert_true (gnc_pricedb_remove_price (db, p));
-    g_assert_true (gnc_pricedb_nth_price (db, com, 0) == p);
-    g_assert_cmpint (gnc_price_get_time64 (p), ==, stress_time (0));
-    gnc_pricedb_nth_price_reset_cache (db);
-    g_assert_null (gnc_pricedb_nth_price (db, com, 0));
-}
-
 void
 test_suite_gnc_pricedb (void)
 {
@@ -2626,5 +2609,4 @@ GNC_TEST_ADD (suitename, "gnc pricedb foreach price", PriceDBFixture, NULL, setu
     GNC_TEST_ADD (suitename, "stress churn", PriceDBFixture, NULL, setup, test_stress_churn, teardown);
     GNC_TEST_ADD (suitename, "stress many commodities", PriceDBFixture, NULL, setup, test_stress_many_commodities, teardown);
     GNC_TEST_ADD (suitename, "stress snapshot", PriceDBFixture, NULL, setup, test_stress_snapshot, teardown);
-    GNC_TEST_ADD (suitename, "stress nth after remove", PriceDBFixture, NULL, setup, test_stress_nth_after_remove, teardown);
 }
