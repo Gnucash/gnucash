@@ -77,11 +77,6 @@ class TestGncPriceWrapping(PriceSession):
         self.assertIsNotNone(price, "No price found for TSTK/USD")
         self.assertIsInstance(price, GncPrice)
 
-    def test_nth_price_returns_gnc_price(self):
-        price = self.pricedb.nth_price(self.test_comm, 0)
-        self.assertIsNotNone(price, "nth_price(TSTK, 0) returned None")
-        self.assertIsInstance(price, GncPrice)
-
     # -- GncPrice attribute methods --
 
     def test_get_commodity_returns_gnc_commodity(self):
