@@ -1,6 +1,7 @@
 from unittest import main
 
 from gnucash import Book, Account, Split, Transaction
+from gnucash.gnucash_core import GUID
 from unittest_support import *
 
 from test_book import BookSession
@@ -15,6 +16,15 @@ class SplitSession(BookSession):
         pass
 
 class TestSplit(SplitSession):
+    def test_lookup(self):
+        guid = self.split.GetGUID()
+        found = Split.Lookup(guid, self.book)
+        self.assertTrue( found.GetGUID().equal(guid) )
+        # Lookup must not pass self.split as an extra argument:
+        found = self.split.Lookup(guid, self.book)
+        self.assertTrue( found.GetGUID().equal(guid) )
+        self.assertIsNone( Split.Lookup(GUID(), self.book) )
+
     def test_memo(self):
         MEMO = "cookie monster"
         self.assertEqual( '', self.split.GetMemo() )

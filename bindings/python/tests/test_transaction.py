@@ -1,6 +1,7 @@
 from unittest import main
 
 from gnucash import Transaction, Book, Account, Split
+from gnucash.gnucash_core import GUID
 from unittest_support import *
 from datetime import datetime, timezone
 
@@ -42,6 +43,15 @@ class TransactionSession(BookSession):
         test_clear_error_list ()
 
 class TestTransaction(TransactionSession):
+    def test_lookup(self):
+        guid = self.trans.GetGUID()
+        found = Transaction.Lookup(guid, self.book)
+        self.assertTrue( found.GetGUID().equal(guid) )
+        # Lookup must not pass self.trans as an extra argument:
+        found = self.trans.Lookup(guid, self.book)
+        self.assertTrue( found.GetGUID().equal(guid) )
+        self.assertIsNone( Transaction.Lookup(GUID(), self.book) )
+
     def test_equal(self):
         TRANS = self.trans
         self.assertTrue( TRANS.Equal(self.trans, True, False, False, False) )
