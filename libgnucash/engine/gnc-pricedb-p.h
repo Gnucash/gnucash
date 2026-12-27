@@ -56,12 +56,14 @@ struct _GncPriceClass
     QofInstanceClass parent_class;
 };
 
+/* Defined in gnc-pricedb.cpp. */
+typedef struct gnc_price_db_contents PriceDBContents;
+
 struct gnc_price_db_s
 {
     QofInstance inst;              /* globally unique object identifier */
-    GHashTable *commodity_hash;
+    PriceDBContents *contents;
     gboolean bulk_update;		 /* TRUE while reading XML file, etc. */
-    gboolean reset_nth_price_cache;
 };
 
 struct _GncPriceDBClass
