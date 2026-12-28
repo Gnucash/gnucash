@@ -8,14 +8,16 @@
 # Zdenko Podobný <zdenop@gmail.com>, 2023, 2026.
 # Warder <ciksa@seznam.cz>, 2025.
 # Deleted User <noreply+113042@weblate.org>, 2026.
+# Zdenko Podobný <zdenkopodobn@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: GnuCash 5.6\n"
-"Report-Msgid-Bugs-To: https://bugs.gnucash.org/enter_bug.cgi?"
-"product=GnuCash&component=Translations\n"
+"Report-Msgid-Bugs-To: https://bugs.gnucash.org/"
+"enter_bug.cgi?product=GnuCash&component=Translations\n"
 "POT-Creation-Date: 2026-09-08 20:22+0800\n"
-"PO-Revision-Date: 2026-06-26 04:36+0000\n"
-"Last-Translator: Dullus <dullus@gmail.com>\n"
+"PO-Revision-Date: 2026-12-26 19:18+0000\n"
+"Last-Translator: Zdenko Podobný "
+"<zdenkopodobn@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Slovak <https://hosted.weblate.org/projects/gnucash/glossary/"
 "sk/>\n"
 "Language: sk\n"
@@ -23,7 +25,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.7.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #. "Opening and closing quote symbols and optionally their key combos like [altgr]+[Y]/[X]. Define the preferred style of quotation, see https://en.wikipedia.org/wiki/Quotation_mark#Summary_table"
 #, fuzzy
@@ -687,7 +689,7 @@ msgstr "MDI režim"
 
 #. "One textfield per split that should help you remember what this split was about."
 msgid "Memo"
-msgstr "Poznámka"
+msgstr "Memo"
 
 #. "(a) An agreement by which money is lent by a bank for buying a house or other property, the property being the security. (b) A sum of money lent in this way."
 msgid "Mortgage"
