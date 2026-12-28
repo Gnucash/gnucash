@@ -41,10 +41,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GnuCash 5.18\n"
-"Report-Msgid-Bugs-To: https://bugs.gnucash.org/enter_bug.cgi?"
-"product=GnuCash&component=Translations\n"
+"Report-Msgid-Bugs-To: https://bugs.gnucash.org/"
+"enter_bug.cgi?product=GnuCash&component=Translations\n"
 "POT-Creation-Date: 2026-12-13 09:49-0800\n"
-"PO-Revision-Date: 2026-12-13 14:51+0000\n"
+"PO-Revision-Date: 2026-12-26 14:51+0000\n"
 "Last-Translator: Zhaoquan Huang <taoyouh@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/gnucash/gnucash/zh_Hans/>\n"
@@ -716,18 +716,13 @@ msgstr "GnuCash 在线手册有很多实用信息，请见“帮助”。"
 
 #. Translators: You can replace the link, if a translated page exists.
 #: doc/tip_of_the_day.list.c:7
-#, fuzzy
-#| msgid ""
-#| "Mailing lists are the preferred form of communication in the GnuCash "
-#| "community. For announcements of new releases, user groups etc. see the "
-#| "table at https://wiki.gnucash.org/wiki/Mailing_Lists"
 msgid ""
 "Mailing lists are the preferred form of communication in the GnuCash "
 "community. For announcements of new releases, user groups etc. see the table "
 "at https://wiki.gnucash.org/wiki/Mailing_Lists."
 msgstr ""
-"邮件是 GnuCash 社区首选的交流方式。新版本、用户组等公告，请见 https://"
-"wiki.gnucash.org/wiki/Mailing_Lists"
+"邮件列表是 GnuCash 社区首选的交流方式。新版本、用户组等公告，请见 https://"
+"wiki.gnucash.org/wiki/Mailing_Lists。"
 
 #: doc/tip_of_the_day.list.c:11
 msgid ""
@@ -874,14 +869,10 @@ msgstr ""
 "或减少支票编号。"
 
 #: doc/tip_of_the_day.list.c:79
-#, fuzzy
-#| msgid ""
-#| "To switch between multiple tabs in the main window, press Control+Page Up/"
-#| "Down."
 msgid ""
 "To switch between multiple tabs in the main window, press Ctrl+Alt+Page Up/"
 "Down."
-msgstr "要在主窗口中切换多个标签页，请按 Control+Page Up/Down 组合键。"
+msgstr "要在主窗口中切换多个标签页，请按 Ctrl+Alt+Page Up/Down 组合键。"
 
 #: doc/tip_of_the_day.list.c:82
 msgid ""
@@ -3516,7 +3507,7 @@ msgstr ""
 #: gnucash/gnome-utils/gnc-tree-view-account.c:873
 #: gnucash/report/trep-engine.scm:162
 msgid "Cleared"
-msgstr "内容无误"
+msgstr "已结算"
 
 #: gnucash/gnome/dialog-payment.c:1595
 #: gnucash/gnome/gnc-plugin-page-register-filter.cpp:574
@@ -3818,11 +3809,6 @@ msgid "Split with memo %s has an unparsable Debit Formula."
 msgstr "用备忘录分割 %s 有一个不可解析的借方公式。"
 
 #: gnucash/gnome/dialog-sx-editor.c:892
-#, fuzzy
-#| msgid ""
-#| "The Scheduled Transaction Editor cannot automatically balance all of the "
-#| "transactions in this this Scheduled Transaction.\n"
-#| "Should it still be entered?"
 msgid ""
 "The Scheduled Transaction Editor cannot automatically balance all of the "
 "transactions in this Scheduled Transaction.\n"
@@ -4441,8 +4427,6 @@ msgid ""
 msgstr "使用当前布局作为所有客户发票和贷方通知单的默认布局"
 
 #: gnucash/gnome/gnc-plugin-page-invoice.cpp:208
-#, fuzzy
-#| msgid "_Reset Default Layout for Customer business items"
 msgid "_Reset Default Layout for Customer Business items"
 msgstr "重置客户业务的默认布局(_R)"
 
@@ -7590,8 +7574,6 @@ msgid "Select Children"
 msgstr "全选子科目"
 
 #: gnucash/gnome-utils/gnc-option-gtk-ui.cpp:1010
-#, fuzzy
-#| msgid "Select all descendents of selected account."
 msgid "Select all descendents of selected accounts."
 msgstr "选择选中科目的所有子科目。"
 
@@ -9200,8 +9182,6 @@ msgid "Set the sort column in the \"since last run\" dialog."
 msgstr "在“待执行”对话框中设置要排序的列。"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:33
-#, fuzzy
-#| msgid "This settings sets the sort column in the \"since last run\" dialog."
 msgid "This setting sets the sort column in the \"since last run\" dialog."
 msgstr "该选项设置“待执行”对话框中要排序的列。"
 
@@ -9210,9 +9190,6 @@ msgid "Set the sort direction in the \"since last run\" dialog."
 msgstr "设置“待执行”对话框中的排序顺序。"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:38
-#, fuzzy
-#| msgid ""
-#| "This settings sets the sort direction in the \"since last run\" dialog."
 msgid "This setting sets the sort direction in the \"since last run\" dialog."
 msgstr "此设置控制“待执行”对话框中排序的顺序。"
 
@@ -9242,8 +9219,6 @@ msgstr "提前多少天通知用户。"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:59
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:60
-#, fuzzy
-#| msgid "The number of months to be shown in editor."
 msgid "The number of months to be shown in the editor."
 msgstr "编辑器中显示的月份的数量。"
 
@@ -10169,7 +10144,7 @@ msgstr "会引起悬浮框显示的悬停范围半径。"
 msgid ""
 "Set the distance in pixels from the point that activates the hover symbol "
 "display for that point."
-msgstr ""
+msgstr "设置一个以像素为单位的距离，在数据点附近不超过该距离的范围内会触发悬浮效果。"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:407
 msgid "An arrow size (caret) coming out of a tooltip's body."
@@ -10177,23 +10152,15 @@ msgstr "悬浮提示的箭头尺寸。"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:408
 #: gnucash/gtkbuilder/dialog-preferences.glade:3651
-#, fuzzy
-#| msgid ""
-#| "This setting specifies the size (in pixels) of an arrow (caret) that "
-#| "extends from a tooltip's body toward the data point. On a regular basis, "
-#| "a very small value - this setting's default has increased it "
-#| "significantly."
 msgid ""
 "This setting specifies the size (in pixels) of an arrow (caret) that extends "
 "from a tooltip's body toward the data point. On a regular basis, a very "
 "small value."
-msgstr ""
-"该设置指定由悬浮提示指向数据点的箭头的尺寸。通常是一个很小的数——该设置的默认"
-"值已经大大增加过了。"
+msgstr "该设置指定由悬浮提示指向数据点的箭头的尺寸。通常是一个很小的数。"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:412
 msgid "A choice of two locations for a grouped tooltip."
-msgstr ""
+msgstr "在组合悬浮提示的两个可选位置中选择一个。"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:413
 msgid ""
@@ -11560,15 +11527,10 @@ msgid "Accounts in %s"
 msgstr "“%s”中的科目"
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:476
-#, fuzzy
-#| msgid ""
-#| "If not satisfied with the available templates, please read the wiki page "
-#| "linked below and share your new or improved template."
 msgid ""
 "If not satisfied with the available templates, please read the Wiki page "
 "linked below and share your new or improved template."
-msgstr ""
-"如果对现有模板不满意，请阅读下方列出的维基页面，分享新的模板或改进现有模板。"
+msgstr "如果对现有模板不满意，请阅读下方列出的维基页面，分享新的模板或改进现有模板。"
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:489
 msgid ""
@@ -15542,8 +15504,6 @@ msgid "Pointing arrow (caret) size"
 msgstr "箭头尺寸"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3668
-#, fuzzy
-#| msgid "Position  (for grouped only)"
 msgid "Position (for grouped only)"
 msgstr "位置（只适用于组合悬浮提示）"
 
@@ -24190,10 +24150,6 @@ msgstr "显示账户缴款占本期总金额的百分比。"
 
 #: gnucash/report/reports/standard/category-barchart.scm:189
 #: gnucash/report/reports/standard/net-charts.scm:148
-#, fuzzy
-#| msgid ""
-#| "Show all items, along the x-axis, in a grouped tooltip. Otherwise - only "
-#| "a single entry, as per coursor's nearest proximity."
 msgid ""
 "Show all items, along the x-axis, in a grouped tooltip. Otherwise - only a "
 "single entry of the item nearest the cursor."
@@ -24219,10 +24175,8 @@ msgid "Daily Average"
 msgstr "年平均"
 
 #: gnucash/report/reports/standard/category-barchart.scm:513
-#, fuzzy
-#| msgid "Negative amount format"
 msgid "Negative amounts detected"
-msgstr "负数格式"
+msgstr "检测到负的金额"
 
 #: gnucash/report/reports/standard/category-barchart.scm:514
 msgid ""
