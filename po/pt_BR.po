@@ -20,15 +20,16 @@
 # delvani <del.cidrak@users.noreply.hosted.weblate.org>, 2026.
 # Jonathan Santos Fernandes <jonathansantosfernandes@gmail.com>, 2026.
 # Willian Bruno <willianramos373@gmail.com>, 2026.
+# Ricardo Canani <ricardo.canani@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: GnuCash 5.18\n"
-"Report-Msgid-Bugs-To: https://bugs.gnucash.org/enter_bug.cgi?"
-"product=GnuCash&component=Translations\n"
+"Report-Msgid-Bugs-To: https://bugs.gnucash.org/"
+"enter_bug.cgi?product=GnuCash&component=Translations\n"
 "POT-Creation-Date: 2026-12-13 09:49-0800\n"
-"PO-Revision-Date: 2026-09-21 01:51+0000\n"
-"Last-Translator: Jonathan Santos Fernandes "
-"<jonathansantosfernandes@gmail.com>\n"
+"PO-Revision-Date: 2026-12-28 03:51+0000\n"
+"Last-Translator: Ricardo Canani "
+"<ricardo.canani@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "gnucash/gnucash/pt_BR/>\n"
 "Language: pt_BR\n"
@@ -36,7 +37,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.10.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: bindings/guile/date-utilities.scm:519
 #, scheme-format
@@ -703,11 +704,6 @@ msgstr ""
 
 #. Translators: You can replace the link, if a translated page exists.
 #: doc/tip_of_the_day.list.c:7
-#, fuzzy
-#| msgid ""
-#| "Mailing lists are the preferred form of communication in the GnuCash "
-#| "community. For announcements of new releases, user groups etc. see the "
-#| "table at https://wiki.gnucash.org/wiki/Mailing_Lists"
 msgid ""
 "Mailing lists are the preferred form of communication in the GnuCash "
 "community. For announcements of new releases, user groups etc. see the table "
@@ -715,7 +711,7 @@ msgid ""
 msgstr ""
 "As listas de discussão são a forma preferida de comunicação da comunidade "
 "GnuCash. Para os anúncios dos novos lançamentos, grupos de usuários, etc., "
-"consulte a tabela em https://wiki.gnucash.org/wiki/Mailing_Lists"
+"consulte a tabela em https://wiki.gnucash.org/wiki/Mailing_Lists."
 
 #: doc/tip_of_the_day.list.c:11
 msgid ""
@@ -3982,17 +3978,14 @@ msgid "Split with memo %s has an unparsable Debit Formula."
 msgstr "O divisor com o memorando%s tem uma fórmula de débito não analisável."
 
 #: gnucash/gnome/dialog-sx-editor.c:892
-#, fuzzy
-#| msgid ""
-#| "The Scheduled Transaction Editor cannot automatically balance this "
-#| "transaction. Should it still be entered?"
 msgid ""
 "The Scheduled Transaction Editor cannot automatically balance all of the "
 "transactions in this Scheduled Transaction.\n"
 "Should it still be entered?"
 msgstr ""
-"O Editor de Transações Programadas não conseguiu equilibrar esta transação "
-"automaticamente. Ainda deseja registrá-la?"
+"O Editor de Transações Programadas não conseguiu equilibrar automaticamente "
+"todas as transações nesta Transação Programada.\n"
+"Ainda deseja registrá-la?"
 
 #: gnucash/gnome/dialog-sx-editor.c:1454
 msgid "(never)"
@@ -5873,37 +5866,28 @@ msgid "With GnuCash you can (but are not limited to):"
 msgstr "Com o GnuCash você pode (mas não está limitado a):"
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:18
-#, fuzzy
-#| msgid "Keep track of your day to day personal income and expenses"
 msgid "Keep track of your day to day personal income and expenses."
-msgstr "Acompanhar as suas receitas e as suas despesas pessoais do dia-a-dia"
+msgstr "Acompanhar as suas receitas e as suas despesas pessoais do dia-a-dia."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:19
-#, fuzzy
-#| msgid "Manage your stock, bond and mutual fund accounts with ease"
 msgid "Manage your stock, bond and mutual fund accounts with ease."
 msgstr ""
-"Gerenciar as suas contas de ações, títulos e fundos mútuos com facilidade"
+"Gerenciar as suas contas de ações, títulos e fundos mútuos com facilidade."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:20
-#, fuzzy
-#| msgid "Keep your small business' accounting up to date"
 msgid "Keep your small business' accounting up to date."
-msgstr "Manter a contabilidade da sua pequena empresa atualizada"
+msgstr "Manter a contabilidade da sua pequena empresa atualizada."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:21
-#, fuzzy
-#| msgid "Create accurate reports and graphs from your financial data"
 msgid "Create accurate reports and graphs from your financial data."
 msgstr ""
-"Criar relatórios e gráficos precisos a partir de seus dados financeiros"
+"Criar relatórios e gráficos precisos a partir de seus dados financeiros."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:22
-#, fuzzy
-#| msgid "Set up scheduled transactions to avoid repeated data entry"
 msgid "Set up scheduled transactions to avoid repeated data entry."
 msgstr ""
-"Configurar as transações programadas para evitar a entrada repetida dos dados"
+"Configurar as transações programadas para evitar a entrada repetida dos "
+"dados."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:23
 msgid "Process your bank data via online banking using FinTS."
@@ -5922,23 +5906,22 @@ msgid ""
 "transactions and balances from many formats including CAMT, SWIFT-MT9xx, and "
 "OFX."
 msgstr ""
+"Importe contas, dados de negócio, preços e transações de CSV, e transações e "
+"extratos de muitos formatos, incluindo CAMT, SWIFT-MT9xx, e OFX."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:26
-#, fuzzy
-#| msgid "Export the Account Tree to a CSV file"
 msgid "Export the account tree or transactions as CSV."
-msgstr "Exporte o plano de contas para um arquivo CSV"
+msgstr "Exporte o plano de contas para um arquivo CSV."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:27
-#, fuzzy
-#| msgid "Perform financial calculations, such as a loan repayment"
 msgid "Perform financial calculations, such as a loan repayment."
-msgstr "Executar cálculos financeiros, como o reembolso de um empréstimo"
+msgstr "Executar cálculos financeiros, como o reembolso de um empréstimo."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:50
 msgid ""
 "The account overview page is the starting point for managing your finances"
 msgstr ""
+"A página de resumo da conta é o ponto de partida para gerenciar suas finanças"
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:54
 msgid "The checkbook-style register - used for entering financial transactions"
@@ -5948,6 +5931,8 @@ msgstr ""
 msgid ""
 "Report sample: a bar chart report showing a breakdown of expenses over time"
 msgstr ""
+"Relatório exemplo: um gráfico de barras que mostra a subdivisão das despesas "
+"ao longo do tempo"
 
 #: gnucash/gnome/gnucash.desktop.in.in:6
 msgid "Finance Management"
@@ -6037,18 +6022,11 @@ msgid "Cleared Transactions"
 msgstr "Transações já compensadas"
 
 #: gnucash/gnome/window-reconcile.cpp:262
-#, fuzzy, c-format
-#| msgid ""
-#| "Automatically clear individual transactions, so as to reach a certain "
-#| "cleared amount"
+#, c-format
 msgid "Automatically select %u transaction up to %s that clears to %s"
 msgid_plural "Automatically select %u transactions up to %s that clear to %s"
-msgstr[0] ""
-"Compense automaticamente as transações individuais, de modo que atinja um "
-"determinado montante compensado"
-msgstr[1] ""
-"Compense automaticamente as transações individuais, de modo que atinja um "
-"determinado montante compensado"
+msgstr[0] "Selecione %u transação automaticamente até %s que compense até %s"
+msgstr[1] "Selecione %u transações automaticamente até %s que compense até %s"
 
 #. Translators: %d is the number of days in the future
 #: gnucash/gnome/window-reconcile.cpp:474
@@ -7935,20 +7913,20 @@ msgstr "Contabilidade de finanças pessoais e para pequenas empresas."
 msgid "translator-credits\n"
 msgstr ""
 "Carlos Cleber Pereira Cassol: 2007.\n"
-" Daniel Conrado: 2024.\n"
+"Daniel Conrado: 2024.\n"
 "Dorneles Treméa: 2011.\n"
-" Fábio Rodrigues Ribeiro: 2021.\n"
+"Fábio Rodrigues Ribeiro: 2021.\n"
 "Goedson Teixeira Paixão: 2007.\n"
-" Jon Lapham: 2003,2004\n"
+"Jon Lapham: 2003,2004\n"
 "Jose Carlos Nascimento: 2001.\n"
-" Jose Delvani: 2024.\n"
+"Jose Delvani: 2024.\n"
 "José Lemos Neto: 2021.\n"
-" LL Magical: 2020.\n"
-" Leandro Conca: 2025.\n"
+"LL Magical: 2020.\n"
+"Leandro Conca: 2025.\n"
 "Leonardo Ferreira Fontenelle: 2007.\n"
-" Leslie H. Watter: 2007.\n"
+"Leslie H. Watter: 2007.\n"
 "Miguel Rozsas: 2014.\n"
-" Wellington Terumi Uemura: 2021, 2022, 2023, 2024.\n"
+"Wellington Terumi Uemura: 2021, 2022, 2023, 2024.\n"
 "leyakid803: 2025.\n"
 
 #: gnucash/gnome-utils/gnc-main-window.cpp:5550
@@ -10772,10 +10750,12 @@ msgid ""
 "Select the symbol type used to indicate a point in line charts. Only "
 "applicable to line charts."
 msgstr ""
+"Selecione o tipo de símbolo utilizado para indicar um ponto nos gráficos de "
+"linha. Aplica-se apenas a gráficos de linhas."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:392
 msgid "A chart's point size."
-msgstr ""
+msgstr "O tamanho de um ponto em um gráfico."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:393
 #: gnucash/gtkbuilder/dialog-preferences.glade:3542
@@ -10783,6 +10763,8 @@ msgid ""
 "Set the symbol size in pixels for default (when the pointer is not within "
 "the hover radius of the point) display. Only applicable to line charts."
 msgstr ""
+"Define o tamanho de exibição padrão do símbolo em pixels (quanto o ponteiro "
+"não está no raio de alcance do ponto) Aplica-se apenas a gráficos de linha."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:397
 msgid "A chart's hovered-point size."
@@ -11299,6 +11281,9 @@ msgid ""
 "because it has splits for multiple other accounts. A specific split must be "
 "selected to jump to the other account."
 msgstr ""
+"Este diálogo é exibido quando você não puder ir a uma transação porque ela "
+"têm desdobramentos para múltiplas outras contas. Um desdobramento específico "
+"deve ser selecionado para ir para a outra conta."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.warnings.gschema.xml.in:134
 #: gnucash/gschemas/org.gnucash.GnuCash.warnings.gschema.xml.in:267
@@ -15793,7 +15778,7 @@ msgstr "Ângulo de rotação"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:175
 msgid "Rectangle - rounded"
-msgstr ""
+msgstr "Retângulo - arredondado"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:178
 msgid "Rectangle - rotated"
@@ -16441,7 +16426,7 @@ msgstr ""
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2703
 msgid "Do _nothing"
-msgstr ""
+msgstr "Não fazer _nada"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2709
 msgid "Do nothing."
@@ -16449,12 +16434,14 @@ msgstr "Não faça nada."
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2722
 msgid "Go to the first split with the _largest value"
-msgstr ""
+msgstr "Ir ao primeiro desdobramento com o maior valor"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2728
 msgid ""
 "Use the first split with the largest value to determine the other account."
 msgstr ""
+"Usar o primeiro desdobramento com o maior valor para determinar a outra "
+"conta."
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2742
 msgid "Go to the first split with the _smallest value"
@@ -16464,6 +16451,7 @@ msgstr "Vá para a primeira divisão com o _menor valor"
 msgid ""
 "Use the first split with the smallest value to determine the other account."
 msgstr ""
+"Usa o primeiro desdobramento com o menor valor para determinar a outra conta."
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2775
 #, fuzzy
@@ -16680,10 +16668,8 @@ msgid "Default Report Currency"
 msgstr "<b>Moeda Padrão para os Relatórios</b>"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3334
-#, fuzzy
-#| msgid "Action"
 msgid "Location"
-msgstr "Ação"
+msgstr "Lugar"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3347
 msgid "Report opens in a new _window"
@@ -16745,10 +16731,8 @@ msgid "Position (for grouped only)"
 msgstr "Posição do nome do favorecido"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3677
-#, fuzzy
-#| msgid "Average"
 msgid "average"
-msgstr "Média"
+msgstr "média"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3683
 msgid ""
@@ -16833,7 +16817,7 @@ msgstr "Inferior"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3993
 msgid "Tabs"
-msgstr ""
+msgstr "Abas"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:4006
 msgid "Show close button on _notebook tabs"
@@ -18460,7 +18444,7 @@ msgstr "Dias"
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:274
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:361
 msgid "0"
-msgstr ""
+msgstr "0"
 
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:286
 #, fuzzy
@@ -21134,6 +21118,8 @@ msgid ""
 "Clear Transaction\n"
 "Mark existing transaction as cleared without changing its details"
 msgstr ""
+"Conciliar Transação\n"
+"Marca transação existente como conciliada sem alterar seus detalhes"
 
 #: gnucash/import-export/import-main-matcher.cpp:1626
 msgid "Info"
@@ -25757,10 +25743,8 @@ msgid "Show full account names (including parent accounts)."
 msgstr "Mostre os nomes completos das contas (incluindo as contas principais)."
 
 #: gnucash/report/reports/standard/cash-flow.scm:84
-#, fuzzy
-#| msgid "Money out of selected accounts goes to"
 msgid "Show the list of selected accounts on the top of this report."
-msgstr "Dinheiro saindo das contas selecionadas vai para"
+msgstr "Exibe a lista das contas selecionadas no topo deste relatório."
 
 #: gnucash/report/reports/standard/cash-flow.scm:204
 #, scheme-format
@@ -25890,7 +25874,7 @@ msgstr ""
 #: gnucash/report/reports/standard/category-barchart.scm:194
 #: gnucash/report/reports/standard/net-charts.scm:153
 msgid "Show only non-zero values in a tooltip."
-msgstr ""
+msgstr "Exibe apenas valores não zerados em uma dica de tela."
 
 #: gnucash/report/reports/standard/category-barchart.scm:288
 msgid "Invalid dates"
@@ -26980,10 +26964,9 @@ msgstr ""
 "~a. Será que os lotes precisam de limpeza?"
 
 #: gnucash/report/reports/standard/investment-lots.scm:2271
-#, fuzzy, scheme-format
-#| msgid "~a, ~a to ~a"
+#, scheme-format
 msgid "~a, ~a"
-msgstr "~a, ~a para ~a"
+msgstr "~a, ~a"
 
 #: gnucash/report/reports/standard/investment-lots.scm:2296
 msgid "Account Lot Gains"
@@ -27442,10 +27425,8 @@ msgid "Show zero balance items"
 msgstr "Mostrar itens com saldo zero"
 
 #: gnucash/report/reports/standard/new-aging.scm:43
-#, fuzzy
-#| msgid "Show full account names (including parent accounts)."
 msgid "Show all owners including inactive"
-msgstr "Mostre os nomes completos das contas (incluindo as contas principais)."
+msgstr "Mostre os nomes das contas incluindo as inativas"
 
 #: gnucash/report/reports/standard/new-aging.scm:44
 #: gnucash/report/reports/standard/new-owner-report.scm:46
@@ -27548,10 +27529,8 @@ msgid "Show all vendors/customers even if they have a zero balance."
 msgstr "Mostre todos os vendedores/clientes mesmo que eles tenham saldo zero."
 
 #: gnucash/report/reports/standard/new-aging.scm:111
-#, fuzzy
-#| msgid "Show all vendors/customers even if they have a zero balance."
 msgid "Show all vendors/customers including inactive ones"
-msgstr "Mostre todos os vendedores/clientes mesmo que eles tenham saldo zero."
+msgstr "Mostre todos os vendedores/clientes incluindo os inativos"
 
 # Not sure about leading
 #: gnucash/report/reports/standard/new-aging.scm:114
@@ -30718,10 +30697,8 @@ msgstr "Filtrar as contas"
 
 #: gnucash/ui/gnc-plugin-page-account-tree.ui:217
 #: gnucash/ui/gnc-plugin-page-account-tree.ui:387
-#, fuzzy
-#| msgid "Edit _Account"
 msgid "Edit _Account…"
-msgstr "Edite a _conta"
+msgstr "Edite a _conta…"
 
 #: gnucash/ui/gnc-plugin-page-account-tree.ui:241
 msgid "Automatically clear individual transactions, given a cleared amount"
@@ -30978,10 +30955,8 @@ msgid "Create a new invoice"
 msgstr "Cria uma nova fatura"
 
 #: gnucash/ui/gnc-plugin-page-owner-tree.ui:164
-#, fuzzy
-#| msgid "Customer's Invoices"
 msgid "Find Customer Invoices…"
-msgstr "Faturas do cliente"
+msgstr "Encontrar as faturas do cliente…"
 
 #: gnucash/ui/gnc-plugin-page-owner-tree.ui:166
 msgid ""
@@ -31486,16 +31461,12 @@ msgstr "Exclua as transações programada selecionada"
 
 #: gnucash/ui/gnc-plugin-page-sx-list.ui:73
 #: gnucash/ui/gnc-plugin-page-sx-list.ui:216
-#, fuzzy
-#| msgid ""
-#| "Run the selected scheduled transaction. If no transactions are scheduled "
-#| "to be entered, the next occurrence is used"
 msgid ""
 "Run the selected scheduled transaction. If no transactions are scheduled to "
 "be entered, the next occurrence is used."
 msgstr ""
 "Execute a transação agendada selecionada. Se não houver transações agendadas "
-"para serem lançadas, a próxima ocorrência será utilizada"
+"para serem lançadas, a próxima ocorrência será utilizada."
 
 #: gnucash/ui/gnc-plugin-page-sx-list.ui:214
 msgid "_Run"
@@ -32150,7 +32121,7 @@ msgstr "Finanzpartner, DE"
 #: libgnucash/engine/gnc-commodity.cpp:204
 msgctxt "FQ Source"
 msgid "Finnhub, US"
-msgstr ""
+msgstr "Finnhub, US"
 
 #: libgnucash/engine/gnc-commodity.cpp:205
 msgctxt "FQ Source"
@@ -32238,7 +32209,7 @@ msgstr "Stooq, PL"
 #: libgnucash/engine/gnc-commodity.cpp:221
 msgctxt "FQ Source"
 msgid "Swiss Fund Data AG, CH"
-msgstr ""
+msgstr "Swiss Fund Data AG, CH"
 
 #: libgnucash/engine/gnc-commodity.cpp:222
 msgctxt "FQ Source"
@@ -32273,7 +32244,7 @@ msgstr "Union Investment, DE"
 #: libgnucash/engine/gnc-commodity.cpp:228
 msgctxt "FQ Source"
 msgid "US Savings Bonds, US"
-msgstr ""
+msgstr "Títulos de poupança, EUA"
 
 #: libgnucash/engine/gnc-commodity.cpp:229
 msgctxt "FQ Source"
@@ -32313,7 +32284,7 @@ msgstr "Europa (ASEGR, Bourso, …)"
 #: libgnucash/engine/gnc-commodity.cpp:241
 msgctxt "FQ Source"
 msgid "Germany (Comdirect, Consorsbank, …)"
-msgstr ""
+msgstr "Alemanha (Comdirect, Consorsbank, …)"
 
 #: libgnucash/engine/gnc-commodity.cpp:242
 msgctxt "FQ Source"
@@ -32363,10 +32334,9 @@ msgid "%B %e, %Y"
 msgstr "%B %e, %Y"
 
 #: libgnucash/engine/gnc-date.cpp:677
-#, fuzzy, c-format
-#| msgid " to "
+#, c-format
 msgid "%s to %s"
-msgstr " para "
+msgstr "%s para %s"
 
 #: libgnucash/engine/gnc-datetime.cpp:97
 msgid "y-m-d"
