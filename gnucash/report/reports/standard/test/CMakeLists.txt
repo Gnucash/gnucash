@@ -23,6 +23,7 @@ set(scm_test_with_srfi64_SOURCES
   test-new-owner-report.scm
   test-owner-report.scm
   test-portfolios.scm
+  test-account-by-filter.scm
 )
 
 set(scm_test_with_textual_ports_SOURCES
