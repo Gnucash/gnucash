@@ -25,7 +25,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://bugs.gnucash.org/"
 "enter_bug.cgi?product=GnuCash&component=Translations\n"
 "POT-Creation-Date: 2026-12-13 09:49-0800\n"
-"PO-Revision-Date: 2026-12-19 19:31+0000\n"
+"PO-Revision-Date: 2026-12-19 22:51+0000\n"
 "Last-Translator: YOSHINO Yoshihito "
 "<yyoshino@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/gnucash/gnucash/"
@@ -1550,19 +1550,13 @@ msgid "Buy to cover short"
 msgstr "空売りの買い戻し"
 
 #: gnucash/gnome/assistant-stock-transaction.cpp:316
-#, fuzzy
-#| msgid ""
-#| "Buy back stock to cover short position, and record capital gain/loss. \n"
-#| "\n"
-#| "If you are unable to calculate capital gains you can enter a placeholder "
-#| "amount and correct it in the transaction later."
 msgid ""
 "Buy back stock to cover short position, and record capital gain/loss.\n"
 "\n"
 "If you are unable to calculate capital gains you can enter a placeholder "
 "amount and correct it in the transaction later."
 msgstr ""
-"株式を買い戻して空売りを解消し、資本利得・損失を記録します。\n"
+"株式を買い戻して空売りを解消し、資本損益を記録します。\n"
 "\n"
 "資本利得を計算できない場合はプレースホルダー金額を入力しておき、後で取引のそ"
 "の部分を修正することができます。"
@@ -1647,15 +1641,6 @@ msgid ""
 msgstr ""
 
 #: gnucash/gnome/assistant-stock-transaction.cpp:400
-#, fuzzy
-#| msgid ""
-#| "Company issues additional units, thereby reducing the stock price by a "
-#| "divisor , while keeping the total monetary value of the overall "
-#| "investment constant. \n"
-#| "\n"
-#| "If the split results in a cash in lieu for remainder units, please record "
-#| "the sale using the Stock Transaction Assistant first, then record the "
-#| "split."
 msgid ""
 "Company issues additional units, thereby reducing the stock price by a "
 "divisor, while keeping the total monetary value of the overall investment "
@@ -1668,8 +1653,8 @@ msgstr ""
 "企業が追加の株式を発行し、これにより株価が除算され下がりますが、投資全体での"
 "金銭的価値合計は変わりません。\n"
 "\n"
-"もしこの分割により株式数が端数となり現金の分配がある場合は、その売却を株式取"
-"引アシスタントでまず記録してから、この分割を記録してください。"
+"もしこの分割により株式数が端数となり現金の分配がある場合は、その買い戻しを株"
+"式取引アシスタントでまず記録してから、この分割を記録してください。"
 
 #: gnucash/gnome/assistant-stock-transaction.cpp:414
 msgid ""
@@ -5248,10 +5233,8 @@ msgid "Save Config As…"
 msgstr "設定を別名保存…"
 
 #: gnucash/gnome/gnc-plugin-page-report.cpp:243
-#, fuzzy
-#| msgid "Export as P_DF…"
 msgid "Export as PDF"
-msgstr "PDF にエクスポート(_D)…"
+msgstr "PDFにエクスポート"
 
 #: gnucash/gnome/gnc-plugin-page-report.cpp:377
 #: gnucash/gnome/gnc-plugin-page-report.cpp:378
@@ -5383,27 +5366,23 @@ msgstr "装飾的な請求書"
 
 #: gnucash/gnome/gnc-plugin-page-sx-list.cpp:405
 #: gnucash/ui/gnc-plugin-page-sx-list.ui:53
-#, fuzzy
 msgid "_New Schedule"
-msgstr "予定(_S)"
+msgstr "予定を新規作成(_N)"
 
 #: gnucash/gnome/gnc-plugin-page-sx-list.cpp:411
 #: gnucash/ui/gnc-plugin-page-sx-list.ui:59
-#, fuzzy
 msgid "_Edit Schedule"
-msgstr "予定(_S)"
+msgstr "予定を編集(_E)"
 
 #: gnucash/gnome/gnc-plugin-page-sx-list.cpp:417
 #: gnucash/ui/gnc-plugin-page-sx-list.ui:65
-#, fuzzy
 msgid "_Delete Schedule"
-msgstr "予定(_S)"
+msgstr "予定を削除(_D)"
 
 #: gnucash/gnome/gnc-plugin-page-sx-list.cpp:423
 #: gnucash/ui/gnc-plugin-page-sx-list.ui:71
-#, fuzzy
 msgid "_Run Schedule"
-msgstr "予定(_S)"
+msgstr "予定を実行(_R)"
 
 #: gnucash/gnome/gnc-plugin-page-sx-list.cpp:505
 #: gnucash/gtkbuilder/dialog-account.glade:556
@@ -11421,6 +11400,12 @@ msgid ""
 "character; a backslash followed by any other character is treated literally: "
 "both the backslash and the following character become part of the data field."
 msgstr ""
+"選択した場合、エスケープ文字であるバックスラッシュ (\\) は特別に処理されま"
+"す: バックスラッシュと引用符 (\\\") は 1 つの引用符 (\") に、"
+"バックスラッシュ 2 つ (\\\\) は 1 つのバックスラッシュ (\\) に、"
+"バックスラッシュと n (\\n) は改行文字になります。バックスラッシュの後にそれ以"
+"外の文字が続く場合は文字どおりに扱われ、バックスラッシュとその文字の両方が列"
+"のデータの一部になります。"
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:483
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:473
@@ -11647,6 +11632,9 @@ msgid ""
 "Choices are displayed with a Hyphen (-) separator, but will also match Dot "
 "(.) and Slash (/) as separator."
 msgstr ""
+"インポートするファイルの書式に合わせて、日、月、年の順番を選択します。\n"
+"選択肢はハイフン (-) 区切りで表示されていますが、ドット (.) やスラッシュ (/) "
+"の区切りにも一致します。"
 
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:775
 msgid ""
@@ -12804,9 +12792,8 @@ msgid "Enter the value of the shares."
 msgstr "持分の価値を入力します。"
 
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:379
-#, fuzzy
 msgid "Gross value"
-msgstr "売上"
+msgstr "総額"
 
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:405
 msgid "_Stock Value"
@@ -12827,9 +12814,8 @@ msgstr ""
 "て構いません。"
 
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:493
-#, fuzzy
 msgid "Net value"
-msgstr "売上"
+msgstr "純額"
 
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:516
 msgid "Cash Account"
@@ -13784,10 +13770,8 @@ msgid "Choose Owner Dialog"
 msgstr "所有者選択ダイアログ"
 
 #: gnucash/gtkbuilder/dialog-commodities.glade:64
-#, fuzzy
-#| msgid "From Namespace"
 msgid "Rename Namespace"
-msgstr "交換元名前空間"
+msgstr "名前空間の名前変更"
 
 #: gnucash/gtkbuilder/dialog-commodities.glade:114
 #: gnucash/gtkbuilder/dialog-commodities.glade:133
@@ -13800,10 +13784,8 @@ msgid "Show National Currencies"
 msgstr "国際通貨を表示"
 
 #: gnucash/gtkbuilder/dialog-commodities.glade:227
-#, fuzzy
-#| msgid "From Namespace"
 msgid "Rename _Namespace"
-msgstr "交換元名前空間"
+msgstr "名前空間の名前変更(_N)"
 
 #: gnucash/gtkbuilder/dialog-commodities.glade:231
 #, fuzzy
@@ -14835,10 +14817,8 @@ msgid "Delete the highlighted lot"
 msgstr "選択されたロットを削除します。"
 
 #: gnucash/gtkbuilder/dialog-lot-viewer.glade:112
-#, fuzzy
-#| msgid "Gross adjustment accounts."
 msgid "Show stock split adjusted amounts"
-msgstr "総額整理勘定科目"
+msgstr "株式分割調整後の数量を表示する"
 
 #: gnucash/gtkbuilder/dialog-lot-viewer.glade:152
 msgid "Enter a name for the highlighted lot."
@@ -20128,10 +20108,8 @@ msgid "A"
 msgstr "追加"
 
 #: gnucash/import-export/import-main-matcher.cpp:1611
-#, fuzzy
-#| msgid "Add a reversing transaction."
 msgid "Add as a new transaction"
-msgstr "逆方向の取引を追加します。"
+msgstr "新規取引として追加します。"
 
 #: gnucash/import-export/import-main-matcher.cpp:1613
 msgctxt "Column header for 'Updating plus Clearing transaction'"
@@ -20139,16 +20117,12 @@ msgid "U+C"
 msgstr "更新+清算"
 
 #: gnucash/import-export/import-main-matcher.cpp:1616
-#, fuzzy
-#| msgid ""
-#| "Select \"U+C\" to update a matching transaction and mark it as cleared "
-#| "(c)."
 msgid ""
 "Update + Clear Transaction\n"
 "Update existing transaction with the imported data and mark it as cleared"
 msgstr ""
-"一致した取引を更新して清算済 (清) とマークするには \"更新+清算\" を選択してく"
-"ださい。"
+"取引を更新+清算\n"
+"既存の取引をインポートしたデータで更新し、清算済にします。"
 
 #: gnucash/import-export/import-main-matcher.cpp:1618
 msgctxt "Column header for 'Clearing transaction'"
@@ -20160,6 +20134,8 @@ msgid ""
 "Clear Transaction\n"
 "Mark existing transaction as cleared without changing its details"
 msgstr ""
+"取引を清算\n"
+"既存の取引の詳細を変更せずに清算済にします。"
 
 #: gnucash/import-export/import-main-matcher.cpp:1626
 msgid "Info"
@@ -24702,10 +24678,8 @@ msgid "Show Full Account Names"
 msgstr "勘定科目のフルネームを表示する"
 
 #: gnucash/report/reports/standard/cash-flow.scm:53
-#, fuzzy
-#| msgid "Selected Accounts"
 msgid "Show Selected Accounts"
-msgstr "選択した勘定科目"
+msgstr "選択した勘定科目を表示する"
 
 #: gnucash/report/reports/standard/cash-flow.scm:80
 msgid "Show full account names (including parent accounts)."
@@ -24795,12 +24769,12 @@ msgstr "勘定科目のフルネームを表示する"
 #: gnucash/report/reports/standard/category-barchart.scm:85
 #: gnucash/report/reports/standard/net-charts.scm:59
 msgid "Show a grouped (indexed) tooltip"
-msgstr ""
+msgstr "グループ化されたツールチップを表示する"
 
 #: gnucash/report/reports/standard/category-barchart.scm:86
 #: gnucash/report/reports/standard/net-charts.scm:60
 msgid "Show only non-zero values in a tooltip"
-msgstr ""
+msgstr "ツールチップに 0 以外の値のみを表示する"
 
 #: gnucash/report/reports/standard/category-barchart.scm:88
 msgid "Use Stacked Charts"
@@ -26405,10 +26379,8 @@ msgid "Show zero balance items"
 msgstr "残高0の項目を表示"
 
 #: gnucash/report/reports/standard/new-aging.scm:43
-#, fuzzy
-#| msgid "Show full account names (including parent accounts)."
 msgid "Show all owners including inactive"
-msgstr "勘定科目の（親勘定科目を含んだ）フルネームを表示します。"
+msgstr "アクティブでないものも含めすべての所有者を表示する"
 
 #: gnucash/report/reports/standard/new-aging.scm:44
 #: gnucash/report/reports/standard/new-owner-report.scm:46
@@ -29934,10 +29906,8 @@ msgid "Create a new bill"
 msgstr "仕入先請求書を新規作成します。"
 
 #: gnucash/ui/gnc-plugin-page-owner-tree.ui:203
-#, fuzzy
-#| msgid "_Find Vendor…"
 msgid "Find Vendor Bills…"
-msgstr "仕入先を検索(_F)…"
+msgstr "仕入先請求書を検索…"
 
 #: gnucash/ui/gnc-plugin-page-owner-tree.ui:205
 msgid ""
@@ -29955,10 +29925,8 @@ msgid "Create a new voucher"
 msgstr "立替払請求書を新規作成します。"
 
 #: gnucash/ui/gnc-plugin-page-owner-tree.ui:242
-#, fuzzy
-#| msgid "Find Expense _Voucher…"
 msgid "Find Employee Vouchers…"
-msgstr "立替払請求書を検索(_V)…"
+msgstr "立替払請求書を検索…"
 
 #: gnucash/ui/gnc-plugin-page-owner-tree.ui:244
 msgid ""
@@ -30421,7 +30389,7 @@ msgstr ""
 
 #: gnucash/ui/gnc-plugin-page-sx-list.ui:214
 msgid "_Run"
-msgstr ""
+msgstr "実行(_R)"
 
 #: gnucash/ui/gnc-plugin-qif-import.ui:6
 msgid "Import _QIF…"
@@ -30544,10 +30512,8 @@ msgid "Account is already at Auto-Clear Balance."
 msgstr "勘定科目は既に自動清算残高になっています。"
 
 #: libgnucash/app-utils/gnc-autoclear.cpp:239
-#, fuzzy
-#| msgid "The interest rate cannot be zero."
 msgid "The selected amount cannot be cleared."
-msgstr "利子に0(ゼロ)を指定することはできません。"
+msgstr "指定された金額では清算できません。"
 
 #: libgnucash/app-utils/gnc-exp-parser.c:615
 msgid "Illegal variable in expression."
