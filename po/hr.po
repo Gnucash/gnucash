@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://bugs.gnucash.org/"
 "enter_bug.cgi?product=GnuCash&component=Translations\n"
 "POT-Creation-Date: 2026-12-13 09:49-0800\n"
-"PO-Revision-Date: 2026-12-14 21:51+0000\n"
+"PO-Revision-Date: 2026-12-23 15:51+0000\n"
 "Last-Translator: Milo Ivir <milotype@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/gnucash/gnucash/"
 "hr/>\n"
@@ -770,7 +770,7 @@ msgid ""
 msgstr ""
 "Stvori nova konta pritiskom na gumb „Novi” u traci alata glavnog prozora. "
 "Otvorit će se dijalog, u koji možeš upisati detalje o kontu. Za daljnje "
-"informacije o izboru vrste konta ili o podešavanju kontnog plana, pogledaj "
+"informacije o biranju vrste konta ili o podešavanju kontnog plana, pogledaj "
 "GnuCashov internetski priručnik."
 
 #: doc/tip_of_the_day.list.c:44
@@ -31021,7 +31021,7 @@ msgstr "d"
 
 #: libgnucash/app-utils/gnc-ui-util.cpp:554
 msgid "Opening Balances"
-msgstr "Početni saldo"
+msgstr "Početna salda"
 
 #. Translators: this string refers to a file name that gets renamed
 #: libgnucash/core-utils/gnc-filepath-utils.cpp:647
