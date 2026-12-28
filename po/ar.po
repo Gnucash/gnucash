@@ -17,14 +17,15 @@
 # Usama Khalil <usamafoad@gmail.com>, 2025.
 # Ebrahim Nasser <ebranas314@gmail.com>, 2025.
 # Tgol Mgol <tgolmgol@gmail.com>, 2025.
+# BL <xxghostxx969@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: GnuCash 5.18\n"
-"Report-Msgid-Bugs-To: https://bugs.gnucash.org/enter_bug.cgi?"
-"product=GnuCash&component=Translations\n"
+"Report-Msgid-Bugs-To: https://bugs.gnucash.org/"
+"enter_bug.cgi?product=GnuCash&component=Translations\n"
 "POT-Creation-Date: 2026-12-13 09:49-0800\n"
-"PO-Revision-Date: 2026-06-26 19:01+0000\n"
-"Last-Translator: Abdulla Alhosani <ama1029@nyu.edu>\n"
+"PO-Revision-Date: 2026-12-28 12:52+0000\n"
+"Last-Translator: BL <xxghostxx969@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Arabic <https://hosted.weblate.org/projects/gnucash/gnucash/"
 "ar/>\n"
 "Language: ar\n"
@@ -33,7 +34,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
-"X-Generator: Weblate 2026.7.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "X-Bugs: Report translation errors to the Language-Team address.\n"
 
 #: bindings/guile/date-utilities.scm:519
@@ -5761,13 +5762,14 @@ msgstr "إعداد المعاملات المجدولة لتجنُّب تكرار
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:23
 msgid "Process your bank data via online banking using FinTS."
-msgstr ""
+msgstr "عالِج بياناتك المصرفية عبر الخدمات المصرفية الإلكترونية باستخدام FonTS."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:24
 msgid ""
 "Download Transactions and Balances and initiate various SEPA Actions using "
 "AqBanking."
 msgstr ""
+"قم بتنزيل المعاملات والأرصدة، ونفّذ إجراءات SEPA المتنوعة باستخدام AqBanking."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:25
 msgid ""
@@ -5775,6 +5777,9 @@ msgid ""
 "transactions and balances from many formats including CAMT, SWIFT-MT9xx, and "
 "OFX."
 msgstr ""
+"استيراد الحسابات، وبيانات الأعمال، والأسعار، والمعاملات من ملفات بصيغة CSV، "
+"بالإضافة إلى استيراد المعاملات والأرصدة من تنسيقات متنوعة تشمل CAMT وSWIFT-"
+"MT9xx وOFX."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:26
 #, fuzzy
@@ -10415,7 +10420,7 @@ msgstr ""
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:387
 msgid "A chart's point style."
-msgstr ""
+msgstr "نمط النقاط في المخطط البياني."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:388
 #: gnucash/gtkbuilder/dialog-preferences.glade:3511
@@ -10423,6 +10428,8 @@ msgid ""
 "Select the symbol type used to indicate a point in line charts. Only "
 "applicable to line charts."
 msgstr ""
+"حدد نوع الرمز المستخدم للإشارة إلى نقطة في المخططات الخطية. ينطبق هذا الخيار "
+"على المخططات الخطية فقط."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:392
 msgid "A chart's point size."
