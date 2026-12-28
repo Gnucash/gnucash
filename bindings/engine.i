@@ -548,6 +548,7 @@ void qof_book_set_string_option(QofBook* book, const char* opt_name, const char*
     SET_ENUM("TRANS-NOTES");
     SET_ENUM("TRANS-DESCRIPTION");
     SET_ENUM("TRANS-NUM");
+    SET_ENUM("TRANS-TYPE");
 
     SET_ENUM("KVP-OPTION-PATH");
 

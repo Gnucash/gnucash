@@ -997,7 +997,10 @@ and do not match the transaction."))))))))
     (xaccQueryAddAccountMatch q accounts QOF-GUID-MATCH-ANY QOF-QUERY-AND)
     (xaccQueryAddDateMatchTT q #f end-date #t end-date QOF-QUERY-AND)
     (qof-query-set-book q (gnc-get-current-book))
-    (qof-query-set-sort-order q (list SPLIT-TRANS TRANS-DATE-POSTED) '() '())
+    (qof-query-set-sort-order q
+                              (list SPLIT-TRANS TRANS-DATE-POSTED)
+                              (list SPLIT-TRANS TRANS-TYPE)
+                              (list SPLIT-TRANS INVOICE-FROM-TXN))
     q))
 
 (define (make-owner-table owner)
