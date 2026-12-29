@@ -2445,43 +2445,38 @@ be excluded from periodic reporting.")
        (else
         (string-contains str transaction-matcher))))
 
-    (define (generic-less? split-X split-Y sortkey date-subtotal-key ascend?)
-      ;; compare splits X and Y, whereby
-      ;; sortkey and date-subtotal-key specify the options used
-      ;; ascend? specifies whether ascending or descending
-      (let* ((comparator-function
-              (if (memq sortkey DATE-SORTING-TYPES)
-                  (let ((date (keylist-get-info
-                               (sortkey-list parameters)
-                               sortkey 'split-sortvalue))
-                        (date-comparator
-                         (keylist-get-info date-subtotal-list
-                                           date-subtotal-key 'date-sortvalue)))
-                    (lambda (s)
-                      (and date-comparator (date-comparator (date s)))))
-                  (or (keylist-get-info (sortkey-list parameters)
-                                        sortkey 'split-sortvalue)
-                      (lambda (s) #f))))
-             (value-of-X (comparator-function split-X))
-             (value-of-Y (comparator-function split-Y))
-             (op (if (string? value-of-X)
-                     (if ascend? gnc:string-locale<? gnc:string-locale>?)
-                     (if ascend? < >))))
-        (and value-of-X (op value-of-X value-of-Y))))
-
-    (define (primary-comparator? X Y)
-      (generic-less? X Y primary-key
-                     primary-date-subtotal
-                     (eq? primary-order 'ascend)))
-
-    (define (secondary-comparator? X Y)
-      (generic-less? X Y secondary-key
-                     secondary-date-subtotal
-                     (eq? secondary-order 'ascend)))
-
-    ;; This will, by default, sort the split list by ascending posted-date.
-    (define (date-comparator? X Y)
-      (generic-less? X Y 'date 'none #t))
+    (define (sort-splits splits)
+      (define-record-type :split-record
+        (make-split-record split prime sec)
+        split-record?
+        (split get-split)
+        (prime get-prime)
+        (sec get-sec))
+      (define keys (sortkey-list parameters))
+      (define (make-getter key subtotal)
+        (let ((get (keylist-get-info keys key 'split-sortvalue))
+              (period (and (memq key DATE-SORTING-TYPES)
+                           (keylist-get-info date-subtotal-list subtotal 'date-sortvalue))))
+          (cond (period (compose period get))
+                (get get)
+                (else (const 0)))))
+      (define prime-getter (make-getter primary-key primary-date-subtotal))
+      (define sec-getter (make-getter secondary-key secondary-date-subtotal))
+      (define (make-record split)
+        (make-split-record split (or (prime-getter split) "") (or (sec-getter split) "")))
+      (define (less? a b)
+        (if (string? a) (gnc:string-locale<? a b) (< a b)))
+      (define (before? x y)
+        (let ((a (get-prime x))
+              (b (get-prime y))
+              (c (get-sec x))
+              (d (get-sec y)))
+          (cond ((less? a b) (eq? primary-order 'ascend))
+                ((less? b a) (eq? primary-order 'descend))
+                ((eq? secondary-order 'ascend) (less? c d))
+                (else (less? d c)))))
+      ;; Preserve the query's register order for ties.
+      (map get-split (stable-sort! (map make-record splits) before?)))
 
     (define (transaction-filter-match split)
       (or (match? (xaccTransGetDescription (xaccSplitGetParent split)))
@@ -2589,9 +2584,7 @@ be excluded from periodic reporting.")
          splits))
 
       (when custom-sort?
-        (set! splits (stable-sort! splits date-comparator?))
-        (set! splits (stable-sort! splits secondary-comparator?))
-        (set! splits (stable-sort! splits primary-comparator?)))
+        (set! splits (sort-splits splits)))
 
       (cond
        ((null? splits)
