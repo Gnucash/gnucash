@@ -2118,6 +2118,7 @@ be excluded from periodic reporting.")
       (define list-of-rows (sort (delete 'row-total (grid-rows)) <?))
       (define list-of-cols (sort (delete 'col-total (grid-cols)) <?))
       (define row-average-enabled? (and (pair? list-of-cols) (pair? (cdr list-of-cols))))
+      (define col-average-enabled? (and (pair? list-of-rows) (pair? (cdr list-of-rows))))
 
       (define (monetary-div monetary divisor)
         (and monetary
@@ -2145,6 +2146,24 @@ be excluded from periodic reporting.")
              (list (make-table-cell row 'col-total commodity (length list-of-cols)))
              '())))
 
+      (define (make-average-cell col commodity divisor)
+        (match (filter-map (cut grid-get <> col commodity) list-of-rows)
+          (() #f)
+          (cells (gnc:make-html-table-cell/markup
+                  "number-cell"
+                  (monetary-div (apply gnc:monetary+ cells) divisor)))))
+
+      (define (make-average-row commodity first?)
+        (let ((num-rows (length list-of-rows)))
+          (append
+           (list (if first? (G_ "Average") ""))
+           (map (cut make-average-cell <> commodity num-rows) list-of-cols)
+           (list (make-average-cell 'col-total commodity num-rows))
+           (if row-average-enabled?
+               (list (make-average-cell 'col-total commodity
+                                        (* num-rows (length list-of-cols))))
+               '()))))
+
       (let ((table (gnc:make-html-table)))
         (gnc:html-table-set-caption! table (G_ optname-grid))
         (gnc:html-table-set-col-headers!
@@ -2166,6 +2185,17 @@ be excluded from periodic reporting.")
          (if (memq 'row-total (grid-rows))
              (append list-of-rows '(row-total))
              list-of-rows))
+        (when col-average-enabled?
+          (let lp ((commodities
+                    (sort (delete-duplicates
+                           (append-map row->commodities list-of-rows)
+                           gnc-commodity-equal)
+                          (lambda (a b) (< (gnc-commodity-compare a b) 0))))
+                   (first? #t))
+            (unless (null? commodities)
+              (gnc:html-table-append-row!
+               table (make-average-row (car commodities) first?))
+              (lp (cdr commodities) #f))))
         table))
 
     (lambda (msg . args)

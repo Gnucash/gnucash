@@ -990,22 +990,22 @@
           (list "Total" "$0.00" "$11.00" "-$8.00" "$3.00" "$1.00")
           (get-row-col sxml 4 #f))
         (test-equal "sparse summary-table - col 1"
-          (list "Bank" "Expenses" "Income" "Total")
+          (list "Bank" "Expenses" "Income" "Total" "Average")
           (get-row-col sxml #f 1))
         (test-equal "sparse summary-table - col 2"
-          (list "$29.00" "-$29.00" "$0.00")
+          (list "$29.00" "-$29.00" "$0.00" "$0.00")
           (get-row-col sxml #f 2))
         (test-equal "sparse summary-table - col 3"
-          (list "-$5.00" "$16.00" "$11.00")
+          (list "-$5.00" "$16.00" "$11.00" "$3.67")
           (get-row-col sxml #f 3))
         (test-equal "sparse summary-table - col 4"
-          (list "-$23.00" "$15.00" "-$8.00")
+          (list "-$23.00" "$15.00" "-$8.00" "-$2.67")
           (get-row-col sxml #f 4))
         (test-equal "sparse summary-table - col 5"
-          (list "$1.00" "$31.00" "-$29.00" "$3.00")
+          (list "$1.00" "$31.00" "-$29.00" "$3.00" "$1.00")
           (get-row-col sxml #f 5))
         (test-equal "sparse summary-table - col 6 average"
-          (list "$0.33" "$10.33" "-$9.67" "$1.00")
+          (list "$0.33" "$10.33" "-$9.67" "$1.00" "$0.33")
           (get-row-col sxml #f 6))))
     (test-end "subtotal table")
 
@@ -1700,10 +1700,10 @@
             2
             (count-tables sxml))
           (test-equal "date-keyed subtotal table rows"
-            '("Q1 1990" "Q2 1990" "Q3 1990" "Total")
+            '("Q1 1990" "Q2 1990" "Q3 1990" "Total" "Average")
             (get-row-col sxml #f 1))
           (test-equal "date-keyed subtotal table totals"
-            '("$60.00" "-$25.00" "$200.00" "$235.00")
+            '("$60.00" "-$25.00" "$200.00" "$235.00" "$78.33")
             (get-row-col sxml #f -1))
           (test-equal "subtotals only hides the detail table"
             1
