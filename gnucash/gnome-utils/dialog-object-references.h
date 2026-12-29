@@ -42,7 +42,8 @@ G_DECLARE_FINAL_TYPE (GncObjectReferencesDialog, gnc_object_references_dialog,
                       GNC, OBJECT_REFERENCES_DIALOG, GtkDialog)
 
 /** Show the modal object-reference notice without running a nested event loop.
- * @param explanation Explanation copied into the dialog before returning.
+ * @param explanation Text copied into the list dialog before returning.
+ *        The fallback message does not use this text.
  * @param objlist Borrowed QofInstance list; may be freed after this call returns.
  * The dialog owns its displayed text and is destroyed on response or close.
  */

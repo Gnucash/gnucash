@@ -38,15 +38,11 @@ set_dist_list(test_gnome_utils_DIST CMakeLists.txt test-load-gnome-utils-module.
 gnc_add_test(test-object-references-dialog gtest-object-references-dialog.cpp
   object_references_test_INCLUDES object_references_test_LIBS)
 
-# GTK caches the class template for the life of the process. Run each
-# fallback test in a fresh process, without a GoogleTest death test.
-get_property(object_references_test_env TEST test-object-references-dialog PROPERTY ENVIRONMENT)
-set_property(TEST test-object-references-dialog APPEND PROPERTY ENVIRONMENT
-  "GTEST_FILTER=-Template/ObjectReferencesTemplateTest.*")
+# GTK loads the class template once per process. Give each failure case
+# its own executable so direct runs and CTest use the same isolation.
 foreach(case RANGE 0 1)
-  add_test(NAME test-object-references-template-${case}
-    COMMAND test-object-references-dialog
-    --gtest_filter=Template/ObjectReferencesTemplateTest.ShowsDefaultMessage/${case})
-  set_property(TEST test-object-references-template-${case} PROPERTY ENVIRONMENT
-    "${object_references_test_env}")
+  gnc_add_test(test-object-references-template-${case} gtest-object-references-dialog.cpp
+    object_references_test_INCLUDES object_references_test_LIBS)
+  target_compile_definitions(test-object-references-template-${case} PRIVATE
+    GNC_TEST_INCOMPLETE_TEMPLATE=${case})
 endforeach()

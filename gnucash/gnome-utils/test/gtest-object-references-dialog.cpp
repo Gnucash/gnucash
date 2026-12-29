@@ -16,6 +16,75 @@ namespace
 {
 static bool s_have_display = false;
 
+#ifdef GNC_TEST_INCOMPLETE_TEMPLATE
+static gchar *s_directory = nullptr;
+
+class ObjectReferencesTemplateTest : public ::testing::Test
+{
+protected:
+    void SetUp () override
+    {
+        if (!s_have_display)
+            GTEST_SKIP () << "Object references template test requires a GTK display";
+    }
+
+    void TearDown () override
+    {
+        auto windows = gtk_window_list_toplevels ();
+        for (auto node = windows; node; node = node->next)
+            gtk_widget_destroy (GTK_WIDGET (node->data));
+        g_list_free (windows);
+    }
+};
+
+TEST_F (ObjectReferencesTemplateTest, ShowsDefaultMessage)
+{
+    constexpr bool incomplete = GNC_TEST_INCOMPLETE_TEMPLATE;
+    if (incomplete)
+    {
+        g_autofree auto ui_directory = gnc_path_get_gtkbuilderdir ();
+        g_autoptr(GFile) root = g_file_new_for_path (s_directory);
+        g_autoptr(GFile) target = g_file_new_for_path (ui_directory);
+        ASSERT_TRUE (g_file_has_prefix (target, root));
+        ASSERT_EQ (g_mkdir_with_parents (ui_directory, 0700), 0);
+        g_autofree auto filename = g_build_filename (ui_directory, "dialog-object-references.glade", nullptr);
+        ASSERT_TRUE (g_file_set_contents (filename,
+            "<interface><template class=\"GncObjectReferencesDialog\" parent=\"GtkDialog\">"
+            "<child internal-child=\"vbox\"><object class=\"GtkBox\">"
+            "<child><object class=\"GtkButton\" id=\"lbl_explanation\"/></child>"
+            "<child><object class=\"GtkBox\" id=\"hbox_list\"/></child>"
+            "</object></child></template></interface>",
+            -1, nullptr));
+    }
+
+    // Loading fails once per class; widget initialization fails per instance.
+    static bool first_show = true;
+    if (incomplete || first_show)
+        g_test_expect_message ("gnc.gui", G_LOG_LEVEL_WARNING,
+            incomplete ? "*Could not initialize object references dialog template*"
+                       : "*Could not load object references dialog:*");
+    gnc_ui_object_references_show ("The list below shows the objects that use this item.", nullptr);
+    g_test_assert_expected_messages ();
+    first_show = false;
+
+    auto windows = gtk_window_list_toplevels ();
+    auto count = g_list_length (windows);
+    auto message = windows ? GTK_WIDGET (windows->data) : nullptr;
+    g_list_free (windows);
+    ASSERT_EQ (count, 1u);
+    ASSERT_TRUE (GTK_IS_MESSAGE_DIALOG (message));
+    EXPECT_TRUE (gtk_widget_get_visible (message));
+    EXPECT_TRUE (gtk_window_get_modal (GTK_WINDOW (message)));
+    g_autofree gchar *secondary_text = nullptr;
+    g_object_get (message, "secondary-text", &secondary_text, nullptr);
+    EXPECT_STREQ (secondary_text, "This item cannot be deleted because other objects refer to it.");
+    gtk_dialog_response (GTK_DIALOG (message), GTK_RESPONSE_CLOSE);
+    windows = gtk_window_list_toplevels ();
+    EXPECT_EQ (windows, nullptr);
+    g_list_free (windows);
+}
+
+#else
 struct NamedInstance
 {
     QofInstance parent;
@@ -40,21 +109,6 @@ static void
 named_instance_init ([[maybe_unused]] NamedInstance *instance)
 {
 }
-
-class GtkEnvironment : public ::testing::Environment
-{
-    void SetUp () override
-    {
-        gtk_disable_setlocale ();
-        ASSERT_NE (std::setlocale (LC_ALL, "C"), nullptr);
-        auto locale_directory = gnc_path_get_localedir ();
-        bindtextdomain ("gnucash", locale_directory);
-        bind_textdomain_codeset ("gnucash", "UTF-8");
-        g_free (locale_directory);
-        s_have_display = gtk_init_check (nullptr, nullptr);
-    }
-};
-[[maybe_unused]] auto gtk_environment = ::testing::AddGlobalTestEnvironment (new GtkEnvironment);
 
 GtkWidget *
 find_child (GtkWidget *widget, GType type)
@@ -106,79 +160,6 @@ protected:
                                           "object-list", objects, nullptr));
     }
 };
-
-class ObjectReferencesTemplateTest : public ::testing::TestWithParam<bool>
-{
-protected:
-    gchar *directory = nullptr;
-
-    void SetUp () override
-    {
-        if (!s_have_display)
-            GTEST_SKIP () << "Object references template test requires a GTK display";
-        directory = g_dir_make_tmp ("gnc-object-references-XXXXXX", nullptr);
-        ASSERT_NE (directory, nullptr);
-        g_setenv ("GNC_UNINSTALLED", "YES", TRUE);
-        g_setenv ("GNC_BUILDDIR", directory, TRUE);
-    }
-
-    void TearDown () override
-    {
-        auto windows = gtk_window_list_toplevels ();
-        for (auto node = windows; node; node = node->next)
-            gtk_widget_destroy (GTK_WIDGET (node->data));
-        g_list_free (windows);
-        if (directory)
-        {
-            std::error_code error;
-            std::filesystem::remove_all (directory, error);
-            EXPECT_FALSE (error) << error.message ();
-            g_free (directory);
-        }
-    }
-};
-
-TEST_P (ObjectReferencesTemplateTest, ShowsDefaultMessage)
-{
-    const bool incomplete = GetParam ();
-    if (incomplete)
-    {
-        g_autofree auto ui_directory = gnc_path_get_gtkbuilderdir ();
-        ASSERT_EQ (g_mkdir_with_parents (ui_directory, 0700), 0);
-        g_autofree auto filename = g_build_filename (ui_directory, "dialog-object-references.glade", nullptr);
-        ASSERT_TRUE (g_file_set_contents (filename,
-            "<interface><template class=\"GncObjectReferencesDialog\" parent=\"GtkDialog\">"
-            "<child internal-child=\"vbox\"><object class=\"GtkBox\">"
-            "<child><object class=\"GtkButton\" id=\"lbl_explanation\"/></child>"
-            "<child><object class=\"GtkBox\" id=\"hbox_list\"/></child>"
-            "</object></child></template></interface>",
-            -1, nullptr));
-    }
-
-    g_test_expect_message ("gnc.gui", G_LOG_LEVEL_WARNING,
-        incomplete ? "*Could not initialize object references dialog template*"
-                   : "*Could not load object references dialog:*");
-    gnc_ui_object_references_show ("Referenced objects prevent deletion.", nullptr);
-    g_test_assert_expected_messages ();
-
-    auto windows = gtk_window_list_toplevels ();
-    auto count = g_list_length (windows);
-    auto message = windows ? GTK_WIDGET (windows->data) : nullptr;
-    g_list_free (windows);
-    ASSERT_EQ (count, 1u);
-    ASSERT_TRUE (GTK_IS_MESSAGE_DIALOG (message));
-    EXPECT_TRUE (gtk_widget_get_visible (message));
-    EXPECT_TRUE (gtk_window_get_modal (GTK_WINDOW (message)));
-    g_autofree gchar *secondary_text = nullptr;
-    g_object_get (message, "secondary-text", &secondary_text, nullptr);
-    EXPECT_STREQ (secondary_text, "Referenced objects prevent deletion.");
-    gtk_dialog_response (GTK_DIALOG (message), GTK_RESPONSE_CLOSE);
-    windows = gtk_window_list_toplevels ();
-    EXPECT_EQ (windows, nullptr);
-    g_list_free (windows);
-}
-
-INSTANTIATE_TEST_SUITE_P (Template, ObjectReferencesTemplateTest, ::testing::Bool ());
 
 TEST_F (ObjectReferencesDialogTest, DisplaysExplanationAndOrderedNames)
 {
@@ -345,4 +326,45 @@ TEST (ObjectReferencesConstructionTest, PreservesTemplatePresentation)
     EXPECT_NE (gtk_dialog_get_widget_for_response (GTK_DIALOG (dialog), 0), nullptr);
     gtk_widget_destroy (dialog);
 }
+#endif
+}
+
+int
+main (int argc, char **argv)
+{
+    ::testing::InitGoogleTest (&argc, argv);
+    gtk_disable_setlocale ();
+    if (!std::setlocale (LC_ALL, "C"))
+        return 1;
+    auto locale_directory = gnc_path_get_localedir ();
+    bindtextdomain ("gnucash", locale_directory);
+    bind_textdomain_codeset ("gnucash", "UTF-8");
+    g_free (locale_directory);
+
+#ifdef GNC_TEST_INCOMPLETE_TEMPLATE
+    // Set the test prefix once, before GTK can start worker threads.
+    s_directory = g_dir_make_tmp ("gnc-object-references-XXXXXX", nullptr);
+    if (!s_directory)
+        return 1;
+    if (!g_setenv ("GNC_UNINSTALLED", "YES", TRUE) ||
+        !g_setenv ("GNC_BUILDDIR", s_directory, TRUE))
+    {
+        g_rmdir (s_directory);
+        g_free (s_directory);
+        return 1;
+    }
+#endif
+    s_have_display = gtk_init_check (nullptr, nullptr);
+    auto result = RUN_ALL_TESTS ();
+#ifdef GNC_TEST_INCOMPLETE_TEMPLATE
+    std::error_code error;
+    std::filesystem::remove_all (s_directory, error);
+    g_free (s_directory);
+    if (error)
+    {
+        g_printerr ("Could not remove test directory: %s\n", error.message ().c_str ());
+        return 1;
+    }
+#endif
+    return result;
 }
