@@ -268,7 +268,7 @@ in the Options panel."))
               (cons 'renderer-fn xaccSplitGetMemo))
 
         (list 'notes
-              (cons 'sortkey #f)
+              (cons 'sortkey (list SPLIT-TRANS TRANS-NOTES))
               (cons 'split-sortvalue (compose xaccTransGetNotes xaccSplitGetParent))
               (cons 'text (G_ "Notes"))
               (cons 'renderer-fn (compose xaccTransGetNotes xaccSplitGetParent)))

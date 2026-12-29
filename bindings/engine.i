@@ -545,6 +545,7 @@ void qof_book_set_string_option(QofBook* book, const char* opt_name, const char*
     SET_ENUM("SPLIT-CORR-ACCT-CODE");
 
     SET_ENUM("TRANS-DATE-POSTED");
+    SET_ENUM("TRANS-NOTES");
     SET_ENUM("TRANS-DESCRIPTION");
     SET_ENUM("TRANS-NUM");
 
