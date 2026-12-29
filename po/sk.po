@@ -17,7 +17,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://bugs.gnucash.org/"
 "enter_bug.cgi?product=GnuCash&component=Translations\n"
 "POT-Creation-Date: 2026-12-13 09:49-0800\n"
-"PO-Revision-Date: 2026-12-27 22:51+0000\n"
+"PO-Revision-Date: 2026-12-29 15:51+0000\n"
 "Last-Translator: Zdenko Podobný "
 "<zdenkopodobn@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Slovak <https://hosted.weblate.org/projects/gnucash/gnucash/"
@@ -16308,10 +16308,8 @@ msgid "Bring the most _recent tab to the front"
 msgstr "Presunúť _naposledy použitú kartu dopredu"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3837
-#, fuzzy
-#| msgid "Tab P_osition"
 msgid "Tab Position"
-msgstr "P_ozícia karty"
+msgstr "Pozícia karty"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3850
 #: gnucash/ui/gnc-main-window.ui:195
@@ -16334,10 +16332,8 @@ msgid "_Right"
 msgstr "Vp_ravo"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3929
-#, fuzzy
-#| msgid "<b>Summary Bar Position</b>"
 msgid "Summary Bar Position"
-msgstr "<b>Pozícia sumárneho panela</b>"
+msgstr "Pozícia sumárneho panela"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3961
 #: gnucash/gtkbuilder/dialog-print-check.glade:267
@@ -16530,10 +16526,8 @@ msgid "If activated, include manually entered prices."
 msgstr "Ak je aktivovaný, zahrnúť ručne zadané ceny."
 
 #: gnucash/gtkbuilder/dialog-price.glade:736
-#, fuzzy
-#| msgid "_Added by the application"
 msgid "Added _by the application"
-msgstr "_Pridané aplikáciou"
+msgstr "Pridané aplikáciou"
 
 #: gnucash/gtkbuilder/dialog-price.glade:740
 msgid ""
@@ -16743,16 +16737,12 @@ msgid "Working…"
 msgstr "Pracujem…"
 
 #: gnucash/gtkbuilder/dialog-report.glade:55
-#, fuzzy
-#| msgid "<b>A_vailable reports</b>"
 msgid "A_vailable reports"
-msgstr "<b>Dostupné _reporty</b>"
+msgstr "Dostupné _reporty"
 
 #: gnucash/gtkbuilder/dialog-report.glade:74
-#, fuzzy
-#| msgid "<b>_Selected Reports</b>"
 msgid "_Selected Reports"
-msgstr "<b>_Zvolené reporty</b>"
+msgstr "_Zvolené reporty"
 
 #: gnucash/gtkbuilder/dialog-report.glade:107
 msgid "A_dd >>"
@@ -16779,16 +16769,12 @@ msgid "HTML Style Sheets"
 msgstr "HTML štýl"
 
 #: gnucash/gtkbuilder/dialog-report.glade:308
-#, fuzzy
-#| msgid "<b>Available style sheets</b>"
 msgid "Available style sheets"
-msgstr "<b>Dostupné štýly</b>"
+msgstr "Dostupné štýly"
 
 #: gnucash/gtkbuilder/dialog-report.glade:391
-#, fuzzy
-#| msgid "<b>Style sheet options</b>"
 msgid "Style sheet options"
-msgstr "<b>Nastavenia štýlu</b>"
+msgstr "Nastavenia štýlu"
 
 #: gnucash/gtkbuilder/dialog-report.glade:445
 msgid "Report Size"
