@@ -30,12 +30,12 @@
     <key name="sort-column" type="i">
       <default>0</default>
       <summary>Set the sort column in the "since last run" dialog.</summary>
-      <description>This settings sets the sort column in the "since last run" dialog.</description>
+      <description>This setting sets the sort column in the "since last run" dialog.</description>
     </key>
     <key name="sort-ascending" type="b">
       <default>true</default>
       <summary>Set the sort direction in the "since last run" dialog.</summary>
-      <description>This settings sets the sort direction in the "since last run" dialog.</description>
+      <description>This setting sets the sort direction in the "since last run" dialog.</description>
     </key>
     <key name="sort-depth" type="i">
       <default>1</default>
@@ -56,8 +56,8 @@
     </key>
     <key name="number-of-months" type="i">
       <default>12</default>
-      <summary>The number of months to be shown in editor.</summary>
-      <description>The number of months to be shown in editor.</description>
+      <summary>The number of months to be shown in the editor.</summary>
+      <description>The number of months to be shown in the editor.</description>
     </key>
     <key name="divider-position" type="i">
       <default>160</default>

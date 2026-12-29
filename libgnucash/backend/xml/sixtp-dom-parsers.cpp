@@ -174,48 +174,7 @@ dom_tree_to_gdate_kvp_value (xmlNodePtr node)
 {
     auto date = dom_tree_to_gdate (node);
     if (!date) return nullptr;
-    auto rv{new KvpValue {*date}};
-    g_date_free (date);
-    return rv;
-}
-
-gboolean
-string_to_binary (const gchar* str,  void** v, guint64* data_len)
-{
-    guint64 str_len;
-    guchar* data;
-    unsigned int i, j;
-
-    g_return_val_if_fail (v != NULL, FALSE);
-    g_return_val_if_fail (data_len != NULL, FALSE);
-
-    str_len = strlen (str);
-
-    /* Since no whitespace is allowed and hex encoding is 2 text chars
-       per binary char, the result must be half the input size and the
-       input size must be even. */
-    if ((str_len % 2) != 0)
-        return (FALSE);
-    *data_len = str_len / 2;
-    data = g_new0 (guchar, *data_len);
-
-    for (j = 0, i = 0; i < str_len; i += 2, j++)
-    {
-        gchar tmpstr[3];
-        long int converted;
-
-        tmpstr[0] = str[i];
-        tmpstr[1] = str[i + 1];
-        tmpstr[2] = '\0';
-
-        converted = strtol (tmpstr, NULL, 16);
-
-        data[j] = (unsigned char)converted;
-    }
-
-    *v = data;
-
-    return (TRUE);
+    return new KvpValue {*date};
 }
 
 static KvpValue* dom_tree_to_kvp_value (xmlNodePtr node);
@@ -487,7 +446,7 @@ dom_tree_to_time64 (xmlNodePtr node)
     return ret;
 }
 
-GDate*
+std::optional<GDate>
 dom_tree_to_gdate (xmlNodePtr node)
 {
     /* Turn something like this
@@ -524,23 +483,23 @@ dom_tree_to_gdate (xmlNodePtr node)
             if (g_strcmp0 ("gdate", (char*)n->name) == 0)
             {
                 if (seen_date || !apply_xmlnode_text<bool> (try_setting_date, n))
-                    return NULL;
+                    return std::nullopt;
                 seen_date = TRUE;
             }
             break;
         default:
             PERR ("unexpected sub-node.");
-            return NULL;
+            return std::nullopt;
         }
     }
 
     if (!seen_date)
     {
         PWARN ("no gdate node found.");
-        return NULL;
+        return std::nullopt;
     }
 
-    return g_date_copy (&ret);
+    return std::make_optional<GDate>(ret);
 }
 
 struct CommodityRef

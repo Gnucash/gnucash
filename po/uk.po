@@ -13,10 +13,10 @@
 # Максим Горпиніч <gorpinicmaksim0@gmail.com>, 2025.
 msgid ""
 msgstr ""
-"Project-Id-Version: GnuCash 5.17\n"
+"Project-Id-Version: GnuCash 5.18\n"
 "Report-Msgid-Bugs-To: https://bugs.gnucash.org/enter_bug.cgi?"
 "product=GnuCash&component=Translations\n"
-"POT-Creation-Date: 2026-09-19 15:17-0700\n"
+"POT-Creation-Date: 2026-12-13 09:49-0800\n"
 "PO-Revision-Date: 2026-06-26 05:05+0000\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/gnucash/"
@@ -211,8 +211,8 @@ msgstr "Фірма"
 #: bindings/guile/options.scm:389 gnucash/gnome/dialog-customer.c:892
 #: gnucash/gnome/dialog-invoice.c:3576 gnucash/gnome/dialog-invoice.c:3610
 #: gnucash/gnome/dialog-vendor.c:694
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:336
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:344
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:365
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:373
 #: gnucash/gtkbuilder/dialog-customer.glade:146
 #: gnucash/gtkbuilder/dialog-vendor.glade:147
 #: gnucash/report/reports/support/taxinvoice.eguile.scm:149
@@ -332,7 +332,7 @@ msgstr "Західна"
 #: gnucash/gtkbuilder/assistant-loan.glade:967
 #: gnucash/gtkbuilder/dialog-account.glade:1035
 #: gnucash/report/reports/standard/account-piecharts.scm:457
-#: gnucash/report/reports/standard/category-barchart.scm:562
+#: gnucash/report/reports/standard/category-barchart.scm:561
 msgid "Other"
 msgstr "Інше"
 
@@ -694,10 +694,15 @@ msgstr ""
 
 #. Translators: You can replace the link, if a translated page exists.
 #: doc/tip_of_the_day.list.c:7
+#, fuzzy
+#| msgid ""
+#| "Mailing lists are the preferred form of communication in the GnuCash "
+#| "community. For announcements of new releases, user groups etc. see the "
+#| "table at https://wiki.gnucash.org/wiki/Mailing_Lists"
 msgid ""
 "Mailing lists are the preferred form of communication in the GnuCash "
 "community. For announcements of new releases, user groups etc. see the table "
-"at https://wiki.gnucash.org/wiki/Mailing_Lists"
+"at https://wiki.gnucash.org/wiki/Mailing_Lists."
 msgstr ""
 "Списки листування є бажаною формою обміну думками у спільноті GnuCash. У "
 "списках листування ви знайдете оголошення щодо нових випусків, групи "
@@ -873,8 +878,12 @@ msgstr ""
 "збільшувати або зменшувати номер чека."
 
 #: doc/tip_of_the_day.list.c:79
+#, fuzzy
+#| msgid ""
+#| "To switch between multiple tabs in the main window, press Control+Page Up/"
+#| "Down."
 msgid ""
-"To switch between multiple tabs in the main window, press Control+Page Up/"
+"To switch between multiple tabs in the main window, press Ctrl+Alt+Page Up/"
 "Down."
 msgstr ""
 "Щоб переключитися між кількома вкладками у головному вікні, натисніть "
@@ -914,10 +923,15 @@ msgstr ""
 "заголовків стовпчиків, щоб внести потрібні зміни до параметрів показу."
 
 #: doc/tip_of_the_day.list.c:96
+#, fuzzy
+#| msgid ""
+#| "You can pack multiple reports into a single window, providing all the "
+#| "financial information you want at a glance. To do so, use the Sample & "
+#| "Custom->\"Custom Multicolumn Report\" report."
 msgid ""
 "You can pack multiple reports into a single window, providing all the "
-"financial information you want at a glance. To do so, use the Sample & "
-"Custom->\"Custom Multicolumn Report\" report."
+"financial information you want at a glance. To do so, use the "
+"\"Multicolumn\"->\"Custom Multicolumn Report\" report."
 msgstr ""
 "Можна об'єднати декілька звітів в одному вікні, і бачити всю фінансову "
 "інформацію, яка Вам потрібна, одним поглядом. Щоб зробити це, оберіть "
@@ -1125,52 +1139,52 @@ msgstr "Опису не надано."
 msgid "Accounts in Category"
 msgstr "Рахунки у Категорії"
 
-#: gnucash/gnome/assistant-hierarchy.cpp:1108
+#: gnucash/gnome/assistant-hierarchy.cpp:1110
 msgid "zero"
 msgstr "нуль"
 
-#: gnucash/gnome/assistant-hierarchy.cpp:1121
+#: gnucash/gnome/assistant-hierarchy.cpp:1123
 msgid "existing account"
 msgstr "існуючий рахунок"
 
-#: gnucash/gnome/assistant-hierarchy.cpp:1259
+#: gnucash/gnome/assistant-hierarchy.cpp:1261
 #: gnucash/gnome/business-gnome-utils.c:698
 msgid "Yes"
 msgstr "Так"
 
-#: gnucash/gnome/assistant-hierarchy.cpp:1262
+#: gnucash/gnome/assistant-hierarchy.cpp:1264
 #: gnucash/gnome/business-gnome-utils.c:700
 #: gnucash/report/reports/standard/investment-lots.scm:290
 #: gnucash/report/reports/standard/investment-lots.scm:429
 msgid "No"
 msgstr "Ні"
 
-#: gnucash/gnome/assistant-hierarchy.cpp:1339
+#: gnucash/gnome/assistant-hierarchy.cpp:1341
 #: gnucash/gnome-utils/gnc-tree-view-account.c:1008
 #: gnucash/gtkbuilder/dialog-account.glade:273
 #: gnucash/import-export/csv-exp/csv-tree-export.cpp:63
 msgid "Placeholder"
 msgstr "Проміжний"
 
-#: gnucash/gnome/assistant-hierarchy.cpp:1356
+#: gnucash/gnome/assistant-hierarchy.cpp:1358
 #: gnucash/gnome-utils/dialog-account.c:429
 #: gnucash/gnome-utils/gnc-tree-view-account.c:1016
 #: gnucash/gtkbuilder/dialog-account.glade:1957
-#: libgnucash/app-utils/gnc-ui-util.cpp:695
+#: libgnucash/app-utils/gnc-ui-util.cpp:696
 msgid "Opening Balance"
 msgstr "Початкове сальдо"
 
-#: gnucash/gnome/assistant-hierarchy.cpp:1370
+#: gnucash/gnome/assistant-hierarchy.cpp:1372
 msgid "Use Existing"
 msgstr "Використовувати наявний"
 
-#: gnucash/gnome/assistant-hierarchy.cpp:1487
+#: gnucash/gnome/assistant-hierarchy.cpp:1489
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:44
 msgid "Please choose the currency to use for new accounts."
 msgstr "Виберіть валюту для нових рахунків."
 
-#: gnucash/gnome/assistant-hierarchy.cpp:1531
-#: gnucash/gnome/assistant-hierarchy.cpp:1550
+#: gnucash/gnome/assistant-hierarchy.cpp:1533
+#: gnucash/gnome/assistant-hierarchy.cpp:1552
 #: gnucash/gnome-utils/dialog-utils.c:806
 msgid "New Book Options"
 msgstr "Параметри нових книг"
@@ -1231,7 +1245,7 @@ msgid "Loan Repayment Option: \"%s\""
 msgstr "Параметри виплати за боргом: «%s»"
 
 #: gnucash/gnome/assistant-loan.cpp:1871 gnucash/gnome/dialog-lot-viewer.c:1007
-#: gnucash/gnome/gnc-split-reg.c:654 gnucash/gnome/reconcile-view.c:453
+#: gnucash/gnome/gnc-split-reg.c:654 gnucash/gnome/reconcile-view.c:459
 #: gnucash/gnome-utils/gnc-tree-view-price.c:398
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:67
 #: gnucash/gtkbuilder/dialog-doclink.glade:638
@@ -1256,8 +1270,8 @@ msgstr "Параметри виплати за боргом: «%s»"
 #: gnucash/report/reports/standard/balsheet-pnl.scm:1023
 #: gnucash/report/reports/standard/balsheet-pnl.scm:1028
 #: gnucash/report/reports/standard/cashflow-barchart.scm:315
-#: gnucash/report/reports/standard/category-barchart.scm:661
-#: gnucash/report/reports/standard/category-barchart.scm:681
+#: gnucash/report/reports/standard/category-barchart.scm:660
+#: gnucash/report/reports/standard/category-barchart.scm:680
 #: gnucash/report/reports/standard/general-journal.scm:92
 #: gnucash/report/reports/standard/general-ledger.scm:66
 #: gnucash/report/reports/standard/general-ledger.scm:87
@@ -1286,8 +1300,8 @@ msgstr "Дата"
 #: gnucash/register/ledger-core/split-register.c:2669
 #: gnucash/register/ledger-core/split-register.c:2680
 #: gnucash/report/reports/standard/new-owner-report.scm:313
-#: libgnucash/engine/Account.cpp:152 libgnucash/engine/Account.cpp:160
-#: libgnucash/engine/Account.cpp:181 libgnucash/engine/gncOwner.c:836
+#: libgnucash/engine/Account.cpp:153 libgnucash/engine/Account.cpp:161
+#: libgnucash/engine/Account.cpp:182 libgnucash/engine/gncOwner.c:836
 #: libgnucash/engine/gncOwner.c:859
 msgid "Payment"
 msgstr "Платіж"
@@ -1322,7 +1336,7 @@ msgid "Error adding price."
 msgstr "Помилка при додаванні ціни."
 
 #: gnucash/gnome/assistant-stock-split.c:582
-#: gnucash/gnome/assistant-stock-transaction.cpp:2328
+#: gnucash/gnome/assistant-stock-transaction.cpp:2326
 #: gnucash/gnome/dialog-find-transactions.c:109
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:847
 #: gnucash/import-export/aqb/gnc-ab-utils.c:478
@@ -1405,8 +1419,8 @@ msgstr "Початковий короткий продаж цінних папе
 #: gnucash/register/ledger-core/split-register.c:2688
 #: gnucash/register/ledger-core/split-register.c:2693
 #: gnucash/register/ledger-core/split-register.c:2720
-#: libgnucash/engine/Account.cpp:155 libgnucash/engine/Account.cpp:156
-#: libgnucash/engine/Account.cpp:157
+#: libgnucash/engine/Account.cpp:156 libgnucash/engine/Account.cpp:157
+#: libgnucash/engine/Account.cpp:158
 msgid "Buy"
 msgstr "Купити"
 
@@ -1425,8 +1439,8 @@ msgstr "Купівля цінних паперів удовгу."
 #: gnucash/register/ledger-core/split-register.c:2689
 #: gnucash/register/ledger-core/split-register.c:2694
 #: gnucash/register/ledger-core/split-register.c:2721
-#: libgnucash/engine/Account.cpp:175 libgnucash/engine/Account.cpp:176
-#: libgnucash/engine/Account.cpp:177
+#: libgnucash/engine/Account.cpp:176 libgnucash/engine/Account.cpp:177
+#: libgnucash/engine/Account.cpp:178
 msgid "Sell"
 msgstr "Продати"
 
@@ -1733,95 +1747,95 @@ msgstr "Має бути виправлено такі помилки:"
 msgid "The following warnings exist:"
 msgstr "Маємо такі попередження:"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:658
-#: gnucash/gnome/assistant-stock-transaction.cpp:719
+#: gnucash/gnome/assistant-stock-transaction.cpp:660
+#: gnucash/gnome/assistant-stock-transaction.cpp:715
 #: gnucash/report/reports/standard/balsheet-pnl.scm:794
 msgid "missing"
 msgstr "пропущено"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:697
-#: gnucash/gnome/assistant-stock-transaction.cpp:1047
+#: gnucash/gnome/assistant-stock-transaction.cpp:693
+#: gnucash/gnome/assistant-stock-transaction.cpp:1044
 #, c-format
 msgid "Amount for %s is missing."
 msgstr "Не вистачає суми для %s."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:702
-#: gnucash/gnome/assistant-stock-transaction.cpp:1052
+#: gnucash/gnome/assistant-stock-transaction.cpp:698
+#: gnucash/gnome/assistant-stock-transaction.cpp:1049
 #, c-format
 msgid "Amount for %s must not be negative."
 msgstr "Сума для %s не повинна бути від'ємною."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:705
-#: gnucash/gnome/assistant-stock-transaction.cpp:1055
+#: gnucash/gnome/assistant-stock-transaction.cpp:701
+#: gnucash/gnome/assistant-stock-transaction.cpp:1052
 #, c-format
 msgid "Amount for %s must be positive."
 msgstr "Сума для %s має бути додатною."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:708
-#: gnucash/gnome/assistant-stock-transaction.cpp:1058
+#: gnucash/gnome/assistant-stock-transaction.cpp:704
+#: gnucash/gnome/assistant-stock-transaction.cpp:1055
 #, c-format
 msgid "The %s amount has no associated account."
 msgstr "Із сумою %s не пов'язано жодного рахунку."
 
 #. Translators: "N/A" here means that a commodity doesn't have a valid price.
-#: gnucash/gnome/assistant-stock-transaction.cpp:774
+#: gnucash/gnome/assistant-stock-transaction.cpp:770
 msgid "N/A"
 msgstr "н/д"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:866
+#: gnucash/gnome/assistant-stock-transaction.cpp:863
 msgid "Amount for stock value is missing."
 msgstr "Не вистачає значення вартості акцій для %s."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:878
+#: gnucash/gnome/assistant-stock-transaction.cpp:875
 msgid "Invalid stock new balance."
 msgstr "Некоректний новий баланс акцій."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:880
+#: gnucash/gnome/assistant-stock-transaction.cpp:877
 msgid "New balance must be higher than old balance."
 msgstr "Новий баланс має бути вищим за старий."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:882
+#: gnucash/gnome/assistant-stock-transaction.cpp:879
 msgid "New balance must be lower than old balance."
 msgstr "Новий баланс має бути нижчим за старий."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:889
+#: gnucash/gnome/assistant-stock-transaction.cpp:886
 msgid "Stock amount must be positive."
 msgstr "Кількість цінних паперів має бути додатною."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:893
+#: gnucash/gnome/assistant-stock-transaction.cpp:890
 msgid "Cannot sell more units than owned."
 msgstr "Не можна продати більше одиниць, ніж у вас є."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:895
+#: gnucash/gnome/assistant-stock-transaction.cpp:892
 msgid "Cannot cover buy more units than owed."
 msgstr "Не можна купити у покриття більше одиниць, ніж є."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1132
+#: gnucash/gnome/assistant-stock-transaction.cpp:1129
 msgctxt "Stock Assistant: Page name"
 msgid "Stock"
 msgstr "Акція"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1134
+#: gnucash/gnome/assistant-stock-transaction.cpp:1131
 msgctxt "Stock Assistant: Page name"
 msgid "Cash"
 msgstr "Готівка"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1136
+#: gnucash/gnome/assistant-stock-transaction.cpp:1133
 msgctxt "Stock Assistant: Page name"
 msgid "Fees"
 msgstr "Мита"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1138
+#: gnucash/gnome/assistant-stock-transaction.cpp:1135
 msgctxt "Stock Assistant: Page name"
 msgid "Dividend"
 msgstr "Дивіденд"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1140
+#: gnucash/gnome/assistant-stock-transaction.cpp:1137
 msgctxt "Stock Assistant: Page name"
 msgid "Capital Gains"
 msgstr "Збільшення капіталу"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1303
+#: gnucash/gnome/assistant-stock-transaction.cpp:1300
 #, c-format
 msgid ""
 "You will enter a transaction with date %s which is earlier than the latest "
@@ -1836,26 +1850,26 @@ msgstr ""
 
 #. Translators: %s refer to: stock mnemonic, broker currency,
 #. date of transaction.
-#: gnucash/gnome/assistant-stock-transaction.cpp:1344
+#: gnucash/gnome/assistant-stock-transaction.cpp:1341
 #, c-format
 msgid "A price of 1 %s = %s on %s will be recorded."
 msgstr "Буде записано ціну 1 %s = %s на %s."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1414
+#: gnucash/gnome/assistant-stock-transaction.cpp:1411
 #, c-format
 msgid "Transaction can't balance, %s is error value %s"
 msgstr "Балансування операцій неможливе, %s є значенням помилки %s"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1420
+#: gnucash/gnome/assistant-stock-transaction.cpp:1418
 #, c-format
 msgid "Total Debits of %s does not balance with total Credits of %s."
 msgstr "Загальний дебет %s не збалансовано із загальним кредитом %s."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1925
+#: gnucash/gnome/assistant-stock-transaction.cpp:1923
 msgid "Ne_w Balance"
 msgstr "Н_овий баланс"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1925
+#: gnucash/gnome/assistant-stock-transaction.cpp:1923
 #: gnucash/gtkbuilder/assistant-stock-split.glade:129
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:234
 #: gnucash/register/ledger-core/split-register.c:2166
@@ -1863,26 +1877,26 @@ msgstr "Н_овий баланс"
 msgid "_Shares"
 msgstr "_Акції"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1928
+#: gnucash/gnome/assistant-stock-transaction.cpp:1926
 msgid "Ratio"
 msgstr "Відношення"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1928
+#: gnucash/gnome/assistant-stock-transaction.cpp:1926
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:277
 msgid "Next Balance"
 msgstr "Наступний баланс"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1932
+#: gnucash/gnome/assistant-stock-transaction.cpp:1930
 msgid "Enter the new balance of shares after the stock split."
 msgstr "Введіть новий баланс цінних паперів після поділу акцій."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1933
+#: gnucash/gnome/assistant-stock-transaction.cpp:1931
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:212
 msgid "Enter the number of shares you gained or lost in the transaction."
 msgstr ""
 "Введіть кількість акцій, які ви отримали або втратили під час операції."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:2334
+#: gnucash/gnome/assistant-stock-transaction.cpp:2332
 #: gnucash/gnome/dialog-find-transactions.c:153
 #: gnucash/gnome/gnc-split-reg.c:669
 #: gnucash/gtkbuilder/dialog-payment.glade:495
@@ -1903,7 +1917,7 @@ msgstr ""
 msgid "Memo"
 msgstr "Пам'ятка"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:2342
+#: gnucash/gnome/assistant-stock-transaction.cpp:2340
 #: gnucash/gnome/gnc-plugin-page-register.cpp:2023
 #: gnucash/gtkbuilder/dialog-payment.glade:300
 #: gnucash/register/ledger-core/split-register.c:2516
@@ -1911,11 +1925,11 @@ msgstr "Пам'ятка"
 #: gnucash/report/reports/standard/register.scm:336
 #: gnucash/report/reports/standard/trial-balance.scm:555
 #: gnucash/report/trep-engine.scm:1378 gnucash/report/trep-engine.scm:1482
-#: libgnucash/engine/Account.cpp:165
+#: libgnucash/engine/Account.cpp:166
 msgid "Debit"
 msgstr "Дебет"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:2349
+#: gnucash/gnome/assistant-stock-transaction.cpp:2347
 #: gnucash/gnome/gnc-plugin-page-register.cpp:2019
 #: gnucash/gtkbuilder/dialog-payment.glade:316
 #: gnucash/register/ledger-core/split-register.c:2539
@@ -1926,11 +1940,11 @@ msgstr "Дебет"
 #: gnucash/report/reports/standard/register.scm:338
 #: gnucash/report/reports/standard/trial-balance.scm:558
 #: gnucash/report/trep-engine.scm:1385 gnucash/report/trep-engine.scm:1489
-#: libgnucash/engine/Account.cpp:185
+#: libgnucash/engine/Account.cpp:186
 msgid "Credit"
 msgstr "Кредит"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:2356
+#: gnucash/gnome/assistant-stock-transaction.cpp:2354
 #: gnucash/report/reports/standard/portfolio.scm:247
 #: gnucash/report/reports/standard/receipt.scm:52
 #: gnucash/report/reports/standard/receipt.scm:114
@@ -1957,7 +1971,7 @@ msgstr "Змінити…"
 #: gnucash/gnome-search/dialog-search.c:1077
 #: gnucash/gtkbuilder/dialog-bi-import-gui.glade:147
 #: gnucash/report/reports/standard/invoice.scm:774
-#: libgnucash/engine/Account.cpp:180 libgnucash/engine/gncInvoice.c:1097
+#: libgnucash/engine/Account.cpp:181 libgnucash/engine/gncInvoice.c:1097
 msgid "Bill"
 msgstr "Рахунок"
 
@@ -1985,7 +1999,7 @@ msgstr "Розписка"
 #: gnucash/report/reports/support/receipt.eguile.scm:91
 #: gnucash/report/reports/support/taxinvoice.eguile.scm:106
 #: gnucash/report/trep-engine.scm:945 gnucash/report/trep-engine.scm:1180
-#: gnucash/report/trep-engine.scm:2333 libgnucash/engine/Account.cpp:161
+#: gnucash/report/trep-engine.scm:2333 libgnucash/engine/Account.cpp:162
 #: libgnucash/engine/gncInvoice.c:1095
 msgid "Invoice"
 msgstr "Рахунок-фактура"
@@ -2329,13 +2343,13 @@ msgstr "Особа"
 #: gnucash/gnome/dialog-invoice.c:3819 gnucash/gnome/dialog-job.c:581
 #: gnucash/gnome/dialog-order.c:887 gnucash/gnome/dialog-vendor.c:703
 #: gnucash/import-export/customer-import/dialog-customer-import-gui.c:124
-#: gnucash/report/reports/standard/new-aging.scm:176
+#: gnucash/report/reports/standard/new-aging.scm:181
 msgid "Company"
 msgstr "Фірма"
 
 #: gnucash/gnome/dialog-customer.c:905 gnucash/gnome/dialog-employee.c:692
 #: gnucash/gnome/dialog-job.c:585 gnucash/gnome/dialog-vendor.c:705
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:333
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:362
 msgid "ID #"
 msgstr "ID #"
 
@@ -2530,7 +2544,7 @@ msgstr "Прив'язки транзакції до документів"
 #: gnucash/gnome/dialog-doclink.c:1086
 #: gnucash/gnome/dialog-find-transactions.c:157
 #: gnucash/gnome/dialog-lot-viewer.c:1023 gnucash/gnome/dialog-tax-info.c:1396
-#: gnucash/gnome/gnc-split-reg.c:672 gnucash/gnome/reconcile-view.c:441
+#: gnucash/gnome/gnc-split-reg.c:672 gnucash/gnome/reconcile-view.c:447
 #: gnucash/gnome-utils/gnc-tree-model-budget.c:102
 #: gnucash/gnome-utils/gnc-tree-view-account.c:826
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:79
@@ -2616,7 +2630,7 @@ msgid "Employee Username"
 msgstr "Ім'я користувача працівника"
 
 #: gnucash/gnome/dialog-employee.c:683 gnucash/gnome/dialog-invoice.c:3644
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:348
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:377
 msgid "Employee Name"
 msgstr "Ім'я працівника"
 
@@ -2630,7 +2644,7 @@ msgstr "Назва користувача"
 #: gnucash/gnome/dialog-tax-info.c:1199 gnucash/gnome-utils/gnc-dense-cal.c:391
 #: gnucash/gnome-utils/gnc-tree-model-budget.c:96
 #: gnucash/gnome-utils/gnc-tree-view-commodity.c:357
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:332
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:361
 #: gnucash/gnome-utils/gnc-tree-view-sx-list.c:201
 #: gnucash/gtkbuilder/assistant-loan.glade:600
 #: gnucash/gtkbuilder/assistant-loan.glade:788
@@ -2835,7 +2849,7 @@ msgstr "Опис, нотатки або примітки"
 #: gnucash/gnome/dialog-find-transactions.c:155
 #: gnucash/gnome/gnc-split-reg.c:678
 #: gnucash/gnome-utils/gnc-tree-view-account.c:980
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:455
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:484
 #: gnucash/gtkbuilder/assistant-acct-period.glade:143
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:426
 #: gnucash/gtkbuilder/dialog-customer.glade:457
@@ -2967,7 +2981,7 @@ msgstr ""
 #: gnucash/register/ledger-core/split-register-model.c:244
 #: gnucash/report/reports/standard/invoice.scm:251
 #: gnucash/report/reports/standard/invoice.scm:446
-#: gnucash/report/reports/standard/new-aging.scm:112
+#: gnucash/report/reports/standard/new-aging.scm:117
 #: gnucash/report/reports/standard/new-owner-report.scm:50
 #: gnucash/report/reports/standard/new-owner-report.scm:978
 #: gnucash/report/reports/support/taxinvoice.eguile.scm:233
@@ -2975,7 +2989,7 @@ msgid "Due Date"
 msgstr "Дата оплати"
 
 #: gnucash/gnome/dialog-invoice.c:1039
-#: gnucash/report/reports/standard/new-aging.scm:113
+#: gnucash/report/reports/standard/new-aging.scm:118
 #: gnucash/report/reports/standard/new-owner-report.scm:979
 msgid "Post Date"
 msgstr "Дата надсилання"
@@ -3237,7 +3251,7 @@ msgstr "Примітки до розписки"
 #: gnucash/gnome/dialog-invoice.c:3657 gnucash/gnome/dialog-invoice.c:3817
 #: gnucash/gnome/dialog-lot-viewer.c:933 gnucash/gnome/dialog-tax-info.c:1234
 #: gnucash/gnome-utils/gnc-tree-view-account.c:809
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:383
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:412
 #: gnucash/gnome-utils/gnc-tree-view-price.c:410
 #: gnucash/gtkbuilder/assistant-loan.glade:278
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:148
@@ -3277,8 +3291,8 @@ msgid "Opened"
 msgstr "Відкрито"
 
 #: gnucash/gnome/dialog-invoice.c:3671 gnucash/gnome/dialog-lot-viewer.c:1017
-#: gnucash/gnome/dialog-order.c:894 gnucash/gnome/reconcile-view.c:445
-#: gnucash/gnome/reconcile-view.c:449
+#: gnucash/gnome/dialog-order.c:894 gnucash/gnome/reconcile-view.c:451
+#: gnucash/gnome/reconcile-view.c:455
 #: gnucash/gtkbuilder/dialog-payment.glade:482
 #: gnucash/gtkbuilder/dialog-transfer.glade:158
 #: gnucash/register/ledger-core/split-register-model.c:264
@@ -3311,7 +3325,7 @@ msgid "Find Invoice"
 msgstr "Зайти рахунок-фактуру"
 
 #: gnucash/gnome/dialog-invoice.c:3814 gnucash/gnome/dialog-lot-viewer.c:1037
-#: gnucash/gnome/gnc-split-reg.c:666 gnucash/gnome/reconcile-view.c:437
+#: gnucash/gnome/gnc-split-reg.c:666 gnucash/gnome/reconcile-view.c:443
 #: gnucash/gtkbuilder/assistant-loan.glade:194
 #: gnucash/gtkbuilder/assistant-loan.glade:613
 #: gnucash/gtkbuilder/assistant-loan.glade:762
@@ -3408,13 +3422,13 @@ msgstr "Лише діючий?"
 msgid "Rate"
 msgstr "Курс"
 
-#: gnucash/gnome/dialog-job.c:568 gnucash/gnome-utils/gnc-tree-view-owner.c:341
+#: gnucash/gnome/dialog-job.c:568 gnucash/gnome-utils/gnc-tree-view-owner.c:370
 #: gnucash/gtkbuilder/dialog-job.glade:103
 msgid "Job Number"
 msgstr "Номер роботи"
 
 #: gnucash/gnome/dialog-job.c:570 gnucash/gnome/dialog-job.c:583
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:340
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:369
 #: gnucash/gtkbuilder/dialog-job.glade:116
 msgid "Job Name"
 msgstr "Назва роботи"
@@ -3451,8 +3465,8 @@ msgstr "Заголовок"
 
 #: gnucash/gnome/dialog-lot-viewer.c:966 gnucash/gnome/dialog-lot-viewer.c:1055
 #: gnucash/gnome-utils/gnc-tree-view-account.c:852
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:439
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:447
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:468
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:476
 #: gnucash/register/ledger-core/split-register-model.c:329
 #: gnucash/register/ledger-core/split-register-model.c:509
 #: gnucash/report/reports/standard/account-summary.scm:393
@@ -3550,7 +3564,7 @@ msgstr ""
 "до створення запису непов'язаного платежу."
 
 #: gnucash/gnome/dialog-payment.c:543 gnucash/gnome/dialog-payment.c:1368
-#: gnucash/report/reports/standard/new-aging.scm:177
+#: gnucash/report/reports/standard/new-aging.scm:182
 #: gnucash/report/reports/standard/new-owner-report.scm:336
 #: gnucash/report/reports/standard/new-owner-report.scm:731
 msgid "Pre-Payment"
@@ -3937,9 +3951,14 @@ msgstr ""
 "Розділення із нотаткою %s містить непридатну до обробки формулу дебету."
 
 #: gnucash/gnome/dialog-sx-editor.c:892
+#, fuzzy
+#| msgid ""
+#| "The Scheduled Transaction Editor cannot automatically balance all of the "
+#| "transactions in this this Scheduled Transaction.\n"
+#| "Should it still be entered?"
 msgid ""
 "The Scheduled Transaction Editor cannot automatically balance all of the "
-"transactions in this this Scheduled Transaction.\n"
+"transactions in this Scheduled Transaction.\n"
 "Should it still be entered?"
 msgstr ""
 "Редактор відкладеної транзакції не може автоматично збалансувати усі "
@@ -4161,8 +4180,8 @@ msgstr "Знайти постачальника"
 #: gnucash/report/reports/standard/balsheet-pnl.scm:1201
 #: gnucash/report/reports/standard/net-charts.scm:339
 #: gnucash/report/reports/standard/net-charts.scm:405
-#: gnucash/report/report-utilities.scm:221 libgnucash/engine/Account.cpp:178
-#: libgnucash/engine/Account.cpp:4341
+#: gnucash/report/report-utilities.scm:221 libgnucash/engine/Account.cpp:179
+#: libgnucash/engine/Account.cpp:4322
 msgid "Income"
 msgstr "Надходження"
 
@@ -4201,8 +4220,8 @@ msgstr "Лишок до бюджету"
 #: gnucash/report/reports/standard/customer-summary.scm:440
 #: gnucash/report/reports/standard/invoice.scm:103
 #: gnucash/report/reports/standard/invoice.scm:442
-#: gnucash/report/reports/standard/new-aging.scm:183
-#: gnucash/report/reports/standard/new-aging.scm:304
+#: gnucash/report/reports/standard/new-aging.scm:188
+#: gnucash/report/reports/standard/new-aging.scm:314
 #: gnucash/report/reports/standard/new-owner-report.scm:342
 #: gnucash/report/reports/standard/portfolio.scm:269
 #: gnucash/report/reports/support/balsheet-eg.eguile.scm:113
@@ -4578,7 +4597,9 @@ msgstr ""
 "клієнта"
 
 #: gnucash/gnome/gnc-plugin-page-invoice.cpp:208
-msgid "_Reset Default Layout for Customer business items"
+#, fuzzy
+#| msgid "_Reset Default Layout for Customer business items"
+msgid "_Reset Default Layout for Customer Business items"
 msgstr "С_кинути типове компонування для бізенес-записів клієнта"
 
 #: gnucash/gnome/gnc-plugin-page-invoice.cpp:209
@@ -5286,7 +5307,7 @@ msgstr ""
 
 #. Translators: The %s is the name of the plugin page
 #: gnucash/gnome/gnc-plugin-page-register-filter.cpp:1475
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:1148
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:1177
 #, c-format
 msgid "Filter %s by…"
 msgstr "Фільтрувати %s за…"
@@ -5521,14 +5542,14 @@ msgstr "Дата виписки"
 
 #: gnucash/gnome/gnc-split-reg.c:683
 #: gnucash/report/reports/standard/customer-summary.scm:118
-#: gnucash/report/reports/standard/new-aging.scm:101
+#: gnucash/report/reports/standard/new-aging.scm:102
 #: gnucash/report/trep-engine.scm:418
 msgid "Descending"
 msgstr "За спаданням"
 
 #: gnucash/gnome/gnc-split-reg.c:685
 #: gnucash/report/reports/standard/customer-summary.scm:117
-#: gnucash/report/reports/standard/new-aging.scm:100
+#: gnucash/report/reports/standard/new-aging.scm:101
 #: gnucash/report/trep-engine.scm:416
 msgid "Ascending"
 msgstr "За зростанням"
@@ -5880,7 +5901,7 @@ msgstr ""
 msgid "Finance Management"
 msgstr "Керування фінансами"
 
-#: gnucash/gnome/reconcile-view.c:431
+#: gnucash/gnome/reconcile-view.c:437
 #: gnucash/register/ledger-core/split-register-layout.c:697
 #: gnucash/register/ledger-core/split-register-model.c:321
 msgctxt "Column header for 'Reconciled'"
@@ -6725,14 +6746,14 @@ msgid "Cu_rrency"
 msgstr "_Валюта"
 
 #: gnucash/gnome-utils/dialog-commodity.cpp:765
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:394
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:423
 #: gnucash/gnome-utils/gnc-tree-view-price.c:392
 #: gnucash/gtkbuilder/dialog-customer.glade:506
 #: gnucash/gtkbuilder/dialog-employee.glade:605
 #: gnucash/gtkbuilder/dialog-transfer.glade:421
 #: gnucash/gtkbuilder/dialog-transfer.glade:434
 #: gnucash/gtkbuilder/dialog-vendor.glade:502
-#: gnucash/report/trep-engine.scm:110 libgnucash/engine/Account.cpp:4340
+#: gnucash/report/trep-engine.scm:110 libgnucash/engine/Account.cpp:4321
 msgid "Currency"
 msgstr "Валюта"
 
@@ -7738,18 +7759,18 @@ msgstr "Можливо тому, що не встановлено належни
 msgid "Expected location"
 msgstr "Очікуване розташування"
 
-#: gnucash/gnome-utils/gnc-gnome-utils.c:387
-#: gnucash/gnome-utils/gnc-gnome-utils.c:427
+#: gnucash/gnome-utils/gnc-gnome-utils.c:391
+#: gnucash/gnome-utils/gnc-gnome-utils.c:431
 msgid "GnuCash could not find the linked document."
 msgstr "GnuCash не вдалося знайти пов'язаного документа."
 
-#: gnucash/gnome-utils/gnc-gnome-utils.c:457
+#: gnucash/gnome-utils/gnc-gnome-utils.c:461
 msgid "GnuCash could not open the linked document:"
 msgstr "GnuCash не вдалося відкрити пов'язаний документ:"
 
 #. Translators: %s is a path to a database or any other url,
 #. like mysql://user@server.somewhere/somedb, https://www.somequotes.com/thequotes
-#: gnucash/gnome-utils/gnc-keyring.c:358
+#: gnucash/gnome-utils/gnc-keyring.c:482
 #, c-format
 msgid "Enter a user name and password to connect to: %s"
 msgstr "Введіть ім'я користувача і пароль для з'єднання: %s"
@@ -7814,25 +7835,25 @@ msgstr "Востаннє змінено %a, %b %d, %Y о %I:%M %p"
 msgid "File %s opened. %s"
 msgstr "Відкрито файл %s. %s"
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:3007
+#: gnucash/gnome-utils/gnc-main-window.cpp:2987
 msgctxt "lower case key for short cut to 'Accounts'"
 msgid "a"
 msgstr "р"
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:3094
+#: gnucash/gnome-utils/gnc-main-window.cpp:3074
 msgid "Unable to save to database."
 msgstr "Не вдалося зберегти до бази даних."
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:3096
+#: gnucash/gnome-utils/gnc-main-window.cpp:3076
 msgid "Unable to save to database: Book is marked read-only."
 msgstr "Не вдалося зберегти до бази даних: книга доступна лише для читання."
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:4756
+#: gnucash/gnome-utils/gnc-main-window.cpp:4736
 #: gnucash/gtkbuilder/assistant-qif-import.glade:949
 msgid "Book Options"
 msgstr "Параметри книги"
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:5080
+#: gnucash/gnome-utils/gnc-main-window.cpp:5060
 msgid ""
 "The maximum number of window menu entries reached, no more entries will be "
 "added."
@@ -7840,27 +7861,27 @@ msgstr ""
 "Досягнута максимальна кількість пунктів меню вікна, додаткові пункт не буде "
 "додано."
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:5510
+#: gnucash/gnome-utils/gnc-main-window.cpp:5490
 msgid "(User modifiable)"
 msgstr "(може бути змінено користувачем)"
 
 #. Translators: %s will be replaced with the current year
-#: gnucash/gnome-utils/gnc-main-window.cpp:5537
+#: gnucash/gnome-utils/gnc-main-window.cpp:5517
 #, c-format
 msgid "Copyright © 1997-%s The GnuCash contributors."
 msgstr "© Розробники GnuCash, 1997-%s."
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:5549
+#: gnucash/gnome-utils/gnc-main-window.cpp:5529
 #: gnucash/gnome-utils/gnc-splash.c:99
 msgid "Version"
 msgstr "Версія"
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:5550
+#: gnucash/gnome-utils/gnc-main-window.cpp:5530
 #: gnucash/gnome-utils/gnc-splash.c:100 gnucash/gnucash-core-app.cpp:260
 msgid "Build ID"
 msgstr "Ід. збирання"
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:5557
+#: gnucash/gnome-utils/gnc-main-window.cpp:5537
 msgid "Accounting for personal and small business finance."
 msgstr "Облік особистих фінансів та коштів малого бізнесу."
 
@@ -7871,7 +7892,7 @@ msgstr "Облік особистих фінансів та коштів мал�
 #. * sure to include a newline (\\n) after each credit
 #. * so that it displays one per line.
 #.
-#: gnucash/gnome-utils/gnc-main-window.cpp:5567
+#: gnucash/gnome-utils/gnc-main-window.cpp:5547
 msgid "translator-credits\n"
 msgstr ""
 "Artem: 2022.\n"
@@ -7882,7 +7903,7 @@ msgstr ""
 "Yuri Syrota: 2000.\n"
 " Максим Горпиніч: 2024, 2025.\n"
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:5570
+#: gnucash/gnome-utils/gnc-main-window.cpp:5550
 msgid "Visit the GnuCash website."
 msgstr "Відвідати сайт GnuCash."
 
@@ -7909,7 +7930,9 @@ msgid "Select Children"
 msgstr "Виділити дочірні"
 
 #: gnucash/gnome-utils/gnc-option-gtk-ui.cpp:1010
-msgid "Select all descendents of selected account."
+#, fuzzy
+#| msgid "Select all descendents of selected account."
+msgid "Select all descendents of selected accounts."
 msgstr "Виділити всі рахунки-нащадки даного рахунка."
 
 #: gnucash/gnome-utils/gnc-option-gtk-ui.cpp:1016
@@ -8152,7 +8175,7 @@ msgstr "Наявні (%s)"
 
 #. Translators: %s is a currency mnemonic.
 #: gnucash/gnome-utils/gnc-tree-view-account.c:1812
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:897
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:926
 #, c-format
 msgid "Balance (%s)"
 msgstr "Баланс (%s)"
@@ -8234,51 +8257,51 @@ msgstr "Джерело"
 msgid "Timezone"
 msgstr "Часовий пояс"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:337
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:366
 #: gnucash/gtkbuilder/dialog-customer.glade:133
 msgid "Customer Number"
 msgstr "Номер клієнта"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:345
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:374
 #: gnucash/gtkbuilder/dialog-vendor.glade:134
 msgid "Vendor Number"
 msgstr "Номер постачальника"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:349
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:378
 #: gnucash/gtkbuilder/dialog-employee.glade:109
 msgid "Employee Number"
 msgstr "Номер працівника"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:399
-#: gnucash/report/reports/standard/new-aging.scm:49
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:428
+#: gnucash/report/reports/standard/new-aging.scm:50
 msgid "Address Name"
 msgstr "Назва адреси"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:404
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:433
 #: gnucash/import-export/customer-import/dialog-customer-import-gui.c:126
-#: gnucash/report/reports/standard/new-aging.scm:52
+#: gnucash/report/reports/standard/new-aging.scm:53
 msgid "Address 1"
 msgstr "Адреса 1"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:409
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:438
 #: gnucash/import-export/customer-import/dialog-customer-import-gui.c:127
-#: gnucash/report/reports/standard/new-aging.scm:53
+#: gnucash/report/reports/standard/new-aging.scm:54
 msgid "Address 2"
 msgstr "Адреса 2"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:414
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:443
 #: gnucash/import-export/customer-import/dialog-customer-import-gui.c:128
-#: gnucash/report/reports/standard/new-aging.scm:54
+#: gnucash/report/reports/standard/new-aging.scm:55
 msgid "Address 3"
 msgstr "Адреса 3"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:419
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:448
 #: gnucash/import-export/customer-import/dialog-customer-import-gui.c:129
-#: gnucash/report/reports/standard/new-aging.scm:55
+#: gnucash/report/reports/standard/new-aging.scm:56
 msgid "Address 4"
 msgstr "Адреса 4"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:424
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:453
 #: gnucash/gtkbuilder/dialog-customer.glade:263
 #: gnucash/gtkbuilder/dialog-customer.glade:770
 #: gnucash/gtkbuilder/dialog-employee.glade:247
@@ -8289,7 +8312,7 @@ msgstr "Адреса 4"
 msgid "Phone"
 msgstr "Телефон"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:429
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:458
 #: gnucash/gtkbuilder/dialog-customer.glade:276
 #: gnucash/gtkbuilder/dialog-customer.glade:783
 #: gnucash/gtkbuilder/dialog-employee.glade:260
@@ -8299,22 +8322,22 @@ msgstr "Телефон"
 msgid "Fax"
 msgstr "Факс"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:434
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:463
 msgid "E-mail"
 msgstr "Ел. пошта"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:460
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:489
 #: gnucash/gtkbuilder/dialog-customer.glade:156
 #: gnucash/gtkbuilder/dialog-employee.glade:132
 #: gnucash/gtkbuilder/dialog-invoice.glade:168
 #: gnucash/gtkbuilder/dialog-job.glade:305
 #: gnucash/gtkbuilder/dialog-order.glade:217
 #: gnucash/gtkbuilder/dialog-vendor.glade:185
-#: gnucash/report/reports/standard/new-aging.scm:59
+#: gnucash/report/reports/standard/new-aging.scm:60
 msgid "Active"
 msgstr "Активна"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:461
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:490
 msgctxt "Column letter for 'Active'"
 msgid "A"
 msgstr "A"
@@ -8363,31 +8386,31 @@ msgstr "Остання подія"
 msgid "Next Occur"
 msgstr "Наступна подія"
 
-#: gnucash/gnome-utils/window-main-summarybar.c:309
+#: gnucash/gnome-utils/window-main-summarybar.c:317
 #, c-format
 msgid "%s, Total:"
 msgstr "%s, Всього:"
 
-#: gnucash/gnome-utils/window-main-summarybar.c:312
+#: gnucash/gnome-utils/window-main-summarybar.c:320
 #, c-format
 msgid "%s, Non Currency Commodities Total:"
 msgstr "%s, Всього Невалютних Товарів:"
 
-#: gnucash/gnome-utils/window-main-summarybar.c:315
+#: gnucash/gnome-utils/window-main-summarybar.c:323
 #, c-format
 msgid "%s, Grand Total:"
 msgstr "%s, Загальний Підсумок:"
 
-#: gnucash/gnome-utils/window-main-summarybar.c:319
+#: gnucash/gnome-utils/window-main-summarybar.c:327
 #, c-format
 msgid "%s:"
 msgstr "%s:"
 
-#: gnucash/gnome-utils/window-main-summarybar.c:421
+#: gnucash/gnome-utils/window-main-summarybar.c:436
 msgid "Net Assets:"
 msgstr "Власний капітал:"
 
-#: gnucash/gnome-utils/window-main-summarybar.c:424
+#: gnucash/gnome-utils/window-main-summarybar.c:439
 msgid "Profits:"
 msgstr "Прибутки:"
 
@@ -9548,8 +9571,9 @@ msgstr ""
 "сьогоднішню дату як дату узгодження, не залежно від попередніх узгоджень."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.reconcile.gschema.xml.in:25
-#: gnucash/gtkbuilder/dialog-preferences.glade:2842
-msgid "Enable autoclear tools in reconciliation"
+#, fuzzy
+#| msgid "Enable autoclear tools in reconciliation"
+msgid "Enable auto-clear tools in reconciliation"
 msgstr "Увімкнути інструменти автоматичного погашення при узгодженні"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.reconcile.gschema.xml.in:26
@@ -9621,7 +9645,9 @@ msgstr ""
 "останнього запуску»."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:33
-msgid "This settings sets the sort column in the \"since last run\" dialog."
+#, fuzzy
+#| msgid "This settings sets the sort column in the \"since last run\" dialog."
+msgid "This setting sets the sort column in the \"since last run\" dialog."
 msgstr ""
 "Ці параметри визначають стовпчик впорядкування у вікні «З моменту останнього "
 "запуску»."
@@ -9632,7 +9658,10 @@ msgstr ""
 "Встановити напрямок впорядковування у вікні «З моменту останнього запуску»."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:38
-msgid "This settings sets the sort direction in the \"since last run\" dialog."
+#, fuzzy
+#| msgid ""
+#| "This settings sets the sort direction in the \"since last run\" dialog."
+msgid "This setting sets the sort direction in the \"since last run\" dialog."
 msgstr ""
 "Ці параметри встановлюють напрямок впорядковування у діалоговому вікні «З "
 "моменту останнього запуску»."
@@ -9666,7 +9695,9 @@ msgstr "За скільки днів попереджувати користув
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:59
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:60
-msgid "The number of months to be shown in editor."
+#, fuzzy
+#| msgid "The number of months to be shown in editor."
+msgid "The number of months to be shown in the editor."
 msgstr "Кількість місяців, дані щодо яких має бути показано у редакторі."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:64
@@ -10381,12 +10412,10 @@ msgstr ""
 "до поля значення."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:267
-#: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:412
 msgid "\"Jump\" behaviour when there are multiple splits"
 msgstr "Поведінка переходу, коли є кілька дроблень"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:268
-#: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:413
 msgid ""
 "Select how the \"Jump\" operation should behave when a transaction has "
 "multiple splits."
@@ -10671,11 +10700,10 @@ msgid "A chart's point style."
 msgstr ""
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:388
+#: gnucash/gtkbuilder/dialog-preferences.glade:3511
 msgid ""
-"This setting specifies what kind of a point style should charts use. In "
-"previous versions it was always the circle, as of now it is confiugrable to "
-"chose among varius rectangles, triangles, and such. Only applicable to line "
-"charts."
+"Select the symbol type used to indicate a point in line charts. Only "
+"applicable to line charts."
 msgstr ""
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:392
@@ -10685,8 +10713,8 @@ msgstr ""
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:393
 #: gnucash/gtkbuilder/dialog-preferences.glade:3542
 msgid ""
-"This setting specifies the default point's size (in pixels) displayed in "
-"charts. Only applicable to line charts."
+"Set the symbol size in pixels for default (when the pointer is not within "
+"the hover radius of the point) display. Only applicable to line charts."
 msgstr ""
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:397
@@ -10694,10 +10722,10 @@ msgid "A chart's hovered-point size."
 msgstr ""
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:398
+#: gnucash/gtkbuilder/dialog-preferences.glade:3570
 msgid ""
-"This setting specifies the hovered point's size (in pixels) displayed in "
-"charts. It tends to be bigger than the default (i.e. not hovered over) size. "
-"Only applicable to line charts."
+"Set the symbol size in pixels when the pointer is within the hover-radius of "
+"the point. Only applicable to line charts."
 msgstr ""
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:402
@@ -10707,9 +10735,8 @@ msgstr ""
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:403
 #: gnucash/gtkbuilder/dialog-preferences.glade:3623
 msgid ""
-"This setting specifies the point's hover radius (in pixels) which translates "
-"into the proximity of which the point / tooltip will be engaged. If set to "
-"zero, the user must precisely aim at that point."
+"Set the distance in pixels from the point that activates the hover symbol "
+"display for that point."
 msgstr ""
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:407
@@ -10721,7 +10748,21 @@ msgstr ""
 msgid ""
 "This setting specifies the size (in pixels) of an arrow (caret) that extends "
 "from a tooltip's body toward the data point. On a regular basis, a very "
-"small value - this setting's default has increased it significantly."
+"small value."
+msgstr ""
+
+#: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:412
+msgid "A choice of two locations for a grouped tooltip."
+msgstr ""
+
+#: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:413
+msgid ""
+"Some line- and barcharts display a tooltip showing numeric values of the "
+"points on a particular date. The tooltip can be a grouped one showing all of "
+"the points on that particular day or not-grouped, showing only the value at "
+"the nearest point. This preference controls the position of grouped "
+"tooltips. The average setting places it in the middle of the values on the "
+"day, nearest places it at the point nearest to the cursor position."
 msgstr ""
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:420
@@ -12209,8 +12250,12 @@ msgid "Accounts in %s"
 msgstr "Рахунки у %s"
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:476
+#, fuzzy
+#| msgid ""
+#| "If not satisfied with the available templates, please read the wiki page "
+#| "linked below and share your new or improved template."
 msgid ""
-"If not satisfied with the available templates, please read the wiki page "
+"If not satisfied with the available templates, please read the Wiki page "
 "linked below and share your new or improved template."
 msgstr ""
 "Якщо вам недостатньо доступних шаблонів, будь ласка, ознайомтеся зі "
@@ -13256,7 +13301,7 @@ msgstr "Готівковий рахунок"
 #: gnucash/register/ledger-core/gncEntryLedgerLoad.c:130
 #: gnucash/register/ledger-core/gncEntryLedgerModel.c:535
 #: gnucash/register/ledger-core/gncEntryLedgerModel.c:1095
-#: gnucash/report/report-utilities.scm:214 libgnucash/engine/Account.cpp:4334
+#: gnucash/report/report-utilities.scm:214 libgnucash/engine/Account.cpp:4315
 msgid "Cash"
 msgstr "Готівка"
 
@@ -14658,6 +14703,7 @@ msgstr "База даних"
 msgid "Password"
 msgstr "Пароль"
 
+#. The TCP port number for database connection
 #: gnucash/gtkbuilder/dialog-file-access.glade:286
 msgid "Port"
 msgstr "Порт"
@@ -16225,6 +16271,10 @@ msgstr ""
 "Завжди відкривати діалогове вікно узгодження, використовуючи сьогоднішню "
 "дату як дату узгодження, не залежно від попередніх узгоджень."
 
+#: gnucash/gtkbuilder/dialog-preferences.glade:2842
+msgid "Enable autoclear tools in reconciliation"
+msgstr "Увімкнути інструменти автоматичного погашення при узгодженні"
+
 #: gnucash/gtkbuilder/dialog-preferences.glade:2847
 msgid ""
 "Provides automatic clearing tools in the reconciliation window. Auto-clear "
@@ -16430,11 +16480,6 @@ msgstr "Лінійна діаграма"
 msgid "Point style"
 msgstr "Точки"
 
-#: gnucash/gtkbuilder/dialog-preferences.glade:3511
-msgid ""
-"Which style should represent a data point. Only applicable to line charts. "
-msgstr ""
-
 #: gnucash/gtkbuilder/dialog-preferences.glade:3531
 #, fuzzy
 #| msgid "Font size"
@@ -16443,13 +16488,6 @@ msgstr "Розмір шрифта"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3559
 msgid "Point hovered size"
-msgstr ""
-
-#: gnucash/gtkbuilder/dialog-preferences.glade:3570
-msgid ""
-"This setting specifies the hovered point's size (in pixels) displayed in "
-"charts. It tends to be bigger than the default (i.e. not hovered over) "
-"size.  Only applicable to line charts."
 msgstr ""
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3597
@@ -16469,7 +16507,7 @@ msgstr ""
 #: gnucash/gtkbuilder/dialog-preferences.glade:3668
 #, fuzzy
 #| msgid "Position of payee name"
-msgid "Position  (for grouped only)"
+msgid "Position (for grouped only)"
 msgstr "Позиція рядка одержувача"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3677
@@ -19274,7 +19312,7 @@ msgid "Unspecified"
 msgstr "Не вказано"
 
 #: gnucash/import-export/aqb/gnc-ab-utils.c:480
-#: gnucash/report/report-utilities.scm:213 libgnucash/engine/Account.cpp:4333
+#: gnucash/report/report-utilities.scm:213 libgnucash/engine/Account.cpp:4314
 msgid "Bank"
 msgstr "Банк"
 
@@ -19965,7 +20003,7 @@ msgstr "Файл успішно експортовано!\n"
 #: gnucash/import-export/csv-exp/csv-transactions-export.cpp:135
 #: gnucash/import-export/import-main-matcher.cpp:1912
 #: gnucash/report/reports/standard/register.scm:217
-#: libgnucash/engine/Split.cpp:1646 libgnucash/engine/Split.cpp:1663
+#: libgnucash/engine/Split.cpp:1657 libgnucash/engine/Split.cpp:1674
 msgid "-- Split Transaction --"
 msgstr "-- Транзакція з частин --"
 
@@ -21216,7 +21254,7 @@ msgstr "Зб. кап. (кор. т.)"
 #: gnucash/report/reports/standard/balance-sheet.scm:468
 #: gnucash/report/reports/standard/balsheet-pnl.scm:1041
 #: gnucash/report/reports/standard/budget-balance-sheet.scm:685
-#: libgnucash/app-utils/gnc-ui-util.cpp:639 libgnucash/engine/Account.cpp:4343
+#: libgnucash/app-utils/gnc-ui-util.cpp:640 libgnucash/engine/Account.cpp:4324
 msgid "Equity"
 msgstr "Маржа"
 
@@ -21226,7 +21264,7 @@ msgstr "Маржа"
 #: gnucash/report/reports/standard/balsheet-pnl.scm:1050
 #: gnucash/report/reports/standard/balsheet-pnl.scm:1065
 #: gnucash/report/reports/support/balsheet-eg.eguile.scm:189
-#: libgnucash/app-utils/gnc-ui-util.cpp:556
+#: libgnucash/app-utils/gnc-ui-util.cpp:557
 msgid "Retained Earnings"
 msgstr "Нерозподілений прибуток"
 
@@ -21633,7 +21671,7 @@ msgstr ">"
 #: gnucash/register/ledger-core/gncEntryLedgerModel.c:537
 #: gnucash/register/ledger-core/gncEntryLedgerModel.c:1097
 #: gnucash/register/ledger-core/split-register.c:2622
-#: libgnucash/engine/Account.cpp:158 libgnucash/engine/Account.cpp:172
+#: libgnucash/engine/Account.cpp:159 libgnucash/engine/Account.cpp:173
 msgid "Charge"
 msgstr "Витрата"
 
@@ -21930,8 +21968,8 @@ msgstr "Прийнято"
 #: gnucash/register/ledger-core/split-register.c:2675
 #: gnucash/register/ledger-core/split-register.c:2686
 #: gnucash/register/ledger-core/split-register.c:2718
-#: libgnucash/engine/Account.cpp:153 libgnucash/engine/Account.cpp:174
-#: libgnucash/engine/Account.cpp:182 libgnucash/engine/Account.cpp:183
+#: libgnucash/engine/Account.cpp:154 libgnucash/engine/Account.cpp:175
+#: libgnucash/engine/Account.cpp:183 libgnucash/engine/Account.cpp:184
 msgid "Increase"
 msgstr "Збільшення"
 
@@ -21940,8 +21978,8 @@ msgstr "Збільшення"
 #: gnucash/register/ledger-core/split-register.c:2676
 #: gnucash/register/ledger-core/split-register.c:2687
 #: gnucash/register/ledger-core/split-register.c:2719
-#: libgnucash/engine/Account.cpp:154 libgnucash/engine/Account.cpp:162
-#: libgnucash/engine/Account.cpp:163 libgnucash/engine/Account.cpp:173
+#: libgnucash/engine/Account.cpp:155 libgnucash/engine/Account.cpp:163
+#: libgnucash/engine/Account.cpp:164 libgnucash/engine/Account.cpp:174
 msgid "Decrease"
 msgstr "Зменшення"
 
@@ -21968,7 +22006,7 @@ msgid "Fee"
 msgstr "Винагорода"
 
 #: gnucash/register/ledger-core/split-register.c:2681
-#: libgnucash/engine/Account.cpp:179
+#: libgnucash/engine/Account.cpp:180
 msgid "Rebate"
 msgstr "Знижка"
 
@@ -24619,12 +24657,12 @@ msgstr ""
 "повідомлення)"
 
 #: gnucash/report/reports/standard/balsheet-eg.scm:376
-#: libgnucash/engine/Scrub.cpp:464
+#: libgnucash/engine/Scrub.cpp:238
 msgid "Imbalance"
 msgstr "Невідповідність"
 
 #: gnucash/report/reports/standard/balsheet-eg.scm:379
-#: libgnucash/engine/Scrub.cpp:125
+#: libgnucash/engine/Scrub.cpp:126
 msgid "Orphan"
 msgstr "Занедбаний"
 
@@ -24768,12 +24806,12 @@ msgid "Total For "
 msgstr "Всього "
 
 #: gnucash/report/reports/standard/balsheet-pnl.scm:1034
-#: libgnucash/engine/Account.cpp:4335
+#: libgnucash/engine/Account.cpp:4316
 msgid "Asset"
 msgstr "Активи"
 
 #: gnucash/report/reports/standard/balsheet-pnl.scm:1037
-#: libgnucash/engine/Account.cpp:4337
+#: libgnucash/engine/Account.cpp:4318
 msgid "Liability"
 msgstr "Заборгованість"
 
@@ -24799,7 +24837,7 @@ msgstr " до "
 #: gnucash/report/reports/standard/customer-summary.scm:286
 #: gnucash/report/reports/standard/net-charts.scm:359
 #: gnucash/report/reports/standard/net-charts.scm:405
-#: libgnucash/engine/Account.cpp:159 libgnucash/engine/Account.cpp:4342
+#: libgnucash/engine/Account.cpp:160 libgnucash/engine/Account.cpp:4323
 #: libgnucash/engine/gncInvoice.c:1099
 msgid "Expense"
 msgstr "Витрати"
@@ -25491,7 +25529,7 @@ msgstr "Показати внесок рахунків у частках від 
 #: gnucash/report/reports/standard/net-charts.scm:148
 msgid ""
 "Show all items, along the x-axis, in a grouped tooltip. Otherwise - only a "
-"single entry, as per coursor's nearest proximity."
+"single entry of the item nearest the cursor."
 msgstr ""
 
 #: gnucash/report/reports/standard/category-barchart.scm:194
@@ -25511,19 +25549,31 @@ msgstr "Початкова дата має передувати кінцевій
 msgid "Daily Average"
 msgstr "Добове середнє"
 
-#: gnucash/report/reports/standard/category-barchart.scm:534
+#: gnucash/report/reports/standard/category-barchart.scm:513
+#, fuzzy
+#| msgid "Negative amount format"
+msgid "Negative amounts detected"
+msgstr "Формат від'ємної суми"
+
+#: gnucash/report/reports/standard/category-barchart.scm:514
+msgid ""
+"Charting ratios cannot occur on accounts with negative balances. Please "
+"deselect the accounts with negative balances."
+msgstr ""
+
+#: gnucash/report/reports/standard/category-barchart.scm:533
 #, scheme-format
 msgid "Balances ~a"
 msgstr "Збалансовує ~a"
 
-#: gnucash/report/reports/standard/category-barchart.scm:669
-#: gnucash/report/reports/standard/category-barchart.scm:689
+#: gnucash/report/reports/standard/category-barchart.scm:668
+#: gnucash/report/reports/standard/category-barchart.scm:688
 #: gnucash/report/reports/standard/investment-lots.scm:136
 #: gnucash/report/trep-engine.scm:78 gnucash/report/trep-engine.scm:1853
 msgid "Grand Total"
 msgstr "Повна сума"
 
-#: gnucash/report/reports/standard/category-barchart.scm:703
+#: gnucash/report/reports/standard/category-barchart.scm:702
 #: gnucash/report/reports/standard/net-charts.scm:457
 msgid "No exportable data"
 msgstr "Немає придатних до експортування даних"
@@ -26054,7 +26104,7 @@ msgid ""
 msgstr "Включати чи ні рядок із зазначенням сальдо торговельних рахунків."
 
 #: gnucash/report/reports/standard/income-statement.scm:477
-#: libgnucash/engine/Account.cpp:4347 libgnucash/engine/Scrub.cpp:532
+#: libgnucash/engine/Account.cpp:4328 libgnucash/engine/Scrub.cpp:566
 msgid "Trading"
 msgstr "Торгівля"
 
@@ -26494,20 +26544,20 @@ msgstr ""
 "Невідповідності балансу можуть вказувати на те, що дроблення ще не включено "
 "до лоту"
 
-#: gnucash/report/reports/standard/investment-lots.scm:949
+#: gnucash/report/reports/standard/investment-lots.scm:952
 #, scheme-format
 msgid "  End price: ~a~a on ~a"
 msgstr "  Кінцева ціна: ~a~a на ~a"
 
-#: gnucash/report/reports/standard/investment-lots.scm:963
+#: gnucash/report/reports/standard/investment-lots.scm:966
 msgid "No price found"
 msgstr "Ціни не знайдено"
 
-#: gnucash/report/reports/standard/investment-lots.scm:1409
+#: gnucash/report/reports/standard/investment-lots.scm:1412
 msgid "split"
 msgstr "дроблення"
 
-#: gnucash/report/reports/standard/investment-lots.scm:1564
+#: gnucash/report/reports/standard/investment-lots.scm:1568
 #, scheme-format
 msgid ""
 "Warning: Above lot has ~a bought splits. Consider separating them into their "
@@ -26516,7 +26566,7 @@ msgstr ""
 "Попередження: вищий лот містить ~a дроблення купівлі. Вам варто відокремити "
 "їх у власні лоти."
 
-#: gnucash/report/reports/standard/investment-lots.scm:1573
+#: gnucash/report/reports/standard/investment-lots.scm:1577
 #, scheme-format
 msgid ""
 "Warning: Above lot's balance is negative on ~a. Consider removing the "
@@ -26525,11 +26575,11 @@ msgstr ""
 "Попередження: баланс вищого лоту є від'ємним на ~a. Вам варто вилучити з "
 "лоту відповідне дроблення продажу, а потім очистити його."
 
-#: gnucash/report/reports/standard/investment-lots.scm:1582
+#: gnucash/report/reports/standard/investment-lots.scm:1586
 msgid "Warning: Above lot's title is blank."
 msgstr "Попередження: заголовок вищого лоту є порожнім."
 
-#: gnucash/report/reports/standard/investment-lots.scm:1597
+#: gnucash/report/reports/standard/investment-lots.scm:1604
 #, scheme-format
 msgid ""
 "Warning: Above lot's computed gain ~a is not equal to the \"Realized Gain/"
@@ -26538,13 +26588,13 @@ msgstr ""
 "Попередження: обчислений прибуток вищого лоту ~a не дорівнює сумі дроблень "
 "«Отримані прибутки/витрати» ~a. Різниця: ~a"
 
-#: gnucash/report/reports/standard/investment-lots.scm:1616
+#: gnucash/report/reports/standard/investment-lots.scm:1623
 #, scheme-format
 msgid ""
 "Warning: ~a split(s) are not assigned to a lot. Do lots need to be scrubbed?"
 msgstr "Попередження: ~a дроблень не пов'язано із лотом. Слід очистити лоти?"
 
-#: gnucash/report/reports/standard/investment-lots.scm:1621
+#: gnucash/report/reports/standard/investment-lots.scm:1628
 #, scheme-format
 msgid ""
 "Warning: The following ~a split(s) are not assigned to a lot. Do lots need "
@@ -26553,12 +26603,12 @@ msgstr ""
 "Попередження: наведені нижче ~a дроблень не пов'язано із лотом. Слід "
 "очистити лоти?"
 
-#: gnucash/report/reports/standard/investment-lots.scm:1638
+#: gnucash/report/reports/standard/investment-lots.scm:1645
 #, scheme-format
 msgid ": amount ~a, value ~a"
 msgstr ": сума ~a, значення ~a"
 
-#: gnucash/report/reports/standard/investment-lots.scm:1658
+#: gnucash/report/reports/standard/investment-lots.scm:1665
 #, scheme-format
 msgid ""
 "Warning: End amount ~a is not equal to actual account balance ~a. "
@@ -26567,12 +26617,12 @@ msgstr ""
 "Попередження: кінцева сума ~a не дорівнює наявному балансу рахунку ~a. "
 "Різниця: ~a. Лоти слід очистити?"
 
-#: gnucash/report/reports/standard/investment-lots.scm:2260
+#: gnucash/report/reports/standard/investment-lots.scm:2271
 #, scheme-format
 msgid "~a, ~a"
 msgstr "~a, ~a"
 
-#: gnucash/report/reports/standard/investment-lots.scm:2285
+#: gnucash/report/reports/standard/investment-lots.scm:2296
 msgid "Account Lot Gains"
 msgstr "Прибутки за лотами рахунку"
 
@@ -27024,15 +27074,21 @@ msgid "Show zero balance items"
 msgstr "Показувати елементи з нульовим балансом"
 
 #: gnucash/report/reports/standard/new-aging.scm:43
+#, fuzzy
+#| msgid "Show full account names (including parent accounts)."
+msgid "Show all owners including inactive"
+msgstr "Показувати повні назви рахунків (включаючи батьківські)."
+
+#: gnucash/report/reports/standard/new-aging.scm:44
 #: gnucash/report/reports/standard/new-owner-report.scm:46
 msgid "Due or Post Date"
 msgstr "Дата призначення або надсилання"
 
-#: gnucash/report/reports/standard/new-aging.scm:46
+#: gnucash/report/reports/standard/new-aging.scm:47
 msgid "Address Source"
 msgstr "Адреса, джерело"
 
-#: gnucash/report/reports/standard/new-aging.scm:50
+#: gnucash/report/reports/standard/new-aging.scm:51
 msgid ""
 "Display Address Name. This, and other fields, may be useful if copying this "
 "report to a spreadsheet for use in a mail merge."
@@ -27040,51 +27096,51 @@ msgstr ""
 "Показувати адресу. Це та інші поля можуть бути корисним при копіювання цього "
 "звіту до електронної таблиці для використання у поштовому об'єднанні."
 
-#: gnucash/report/reports/standard/new-aging.scm:52
+#: gnucash/report/reports/standard/new-aging.scm:53
 msgid "Display Address 1."
 msgstr "Показувати адресу 1."
 
-#: gnucash/report/reports/standard/new-aging.scm:53
+#: gnucash/report/reports/standard/new-aging.scm:54
 msgid "Display Address 2."
 msgstr "Показувати адресу 2."
 
-#: gnucash/report/reports/standard/new-aging.scm:54
+#: gnucash/report/reports/standard/new-aging.scm:55
 msgid "Display Address 3."
 msgstr "Показувати адресу 3."
 
-#: gnucash/report/reports/standard/new-aging.scm:55
+#: gnucash/report/reports/standard/new-aging.scm:56
 msgid "Display Address 4."
 msgstr "Показувати адресу 4."
 
-#: gnucash/report/reports/standard/new-aging.scm:56
+#: gnucash/report/reports/standard/new-aging.scm:57
 msgid "Address Phone"
 msgstr "Адреса, телефон"
 
-#: gnucash/report/reports/standard/new-aging.scm:56
+#: gnucash/report/reports/standard/new-aging.scm:57
 msgid "Display Phone."
 msgstr "Показувати телефон."
 
-#: gnucash/report/reports/standard/new-aging.scm:57
+#: gnucash/report/reports/standard/new-aging.scm:58
 msgid "Address Fax"
 msgstr "Адреса, факс"
 
-#: gnucash/report/reports/standard/new-aging.scm:57
+#: gnucash/report/reports/standard/new-aging.scm:58
 msgid "Display Fax."
 msgstr "Показувати факс."
 
-#: gnucash/report/reports/standard/new-aging.scm:58
+#: gnucash/report/reports/standard/new-aging.scm:59
 msgid "Address Email"
 msgstr "Адреса, електронна пошта"
 
-#: gnucash/report/reports/standard/new-aging.scm:58
+#: gnucash/report/reports/standard/new-aging.scm:59
 msgid "Display Email."
 msgstr "Показувати адресу електронної пошти."
 
-#: gnucash/report/reports/standard/new-aging.scm:59
+#: gnucash/report/reports/standard/new-aging.scm:60
 msgid "Display Active status."
 msgstr "Показувати стан активності."
 
-#: gnucash/report/reports/standard/new-aging.scm:61
+#: gnucash/report/reports/standard/new-aging.scm:62
 msgid ""
 "No valid A/Payable or A/Receivable account found. Please ensure valid AP/AR "
 "account exists."
@@ -27092,108 +27148,115 @@ msgstr ""
 "Не знайдено коректних рахунків A/Payable або A/Receivable. Будь ласка, "
 "переконайтеся, що існує коректний рахунок AP/AR."
 
-#: gnucash/report/reports/standard/new-aging.scm:64
+#: gnucash/report/reports/standard/new-aging.scm:65
 msgid ""
 "A/Payable or A/Receivable accounts exist but have no suitable transactions."
 msgstr ""
 "Існують рахунки A/Payable або A/Receivable, але немає відповідних транзакцій."
 
-#: gnucash/report/reports/standard/new-aging.scm:89
+#: gnucash/report/reports/standard/new-aging.scm:90
 msgid "Sort companies by."
 msgstr "Критерій упорядковування компаній."
 
-#: gnucash/report/reports/standard/new-aging.scm:92
+#: gnucash/report/reports/standard/new-aging.scm:93
 msgid "Name of the company"
 msgstr "Назва компанії"
 
-#: gnucash/report/reports/standard/new-aging.scm:93
+#: gnucash/report/reports/standard/new-aging.scm:94
 msgid "Total amount owed to/from Company"
 msgstr "Загальна сума боргу компанії/перед компанією"
 
-#: gnucash/report/reports/standard/new-aging.scm:94
+#: gnucash/report/reports/standard/new-aging.scm:95
 msgid "Bracket Total Owed"
 msgstr "Загалом позичено у категорії"
 
-#: gnucash/report/reports/standard/new-aging.scm:97
+#: gnucash/report/reports/standard/new-aging.scm:98
 msgid "Sort order."
 msgstr "Порядок."
 
-#: gnucash/report/reports/standard/new-aging.scm:105
+#: gnucash/report/reports/standard/new-aging.scm:106
 msgid "Show all vendors/customers even if they have a zero balance."
 msgstr ""
 "Показувати усіх постачальників/клієнтів, навіть якщо у них нульовий баланс."
 
-#: gnucash/report/reports/standard/new-aging.scm:109
+#: gnucash/report/reports/standard/new-aging.scm:111
+#, fuzzy
+#| msgid "Show all vendors/customers even if they have a zero balance."
+msgid "Show all vendors/customers including inactive ones"
+msgstr ""
+"Показувати усіх постачальників/клієнтів, навіть якщо у них нульовий баланс."
+
+#: gnucash/report/reports/standard/new-aging.scm:114
 #: gnucash/report/reports/standard/new-owner-report.scm:976
 msgid "Leading date."
 msgstr "Основна дата."
 
-#: gnucash/report/reports/standard/new-aging.scm:145
+#: gnucash/report/reports/standard/new-aging.scm:150
 msgctxt "One-letter indication for 'yes'"
 msgid "Y"
 msgstr "Т"
 
-#: gnucash/report/reports/standard/new-aging.scm:145
+#: gnucash/report/reports/standard/new-aging.scm:150
 msgctxt "One-letter indication for 'no'"
 msgid "N"
 msgstr "Н"
 
-#: gnucash/report/reports/standard/new-aging.scm:178
+#: gnucash/report/reports/standard/new-aging.scm:183
 #: gnucash/report/reports/standard/new-owner-report.scm:337
 msgid "Current"
 msgstr "Поточний"
 
-#: gnucash/report/reports/standard/new-aging.scm:179
+#: gnucash/report/reports/standard/new-aging.scm:184
 #: gnucash/report/reports/standard/new-owner-report.scm:338
 msgid "0-30 days"
 msgstr "0-30 днів"
 
-#: gnucash/report/reports/standard/new-aging.scm:180
+#: gnucash/report/reports/standard/new-aging.scm:185
 #: gnucash/report/reports/standard/new-owner-report.scm:339
 msgid "31-60 days"
 msgstr "31-60 днів"
 
-#: gnucash/report/reports/standard/new-aging.scm:181
+#: gnucash/report/reports/standard/new-aging.scm:186
 #: gnucash/report/reports/standard/new-owner-report.scm:340
 msgid "61-90 days"
 msgstr "61-90 днів"
 
-#: gnucash/report/reports/standard/new-aging.scm:182
+#: gnucash/report/reports/standard/new-aging.scm:187
 #: gnucash/report/reports/standard/new-owner-report.scm:341
 msgid "91+ days"
 msgstr "91+ днів"
 
-#: gnucash/report/reports/standard/new-aging.scm:321
+#: gnucash/report/reports/standard/new-aging.scm:331
 #: gnucash/report/reports/standard/new-owner-report.scm:565
 msgid "Please note some transactions were not processed"
 msgstr "Будь ласка, зауважте, що деякі транзакції не було оброблено"
 
-#: gnucash/report/reports/standard/new-aging.scm:354
+#: gnucash/report/reports/standard/new-aging.scm:364
 #, scheme-format
 msgid "Invalid Txn Type ~a"
 msgstr "Некоректний тип Txn ~a"
 
-#: gnucash/report/reports/standard/new-aging.scm:364
+#: gnucash/report/reports/standard/new-aging.scm:374
 msgid "Payment has no owner"
 msgstr "У сплати немає власника"
 
-#: gnucash/report/reports/standard/new-aging.scm:392
+#: gnucash/report/reports/standard/new-aging.scm:405
 msgid "Address source."
 msgstr "Джерело адреси."
 
-#: gnucash/report/reports/standard/new-aging.scm:395
+#: gnucash/report/reports/standard/new-aging.scm:408
 msgid "Billing address"
 msgstr "Адреса рахунку"
 
-#: gnucash/report/reports/standard/new-aging.scm:396
+#: gnucash/report/reports/standard/new-aging.scm:409
 msgid "Shipping address"
 msgstr "Адреса отримувача"
 
-#: gnucash/report/reports/standard/new-aging.scm:410
+#: gnucash/report/reports/standard/new-aging.scm:423
 msgid "Payable Aging"
 msgstr "Термін платежу"
 
-#: gnucash/report/reports/standard/new-aging.scm:419
+#: gnucash/report/reports/standard/new-aging.scm:432
 msgid "Receivable Aging"
 msgstr "Термін отримання платежу"
 
@@ -27703,12 +27766,12 @@ msgstr ""
 "Зауважте, що дати, вказані у параметрах, стосуватимуться дати узгодження."
 
 #: gnucash/report/reports/standard/reconcile-report.scm:85
-#: libgnucash/engine/Account.cpp:149
+#: libgnucash/engine/Account.cpp:150
 msgid "Funds In"
 msgstr "Вхід фондів"
 
 #: gnucash/report/reports/standard/reconcile-report.scm:92
-#: libgnucash/engine/Account.cpp:169
+#: libgnucash/engine/Account.cpp:170
 msgid "Funds Out"
 msgstr "Вихід фондів"
 
@@ -27718,7 +27781,7 @@ msgstr "Звіт щодо звірки"
 
 #: gnucash/report/reports/standard/register.scm:147
 #: gnucash/report/reports/standard/register.scm:374
-#: libgnucash/engine/gnc-lot.cpp:776
+#: libgnucash/engine/gnc-lot.cpp:777
 msgid "Lot"
 msgstr "Лот"
 
@@ -30268,7 +30331,9 @@ msgstr "Фільтрування рахунків"
 
 #: gnucash/ui/gnc-plugin-page-account-tree.ui:217
 #: gnucash/ui/gnc-plugin-page-account-tree.ui:387
-msgid "Edit _Account"
+#, fuzzy
+#| msgid "Edit _Account"
+msgid "Edit _Account…"
 msgstr "Змінити параметри _рахунку"
 
 #: gnucash/ui/gnc-plugin-page-account-tree.ui:241
@@ -30831,9 +30896,13 @@ msgstr "За_планувати…"
 #: gnucash/ui/gnc-plugin-page-register.ui:434
 #: gnucash/ui/gnc-plugin-page-register.ui:546
 #: gnucash/ui/gnc-plugin-page-register.ui:849
+#, fuzzy
+#| msgid ""
+#| "Create a Scheduled Transaction with the current transaction as a template "
+#| "or edit the Scheduled Transaction that current transaction was created by."
 msgid ""
 "Create a Scheduled Transaction with the current transaction as a template or "
-"edit the Scheduled Transaction that current transaction was created by."
+"edit the Scheduled Transaction that created the current transaction."
 msgstr ""
 "Створити заплановану транзакцію, використовуючи поточну транзакцію як шаблон "
 "або редагувати заплановану транзакцію, на основі якої було створено поточну "
@@ -31024,9 +31093,13 @@ msgstr "Вилучити виділену заплановану транзак�
 
 #: gnucash/ui/gnc-plugin-page-sx-list.ui:73
 #: gnucash/ui/gnc-plugin-page-sx-list.ui:216
+#, fuzzy
+#| msgid ""
+#| "Run the selected scheduled transaction. If no transactions are scheduled "
+#| "to be entered, the next occurrence is used"
 msgid ""
 "Run the selected scheduled transaction. If no transactions are scheduled to "
-"be entered, the next occurrence is used"
+"be entered, the next occurrence is used."
 msgstr ""
 "Виконати позначену заплановану операцію. Якщо немає потреби у введенні "
 "запланованих операцій, буде використано наступне повторення"
@@ -31072,8 +31145,10 @@ msgid "_Postpone"
 msgstr "_Відкласти"
 
 #: gnucash/ui/gnc-reconcile-window.ui:24
-msgid "_Autoclear"
-msgstr "_Автопогашення"
+#, fuzzy
+#| msgid "Auto-clear"
+msgid "_Auto-clear"
+msgstr "Автоперевірка"
 
 #: gnucash/ui/gnc-reconcile-window.ui:38
 msgid "_Open Account"
@@ -31429,42 +31504,42 @@ msgstr "Баланс %s %s є нижчим за нижнє обмеження %s
 msgid "%s balance of %s should be zero."
 msgstr "Баланс %s дорівнює %s має бути нульовим."
 
-#: libgnucash/app-utils/gnc-ui-util.cpp:474
+#: libgnucash/app-utils/gnc-ui-util.cpp:475
 msgctxt "Reconciled flag 'not cleared'"
 msgid "n"
 msgstr "н"
 
-#: libgnucash/app-utils/gnc-ui-util.cpp:476
+#: libgnucash/app-utils/gnc-ui-util.cpp:477
 msgctxt "Reconciled flag 'cleared'"
 msgid "c"
 msgstr "о"
 
-#: libgnucash/app-utils/gnc-ui-util.cpp:478
+#: libgnucash/app-utils/gnc-ui-util.cpp:479
 msgctxt "Reconciled flag 'reconciled'"
 msgid "y"
 msgstr "y"
 
-#: libgnucash/app-utils/gnc-ui-util.cpp:480
+#: libgnucash/app-utils/gnc-ui-util.cpp:481
 msgctxt "Reconciled flag 'frozen'"
 msgid "f"
 msgstr "з"
 
-#: libgnucash/app-utils/gnc-ui-util.cpp:482
+#: libgnucash/app-utils/gnc-ui-util.cpp:483
 msgctxt "Reconciled flag 'void'"
 msgid "v"
 msgstr "п"
 
-#: libgnucash/app-utils/gnc-ui-util.cpp:522
+#: libgnucash/app-utils/gnc-ui-util.cpp:523
 msgctxt "Document Link flag for 'web'"
 msgid "w"
 msgstr "і"
 
-#: libgnucash/app-utils/gnc-ui-util.cpp:524
+#: libgnucash/app-utils/gnc-ui-util.cpp:525
 msgctxt "Document Link flag for 'file'"
 msgid "f"
 msgstr "ф"
 
-#: libgnucash/app-utils/gnc-ui-util.cpp:553
+#: libgnucash/app-utils/gnc-ui-util.cpp:554
 msgid "Opening Balances"
 msgstr "Початкове сальдо"
 
@@ -31536,23 +31611,23 @@ msgstr[1] "Вказані нижче файли не вдалося пересу
 msgstr[2] "Вказані нижче файли не вдалося пересунути до {1}:"
 msgstr[3] "Вказаний нижче файл не вдалося пересунути до {1}:"
 
-#: libgnucash/engine/Account.cpp:150
+#: libgnucash/engine/Account.cpp:151
 msgid "Deposit"
 msgstr "Депозит"
 
-#: libgnucash/engine/Account.cpp:151
+#: libgnucash/engine/Account.cpp:152
 msgid "Receive"
 msgstr "Отримати"
 
-#: libgnucash/engine/Account.cpp:170
+#: libgnucash/engine/Account.cpp:171
 msgid "Withdrawal"
 msgstr "Знято"
 
-#: libgnucash/engine/Account.cpp:171
+#: libgnucash/engine/Account.cpp:172
 msgid "Spend"
 msgstr "Використати"
 
-#: libgnucash/engine/Account.cpp:249
+#: libgnucash/engine/Account.cpp:250
 #, c-format
 msgid ""
 "The separator character \"%s\" is used in one or more account names.\n"
@@ -31571,40 +31646,40 @@ msgstr ""
 "Нижче наведено список некоректних назв рахунків:\n"
 "%s"
 
-#: libgnucash/engine/Account.cpp:4336
+#: libgnucash/engine/Account.cpp:4317
 msgid "Credit Card"
 msgstr "Кредитна картка"
 
-#: libgnucash/engine/Account.cpp:4338
+#: libgnucash/engine/Account.cpp:4319
 msgid "Stock"
 msgstr "Акція"
 
-#: libgnucash/engine/Account.cpp:4339
+#: libgnucash/engine/Account.cpp:4320
 msgid "Mutual Fund"
 msgstr "Пайовий інвестиційний фонд"
 
-#: libgnucash/engine/Account.cpp:4344
+#: libgnucash/engine/Account.cpp:4325
 msgid "A/Receivable"
 msgstr "А/Отримання"
 
-#: libgnucash/engine/Account.cpp:4345
+#: libgnucash/engine/Account.cpp:4326
 msgid "A/Payable"
 msgstr "А/Оплата"
 
-#: libgnucash/engine/Account.cpp:4346
+#: libgnucash/engine/Account.cpp:4327
 msgid "Root"
 msgstr "Корінь"
 
-#: libgnucash/engine/Account.cpp:4786
+#: libgnucash/engine/Account.cpp:4767
 msgid "Orphaned Gains"
 msgstr "Втрачені прибутки"
 
-#: libgnucash/engine/Account.cpp:4800 libgnucash/engine/cap-gains.cpp:800
+#: libgnucash/engine/Account.cpp:4781 libgnucash/engine/cap-gains.cpp:800
 #: libgnucash/engine/cap-gains.cpp:805 libgnucash/engine/cap-gains.cpp:806
 msgid "Realized Gain/Loss"
 msgstr "Отримані прибутки/втрати"
 
-#: libgnucash/engine/Account.cpp:4802
+#: libgnucash/engine/Account.cpp:4783
 msgid ""
 "Realized Gains or Losses from Commodity or Trading Accounts that haven't "
 "been recorded elsewhere."
@@ -31713,141 +31788,154 @@ msgid "Motley Fool"
 msgstr "Строкатий дурень"
 
 #: libgnucash/engine/gnc-commodity.cpp:211
+#, fuzzy
+#| msgctxt "FQ Source"
+#| msgid "NSE (National Stock Exchange), IN"
+msgctxt "FQ Source"
+msgid "National Pension Scheme, IN"
+msgstr "NSE (Національна фондова біржа), IN"
+
+#: libgnucash/engine/gnc-commodity.cpp:212
 msgctxt "FQ Source"
 msgid "New Zealand stock eXchange, NZ"
 msgstr "Новозеландська фондова біржа, Нова Зеландія"
 
-#: libgnucash/engine/gnc-commodity.cpp:212
+#: libgnucash/engine/gnc-commodity.cpp:213
 msgctxt "FQ Source"
 msgid "NSE (National Stock Exchange), IN"
 msgstr "NSE (Національна фондова біржа), IN"
 
-#: libgnucash/engine/gnc-commodity.cpp:213
+#: libgnucash/engine/gnc-commodity.cpp:214
 msgctxt "FQ Source"
 msgid "OnVista, DE"
 msgstr "On Vista, DE"
 
-#: libgnucash/engine/gnc-commodity.cpp:214
+#: libgnucash/engine/gnc-commodity.cpp:215
 msgctxt "FQ Source"
 msgid "Paris Stock Exchange/Boursorama, FR"
 msgstr "Паризька фондова біржа/Boursorama, FR"
 
-#: libgnucash/engine/gnc-commodity.cpp:215
+#: libgnucash/engine/gnc-commodity.cpp:216
 msgctxt "FQ Source"
 msgid "S-Investor, DE"
 msgstr "S-Інвестор, DE"
 
-#: libgnucash/engine/gnc-commodity.cpp:216
+#: libgnucash/engine/gnc-commodity.cpp:217
 msgctxt "FQ Source"
 msgid "Sharenet, ZA"
 msgstr "Шаренет, З.А"
 
-#: libgnucash/engine/gnc-commodity.cpp:217
+#: libgnucash/engine/gnc-commodity.cpp:218
 msgctxt "FQ Source"
 msgid "SIX Swiss Exchange shares, CH"
 msgstr "Акції SIX Swiss Exchange, CH"
 
-#: libgnucash/engine/gnc-commodity.cpp:218
+#: libgnucash/engine/gnc-commodity.cpp:219
 msgctxt "FQ Source"
 msgid "StockData"
 msgstr "Stock Data"
 
-#: libgnucash/engine/gnc-commodity.cpp:219
+#: libgnucash/engine/gnc-commodity.cpp:220
 msgctxt "FQ Source"
 msgid "Stooq, PL"
 msgstr "Stooq PL"
 
-#: libgnucash/engine/gnc-commodity.cpp:220
+#: libgnucash/engine/gnc-commodity.cpp:221
 msgctxt "FQ Source"
 msgid "Swiss Fund Data AG, CH"
 msgstr "Swiss Fund Data AG, Швейцарія"
 
-#: libgnucash/engine/gnc-commodity.cpp:221
+#: libgnucash/engine/gnc-commodity.cpp:222
 msgctxt "FQ Source"
 msgid "Tesouro Direto bonds, BR"
 msgstr "Облігації Tesouro Direto, BR"
 
-#: libgnucash/engine/gnc-commodity.cpp:222
+#: libgnucash/engine/gnc-commodity.cpp:223
 msgctxt "FQ Source"
 msgid "Toronto Stock eXchange, CA"
 msgstr "Фондова біржа Торонто, Каліфорнія"
 
-#: libgnucash/engine/gnc-commodity.cpp:223
+#: libgnucash/engine/gnc-commodity.cpp:224
 msgctxt "FQ Source"
 msgid "Tradegate, DE"
 msgstr "Trade gate, DE"
 
-#: libgnucash/engine/gnc-commodity.cpp:224
+#: libgnucash/engine/gnc-commodity.cpp:225
 msgctxt "FQ Source"
 msgid "Treasury Direct bonds, US"
 msgstr "Прямі казначейські облігації США"
 
-#: libgnucash/engine/gnc-commodity.cpp:225
+#: libgnucash/engine/gnc-commodity.cpp:226
 msgctxt "FQ Source"
 msgid "Twelve Data"
 msgstr "Дванадцять даних"
 
-#: libgnucash/engine/gnc-commodity.cpp:226
+#: libgnucash/engine/gnc-commodity.cpp:227
 msgctxt "FQ Source"
 msgid "Union Investment, DE"
 msgstr "Союз Інвестиції, DE"
 
-#: libgnucash/engine/gnc-commodity.cpp:227
+#: libgnucash/engine/gnc-commodity.cpp:228
 msgctxt "FQ Source"
 msgid "US Savings Bonds, US"
 msgstr "Ощадні облігації США, США"
 
-#: libgnucash/engine/gnc-commodity.cpp:228
+#: libgnucash/engine/gnc-commodity.cpp:229
 msgctxt "FQ Source"
 msgid "US Govt. Thrift Savings Plan"
 msgstr "Уряд США План заощаджень"
 
-#: libgnucash/engine/gnc-commodity.cpp:229
+#: libgnucash/engine/gnc-commodity.cpp:230
 msgctxt "FQ Source"
 msgid "XETRA, DE"
 msgstr "XETRA, DE"
 
-#: libgnucash/engine/gnc-commodity.cpp:230
+#: libgnucash/engine/gnc-commodity.cpp:231
 msgctxt "FQ Source"
 msgid "Yahoo as JSON"
 msgstr "Yahoo як JSON"
 
-#: libgnucash/engine/gnc-commodity.cpp:231
+#: libgnucash/engine/gnc-commodity.cpp:232
 msgctxt "FQ Source"
 msgid "Yahoo Web"
 msgstr "Інтернет Yahoo"
 
-#: libgnucash/engine/gnc-commodity.cpp:232
+#: libgnucash/engine/gnc-commodity.cpp:233
 msgctxt "FQ Source"
 msgid "YH Finance (FinanceAPI)"
 msgstr "YH Фінанси (FinanceAPI)"
 
-#: libgnucash/engine/gnc-commodity.cpp:238
+#: libgnucash/engine/gnc-commodity.cpp:239
 msgctxt "FQ Source"
 msgid "Canada (Alphavantage, TMX)"
 msgstr "Канада (Alphavantage, TMX)"
 
-#: libgnucash/engine/gnc-commodity.cpp:239
+#: libgnucash/engine/gnc-commodity.cpp:240
 msgctxt "FQ Source"
 msgid "Europe (ASEGR, Bourso, …)"
 msgstr "Європа (ASEGR, Bourso, …)"
 
-#: libgnucash/engine/gnc-commodity.cpp:240
+#: libgnucash/engine/gnc-commodity.cpp:241
+msgctxt "FQ Source"
+msgid "Germany (Comdirect, Consorsbank, …)"
+msgstr ""
+
+#: libgnucash/engine/gnc-commodity.cpp:242
 msgctxt "FQ Source"
 msgid "India (BSEIndia, NSEIndia)"
 msgstr "Індія (BSEIndia, NSEIndia)"
 
-#: libgnucash/engine/gnc-commodity.cpp:241
+#: libgnucash/engine/gnc-commodity.cpp:243
 msgctxt "FQ Source"
 msgid "Nasdaq (Alphavantage, FinanceAPI, …)"
 msgstr "Nasdaq (Alpha vantage, FinanceAPI, …)"
 
-#: libgnucash/engine/gnc-commodity.cpp:242
+#: libgnucash/engine/gnc-commodity.cpp:244
 msgctxt "FQ Source"
 msgid "NYSE (Alphavantage, FinanceAPI, …)"
 msgstr "NYSE (Alpha vantage, FinanceAPI, …)"
 
-#: libgnucash/engine/gnc-commodity.cpp:243
+#: libgnucash/engine/gnc-commodity.cpp:245
 #, fuzzy
 #| msgctxt "FQ Source"
 #| msgid "U.K. Funds (FTfunds, MorningstarUK)"
@@ -31855,7 +31943,7 @@ msgctxt "FQ Source"
 msgid "U.K. Funds (FTfunds)"
 msgstr "Фонди Великобританії (FTfunds, MorningstarUK)"
 
-#: libgnucash/engine/gnc-commodity.cpp:244
+#: libgnucash/engine/gnc-commodity.cpp:246
 msgctxt "FQ Source"
 msgid "USA (Alphavantage, FinanceAPI, …)"
 msgstr "США (Alpha vantage, FinanceAPI, …)"
@@ -31936,7 +32024,7 @@ msgid "Generated from an invoice. Try unposting the invoice."
 msgstr ""
 "Створено з рахунку-фактури. Спробуйте скасувати введення рахунка-фактури."
 
-#: libgnucash/engine/gncInvoice.c:2143
+#: libgnucash/engine/gncInvoice.c:2149
 msgid " (posted)"
 msgstr " (відіслано)"
 
@@ -32362,7 +32450,7 @@ msgstr "Типовий формат дати, що використовуєть�
 msgid "The electronic tax number of your business"
 msgstr "Електронний номер податку ля вашої фірми"
 
-#: libgnucash/engine/gncOrder.c:546
+#: libgnucash/engine/gncOrder.c:549
 msgid " (closed)"
 msgstr " (закритий)"
 
@@ -32488,27 +32576,27 @@ msgstr "Перевіряємо бізнес-лоти у рахунку %s: %u з
 msgid "Checking business splits in account %s: %u of %u"
 msgstr "Перевіряємо бізнес-дроблення у рахунку %s: %u з %u"
 
-#: libgnucash/engine/Scrub.cpp:146
+#: libgnucash/engine/Scrub.cpp:147
 #, c-format
 msgid "Looking for orphans in transaction: %u of %zu"
 msgstr "Шукаємо осиротілі записи у транзакції: %u з %zu"
 
-#: libgnucash/engine/Scrub.cpp:357
+#: libgnucash/engine/Scrub.cpp:394
 #, c-format
 msgid "Looking for imbalances in transaction date %s: %u of %zu"
 msgstr "Шукаємо дизбаланси на дату транзакції %s: %u з %zu"
 
-#: libgnucash/engine/Split.cpp:1679
+#: libgnucash/engine/Split.cpp:1690
 msgctxt ""
 "Displayed account code of the other account in a multi-split transaction"
 msgid "Split"
 msgstr "Частинами"
 
-#: libgnucash/engine/Transaction.cpp:2522
+#: libgnucash/engine/Transaction.cpp:2525
 msgid "Voided transaction"
 msgstr "Порожні транзакції"
 
-#: libgnucash/engine/Transaction.cpp:2529
+#: libgnucash/engine/Transaction.cpp:2532
 msgid "Transaction Voided"
 msgstr "Порожні транзакції"
 

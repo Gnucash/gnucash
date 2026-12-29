@@ -211,6 +211,11 @@ set(test_qof_log_SOURCES
 gnc_add_test(test-qof-log "${test_qof_log_SOURCES}"
   gtest_engine_INCLUDES gtest_old_engine_LIBS)
 
+set(test_scrub_SOURCES
+  gtest-scrub.cpp)
+gnc_add_test(test-scrub "${test_scrub_SOURCES}"
+  gtest_engine_INCLUDES gtest_old_engine_LIBS)
+
 set(test_gnc_option_SOURCES
   gtest-gnc-option.cpp
   gtest-gnc-optiondb.cpp)
@@ -231,6 +236,7 @@ set(test_engine_SOURCES_DIST
         gtest-qofquerycore.cpp
         gtest-qofevent.cpp
         gtest-qoflog.cpp
+        gtest-scrub.cpp
         test-account-object.cpp
         test-address.c
         test-business.c

@@ -20,7 +20,6 @@
 
 #include <Windows.h>
 #include <fcntl.h>
-#include <locale.h>
 #include <glib/gi18n.h>
 #include "gnucash-locale-platform.h"
 
@@ -66,31 +65,38 @@ rectify_iso(const char* envvar, const char* locale,
 static void
 rectify_environment_charset(const char* envvar)
 {
-  if (!(envvar && *envvar))
-    return;
-  if (strcmp (envvar, "LANG") && strncmp (envvar, "LC_", 3))
-    return;
-  char* saveptr;
-  char* varval = getenv (envvar);
-  if (!varval || !*varval)
-    return;
-  char* locale = strtok_r (varval, ".", &saveptr);
-  char* dot = strtok_r (NULL, "@", &saveptr);
+    if (!(envvar && *envvar))
+        return;
+    if (strcmp (envvar, "LANG") && strncmp (envvar, "LC_", 3))
+        return;
 
-  if (!dot) //strsep didn't find a .
-    return;
+    char* varval = g_strdup (getenv (envvar));
 
-  char* rest = strtok_r (NULL, "@", &saveptr);
+    if (!varval)
+        return;
 
-  if ((strncasecmp (dot, "utf", 3) == 0 || strncasecmp (dot, "ucs", 3) == 0) &&
-      dot[3] != '-')
-    return rectify_utf (envvar, locale, dot, rest);
+    if (*varval)
+    {
+        char* saveptr = NULL;
+        char* locale = strtok_r (varval, ".", &saveptr);
+        char* dot = strtok_r (NULL, "@", &saveptr);
 
-  if (strncasecmp (dot, "iso", 3) == 0 && strlen (dot) >= 8 &&
-      dot[3] != '-' && dot[8] != '-')
-    return rectify_iso (envvar, locale, dot, rest);
+        if (dot)
+        {
+            char* rest = strtok_r (NULL, "@", &saveptr);
 
-  //Otherwise do nothing
+            if ((strncasecmp (dot, "utf", 3) == 0 ||
+                 strncasecmp (dot, "ucs", 3) == 0) &&
+                dot[3] != '-')
+                rectify_utf (envvar, locale, dot, rest);
+            else if (strncasecmp (dot, "iso", 3) == 0 &&
+                     strlen (dot) >= 8 &&
+                     dot[3] != '-' && dot[8] != '-')
+                rectify_iso (envvar, locale, dot, rest);
+        }
+    }
+
+    g_free (varval);
 }
 
 /* If one of the Unix locale variables LC_ALL, LC_MESSAGES, or LANG is
@@ -119,19 +125,22 @@ set_platform_locale(void)
       ((locale = getenv ("LC_MESSAGES")) != NULL && locale[0] != '\0') ||
       ((locale = getenv ("LANG")) != NULL && locale[0] != '\0'))
     {
+        locale = g_strdup (locale);
         gunichar2* wlocale = NULL;
-        int len = 0;
-        len = strchr(locale, '.') - locale;
-        locale[2] = '-';
+        size_t len = strcspn(locale, ".@");
+        char* sep = memchr(locale, '_', len);
+        if (sep)
+            *sep = '-';
         wlocale = g_utf8_to_utf16 (locale, len, NULL, NULL, NULL);
         if (IsValidLocaleName(wlocale))
         {
             LCID lcid = LocaleNameToLCID(wlocale, LOCALE_ALLOW_NEUTRAL_NAMES);
             SetThreadLocale(lcid);
-            locale[2] = '_';
+            if (sep)
+                *sep = '_';
             setlocale (LC_ALL, locale);
             g_free(wlocale);
-            return g_strdup (locale);
+            return locale;
         }
         g_free(locale);
         g_free(wlocale);
@@ -141,17 +150,13 @@ set_platform_locale(void)
         locale = g_utf16_to_utf8((gunichar2*)lpLocaleName,
                                  LOCALE_NAME_MAX_LENGTH,
                                  NULL, NULL, NULL);
-        (locale)[2] = '_';
+        if (!locale)
+            return g_strdup("C");
+        char* sep = memchr(locale, '-', strlen(locale));
+        if (sep)
+            *sep = '_';
         setlocale (LC_ALL, locale);
         return locale;
     }
     return g_strdup("C");
-}
-
-void
-set_platform_ctype_to_acp (void)
-{
-    // The C locale is always aligned with ACP. Use _wsetlocale because
-    // libintl's setlocale replacement refuses "C" when the ACP is UTF-8.
-    _wsetlocale (LC_CTYPE, L"C");
 }

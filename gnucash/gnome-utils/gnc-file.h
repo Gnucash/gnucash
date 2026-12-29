@@ -184,9 +184,6 @@ gboolean gnc_file_open_file (GtkWindow *parent,
 
 gboolean gnc_file_query_save (GtkWindow *parent, gboolean can_cancel);
 
-/** Whether the synchronous save query is handling a question or its save. */
-gboolean gnc_file_save_query_active (void);
-
 /** Present the native Open chooser and open the selection on acceptance. */
 void gnc_file_open_dialog (GtkWindow *parent);
 

@@ -10,20 +10,20 @@
 # Simon Arlott <nomis@users.noreply.hosted.weblate.org>, 2024, 2025, 2026.
 msgid ""
 msgstr ""
-"Project-Id-Version: GnuCash 5.17\n"
-"Report-Msgid-Bugs-To: https://bugs.gnucash.org/enter_bug.cgi?"
-"product=GnuCash&component=Translations\n"
-"POT-Creation-Date: 2026-09-19 15:17-0700\n"
-"PO-Revision-Date: 2026-06-26 05:09+0000\n"
-"Last-Translator: Simon Arlott "
-"<nomis@users.noreply.hosted.weblate.org>Language-Team: English (New Zealand) "
-"<https://hosted.weblate.org/projects/gnucash/gnucash/en_NZ/>\n"
+"Project-Id-Version: GnuCash 5.18\n"
+"Report-Msgid-Bugs-To: https://bugs.gnucash.org/"
+"enter_bug.cgi?product=GnuCash&component=Translations\n"
+"POT-Creation-Date: 2026-12-13 09:49-0800\n"
+"PO-Revision-Date: 2026-12-14 21:51+0000\n"
+"Last-Translator: Simon Arlott <nomis@users.noreply.hosted.weblate.org>\n"
+"Language-Team: English (New Zealand) <https://hosted.weblate.org/projects/"
+"gnucash/gnucash/en_NZ/>\n"
 "Language: en_NZ\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.7.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: bindings/guile/date-utilities.scm:519
 #, scheme-format
@@ -204,8 +204,8 @@ msgstr "Business"
 #: bindings/guile/options.scm:389 gnucash/gnome/dialog-customer.c:892
 #: gnucash/gnome/dialog-invoice.c:3576 gnucash/gnome/dialog-invoice.c:3610
 #: gnucash/gnome/dialog-vendor.c:694
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:336
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:344
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:365
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:373
 #: gnucash/gtkbuilder/dialog-customer.glade:146
 #: gnucash/gtkbuilder/dialog-vendor.glade:147
 #: gnucash/report/reports/support/taxinvoice.eguile.scm:149
@@ -325,7 +325,7 @@ msgstr "Western"
 #: gnucash/gtkbuilder/assistant-loan.glade:967
 #: gnucash/gtkbuilder/dialog-account.glade:1035
 #: gnucash/report/reports/standard/account-piecharts.scm:457
-#: gnucash/report/reports/standard/category-barchart.scm:562
+#: gnucash/report/reports/standard/category-barchart.scm:561
 msgid "Other"
 msgstr "Other"
 
@@ -690,11 +690,11 @@ msgstr ""
 msgid ""
 "Mailing lists are the preferred form of communication in the GnuCash "
 "community. For announcements of new releases, user groups etc. see the table "
-"at https://wiki.gnucash.org/wiki/Mailing_Lists"
+"at https://wiki.gnucash.org/wiki/Mailing_Lists."
 msgstr ""
 "Mailing lists are the preferred form of communication in the GnuCash "
 "community. For announcements of new releases, user groups etc. see the table "
-"at https://wiki.gnucash.org/wiki/Mailing_Lists"
+"at https://wiki.gnucash.org/wiki/Mailing_Lists."
 
 #: doc/tip_of_the_day.list.c:11
 msgid ""
@@ -864,10 +864,10 @@ msgstr ""
 
 #: doc/tip_of_the_day.list.c:79
 msgid ""
-"To switch between multiple tabs in the main window, press Control+Page Up/"
+"To switch between multiple tabs in the main window, press Ctrl+Alt+Page Up/"
 "Down."
 msgstr ""
-"To switch between multiple tabs in the main window, press Control+Page Up/"
+"To switch between multiple tabs in the main window, press Ctrl+Alt+Page Up/"
 "Down."
 
 #: doc/tip_of_the_day.list.c:82
@@ -907,12 +907,12 @@ msgstr ""
 #: doc/tip_of_the_day.list.c:96
 msgid ""
 "You can pack multiple reports into a single window, providing all the "
-"financial information you want at a glance. To do so, use the Sample & "
-"Custom->\"Custom Multicolumn Report\" report."
+"financial information you want at a glance. To do so, use the "
+"\"Multicolumn\"->\"Custom Multicolumn Report\" report."
 msgstr ""
 "You can pack multiple reports into a single window, providing all the "
-"financial information you want at a glance. To do so, use the Sample & "
-"Custom->\"Custom Multicolumn Report\" report."
+"financial information you want at a glance. To do so, use the "
+"\"Multicolumn\"->\"Custom Multicolumn Report\" report."
 
 #: doc/tip_of_the_day.list.c:101
 msgid ""
@@ -1109,52 +1109,52 @@ msgstr "No description provided."
 msgid "Accounts in Category"
 msgstr "Accounts in Category"
 
-#: gnucash/gnome/assistant-hierarchy.cpp:1108
+#: gnucash/gnome/assistant-hierarchy.cpp:1110
 msgid "zero"
 msgstr "zero"
 
-#: gnucash/gnome/assistant-hierarchy.cpp:1121
+#: gnucash/gnome/assistant-hierarchy.cpp:1123
 msgid "existing account"
 msgstr "existing account"
 
-#: gnucash/gnome/assistant-hierarchy.cpp:1259
+#: gnucash/gnome/assistant-hierarchy.cpp:1261
 #: gnucash/gnome/business-gnome-utils.c:698
 msgid "Yes"
 msgstr "Yes"
 
-#: gnucash/gnome/assistant-hierarchy.cpp:1262
+#: gnucash/gnome/assistant-hierarchy.cpp:1264
 #: gnucash/gnome/business-gnome-utils.c:700
 #: gnucash/report/reports/standard/investment-lots.scm:290
 #: gnucash/report/reports/standard/investment-lots.scm:429
 msgid "No"
 msgstr "No"
 
-#: gnucash/gnome/assistant-hierarchy.cpp:1339
+#: gnucash/gnome/assistant-hierarchy.cpp:1341
 #: gnucash/gnome-utils/gnc-tree-view-account.c:1008
 #: gnucash/gtkbuilder/dialog-account.glade:273
 #: gnucash/import-export/csv-exp/csv-tree-export.cpp:63
 msgid "Placeholder"
 msgstr "Placeholder"
 
-#: gnucash/gnome/assistant-hierarchy.cpp:1356
+#: gnucash/gnome/assistant-hierarchy.cpp:1358
 #: gnucash/gnome-utils/dialog-account.c:429
 #: gnucash/gnome-utils/gnc-tree-view-account.c:1016
 #: gnucash/gtkbuilder/dialog-account.glade:1957
-#: libgnucash/app-utils/gnc-ui-util.cpp:695
+#: libgnucash/app-utils/gnc-ui-util.cpp:696
 msgid "Opening Balance"
 msgstr "Opening Balance"
 
-#: gnucash/gnome/assistant-hierarchy.cpp:1370
+#: gnucash/gnome/assistant-hierarchy.cpp:1372
 msgid "Use Existing"
 msgstr "Use Existing"
 
-#: gnucash/gnome/assistant-hierarchy.cpp:1487
+#: gnucash/gnome/assistant-hierarchy.cpp:1489
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:44
 msgid "Please choose the currency to use for new accounts."
 msgstr "Please choose the currency to use for new accounts."
 
-#: gnucash/gnome/assistant-hierarchy.cpp:1531
-#: gnucash/gnome/assistant-hierarchy.cpp:1550
+#: gnucash/gnome/assistant-hierarchy.cpp:1533
+#: gnucash/gnome/assistant-hierarchy.cpp:1552
 #: gnucash/gnome-utils/dialog-utils.c:806
 msgid "New Book Options"
 msgstr "New Book Options"
@@ -1215,7 +1215,7 @@ msgid "Loan Repayment Option: \"%s\""
 msgstr "Loan Repayment Option: \"%s\""
 
 #: gnucash/gnome/assistant-loan.cpp:1871 gnucash/gnome/dialog-lot-viewer.c:1007
-#: gnucash/gnome/gnc-split-reg.c:654 gnucash/gnome/reconcile-view.c:453
+#: gnucash/gnome/gnc-split-reg.c:654 gnucash/gnome/reconcile-view.c:459
 #: gnucash/gnome-utils/gnc-tree-view-price.c:398
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:67
 #: gnucash/gtkbuilder/dialog-doclink.glade:638
@@ -1240,8 +1240,8 @@ msgstr "Loan Repayment Option: \"%s\""
 #: gnucash/report/reports/standard/balsheet-pnl.scm:1023
 #: gnucash/report/reports/standard/balsheet-pnl.scm:1028
 #: gnucash/report/reports/standard/cashflow-barchart.scm:315
-#: gnucash/report/reports/standard/category-barchart.scm:661
-#: gnucash/report/reports/standard/category-barchart.scm:681
+#: gnucash/report/reports/standard/category-barchart.scm:660
+#: gnucash/report/reports/standard/category-barchart.scm:680
 #: gnucash/report/reports/standard/general-journal.scm:92
 #: gnucash/report/reports/standard/general-ledger.scm:66
 #: gnucash/report/reports/standard/general-ledger.scm:87
@@ -1270,8 +1270,8 @@ msgstr "Date"
 #: gnucash/register/ledger-core/split-register.c:2669
 #: gnucash/register/ledger-core/split-register.c:2680
 #: gnucash/report/reports/standard/new-owner-report.scm:313
-#: libgnucash/engine/Account.cpp:152 libgnucash/engine/Account.cpp:160
-#: libgnucash/engine/Account.cpp:181 libgnucash/engine/gncOwner.c:836
+#: libgnucash/engine/Account.cpp:153 libgnucash/engine/Account.cpp:161
+#: libgnucash/engine/Account.cpp:182 libgnucash/engine/gncOwner.c:836
 #: libgnucash/engine/gncOwner.c:859
 msgid "Payment"
 msgstr "Payment"
@@ -1306,7 +1306,7 @@ msgid "Error adding price."
 msgstr "Error adding price."
 
 #: gnucash/gnome/assistant-stock-split.c:582
-#: gnucash/gnome/assistant-stock-transaction.cpp:2328
+#: gnucash/gnome/assistant-stock-transaction.cpp:2326
 #: gnucash/gnome/dialog-find-transactions.c:109
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:847
 #: gnucash/import-export/aqb/gnc-ab-utils.c:478
@@ -1389,8 +1389,8 @@ msgstr "Initial stock short sale."
 #: gnucash/register/ledger-core/split-register.c:2688
 #: gnucash/register/ledger-core/split-register.c:2693
 #: gnucash/register/ledger-core/split-register.c:2720
-#: libgnucash/engine/Account.cpp:155 libgnucash/engine/Account.cpp:156
-#: libgnucash/engine/Account.cpp:157
+#: libgnucash/engine/Account.cpp:156 libgnucash/engine/Account.cpp:157
+#: libgnucash/engine/Account.cpp:158
 msgid "Buy"
 msgstr "Buy"
 
@@ -1409,8 +1409,8 @@ msgstr "Buying stock long."
 #: gnucash/register/ledger-core/split-register.c:2689
 #: gnucash/register/ledger-core/split-register.c:2694
 #: gnucash/register/ledger-core/split-register.c:2721
-#: libgnucash/engine/Account.cpp:175 libgnucash/engine/Account.cpp:176
-#: libgnucash/engine/Account.cpp:177
+#: libgnucash/engine/Account.cpp:176 libgnucash/engine/Account.cpp:177
+#: libgnucash/engine/Account.cpp:178
 msgid "Sell"
 msgstr "Sell"
 
@@ -1715,95 +1715,95 @@ msgstr "The following errors must be fixed:"
 msgid "The following warnings exist:"
 msgstr "The following warnings exist:"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:658
-#: gnucash/gnome/assistant-stock-transaction.cpp:719
+#: gnucash/gnome/assistant-stock-transaction.cpp:660
+#: gnucash/gnome/assistant-stock-transaction.cpp:715
 #: gnucash/report/reports/standard/balsheet-pnl.scm:794
 msgid "missing"
 msgstr "missing"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:697
-#: gnucash/gnome/assistant-stock-transaction.cpp:1047
+#: gnucash/gnome/assistant-stock-transaction.cpp:693
+#: gnucash/gnome/assistant-stock-transaction.cpp:1044
 #, c-format
 msgid "Amount for %s is missing."
 msgstr "Amount for %s is missing."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:702
-#: gnucash/gnome/assistant-stock-transaction.cpp:1052
+#: gnucash/gnome/assistant-stock-transaction.cpp:698
+#: gnucash/gnome/assistant-stock-transaction.cpp:1049
 #, c-format
 msgid "Amount for %s must not be negative."
 msgstr "Amount for %s must not be negative."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:705
-#: gnucash/gnome/assistant-stock-transaction.cpp:1055
+#: gnucash/gnome/assistant-stock-transaction.cpp:701
+#: gnucash/gnome/assistant-stock-transaction.cpp:1052
 #, c-format
 msgid "Amount for %s must be positive."
 msgstr "Amount for %s must be positive."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:708
-#: gnucash/gnome/assistant-stock-transaction.cpp:1058
+#: gnucash/gnome/assistant-stock-transaction.cpp:704
+#: gnucash/gnome/assistant-stock-transaction.cpp:1055
 #, c-format
 msgid "The %s amount has no associated account."
 msgstr "The %s amount has no associated account."
 
 #. Translators: "N/A" here means that a commodity doesn't have a valid price.
-#: gnucash/gnome/assistant-stock-transaction.cpp:774
+#: gnucash/gnome/assistant-stock-transaction.cpp:770
 msgid "N/A"
 msgstr "N/A"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:866
+#: gnucash/gnome/assistant-stock-transaction.cpp:863
 msgid "Amount for stock value is missing."
 msgstr "Amount for stock value is missing."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:878
+#: gnucash/gnome/assistant-stock-transaction.cpp:875
 msgid "Invalid stock new balance."
 msgstr "Invalid stock new balance."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:880
+#: gnucash/gnome/assistant-stock-transaction.cpp:877
 msgid "New balance must be higher than old balance."
 msgstr "New balance must be higher than old balance."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:882
+#: gnucash/gnome/assistant-stock-transaction.cpp:879
 msgid "New balance must be lower than old balance."
 msgstr "New balance must be lower than old balance."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:889
+#: gnucash/gnome/assistant-stock-transaction.cpp:886
 msgid "Stock amount must be positive."
 msgstr "Stock amount must be positive."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:893
+#: gnucash/gnome/assistant-stock-transaction.cpp:890
 msgid "Cannot sell more units than owned."
 msgstr "Cannot sell more units than owned."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:895
+#: gnucash/gnome/assistant-stock-transaction.cpp:892
 msgid "Cannot cover buy more units than owed."
 msgstr "Cannot cover buy more units than owed."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1132
+#: gnucash/gnome/assistant-stock-transaction.cpp:1129
 msgctxt "Stock Assistant: Page name"
 msgid "Stock"
 msgstr "Stock"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1134
+#: gnucash/gnome/assistant-stock-transaction.cpp:1131
 msgctxt "Stock Assistant: Page name"
 msgid "Cash"
 msgstr "Cash"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1136
+#: gnucash/gnome/assistant-stock-transaction.cpp:1133
 msgctxt "Stock Assistant: Page name"
 msgid "Fees"
 msgstr "Fees"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1138
+#: gnucash/gnome/assistant-stock-transaction.cpp:1135
 msgctxt "Stock Assistant: Page name"
 msgid "Dividend"
 msgstr "Dividend"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1140
+#: gnucash/gnome/assistant-stock-transaction.cpp:1137
 msgctxt "Stock Assistant: Page name"
 msgid "Capital Gains"
 msgstr "Capital Gains"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1303
+#: gnucash/gnome/assistant-stock-transaction.cpp:1300
 #, c-format
 msgid ""
 "You will enter a transaction with date %s which is earlier than the latest "
@@ -1818,26 +1818,26 @@ msgstr ""
 
 #. Translators: %s refer to: stock mnemonic, broker currency,
 #. date of transaction.
-#: gnucash/gnome/assistant-stock-transaction.cpp:1344
+#: gnucash/gnome/assistant-stock-transaction.cpp:1341
 #, c-format
 msgid "A price of 1 %s = %s on %s will be recorded."
 msgstr "A price of 1 %s = %s on %s will be recorded."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1414
+#: gnucash/gnome/assistant-stock-transaction.cpp:1411
 #, c-format
 msgid "Transaction can't balance, %s is error value %s"
 msgstr "Transaction can't balance, %s is error value %s"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1420
+#: gnucash/gnome/assistant-stock-transaction.cpp:1418
 #, c-format
 msgid "Total Debits of %s does not balance with total Credits of %s."
 msgstr "Total Debits of %s does not balance with total Credits of %s."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1925
+#: gnucash/gnome/assistant-stock-transaction.cpp:1923
 msgid "Ne_w Balance"
 msgstr "Ne_w Balance"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1925
+#: gnucash/gnome/assistant-stock-transaction.cpp:1923
 #: gnucash/gtkbuilder/assistant-stock-split.glade:129
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:234
 #: gnucash/register/ledger-core/split-register.c:2166
@@ -1845,25 +1845,25 @@ msgstr "Ne_w Balance"
 msgid "_Shares"
 msgstr "_Shares"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1928
+#: gnucash/gnome/assistant-stock-transaction.cpp:1926
 msgid "Ratio"
 msgstr "Ratio"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1928
+#: gnucash/gnome/assistant-stock-transaction.cpp:1926
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:277
 msgid "Next Balance"
 msgstr "Next Balance"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1932
+#: gnucash/gnome/assistant-stock-transaction.cpp:1930
 msgid "Enter the new balance of shares after the stock split."
 msgstr "Enter the new balance of shares after the stock split."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:1933
+#: gnucash/gnome/assistant-stock-transaction.cpp:1931
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:212
 msgid "Enter the number of shares you gained or lost in the transaction."
 msgstr "Enter the number of shares you gained or lost in the transaction."
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:2334
+#: gnucash/gnome/assistant-stock-transaction.cpp:2332
 #: gnucash/gnome/dialog-find-transactions.c:153
 #: gnucash/gnome/gnc-split-reg.c:669
 #: gnucash/gtkbuilder/dialog-payment.glade:495
@@ -1884,7 +1884,7 @@ msgstr "Enter the number of shares you gained or lost in the transaction."
 msgid "Memo"
 msgstr "Memo"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:2342
+#: gnucash/gnome/assistant-stock-transaction.cpp:2340
 #: gnucash/gnome/gnc-plugin-page-register.cpp:2023
 #: gnucash/gtkbuilder/dialog-payment.glade:300
 #: gnucash/register/ledger-core/split-register.c:2516
@@ -1892,11 +1892,11 @@ msgstr "Memo"
 #: gnucash/report/reports/standard/register.scm:336
 #: gnucash/report/reports/standard/trial-balance.scm:555
 #: gnucash/report/trep-engine.scm:1378 gnucash/report/trep-engine.scm:1482
-#: libgnucash/engine/Account.cpp:165
+#: libgnucash/engine/Account.cpp:166
 msgid "Debit"
 msgstr "Debit"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:2349
+#: gnucash/gnome/assistant-stock-transaction.cpp:2347
 #: gnucash/gnome/gnc-plugin-page-register.cpp:2019
 #: gnucash/gtkbuilder/dialog-payment.glade:316
 #: gnucash/register/ledger-core/split-register.c:2539
@@ -1907,11 +1907,11 @@ msgstr "Debit"
 #: gnucash/report/reports/standard/register.scm:338
 #: gnucash/report/reports/standard/trial-balance.scm:558
 #: gnucash/report/trep-engine.scm:1385 gnucash/report/trep-engine.scm:1489
-#: libgnucash/engine/Account.cpp:185
+#: libgnucash/engine/Account.cpp:186
 msgid "Credit"
 msgstr "Credit"
 
-#: gnucash/gnome/assistant-stock-transaction.cpp:2356
+#: gnucash/gnome/assistant-stock-transaction.cpp:2354
 #: gnucash/report/reports/standard/portfolio.scm:247
 #: gnucash/report/reports/standard/receipt.scm:52
 #: gnucash/report/reports/standard/receipt.scm:114
@@ -1938,7 +1938,7 @@ msgstr "Edit…"
 #: gnucash/gnome-search/dialog-search.c:1077
 #: gnucash/gtkbuilder/dialog-bi-import-gui.glade:147
 #: gnucash/report/reports/standard/invoice.scm:774
-#: libgnucash/engine/Account.cpp:180 libgnucash/engine/gncInvoice.c:1097
+#: libgnucash/engine/Account.cpp:181 libgnucash/engine/gncInvoice.c:1097
 msgid "Bill"
 msgstr "Bill"
 
@@ -1966,7 +1966,7 @@ msgstr "Voucher"
 #: gnucash/report/reports/support/receipt.eguile.scm:91
 #: gnucash/report/reports/support/taxinvoice.eguile.scm:106
 #: gnucash/report/trep-engine.scm:945 gnucash/report/trep-engine.scm:1180
-#: gnucash/report/trep-engine.scm:2333 libgnucash/engine/Account.cpp:161
+#: gnucash/report/trep-engine.scm:2333 libgnucash/engine/Account.cpp:162
 #: libgnucash/engine/gncInvoice.c:1095
 msgid "Invoice"
 msgstr "Invoice"
@@ -2310,13 +2310,13 @@ msgstr "Contact"
 #: gnucash/gnome/dialog-invoice.c:3819 gnucash/gnome/dialog-job.c:581
 #: gnucash/gnome/dialog-order.c:887 gnucash/gnome/dialog-vendor.c:703
 #: gnucash/import-export/customer-import/dialog-customer-import-gui.c:124
-#: gnucash/report/reports/standard/new-aging.scm:176
+#: gnucash/report/reports/standard/new-aging.scm:181
 msgid "Company"
 msgstr "Company"
 
 #: gnucash/gnome/dialog-customer.c:905 gnucash/gnome/dialog-employee.c:692
 #: gnucash/gnome/dialog-job.c:585 gnucash/gnome/dialog-vendor.c:705
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:333
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:362
 msgid "ID #"
 msgstr "ID #"
 
@@ -2511,7 +2511,7 @@ msgstr "Transaction Document Links"
 #: gnucash/gnome/dialog-doclink.c:1086
 #: gnucash/gnome/dialog-find-transactions.c:157
 #: gnucash/gnome/dialog-lot-viewer.c:1023 gnucash/gnome/dialog-tax-info.c:1396
-#: gnucash/gnome/gnc-split-reg.c:672 gnucash/gnome/reconcile-view.c:441
+#: gnucash/gnome/gnc-split-reg.c:672 gnucash/gnome/reconcile-view.c:447
 #: gnucash/gnome-utils/gnc-tree-model-budget.c:102
 #: gnucash/gnome-utils/gnc-tree-view-account.c:826
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:79
@@ -2596,7 +2596,7 @@ msgid "Employee Username"
 msgstr "Employee Username"
 
 #: gnucash/gnome/dialog-employee.c:683 gnucash/gnome/dialog-invoice.c:3644
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:348
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:377
 msgid "Employee Name"
 msgstr "Employee Name"
 
@@ -2610,7 +2610,7 @@ msgstr "Username"
 #: gnucash/gnome/dialog-tax-info.c:1199 gnucash/gnome-utils/gnc-dense-cal.c:391
 #: gnucash/gnome-utils/gnc-tree-model-budget.c:96
 #: gnucash/gnome-utils/gnc-tree-view-commodity.c:357
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:332
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:361
 #: gnucash/gnome-utils/gnc-tree-view-sx-list.c:201
 #: gnucash/gtkbuilder/assistant-loan.glade:600
 #: gnucash/gtkbuilder/assistant-loan.glade:788
@@ -2815,7 +2815,7 @@ msgstr "Description, Notes, or Memo"
 #: gnucash/gnome/dialog-find-transactions.c:155
 #: gnucash/gnome/gnc-split-reg.c:678
 #: gnucash/gnome-utils/gnc-tree-view-account.c:980
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:455
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:484
 #: gnucash/gtkbuilder/assistant-acct-period.glade:143
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:426
 #: gnucash/gtkbuilder/dialog-customer.glade:457
@@ -2939,7 +2939,7 @@ msgstr "Choose a different report template or Printable Invoice will be used"
 #: gnucash/register/ledger-core/split-register-model.c:244
 #: gnucash/report/reports/standard/invoice.scm:251
 #: gnucash/report/reports/standard/invoice.scm:446
-#: gnucash/report/reports/standard/new-aging.scm:112
+#: gnucash/report/reports/standard/new-aging.scm:117
 #: gnucash/report/reports/standard/new-owner-report.scm:50
 #: gnucash/report/reports/standard/new-owner-report.scm:978
 #: gnucash/report/reports/support/taxinvoice.eguile.scm:233
@@ -2947,7 +2947,7 @@ msgid "Due Date"
 msgstr "Due Date"
 
 #: gnucash/gnome/dialog-invoice.c:1039
-#: gnucash/report/reports/standard/new-aging.scm:113
+#: gnucash/report/reports/standard/new-aging.scm:118
 #: gnucash/report/reports/standard/new-owner-report.scm:979
 msgid "Post Date"
 msgstr "Post Date"
@@ -3209,7 +3209,7 @@ msgstr "Voucher Notes"
 #: gnucash/gnome/dialog-invoice.c:3657 gnucash/gnome/dialog-invoice.c:3817
 #: gnucash/gnome/dialog-lot-viewer.c:933 gnucash/gnome/dialog-tax-info.c:1234
 #: gnucash/gnome-utils/gnc-tree-view-account.c:809
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:383
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:412
 #: gnucash/gnome-utils/gnc-tree-view-price.c:410
 #: gnucash/gtkbuilder/assistant-loan.glade:278
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:148
@@ -3249,8 +3249,8 @@ msgid "Opened"
 msgstr "Opened"
 
 #: gnucash/gnome/dialog-invoice.c:3671 gnucash/gnome/dialog-lot-viewer.c:1017
-#: gnucash/gnome/dialog-order.c:894 gnucash/gnome/reconcile-view.c:445
-#: gnucash/gnome/reconcile-view.c:449
+#: gnucash/gnome/dialog-order.c:894 gnucash/gnome/reconcile-view.c:451
+#: gnucash/gnome/reconcile-view.c:455
 #: gnucash/gtkbuilder/dialog-payment.glade:482
 #: gnucash/gtkbuilder/dialog-transfer.glade:158
 #: gnucash/register/ledger-core/split-register-model.c:264
@@ -3283,7 +3283,7 @@ msgid "Find Invoice"
 msgstr "Find Invoice"
 
 #: gnucash/gnome/dialog-invoice.c:3814 gnucash/gnome/dialog-lot-viewer.c:1037
-#: gnucash/gnome/gnc-split-reg.c:666 gnucash/gnome/reconcile-view.c:437
+#: gnucash/gnome/gnc-split-reg.c:666 gnucash/gnome/reconcile-view.c:443
 #: gnucash/gtkbuilder/assistant-loan.glade:194
 #: gnucash/gtkbuilder/assistant-loan.glade:613
 #: gnucash/gtkbuilder/assistant-loan.glade:762
@@ -3376,13 +3376,13 @@ msgstr "Only Active?"
 msgid "Rate"
 msgstr "Rate"
 
-#: gnucash/gnome/dialog-job.c:568 gnucash/gnome-utils/gnc-tree-view-owner.c:341
+#: gnucash/gnome/dialog-job.c:568 gnucash/gnome-utils/gnc-tree-view-owner.c:370
 #: gnucash/gtkbuilder/dialog-job.glade:103
 msgid "Job Number"
 msgstr "Job Number"
 
 #: gnucash/gnome/dialog-job.c:570 gnucash/gnome/dialog-job.c:583
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:340
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:369
 #: gnucash/gtkbuilder/dialog-job.glade:116
 msgid "Job Name"
 msgstr "Job Name"
@@ -3419,8 +3419,8 @@ msgstr "Title"
 
 #: gnucash/gnome/dialog-lot-viewer.c:966 gnucash/gnome/dialog-lot-viewer.c:1055
 #: gnucash/gnome-utils/gnc-tree-view-account.c:852
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:439
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:447
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:468
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:476
 #: gnucash/register/ledger-core/split-register-model.c:329
 #: gnucash/register/ledger-core/split-register-model.c:509
 #: gnucash/report/reports/standard/account-summary.scm:393
@@ -3518,7 +3518,7 @@ msgstr ""
 "an unattached payment."
 
 #: gnucash/gnome/dialog-payment.c:543 gnucash/gnome/dialog-payment.c:1368
-#: gnucash/report/reports/standard/new-aging.scm:177
+#: gnucash/report/reports/standard/new-aging.scm:182
 #: gnucash/report/reports/standard/new-owner-report.scm:336
 #: gnucash/report/reports/standard/new-owner-report.scm:731
 msgid "Pre-Payment"
@@ -3905,7 +3905,7 @@ msgstr "Split with memo %s has an unparsable Debit Formula."
 #: gnucash/gnome/dialog-sx-editor.c:892
 msgid ""
 "The Scheduled Transaction Editor cannot automatically balance all of the "
-"transactions in this this Scheduled Transaction.\n"
+"transactions in this Scheduled Transaction.\n"
 "Should it still be entered?"
 msgstr ""
 "The Scheduled Transaction Editor cannot automatically balance all of the "
@@ -4125,8 +4125,8 @@ msgstr "Find Vendor"
 #: gnucash/report/reports/standard/balsheet-pnl.scm:1201
 #: gnucash/report/reports/standard/net-charts.scm:339
 #: gnucash/report/reports/standard/net-charts.scm:405
-#: gnucash/report/report-utilities.scm:221 libgnucash/engine/Account.cpp:178
-#: libgnucash/engine/Account.cpp:4341
+#: gnucash/report/report-utilities.scm:221 libgnucash/engine/Account.cpp:179
+#: libgnucash/engine/Account.cpp:4322
 msgid "Income"
 msgstr "Income"
 
@@ -4165,8 +4165,8 @@ msgstr "Remaining to Budget"
 #: gnucash/report/reports/standard/customer-summary.scm:440
 #: gnucash/report/reports/standard/invoice.scm:103
 #: gnucash/report/reports/standard/invoice.scm:442
-#: gnucash/report/reports/standard/new-aging.scm:183
-#: gnucash/report/reports/standard/new-aging.scm:304
+#: gnucash/report/reports/standard/new-aging.scm:188
+#: gnucash/report/reports/standard/new-aging.scm:314
 #: gnucash/report/reports/standard/new-owner-report.scm:342
 #: gnucash/report/reports/standard/portfolio.scm:269
 #: gnucash/report/reports/support/balsheet-eg.eguile.scm:113
@@ -4540,7 +4540,7 @@ msgstr ""
 "Use the current layout as default for all customer invoices and credit notes"
 
 #: gnucash/gnome/gnc-plugin-page-invoice.cpp:208
-msgid "_Reset Default Layout for Customer business items"
+msgid "_Reset Default Layout for Customer Business items"
 msgstr "_Reset Default Layout for Customer Business items"
 
 #: gnucash/gnome/gnc-plugin-page-invoice.cpp:209
@@ -5240,7 +5240,7 @@ msgstr ""
 
 #. Translators: The %s is the name of the plugin page
 #: gnucash/gnome/gnc-plugin-page-register-filter.cpp:1475
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:1148
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:1177
 #, c-format
 msgid "Filter %s by…"
 msgstr "Filter %s by…"
@@ -5473,14 +5473,14 @@ msgstr "Statement Date"
 
 #: gnucash/gnome/gnc-split-reg.c:683
 #: gnucash/report/reports/standard/customer-summary.scm:118
-#: gnucash/report/reports/standard/new-aging.scm:101
+#: gnucash/report/reports/standard/new-aging.scm:102
 #: gnucash/report/trep-engine.scm:418
 msgid "Descending"
 msgstr "Descending"
 
 #: gnucash/gnome/gnc-split-reg.c:685
 #: gnucash/report/reports/standard/customer-summary.scm:117
-#: gnucash/report/reports/standard/new-aging.scm:100
+#: gnucash/report/reports/standard/new-aging.scm:101
 #: gnucash/report/trep-engine.scm:416
 msgid "Ascending"
 msgstr "Ascending"
@@ -5745,44 +5745,36 @@ msgid "With GnuCash you can (but are not limited to):"
 msgstr "With GnuCash you can (but are not limited to):"
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:18
-#, fuzzy
-#| msgid "Keep track of your day to day personal income and expenses"
 msgid "Keep track of your day to day personal income and expenses."
-msgstr "Keep track of your day to day personal income and expenses"
+msgstr "Keep track of your day to day personal income and expenses."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:19
-#, fuzzy
-#| msgid "Manage your stock, bond and mutual fund accounts with ease"
 msgid "Manage your stock, bond and mutual fund accounts with ease."
-msgstr "Manage your stock, bond and mutual fund accounts with ease"
+msgstr "Manage your stock, bond and mutual fund accounts with ease."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:20
-#, fuzzy
-#| msgid "Keep your small business' accounting up to date"
 msgid "Keep your small business' accounting up to date."
-msgstr "Keep your small business' accounting up to date"
+msgstr "Keep your small business's accounting up to date."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:21
-#, fuzzy
-#| msgid "Create accurate reports and graphs from your financial data"
 msgid "Create accurate reports and graphs from your financial data."
-msgstr "Create accurate reports and graphs from your financial data"
+msgstr "Create accurate reports and graphs from your financial data."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:22
-#, fuzzy
-#| msgid "Set up scheduled transactions to avoid repeated data entry"
 msgid "Set up scheduled transactions to avoid repeated data entry."
-msgstr "Set up scheduled transactions to avoid repeated data entry"
+msgstr "Set up scheduled transactions to avoid repeated data entry."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:23
 msgid "Process your bank data via online banking using FinTS."
-msgstr ""
+msgstr "Process your bank data via online banking using FinTS."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:24
 msgid ""
 "Download Transactions and Balances and initiate various SEPA Actions using "
 "AqBanking."
 msgstr ""
+"Download Transactions and Balances and initiate various SEPA Actions using "
+"AqBanking."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:25
 msgid ""
@@ -5790,18 +5782,17 @@ msgid ""
 "transactions and balances from many formats including CAMT, SWIFT-MT9xx, and "
 "OFX."
 msgstr ""
+"Import accounts, business data, prices, and transactions from CSV and "
+"transactions and balances from many formats including CAMT, SWIFT-MT9xx, and "
+"OFX."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:26
-#, fuzzy
-#| msgid "Export the Account Tree to a CSV file"
 msgid "Export the account tree or transactions as CSV."
-msgstr "Export the Account Tree to a CSV file"
+msgstr "Export the account tree or transactions as CSV."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:27
-#, fuzzy
-#| msgid "Perform financial calculations, such as a loan repayment"
 msgid "Perform financial calculations, such as a loan repayment."
-msgstr "Perform financial calculations, such as a loan repayment"
+msgstr "Perform financial calculations, such as a loan repayment."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:50
 msgid ""
@@ -5824,7 +5815,7 @@ msgstr ""
 msgid "Finance Management"
 msgstr "Finance Management"
 
-#: gnucash/gnome/reconcile-view.c:431
+#: gnucash/gnome/reconcile-view.c:437
 #: gnucash/register/ledger-core/split-register-layout.c:697
 #: gnucash/register/ledger-core/split-register-model.c:321
 msgctxt "Column header for 'Reconciled'"
@@ -6658,14 +6649,14 @@ msgid "Cu_rrency"
 msgstr "Cu_rrency"
 
 #: gnucash/gnome-utils/dialog-commodity.cpp:765
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:394
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:423
 #: gnucash/gnome-utils/gnc-tree-view-price.c:392
 #: gnucash/gtkbuilder/dialog-customer.glade:506
 #: gnucash/gtkbuilder/dialog-employee.glade:605
 #: gnucash/gtkbuilder/dialog-transfer.glade:421
 #: gnucash/gtkbuilder/dialog-transfer.glade:434
 #: gnucash/gtkbuilder/dialog-vendor.glade:502
-#: gnucash/report/trep-engine.scm:110 libgnucash/engine/Account.cpp:4340
+#: gnucash/report/trep-engine.scm:110 libgnucash/engine/Account.cpp:4321
 msgid "Currency"
 msgstr "Currency"
 
@@ -7630,18 +7621,18 @@ msgstr ""
 msgid "Expected location"
 msgstr "Expected location"
 
-#: gnucash/gnome-utils/gnc-gnome-utils.c:387
-#: gnucash/gnome-utils/gnc-gnome-utils.c:427
+#: gnucash/gnome-utils/gnc-gnome-utils.c:391
+#: gnucash/gnome-utils/gnc-gnome-utils.c:431
 msgid "GnuCash could not find the linked document."
 msgstr "GnuCash could not find the linked document."
 
-#: gnucash/gnome-utils/gnc-gnome-utils.c:457
+#: gnucash/gnome-utils/gnc-gnome-utils.c:461
 msgid "GnuCash could not open the linked document:"
 msgstr "GnuCash could not open the linked document:"
 
 #. Translators: %s is a path to a database or any other url,
 #. like mysql://user@server.somewhere/somedb, https://www.somequotes.com/thequotes
-#: gnucash/gnome-utils/gnc-keyring.c:358
+#: gnucash/gnome-utils/gnc-keyring.c:482
 #, c-format
 msgid "Enter a user name and password to connect to: %s"
 msgstr "Enter a user name and password to connect to: %s"
@@ -7706,25 +7697,25 @@ msgstr "Last modified on %a, %b %d, %Y at %I:%M %p"
 msgid "File %s opened. %s"
 msgstr "File %s opened. %s"
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:3007
+#: gnucash/gnome-utils/gnc-main-window.cpp:2987
 msgctxt "lower case key for short cut to 'Accounts'"
 msgid "a"
 msgstr "a"
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:3094
+#: gnucash/gnome-utils/gnc-main-window.cpp:3074
 msgid "Unable to save to database."
 msgstr "Unable to save to database."
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:3096
+#: gnucash/gnome-utils/gnc-main-window.cpp:3076
 msgid "Unable to save to database: Book is marked read-only."
 msgstr "Unable to save to database: Book is marked read-only."
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:4756
+#: gnucash/gnome-utils/gnc-main-window.cpp:4736
 #: gnucash/gtkbuilder/assistant-qif-import.glade:949
 msgid "Book Options"
 msgstr "Book Options"
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:5080
+#: gnucash/gnome-utils/gnc-main-window.cpp:5060
 msgid ""
 "The maximum number of window menu entries reached, no more entries will be "
 "added."
@@ -7732,27 +7723,27 @@ msgstr ""
 "The maximum number of window menu entries reached, no more entries will be "
 "added."
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:5510
+#: gnucash/gnome-utils/gnc-main-window.cpp:5490
 msgid "(User modifiable)"
 msgstr "(User modifiable)"
 
 #. Translators: %s will be replaced with the current year
-#: gnucash/gnome-utils/gnc-main-window.cpp:5537
+#: gnucash/gnome-utils/gnc-main-window.cpp:5517
 #, c-format
 msgid "Copyright © 1997-%s The GnuCash contributors."
 msgstr "Copyright © 1997-%s The GnuCash contributors."
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:5549
+#: gnucash/gnome-utils/gnc-main-window.cpp:5529
 #: gnucash/gnome-utils/gnc-splash.c:99
 msgid "Version"
 msgstr "Version"
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:5550
+#: gnucash/gnome-utils/gnc-main-window.cpp:5530
 #: gnucash/gnome-utils/gnc-splash.c:100 gnucash/gnucash-core-app.cpp:260
 msgid "Build ID"
 msgstr "Build ID"
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:5557
+#: gnucash/gnome-utils/gnc-main-window.cpp:5537
 msgid "Accounting for personal and small business finance."
 msgstr "Accounting for personal and small business finance."
 
@@ -7763,7 +7754,7 @@ msgstr "Accounting for personal and small business finance."
 #. * sure to include a newline (\\n) after each credit
 #. * so that it displays one per line.
 #.
-#: gnucash/gnome-utils/gnc-main-window.cpp:5567
+#: gnucash/gnome-utils/gnc-main-window.cpp:5547
 msgid "translator-credits\n"
 msgstr ""
 "Adithya K: 2021.\n"
@@ -7772,7 +7763,7 @@ msgstr ""
 "Nigel Titley: 2002-2007.\n"
 "Simon Arlott: 2022-2026.\n"
 
-#: gnucash/gnome-utils/gnc-main-window.cpp:5570
+#: gnucash/gnome-utils/gnc-main-window.cpp:5550
 msgid "Visit the GnuCash website."
 msgstr "Visit the GnuCash website."
 
@@ -7799,8 +7790,8 @@ msgid "Select Children"
 msgstr "Select Children"
 
 #: gnucash/gnome-utils/gnc-option-gtk-ui.cpp:1010
-msgid "Select all descendents of selected account."
-msgstr "Select all descendents of selected account."
+msgid "Select all descendents of selected accounts."
+msgstr "Select all descendants of selected accounts."
 
 #: gnucash/gnome-utils/gnc-option-gtk-ui.cpp:1016
 #: gnucash/gnome-utils/gnc-option-gtk-ui.cpp:1252
@@ -8042,7 +8033,7 @@ msgstr "Present (%s)"
 
 #. Translators: %s is a currency mnemonic.
 #: gnucash/gnome-utils/gnc-tree-view-account.c:1812
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:897
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:926
 #, c-format
 msgid "Balance (%s)"
 msgstr "Balance (%s)"
@@ -8124,51 +8115,51 @@ msgstr "Source"
 msgid "Timezone"
 msgstr "Timezone"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:337
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:366
 #: gnucash/gtkbuilder/dialog-customer.glade:133
 msgid "Customer Number"
 msgstr "Customer Number"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:345
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:374
 #: gnucash/gtkbuilder/dialog-vendor.glade:134
 msgid "Vendor Number"
 msgstr "Vendor Number"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:349
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:378
 #: gnucash/gtkbuilder/dialog-employee.glade:109
 msgid "Employee Number"
 msgstr "Employee Number"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:399
-#: gnucash/report/reports/standard/new-aging.scm:49
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:428
+#: gnucash/report/reports/standard/new-aging.scm:50
 msgid "Address Name"
 msgstr "Address Name"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:404
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:433
 #: gnucash/import-export/customer-import/dialog-customer-import-gui.c:126
-#: gnucash/report/reports/standard/new-aging.scm:52
+#: gnucash/report/reports/standard/new-aging.scm:53
 msgid "Address 1"
 msgstr "Address 1"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:409
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:438
 #: gnucash/import-export/customer-import/dialog-customer-import-gui.c:127
-#: gnucash/report/reports/standard/new-aging.scm:53
+#: gnucash/report/reports/standard/new-aging.scm:54
 msgid "Address 2"
 msgstr "Address 2"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:414
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:443
 #: gnucash/import-export/customer-import/dialog-customer-import-gui.c:128
-#: gnucash/report/reports/standard/new-aging.scm:54
+#: gnucash/report/reports/standard/new-aging.scm:55
 msgid "Address 3"
 msgstr "Address 3"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:419
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:448
 #: gnucash/import-export/customer-import/dialog-customer-import-gui.c:129
-#: gnucash/report/reports/standard/new-aging.scm:55
+#: gnucash/report/reports/standard/new-aging.scm:56
 msgid "Address 4"
 msgstr "Address 4"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:424
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:453
 #: gnucash/gtkbuilder/dialog-customer.glade:263
 #: gnucash/gtkbuilder/dialog-customer.glade:770
 #: gnucash/gtkbuilder/dialog-employee.glade:247
@@ -8179,7 +8170,7 @@ msgstr "Address 4"
 msgid "Phone"
 msgstr "Phone"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:429
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:458
 #: gnucash/gtkbuilder/dialog-customer.glade:276
 #: gnucash/gtkbuilder/dialog-customer.glade:783
 #: gnucash/gtkbuilder/dialog-employee.glade:260
@@ -8189,22 +8180,22 @@ msgstr "Phone"
 msgid "Fax"
 msgstr "Fax"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:434
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:463
 msgid "E-mail"
 msgstr "E-mail"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:460
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:489
 #: gnucash/gtkbuilder/dialog-customer.glade:156
 #: gnucash/gtkbuilder/dialog-employee.glade:132
 #: gnucash/gtkbuilder/dialog-invoice.glade:168
 #: gnucash/gtkbuilder/dialog-job.glade:305
 #: gnucash/gtkbuilder/dialog-order.glade:217
 #: gnucash/gtkbuilder/dialog-vendor.glade:185
-#: gnucash/report/reports/standard/new-aging.scm:59
+#: gnucash/report/reports/standard/new-aging.scm:60
 msgid "Active"
 msgstr "Active"
 
-#: gnucash/gnome-utils/gnc-tree-view-owner.c:461
+#: gnucash/gnome-utils/gnc-tree-view-owner.c:490
 msgctxt "Column letter for 'Active'"
 msgid "A"
 msgstr "A"
@@ -8253,31 +8244,31 @@ msgstr "Last Occur"
 msgid "Next Occur"
 msgstr "Next Occur"
 
-#: gnucash/gnome-utils/window-main-summarybar.c:309
+#: gnucash/gnome-utils/window-main-summarybar.c:317
 #, c-format
 msgid "%s, Total:"
 msgstr "%s, Total:"
 
-#: gnucash/gnome-utils/window-main-summarybar.c:312
+#: gnucash/gnome-utils/window-main-summarybar.c:320
 #, c-format
 msgid "%s, Non Currency Commodities Total:"
 msgstr "%s, Non Currency Commodities Total:"
 
-#: gnucash/gnome-utils/window-main-summarybar.c:315
+#: gnucash/gnome-utils/window-main-summarybar.c:323
 #, c-format
 msgid "%s, Grand Total:"
 msgstr "%s, Grand Total:"
 
-#: gnucash/gnome-utils/window-main-summarybar.c:319
+#: gnucash/gnome-utils/window-main-summarybar.c:327
 #, c-format
 msgid "%s:"
 msgstr "%s:"
 
-#: gnucash/gnome-utils/window-main-summarybar.c:421
+#: gnucash/gnome-utils/window-main-summarybar.c:436
 msgid "Net Assets:"
 msgstr "Net Assets:"
 
-#: gnucash/gnome-utils/window-main-summarybar.c:424
+#: gnucash/gnome-utils/window-main-summarybar.c:439
 msgid "Profits:"
 msgstr "Profits:"
 
@@ -9419,9 +9410,8 @@ msgstr ""
 "statement date, regardless of previous reconciliations."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.reconcile.gschema.xml.in:25
-#: gnucash/gtkbuilder/dialog-preferences.glade:2842
-msgid "Enable autoclear tools in reconciliation"
-msgstr "Enable autoclear tools in reconciliation"
+msgid "Enable auto-clear tools in reconciliation"
+msgstr "Enable auto-clear tools in reconciliation"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.reconcile.gschema.xml.in:26
 msgid ""
@@ -9486,7 +9476,7 @@ msgid "Set the sort column in the \"since last run\" dialog."
 msgstr "Set the sort column in the \"since last run\" dialogue."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:33
-msgid "This settings sets the sort column in the \"since last run\" dialog."
+msgid "This setting sets the sort column in the \"since last run\" dialog."
 msgstr "This setting sets the sort column in the \"since last run\" dialogue."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:37
@@ -9494,7 +9484,7 @@ msgid "Set the sort direction in the \"since last run\" dialog."
 msgstr "Set the sort direction in the \"since last run\" dialogue."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:38
-msgid "This settings sets the sort direction in the \"since last run\" dialog."
+msgid "This setting sets the sort direction in the \"since last run\" dialog."
 msgstr ""
 "This setting sets the sort direction in the \"since last run\" dialogue."
 
@@ -9526,7 +9516,7 @@ msgstr "How many days in advance to notify the user."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:59
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:60
-msgid "The number of months to be shown in editor."
+msgid "The number of months to be shown in the editor."
 msgstr "The number of months to be shown in the editor."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:64
@@ -10212,12 +10202,10 @@ msgstr ""
 "value field."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:267
-#: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:412
 msgid "\"Jump\" behaviour when there are multiple splits"
 msgstr "\"Jump\" behaviour when there are multiple splits"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:268
-#: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:413
 msgid ""
 "Select how the \"Jump\" operation should behave when a transaction has "
 "multiple splits."
@@ -10493,61 +10481,90 @@ msgstr ""
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:387
 msgid "A chart's point style."
-msgstr ""
+msgstr "A chart's point style."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:388
+#: gnucash/gtkbuilder/dialog-preferences.glade:3511
 msgid ""
-"This setting specifies what kind of a point style should charts use. In "
-"previous versions it was always the circle, as of now it is confiugrable to "
-"chose among varius rectangles, triangles, and such. Only applicable to line "
-"charts."
+"Select the symbol type used to indicate a point in line charts. Only "
+"applicable to line charts."
 msgstr ""
+"Select the symbol type used to indicate a point in line charts. Only "
+"applicable to line charts."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:392
 msgid "A chart's point size."
-msgstr ""
+msgstr "A chart's point size."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:393
 #: gnucash/gtkbuilder/dialog-preferences.glade:3542
 msgid ""
-"This setting specifies the default point's size (in pixels) displayed in "
-"charts. Only applicable to line charts."
+"Set the symbol size in pixels for default (when the pointer is not within "
+"the hover radius of the point) display. Only applicable to line charts."
 msgstr ""
+"Set the symbol size in pixels for default (when the pointer is not within "
+"the hover radius of the point) display. Only applicable to line charts."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:397
 msgid "A chart's hovered-point size."
-msgstr ""
+msgstr "A chart's hovered-point size."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:398
+#: gnucash/gtkbuilder/dialog-preferences.glade:3570
 msgid ""
-"This setting specifies the hovered point's size (in pixels) displayed in "
-"charts. It tends to be bigger than the default (i.e. not hovered over) size. "
-"Only applicable to line charts."
+"Set the symbol size in pixels when the pointer is within the hover-radius of "
+"the point. Only applicable to line charts."
 msgstr ""
+"Set the symbol size in pixels when the pointer is within the hover-radius of "
+"the point. Only applicable to line charts."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:402
 msgid "A hover radius that would engage a tooltip."
-msgstr ""
+msgstr "A hover radius that would engage a tooltip."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:403
 #: gnucash/gtkbuilder/dialog-preferences.glade:3623
 msgid ""
-"This setting specifies the point's hover radius (in pixels) which translates "
-"into the proximity of which the point / tooltip will be engaged. If set to "
-"zero, the user must precisely aim at that point."
+"Set the distance in pixels from the point that activates the hover symbol "
+"display for that point."
 msgstr ""
+"Set the distance in pixels from the point that activates the hover symbol "
+"display for that point."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:407
 msgid "An arrow size (caret) coming out of a tooltip's body."
-msgstr ""
+msgstr "An arrow size (caret) coming out of a tooltip's body."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:408
 #: gnucash/gtkbuilder/dialog-preferences.glade:3651
 msgid ""
 "This setting specifies the size (in pixels) of an arrow (caret) that extends "
 "from a tooltip's body toward the data point. On a regular basis, a very "
-"small value - this setting's default has increased it significantly."
+"small value."
 msgstr ""
+"This setting specifies the size (in pixels) of an arrow (caret) that extends "
+"from a tooltip's body toward the data point. On a regular basis, a very "
+"small value."
+
+#: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:412
+msgid "A choice of two locations for a grouped tooltip."
+msgstr "A choice of two locations for a grouped tooltip."
+
+#: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:413
+msgid ""
+"Some line- and barcharts display a tooltip showing numeric values of the "
+"points on a particular date. The tooltip can be a grouped one showing all of "
+"the points on that particular day or not-grouped, showing only the value at "
+"the nearest point. This preference controls the position of grouped "
+"tooltips. The average setting places it in the middle of the values on the "
+"day, nearest places it at the point nearest to the cursor position."
+msgstr ""
+"Some line and bar charts display a tooltip showing numeric values of the "
+"points on a particular date. The tooltip can be a grouped one showing all of "
+"the points on that particular day or not-grouped, showing only the value at "
+"the nearest point. This preference controls the position of grouped "
+"tooltips. The average setting places it in the middle of the values on the "
+"day, nearest places it at the point nearest to the cursor position."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:420
 msgid "PDF export file name format"
@@ -11580,10 +11597,8 @@ msgstr "Hyphen (-)"
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:415
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:405
-#, fuzzy
-#| msgid "Enable chart"
 msgid "Enable escape character (\\)"
-msgstr "Enable chart"
+msgstr "Enable escape character (\\)"
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:419
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:409
@@ -11594,6 +11609,11 @@ msgid ""
 "character; a backslash followed by any other character is treated literally: "
 "both the backslash and the following character become part of the data field."
 msgstr ""
+"If enabled, the escape character, backslash (\\) is processed specially: "
+"backslash-quote (\\\")becomes a single quote (\"); backslash-backslash (\\"
+"\\) becomes a single backslash (\\); backslash-n (\\n) becomes a newline "
+"character; a backslash followed by any other character is treated literally: "
+"both the backslash and the following character become part of the data field."
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:483
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:473
@@ -11996,10 +12016,10 @@ msgstr "Accounts in %s"
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:476
 msgid ""
-"If not satisfied with the available templates, please read the wiki page "
+"If not satisfied with the available templates, please read the Wiki page "
 "linked below and share your new or improved template."
 msgstr ""
-"If not satisfied with the available templates, please read the wiki page "
+"If not satisfied with the available templates, please read the Wiki page "
 "linked below and share your new or improved template."
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:489
@@ -13027,7 +13047,7 @@ msgstr "Cash Account"
 #: gnucash/register/ledger-core/gncEntryLedgerLoad.c:130
 #: gnucash/register/ledger-core/gncEntryLedgerModel.c:535
 #: gnucash/register/ledger-core/gncEntryLedgerModel.c:1095
-#: gnucash/report/report-utilities.scm:214 libgnucash/engine/Account.cpp:4334
+#: gnucash/report/report-utilities.scm:214 libgnucash/engine/Account.cpp:4315
 msgid "Cash"
 msgstr "Cash"
 
@@ -14423,6 +14443,7 @@ msgstr "Database"
 msgid "Password"
 msgstr "Password"
 
+#. The TCP port number for database connection
 #: gnucash/gtkbuilder/dialog-file-access.glade:286
 msgid "Port"
 msgstr "Port"
@@ -15019,10 +15040,8 @@ msgid "Delete the highlighted lot"
 msgstr "Delete the highlighted lot"
 
 #: gnucash/gtkbuilder/dialog-lot-viewer.glade:112
-#, fuzzy
-#| msgid "Gross adjustment accounts."
 msgid "Show stock split adjusted amounts"
-msgstr "Gross adjustment accounts."
+msgstr "Show stock split adjusted amounts"
 
 #: gnucash/gtkbuilder/dialog-lot-viewer.glade:152
 msgid "Enter a name for the highlighted lot."
@@ -15261,7 +15280,7 @@ msgstr "Cross"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:163
 msgid "Cross - rotated"
-msgstr ""
+msgstr "Cross - rotated"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:166
 #: gnucash/report/options-utilities.scm:181
@@ -15275,30 +15294,24 @@ msgid "Line"
 msgstr "Line"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:172
-#, fuzzy
-#| msgid "Rotation angle"
 msgid "Rectangle"
-msgstr "Rotation angle"
+msgstr "Rectangle"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:175
 msgid "Rectangle - rounded"
-msgstr ""
+msgstr "Rectangle - rounded"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:178
 msgid "Rectangle - rotated"
-msgstr ""
+msgstr "Rectangle - rotated"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:181
-#, fuzzy
-#| msgid "Start"
 msgid "Star"
-msgstr "Start"
+msgstr "Star"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:184
-#, fuzzy
-#| msgid "Si_ngle"
 msgid "Triangle"
-msgstr "Si_ngle"
+msgstr "Triangle"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:205
 msgid "_Reset"
@@ -15956,6 +15969,10 @@ msgstr ""
 "Always open the reconcile dialogue using today's date for the statement "
 "date, regardless of previous reconciliations."
 
+#: gnucash/gtkbuilder/dialog-preferences.glade:2842
+msgid "Enable autoclear tools in reconciliation"
+msgstr "Enable autoclear tools in reconciliation"
+
 #: gnucash/gtkbuilder/dialog-preferences.glade:2847
 msgid ""
 "Provides automatic clearing tools in the reconciliation window. Auto-clear "
@@ -16148,82 +16165,60 @@ msgid "Default zoom level"
 msgstr "Default zoom level"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3483
-#, fuzzy
-#| msgid "Line Chart"
 msgid "Line Charts"
-msgstr "Line Chart"
+msgstr "Line Charts"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3498
-#, fuzzy
-#| msgid "Points"
 msgid "Point style"
-msgstr "Points"
-
-#: gnucash/gtkbuilder/dialog-preferences.glade:3511
-msgid ""
-"Which style should represent a data point. Only applicable to line charts. "
-msgstr ""
+msgstr "Point style"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3531
-#, fuzzy
-#| msgid "Font size"
 msgid "Point size"
-msgstr "Font size"
+msgstr "Point size"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3559
 msgid "Point hovered size"
-msgstr ""
-
-#: gnucash/gtkbuilder/dialog-preferences.glade:3570
-msgid ""
-"This setting specifies the hovered point's size (in pixels) displayed in "
-"charts. It tends to be bigger than the default (i.e. not hovered over) "
-"size.  Only applicable to line charts."
-msgstr ""
+msgstr "Point hovered size"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3597
-#, fuzzy
-#| msgid "_Tools"
 msgid "Tooltip"
-msgstr "_Tools"
+msgstr "Tooltip"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3612
 msgid "Engage within this radius"
-msgstr ""
+msgstr "Engage within this radius"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3640
 msgid "Pointing arrow (caret) size"
-msgstr ""
+msgstr "Pointing arrow (caret) size"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3668
-#, fuzzy
-#| msgid "Position of payee name"
-msgid "Position  (for grouped only)"
-msgstr "Position of payee name"
+msgid "Position (for grouped only)"
+msgstr "Position (for grouped only)"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3677
-#, fuzzy
-#| msgid "Average"
 msgid "average"
-msgstr "Average"
+msgstr "average"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3683
 msgid ""
 "Show tooltip at the AVERAGE value (i.e. in between) of engaged entry/"
 "entries. Only applicable to the grouped/indexed type of a tooltip."
 msgstr ""
+"Show tooltip at the AVERAGE value (i.e. in between) of engaged entries. Only "
+"applicable to the grouped/indexed type of a tooltip."
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3697
-#, fuzzy
-#| msgid "Interest"
 msgid "nearest"
-msgstr "Interest"
+msgstr "nearest"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3703
 msgid ""
 "Show tooltip NEAREST to value of engaged entry/entries. Only applicable to "
 "the grouped/indexed type of a tooltip."
 msgstr ""
+"Show tooltip NEAREST to value of engaged entries. Only applicable to the "
+"grouped/indexed type of a tooltip."
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3743
 msgid "Reports"
@@ -18639,15 +18634,11 @@ msgstr "_Close log window when finished"
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:40
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:16
-#, fuzzy
-#| msgid ""
-#| "If active, the window will be closed automatically when you finish the "
-#| "HBCI/AqBanking import process. Otherwise it will stay open."
 msgid ""
 "If active, the window will be closed automatically when you finish the "
 "AqBanking import process. Otherwise it will stay open."
 msgstr ""
-"If active, the window will be closed automatically when you finish the HBCI/"
+"If active, the window will be closed automatically when you finish the "
 "AqBanking import process. Otherwise it will stay open."
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:52
@@ -18656,25 +18647,18 @@ msgstr "Remember the _PIN in memory"
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:58
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:21
-#, fuzzy
-#| msgid ""
-#| "If active, the PIN for HBCI/AqBanking actions will be remembered in "
-#| "memory during a session. Otherwise it will have to be entered again each "
-#| "time during a session when it is needed."
 msgid ""
 "If active, the PIN for AqBanking actions will be remembered in memory during "
 "a session. Otherwise it will have to be entered again each time during a "
 "session when it is needed."
 msgstr ""
-"If active, the PIN for HBCI/AqBanking actions will be remembered in memory "
-"during a session. Otherwise it will have to be entered again each time "
-"during a session when it is needed."
+"If active, the PIN for AqBanking actions will be remembered in memory during "
+"a session. Otherwise it will have to be entered again each time during a "
+"session when it is needed."
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:70
-#, fuzzy
-#| msgid "Enter notes for the transaction"
 msgid "Import noted or _pending transactions"
-msgstr "Enter notes for the transaction"
+msgstr "Import noted or _pending transactions"
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:76
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:31
@@ -18683,18 +18667,21 @@ msgid ""
 "These transactions are not final and may later appear again as booked "
 "transactions."
 msgstr ""
+"If active, GnuCash will import AqBanking noted or pending transactions. "
+"These transactions are not final and may later appear again as booked "
+"transactions."
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:88
 msgid "_Verbose debug messages"
 msgstr "_Verbose debug messages"
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:94
-#, fuzzy
-#| msgid "Enables verbose debug messages for HBCI/AqBanking Online Banking."
 msgid ""
 "Enables verbose debug messages for AqBanking. See the Wiki for more "
 "information."
-msgstr "Enables verbose debug messages for HBCI/AqBanking Online Banking."
+msgstr ""
+"Enables verbose debug messages for AqBanking. See the wiki for more "
+"information."
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:106
 msgid "Use Non-SWIFT _transaction text"
@@ -18982,7 +18969,7 @@ msgid "Unspecified"
 msgstr "Unspecified"
 
 #: gnucash/import-export/aqb/gnc-ab-utils.c:480
-#: gnucash/report/report-utilities.scm:213 libgnucash/engine/Account.cpp:4333
+#: gnucash/report/report-utilities.scm:213 libgnucash/engine/Account.cpp:4314
 msgid "Bank"
 msgstr "Bank"
 
@@ -19038,15 +19025,6 @@ msgstr ""
 #. in your country, you may safely ignore strings from the
 #. import-export/hbci subdirectory.
 #: gnucash/import-export/aqb/gnc-ab-utils.c:1040
-#, fuzzy
-#| msgid ""
-#| "The downloaded Online Banking Balance was zero.\n"
-#| "\n"
-#| "Either this is the correct balance, or your bank does not support Balance "
-#| "download in this Online Banking version. In the latter case you should "
-#| "choose a different Online Banking version number in the Online Banking "
-#| "(AqBanking or HBCI) Setup. After that, try again to download the Online "
-#| "Banking Balance."
 msgid ""
 "The downloaded Online Banking Balance was zero.\n"
 "\n"
@@ -19059,9 +19037,9 @@ msgstr ""
 "The downloaded Online Banking Balance was zero.\n"
 "\n"
 "Either this is the correct balance, or your bank does not support Balance "
-"download in this Online Banking version. In the latter case you should "
-"choose a different Online Banking version number in the Online Banking "
-"(AqBanking or HBCI) Setup. After that, try again to download the Online "
+"download with the parameters you have selected. In the latter case you "
+"should check the details of your connection like Server URL in the Online "
+"Banking (AqBanking) Setup. After that, try again to download the Online "
 "Banking Balance."
 
 #: gnucash/import-export/aqb/gnc-ab-utils.c:1058
@@ -19204,16 +19182,12 @@ msgid "_Online Banking Setup…"
 msgstr "_Online Banking Setup…"
 
 #: gnucash/import-export/aqb/gnc-plugin-aqbanking.ui:65
-#, fuzzy
-#| msgid ""
-#| "Initial setup of Online Banking access (HBCI, or OFX DirectConnect, using "
-#| "AqBanking)"
 msgid ""
 "Initial setup of Online Banking access (FinTS or OFX DirectConnect) using "
 "AqBanking"
 msgstr ""
-"Initial setup of Online Banking access (HBCI, or OFX DirectConnect, using "
-"AqBanking)"
+"Initial setup of Online Banking access (FinTS or OFX DirectConnect) using "
+"AqBanking"
 
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:15
 msgid "Close window when finished"
@@ -19228,22 +19202,16 @@ msgid "Put the transaction text in front of the purpose of a transaction."
 msgstr "Put the transaction text in front of the purpose of a transaction."
 
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:30
-#, fuzzy
-#| msgid "Enter notes for the transaction"
 msgid "Import noted or pending transactions"
-msgstr "Enter notes for the transaction"
+msgstr "Import noted or pending transactions"
 
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:35
-#, fuzzy
-#| msgid "_Verbose debug messages"
 msgid "Verbose debug messages"
-msgstr "_Verbose debug messages"
+msgstr "Verbose debug messages"
 
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:36
-#, fuzzy
-#| msgid "Enables verbose debug messages for HBCI/AqBanking Online Banking."
 msgid "Enables verbose debug messages for AqBanking."
-msgstr "Enables verbose debug messages for HBCI/AqBanking Online Banking."
+msgstr "Enables verbose debug messages for AqBanking."
 
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:40
 msgid "DTAUS import data format"
@@ -19655,7 +19623,7 @@ msgstr "File exported successfully!\n"
 #: gnucash/import-export/csv-exp/csv-transactions-export.cpp:135
 #: gnucash/import-export/import-main-matcher.cpp:1912
 #: gnucash/report/reports/standard/register.scm:217
-#: libgnucash/engine/Split.cpp:1646 libgnucash/engine/Split.cpp:1663
+#: libgnucash/engine/Split.cpp:1657 libgnucash/engine/Split.cpp:1674
 msgid "-- Split Transaction --"
 msgstr "-- Split Transaction --"
 
@@ -20876,7 +20844,7 @@ msgstr "Cap. gain (short)"
 #: gnucash/report/reports/standard/balance-sheet.scm:468
 #: gnucash/report/reports/standard/balsheet-pnl.scm:1041
 #: gnucash/report/reports/standard/budget-balance-sheet.scm:685
-#: libgnucash/app-utils/gnc-ui-util.cpp:639 libgnucash/engine/Account.cpp:4343
+#: libgnucash/app-utils/gnc-ui-util.cpp:640 libgnucash/engine/Account.cpp:4324
 msgid "Equity"
 msgstr "Equity"
 
@@ -20886,7 +20854,7 @@ msgstr "Equity"
 #: gnucash/report/reports/standard/balsheet-pnl.scm:1050
 #: gnucash/report/reports/standard/balsheet-pnl.scm:1065
 #: gnucash/report/reports/support/balsheet-eg.eguile.scm:189
-#: libgnucash/app-utils/gnc-ui-util.cpp:556
+#: libgnucash/app-utils/gnc-ui-util.cpp:557
 msgid "Retained Earnings"
 msgstr "Retained Earnings"
 
@@ -21295,7 +21263,7 @@ msgstr ">"
 #: gnucash/register/ledger-core/gncEntryLedgerModel.c:537
 #: gnucash/register/ledger-core/gncEntryLedgerModel.c:1097
 #: gnucash/register/ledger-core/split-register.c:2622
-#: libgnucash/engine/Account.cpp:158 libgnucash/engine/Account.cpp:172
+#: libgnucash/engine/Account.cpp:159 libgnucash/engine/Account.cpp:173
 msgid "Charge"
 msgstr "Charge"
 
@@ -21593,8 +21561,8 @@ msgstr "Receipt"
 #: gnucash/register/ledger-core/split-register.c:2675
 #: gnucash/register/ledger-core/split-register.c:2686
 #: gnucash/register/ledger-core/split-register.c:2718
-#: libgnucash/engine/Account.cpp:153 libgnucash/engine/Account.cpp:174
-#: libgnucash/engine/Account.cpp:182 libgnucash/engine/Account.cpp:183
+#: libgnucash/engine/Account.cpp:154 libgnucash/engine/Account.cpp:175
+#: libgnucash/engine/Account.cpp:183 libgnucash/engine/Account.cpp:184
 msgid "Increase"
 msgstr "Increase"
 
@@ -21603,8 +21571,8 @@ msgstr "Increase"
 #: gnucash/register/ledger-core/split-register.c:2676
 #: gnucash/register/ledger-core/split-register.c:2687
 #: gnucash/register/ledger-core/split-register.c:2719
-#: libgnucash/engine/Account.cpp:154 libgnucash/engine/Account.cpp:162
-#: libgnucash/engine/Account.cpp:163 libgnucash/engine/Account.cpp:173
+#: libgnucash/engine/Account.cpp:155 libgnucash/engine/Account.cpp:163
+#: libgnucash/engine/Account.cpp:164 libgnucash/engine/Account.cpp:174
 msgid "Decrease"
 msgstr "Decrease"
 
@@ -21631,7 +21599,7 @@ msgid "Fee"
 msgstr "Fee"
 
 #: gnucash/register/ledger-core/split-register.c:2681
-#: libgnucash/engine/Account.cpp:179
+#: libgnucash/engine/Account.cpp:180
 msgid "Rebate"
 msgstr "Rebate"
 
@@ -21690,7 +21658,7 @@ msgstr "_Rebalance"
 #: gnucash/register/ledger-core/split-register-control.cpp:1370
 #: gnucash/register/ledger-core/split-register-control.cpp:1383
 msgid "Edit prices/exchange rates directly in the split line."
-msgstr ""
+msgstr "Edit prices/exchange rates directly in the split line."
 
 #: gnucash/register/ledger-core/split-register-control.cpp:1409
 msgid "You need to select a split in order to modify its exchange rate."
@@ -24259,12 +24227,12 @@ msgstr ""
 "message)"
 
 #: gnucash/report/reports/standard/balsheet-eg.scm:376
-#: libgnucash/engine/Scrub.cpp:464
+#: libgnucash/engine/Scrub.cpp:238
 msgid "Imbalance"
 msgstr "Imbalance"
 
 #: gnucash/report/reports/standard/balsheet-eg.scm:379
-#: libgnucash/engine/Scrub.cpp:125
+#: libgnucash/engine/Scrub.cpp:126
 msgid "Orphan"
 msgstr "Orphan"
 
@@ -24409,12 +24377,12 @@ msgid "Total For "
 msgstr "Total For "
 
 #: gnucash/report/reports/standard/balsheet-pnl.scm:1034
-#: libgnucash/engine/Account.cpp:4335
+#: libgnucash/engine/Account.cpp:4316
 msgid "Asset"
 msgstr "Asset"
 
 #: gnucash/report/reports/standard/balsheet-pnl.scm:1037
-#: libgnucash/engine/Account.cpp:4337
+#: libgnucash/engine/Account.cpp:4318
 msgid "Liability"
 msgstr "Liability"
 
@@ -24440,7 +24408,7 @@ msgstr " to "
 #: gnucash/report/reports/standard/customer-summary.scm:286
 #: gnucash/report/reports/standard/net-charts.scm:359
 #: gnucash/report/reports/standard/net-charts.scm:405
-#: libgnucash/engine/Account.cpp:159 libgnucash/engine/Account.cpp:4342
+#: libgnucash/engine/Account.cpp:160 libgnucash/engine/Account.cpp:4323
 #: libgnucash/engine/gncInvoice.c:1099
 msgid "Expense"
 msgstr "Expense"
@@ -25001,20 +24969,16 @@ msgid "Show Full Account Names"
 msgstr "Show Full Account Names"
 
 #: gnucash/report/reports/standard/cash-flow.scm:53
-#, fuzzy
-#| msgid "Selected Accounts"
 msgid "Show Selected Accounts"
-msgstr "Selected Accounts"
+msgstr "Show Selected Accounts"
 
 #: gnucash/report/reports/standard/cash-flow.scm:80
 msgid "Show full account names (including parent accounts)."
 msgstr "Show full account names (including parent accounts)."
 
 #: gnucash/report/reports/standard/cash-flow.scm:84
-#, fuzzy
-#| msgid "Money out of selected accounts goes to"
 msgid "Show the list of selected accounts on the top of this report."
-msgstr "Money out of selected accounts goes to"
+msgstr "Show the list of selected accounts at the top of this report."
 
 #: gnucash/report/reports/standard/cash-flow.scm:204
 #, scheme-format
@@ -25094,12 +25058,12 @@ msgstr "Show long account names"
 #: gnucash/report/reports/standard/category-barchart.scm:85
 #: gnucash/report/reports/standard/net-charts.scm:59
 msgid "Show a grouped (indexed) tooltip"
-msgstr ""
+msgstr "Show a grouped (indexed) tooltip"
 
 #: gnucash/report/reports/standard/category-barchart.scm:86
 #: gnucash/report/reports/standard/net-charts.scm:60
 msgid "Show only non-zero values in a tooltip"
-msgstr ""
+msgstr "Show only non-zero values in a tooltip"
 
 #: gnucash/report/reports/standard/category-barchart.scm:88
 msgid "Use Stacked Charts"
@@ -25134,13 +25098,15 @@ msgstr ""
 #: gnucash/report/reports/standard/net-charts.scm:148
 msgid ""
 "Show all items, along the x-axis, in a grouped tooltip. Otherwise - only a "
-"single entry, as per coursor's nearest proximity."
+"single entry of the item nearest the cursor."
 msgstr ""
+"Show all items, along the x-axis, in a grouped tooltip. Otherwise - only a "
+"single entry of the item nearest the cursor."
 
 #: gnucash/report/reports/standard/category-barchart.scm:194
 #: gnucash/report/reports/standard/net-charts.scm:153
 msgid "Show only non-zero values in a tooltip."
-msgstr ""
+msgstr "Show only non-zero values in a tooltip."
 
 #: gnucash/report/reports/standard/category-barchart.scm:288
 msgid "Invalid dates"
@@ -25154,19 +25120,31 @@ msgstr "Start date must be earlier than End date"
 msgid "Daily Average"
 msgstr "Daily Average"
 
-#: gnucash/report/reports/standard/category-barchart.scm:534
+#: gnucash/report/reports/standard/category-barchart.scm:513
+msgid "Negative amounts detected"
+msgstr "Negative amounts detected"
+
+#: gnucash/report/reports/standard/category-barchart.scm:514
+msgid ""
+"Charting ratios cannot occur on accounts with negative balances. Please "
+"deselect the accounts with negative balances."
+msgstr ""
+"Charting ratios cannot occur on accounts with negative balances. Please "
+"deselect the accounts with negative balances."
+
+#: gnucash/report/reports/standard/category-barchart.scm:533
 #, scheme-format
 msgid "Balances ~a"
 msgstr "Balances ~a"
 
-#: gnucash/report/reports/standard/category-barchart.scm:669
-#: gnucash/report/reports/standard/category-barchart.scm:689
+#: gnucash/report/reports/standard/category-barchart.scm:668
+#: gnucash/report/reports/standard/category-barchart.scm:688
 #: gnucash/report/reports/standard/investment-lots.scm:136
 #: gnucash/report/trep-engine.scm:78 gnucash/report/trep-engine.scm:1853
 msgid "Grand Total"
 msgstr "Grand Total"
 
-#: gnucash/report/reports/standard/category-barchart.scm:703
+#: gnucash/report/reports/standard/category-barchart.scm:702
 #: gnucash/report/reports/standard/net-charts.scm:457
 msgid "No exportable data"
 msgstr "No exportable data"
@@ -25694,7 +25672,7 @@ msgstr ""
 "Whether or not to include a line indicating total trading accounts balance."
 
 #: gnucash/report/reports/standard/income-statement.scm:477
-#: libgnucash/engine/Account.cpp:4347 libgnucash/engine/Scrub.cpp:532
+#: libgnucash/engine/Account.cpp:4328 libgnucash/engine/Scrub.cpp:566
 msgid "Trading"
 msgstr "Trading"
 
@@ -25769,16 +25747,12 @@ msgid "Show end columns"
 msgstr "Show end columns"
 
 #: gnucash/report/reports/standard/investment-lots.scm:63
-#, fuzzy
-#| msgid "Show realized gain column(s)"
 msgid "Show realized gain columns"
-msgstr "Show realised gain column(s)"
+msgstr "Show realised gain columns"
 
 #: gnucash/report/reports/standard/investment-lots.scm:65
-#, fuzzy
-#| msgid "Show unrealized gain column(s)"
 msgid "Show unrealized gain columns"
-msgstr "Show unrealised gain column(s)"
+msgstr "Show unrealised gain columns"
 
 #: gnucash/report/reports/standard/investment-lots.scm:67
 msgid "Group gains by age (short term and long term)"
@@ -25789,16 +25763,12 @@ msgid "Long term gains age (years)"
 msgstr "Long term gains age (years)"
 
 #: gnucash/report/reports/standard/investment-lots.scm:69
-#, fuzzy
-#| msgid "Show end columns"
 msgid "Show ROI columns"
-msgstr "Show end columns"
+msgstr "Show ROI columns"
 
 #: gnucash/report/reports/standard/investment-lots.scm:70
-#, fuzzy
-#| msgid "Show end columns"
 msgid "Show CAGR columns"
-msgstr "Show end columns"
+msgstr "Show CAGR columns"
 
 #: gnucash/report/reports/standard/investment-lots.scm:74
 msgid "Show mnemonic in amounts"
@@ -25955,10 +25925,8 @@ msgid "Realized ROI"
 msgstr "Realised ROI"
 
 #: gnucash/report/reports/standard/investment-lots.scm:128
-#, fuzzy
-#| msgid "Realized ROI"
 msgid "Realized CAGR"
-msgstr "Realised ROI"
+msgstr "Realized CAGR"
 
 #: gnucash/report/reports/standard/investment-lots.scm:130
 msgid "ST Unrealized Gain"
@@ -25973,10 +25941,8 @@ msgid "Unrealized ROI"
 msgstr "Unrealised ROI"
 
 #: gnucash/report/reports/standard/investment-lots.scm:133
-#, fuzzy
-#| msgid "Unrealized ROI"
 msgid "Unrealized CAGR"
-msgstr "Unrealised ROI"
+msgstr "Unrealized CAGR"
 
 #: gnucash/report/reports/standard/investment-lots.scm:135
 msgid "Account Lots Total"
@@ -26044,11 +26010,11 @@ msgstr "Commodities held longer than this many years count as long-term (LT)."
 
 #: gnucash/report/reports/standard/investment-lots.scm:317
 msgid "Show Return On Investment (ROI) columns"
-msgstr ""
+msgstr "Show Return On Investment (ROI) columns"
 
 #: gnucash/report/reports/standard/investment-lots.scm:324
 msgid "Show Compound Annual Growth Rate (CAGR) columns"
-msgstr ""
+msgstr "Show Compound Annual Growth Rate (CAGR) columns"
 
 #: gnucash/report/reports/standard/investment-lots.scm:332
 msgid "Show long (instead of short) account names"
@@ -26124,20 +26090,20 @@ msgid ""
 msgstr ""
 "Balance mismatches may indicate a split that is not yet included in a lot"
 
-#: gnucash/report/reports/standard/investment-lots.scm:949
+#: gnucash/report/reports/standard/investment-lots.scm:952
 #, scheme-format
 msgid "  End price: ~a~a on ~a"
 msgstr "  End price: ~a~a on ~a"
 
-#: gnucash/report/reports/standard/investment-lots.scm:963
+#: gnucash/report/reports/standard/investment-lots.scm:966
 msgid "No price found"
 msgstr "No price found"
 
-#: gnucash/report/reports/standard/investment-lots.scm:1409
+#: gnucash/report/reports/standard/investment-lots.scm:1412
 msgid "split"
 msgstr "split"
 
-#: gnucash/report/reports/standard/investment-lots.scm:1564
+#: gnucash/report/reports/standard/investment-lots.scm:1568
 #, scheme-format
 msgid ""
 "Warning: Above lot has ~a bought splits. Consider separating them into their "
@@ -26146,7 +26112,7 @@ msgstr ""
 "Warning: Above lot has ~a bought splits. Consider separating them into their "
 "own lots."
 
-#: gnucash/report/reports/standard/investment-lots.scm:1573
+#: gnucash/report/reports/standard/investment-lots.scm:1577
 #, scheme-format
 msgid ""
 "Warning: Above lot's balance is negative on ~a. Consider removing the "
@@ -26155,11 +26121,11 @@ msgstr ""
 "Warning: Above lot's balance is negative on ~a. Consider removing the "
 "responsible sale split from the lot and then scrubbing."
 
-#: gnucash/report/reports/standard/investment-lots.scm:1582
+#: gnucash/report/reports/standard/investment-lots.scm:1586
 msgid "Warning: Above lot's title is blank."
 msgstr "Warning: Above lot's title is blank."
 
-#: gnucash/report/reports/standard/investment-lots.scm:1597
+#: gnucash/report/reports/standard/investment-lots.scm:1604
 #, scheme-format
 msgid ""
 "Warning: Above lot's computed gain ~a is not equal to the \"Realized Gain/"
@@ -26168,14 +26134,14 @@ msgstr ""
 "Warning: Above lot's computed gain ~a is not equal to the \"Realised Gain/"
 "Loss\" split(s) sum ~a. Difference: ~a"
 
-#: gnucash/report/reports/standard/investment-lots.scm:1616
+#: gnucash/report/reports/standard/investment-lots.scm:1623
 #, scheme-format
 msgid ""
 "Warning: ~a split(s) are not assigned to a lot. Do lots need to be scrubbed?"
 msgstr ""
 "Warning: ~a split(s) are not assigned to a lot. Do lots need to be scrubbed?"
 
-#: gnucash/report/reports/standard/investment-lots.scm:1621
+#: gnucash/report/reports/standard/investment-lots.scm:1628
 #, scheme-format
 msgid ""
 "Warning: The following ~a split(s) are not assigned to a lot. Do lots need "
@@ -26184,12 +26150,12 @@ msgstr ""
 "Warning: The following ~a split(s) are not assigned to a lot. Do lots need "
 "to be scrubbed?"
 
-#: gnucash/report/reports/standard/investment-lots.scm:1638
+#: gnucash/report/reports/standard/investment-lots.scm:1645
 #, scheme-format
 msgid ": amount ~a, value ~a"
 msgstr ": amount ~a, value ~a"
 
-#: gnucash/report/reports/standard/investment-lots.scm:1658
+#: gnucash/report/reports/standard/investment-lots.scm:1665
 #, scheme-format
 msgid ""
 "Warning: End amount ~a is not equal to actual account balance ~a. "
@@ -26198,12 +26164,12 @@ msgstr ""
 "Warning: End amount ~a is not equal to actual account balance ~a. "
 "Difference: ~a. Do lots need to be scrubbed?"
 
-#: gnucash/report/reports/standard/investment-lots.scm:2260
+#: gnucash/report/reports/standard/investment-lots.scm:2271
 #, scheme-format
 msgid "~a, ~a"
 msgstr "~a, ~a"
 
-#: gnucash/report/reports/standard/investment-lots.scm:2285
+#: gnucash/report/reports/standard/investment-lots.scm:2296
 msgid "Account Lot Gains"
 msgstr "Account Lot Gains"
 
@@ -26652,15 +26618,19 @@ msgid "Show zero balance items"
 msgstr "Show zero balance items"
 
 #: gnucash/report/reports/standard/new-aging.scm:43
+msgid "Show all owners including inactive"
+msgstr "Show all owners including inactive"
+
+#: gnucash/report/reports/standard/new-aging.scm:44
 #: gnucash/report/reports/standard/new-owner-report.scm:46
 msgid "Due or Post Date"
 msgstr "Due or Post Date"
 
-#: gnucash/report/reports/standard/new-aging.scm:46
+#: gnucash/report/reports/standard/new-aging.scm:47
 msgid "Address Source"
 msgstr "Address Source"
 
-#: gnucash/report/reports/standard/new-aging.scm:50
+#: gnucash/report/reports/standard/new-aging.scm:51
 msgid ""
 "Display Address Name. This, and other fields, may be useful if copying this "
 "report to a spreadsheet for use in a mail merge."
@@ -26668,51 +26638,51 @@ msgstr ""
 "Display Address Name. This, and other fields, may be useful if copying this "
 "report to a spreadsheet for use in a mail merge."
 
-#: gnucash/report/reports/standard/new-aging.scm:52
+#: gnucash/report/reports/standard/new-aging.scm:53
 msgid "Display Address 1."
 msgstr "Display Address 1."
 
-#: gnucash/report/reports/standard/new-aging.scm:53
+#: gnucash/report/reports/standard/new-aging.scm:54
 msgid "Display Address 2."
 msgstr "Display Address 2."
 
-#: gnucash/report/reports/standard/new-aging.scm:54
+#: gnucash/report/reports/standard/new-aging.scm:55
 msgid "Display Address 3."
 msgstr "Display Address 3."
 
-#: gnucash/report/reports/standard/new-aging.scm:55
+#: gnucash/report/reports/standard/new-aging.scm:56
 msgid "Display Address 4."
 msgstr "Display Address 4."
 
-#: gnucash/report/reports/standard/new-aging.scm:56
+#: gnucash/report/reports/standard/new-aging.scm:57
 msgid "Address Phone"
 msgstr "Address Phone"
 
-#: gnucash/report/reports/standard/new-aging.scm:56
+#: gnucash/report/reports/standard/new-aging.scm:57
 msgid "Display Phone."
 msgstr "Display Phone."
 
-#: gnucash/report/reports/standard/new-aging.scm:57
+#: gnucash/report/reports/standard/new-aging.scm:58
 msgid "Address Fax"
 msgstr "Address Fax"
 
-#: gnucash/report/reports/standard/new-aging.scm:57
+#: gnucash/report/reports/standard/new-aging.scm:58
 msgid "Display Fax."
 msgstr "Display Fax."
 
-#: gnucash/report/reports/standard/new-aging.scm:58
+#: gnucash/report/reports/standard/new-aging.scm:59
 msgid "Address Email"
 msgstr "Address Email"
 
-#: gnucash/report/reports/standard/new-aging.scm:58
+#: gnucash/report/reports/standard/new-aging.scm:59
 msgid "Display Email."
 msgstr "Display Email."
 
-#: gnucash/report/reports/standard/new-aging.scm:59
+#: gnucash/report/reports/standard/new-aging.scm:60
 msgid "Display Active status."
 msgstr "Display Active status."
 
-#: gnucash/report/reports/standard/new-aging.scm:61
+#: gnucash/report/reports/standard/new-aging.scm:62
 msgid ""
 "No valid A/Payable or A/Receivable account found. Please ensure valid AP/AR "
 "account exists."
@@ -26720,107 +26690,111 @@ msgstr ""
 "No valid A/Payable or A/Receivable account found. Please ensure valid AP/AR "
 "account exists."
 
-#: gnucash/report/reports/standard/new-aging.scm:64
+#: gnucash/report/reports/standard/new-aging.scm:65
 msgid ""
 "A/Payable or A/Receivable accounts exist but have no suitable transactions."
 msgstr ""
 "A/Payable or A/Receivable accounts exist but have no suitable transactions."
 
-#: gnucash/report/reports/standard/new-aging.scm:89
+#: gnucash/report/reports/standard/new-aging.scm:90
 msgid "Sort companies by."
 msgstr "Sort companies by."
 
-#: gnucash/report/reports/standard/new-aging.scm:92
+#: gnucash/report/reports/standard/new-aging.scm:93
 msgid "Name of the company"
 msgstr "Name of the company"
 
-#: gnucash/report/reports/standard/new-aging.scm:93
+#: gnucash/report/reports/standard/new-aging.scm:94
 msgid "Total amount owed to/from Company"
 msgstr "Total amount owed to/from Company"
 
-#: gnucash/report/reports/standard/new-aging.scm:94
+#: gnucash/report/reports/standard/new-aging.scm:95
 msgid "Bracket Total Owed"
 msgstr "Bracket Total Owed"
 
-#: gnucash/report/reports/standard/new-aging.scm:97
+#: gnucash/report/reports/standard/new-aging.scm:98
 msgid "Sort order."
 msgstr "Sort order."
 
-#: gnucash/report/reports/standard/new-aging.scm:105
+#: gnucash/report/reports/standard/new-aging.scm:106
 msgid "Show all vendors/customers even if they have a zero balance."
 msgstr "Show all vendors/customers even if they have a zero balance."
 
-#: gnucash/report/reports/standard/new-aging.scm:109
+#: gnucash/report/reports/standard/new-aging.scm:111
+msgid "Show all vendors/customers including inactive ones"
+msgstr "Show all vendors/customers including inactive ones"
+
+#: gnucash/report/reports/standard/new-aging.scm:114
 #: gnucash/report/reports/standard/new-owner-report.scm:976
 msgid "Leading date."
 msgstr "Leading date."
 
-#: gnucash/report/reports/standard/new-aging.scm:145
+#: gnucash/report/reports/standard/new-aging.scm:150
 msgctxt "One-letter indication for 'yes'"
 msgid "Y"
 msgstr "Y"
 
-#: gnucash/report/reports/standard/new-aging.scm:145
+#: gnucash/report/reports/standard/new-aging.scm:150
 msgctxt "One-letter indication for 'no'"
 msgid "N"
 msgstr "N"
 
-#: gnucash/report/reports/standard/new-aging.scm:178
+#: gnucash/report/reports/standard/new-aging.scm:183
 #: gnucash/report/reports/standard/new-owner-report.scm:337
 msgid "Current"
 msgstr "Current"
 
-#: gnucash/report/reports/standard/new-aging.scm:179
+#: gnucash/report/reports/standard/new-aging.scm:184
 #: gnucash/report/reports/standard/new-owner-report.scm:338
 msgid "0-30 days"
 msgstr "0-30 days"
 
-#: gnucash/report/reports/standard/new-aging.scm:180
+#: gnucash/report/reports/standard/new-aging.scm:185
 #: gnucash/report/reports/standard/new-owner-report.scm:339
 msgid "31-60 days"
 msgstr "31-60 days"
 
-#: gnucash/report/reports/standard/new-aging.scm:181
+#: gnucash/report/reports/standard/new-aging.scm:186
 #: gnucash/report/reports/standard/new-owner-report.scm:340
 msgid "61-90 days"
 msgstr "61-90 days"
 
-#: gnucash/report/reports/standard/new-aging.scm:182
+#: gnucash/report/reports/standard/new-aging.scm:187
 #: gnucash/report/reports/standard/new-owner-report.scm:341
 msgid "91+ days"
 msgstr "91+ days"
 
-#: gnucash/report/reports/standard/new-aging.scm:321
+#: gnucash/report/reports/standard/new-aging.scm:331
 #: gnucash/report/reports/standard/new-owner-report.scm:565
 msgid "Please note some transactions were not processed"
 msgstr "Please note some transactions were not processed"
 
-#: gnucash/report/reports/standard/new-aging.scm:354
+#: gnucash/report/reports/standard/new-aging.scm:364
 #, scheme-format
 msgid "Invalid Txn Type ~a"
 msgstr "Invalid Txn Type ~a"
 
-#: gnucash/report/reports/standard/new-aging.scm:364
+#: gnucash/report/reports/standard/new-aging.scm:374
 msgid "Payment has no owner"
 msgstr "Payment has no owner"
 
-#: gnucash/report/reports/standard/new-aging.scm:392
+#: gnucash/report/reports/standard/new-aging.scm:405
 msgid "Address source."
 msgstr "Address source."
 
-#: gnucash/report/reports/standard/new-aging.scm:395
+#: gnucash/report/reports/standard/new-aging.scm:408
 msgid "Billing address"
 msgstr "Billing address"
 
-#: gnucash/report/reports/standard/new-aging.scm:396
+#: gnucash/report/reports/standard/new-aging.scm:409
 msgid "Shipping address"
 msgstr "Shipping address"
 
-#: gnucash/report/reports/standard/new-aging.scm:410
+#: gnucash/report/reports/standard/new-aging.scm:423
 msgid "Payable Aging"
 msgstr "Payable Ageing"
 
-#: gnucash/report/reports/standard/new-aging.scm:419
+#: gnucash/report/reports/standard/new-aging.scm:432
 msgid "Receivable Aging"
 msgstr "Receivable Ageing"
 
@@ -27322,12 +27296,12 @@ msgstr ""
 "specified in the options will apply to the Reconciliation Date."
 
 #: gnucash/report/reports/standard/reconcile-report.scm:85
-#: libgnucash/engine/Account.cpp:149
+#: libgnucash/engine/Account.cpp:150
 msgid "Funds In"
 msgstr "Funds In"
 
 #: gnucash/report/reports/standard/reconcile-report.scm:92
-#: libgnucash/engine/Account.cpp:169
+#: libgnucash/engine/Account.cpp:170
 msgid "Funds Out"
 msgstr "Funds Out"
 
@@ -27337,7 +27311,7 @@ msgstr "Reconciliation Report"
 
 #: gnucash/report/reports/standard/register.scm:147
 #: gnucash/report/reports/standard/register.scm:374
-#: libgnucash/engine/gnc-lot.cpp:776
+#: libgnucash/engine/gnc-lot.cpp:777
 msgid "Lot"
 msgstr "Lot"
 
@@ -29865,8 +29839,8 @@ msgstr "Filter accounts"
 
 #: gnucash/ui/gnc-plugin-page-account-tree.ui:217
 #: gnucash/ui/gnc-plugin-page-account-tree.ui:387
-msgid "Edit _Account"
-msgstr "Edit _Account"
+msgid "Edit _Account…"
+msgstr "Edit _Account…"
 
 #: gnucash/ui/gnc-plugin-page-account-tree.ui:241
 msgid "Automatically clear individual transactions, given a cleared amount"
@@ -30428,10 +30402,10 @@ msgstr "Sche_dule…"
 #: gnucash/ui/gnc-plugin-page-register.ui:849
 msgid ""
 "Create a Scheduled Transaction with the current transaction as a template or "
-"edit the Scheduled Transaction that current transaction was created by."
+"edit the Scheduled Transaction that created the current transaction."
 msgstr ""
 "Create a Scheduled Transaction with the current transaction as a template or "
-"edit the Scheduled Transaction that the current transaction was created by."
+"edit the Scheduled Transaction that created the current transaction."
 
 #. Translators: This is a menu item that will open a register tab for the
 #. account of the first other account in the current transaction's split list
@@ -30619,10 +30593,10 @@ msgstr "Delete the selected scheduled transaction"
 #: gnucash/ui/gnc-plugin-page-sx-list.ui:216
 msgid ""
 "Run the selected scheduled transaction. If no transactions are scheduled to "
-"be entered, the next occurrence is used"
+"be entered, the next occurrence is used."
 msgstr ""
 "Run the selected scheduled transaction. If no transactions are scheduled to "
-"be entered, the next occurrence is used"
+"be entered, the next occurrence is used."
 
 #: gnucash/ui/gnc-plugin-page-sx-list.ui:214
 msgid "_Run"
@@ -30665,8 +30639,8 @@ msgid "_Postpone"
 msgstr "_Postpone"
 
 #: gnucash/ui/gnc-reconcile-window.ui:24
-msgid "_Autoclear"
-msgstr "_Autoclear"
+msgid "_Auto-clear"
+msgstr "_Auto-clear"
 
 #: gnucash/ui/gnc-reconcile-window.ui:38
 msgid "_Open Account"
@@ -31013,42 +30987,42 @@ msgstr "%s balance of %s is below the lower limit %s."
 msgid "%s balance of %s should be zero."
 msgstr "%s balance of %s should be zero."
 
-#: libgnucash/app-utils/gnc-ui-util.cpp:474
+#: libgnucash/app-utils/gnc-ui-util.cpp:475
 msgctxt "Reconciled flag 'not cleared'"
 msgid "n"
 msgstr "n"
 
-#: libgnucash/app-utils/gnc-ui-util.cpp:476
+#: libgnucash/app-utils/gnc-ui-util.cpp:477
 msgctxt "Reconciled flag 'cleared'"
 msgid "c"
 msgstr "c"
 
-#: libgnucash/app-utils/gnc-ui-util.cpp:478
+#: libgnucash/app-utils/gnc-ui-util.cpp:479
 msgctxt "Reconciled flag 'reconciled'"
 msgid "y"
 msgstr "y"
 
-#: libgnucash/app-utils/gnc-ui-util.cpp:480
+#: libgnucash/app-utils/gnc-ui-util.cpp:481
 msgctxt "Reconciled flag 'frozen'"
 msgid "f"
 msgstr "f"
 
-#: libgnucash/app-utils/gnc-ui-util.cpp:482
+#: libgnucash/app-utils/gnc-ui-util.cpp:483
 msgctxt "Reconciled flag 'void'"
 msgid "v"
 msgstr "v"
 
-#: libgnucash/app-utils/gnc-ui-util.cpp:522
+#: libgnucash/app-utils/gnc-ui-util.cpp:523
 msgctxt "Document Link flag for 'web'"
 msgid "w"
 msgstr "w"
 
-#: libgnucash/app-utils/gnc-ui-util.cpp:524
+#: libgnucash/app-utils/gnc-ui-util.cpp:525
 msgctxt "Document Link flag for 'file'"
 msgid "f"
 msgstr "f"
 
-#: libgnucash/app-utils/gnc-ui-util.cpp:553
+#: libgnucash/app-utils/gnc-ui-util.cpp:554
 msgid "Opening Balances"
 msgstr "Opening Balances"
 
@@ -31114,23 +31088,23 @@ msgid_plural "The following files could not be moved to {1}:"
 msgstr[0] "The following file could not be moved to {1}:"
 msgstr[1] "The following files could not be moved to {1}:"
 
-#: libgnucash/engine/Account.cpp:150
+#: libgnucash/engine/Account.cpp:151
 msgid "Deposit"
 msgstr "Deposit"
 
-#: libgnucash/engine/Account.cpp:151
+#: libgnucash/engine/Account.cpp:152
 msgid "Receive"
 msgstr "Receive"
 
-#: libgnucash/engine/Account.cpp:170
+#: libgnucash/engine/Account.cpp:171
 msgid "Withdrawal"
 msgstr "Withdrawal"
 
-#: libgnucash/engine/Account.cpp:171
+#: libgnucash/engine/Account.cpp:172
 msgid "Spend"
 msgstr "Spend"
 
-#: libgnucash/engine/Account.cpp:249
+#: libgnucash/engine/Account.cpp:250
 #, c-format
 msgid ""
 "The separator character \"%s\" is used in one or more account names.\n"
@@ -31149,40 +31123,40 @@ msgstr ""
 "Below you will find the list of invalid account names:\n"
 "%s"
 
-#: libgnucash/engine/Account.cpp:4336
+#: libgnucash/engine/Account.cpp:4317
 msgid "Credit Card"
 msgstr "Credit Card"
 
-#: libgnucash/engine/Account.cpp:4338
+#: libgnucash/engine/Account.cpp:4319
 msgid "Stock"
 msgstr "Stock"
 
-#: libgnucash/engine/Account.cpp:4339
+#: libgnucash/engine/Account.cpp:4320
 msgid "Mutual Fund"
 msgstr "Mutual Fund"
 
-#: libgnucash/engine/Account.cpp:4344
+#: libgnucash/engine/Account.cpp:4325
 msgid "A/Receivable"
 msgstr "A/Receivable"
 
-#: libgnucash/engine/Account.cpp:4345
+#: libgnucash/engine/Account.cpp:4326
 msgid "A/Payable"
 msgstr "A/Payable"
 
-#: libgnucash/engine/Account.cpp:4346
+#: libgnucash/engine/Account.cpp:4327
 msgid "Root"
 msgstr "Root"
 
-#: libgnucash/engine/Account.cpp:4786
+#: libgnucash/engine/Account.cpp:4767
 msgid "Orphaned Gains"
 msgstr "Orphaned Gains"
 
-#: libgnucash/engine/Account.cpp:4800 libgnucash/engine/cap-gains.cpp:800
+#: libgnucash/engine/Account.cpp:4781 libgnucash/engine/cap-gains.cpp:800
 #: libgnucash/engine/cap-gains.cpp:805 libgnucash/engine/cap-gains.cpp:806
 msgid "Realized Gain/Loss"
 msgstr "Realised Gain/Loss"
 
-#: libgnucash/engine/Account.cpp:4802
+#: libgnucash/engine/Account.cpp:4783
 msgid ""
 "Realized Gains or Losses from Commodity or Trading Accounts that haven't "
 "been recorded elsewhere."
@@ -31258,7 +31232,7 @@ msgstr "Finanzpartner, DE"
 #: libgnucash/engine/gnc-commodity.cpp:204
 msgctxt "FQ Source"
 msgid "Finnhub, US"
-msgstr ""
+msgstr "Finnhub, US"
 
 #: libgnucash/engine/gnc-commodity.cpp:205
 msgctxt "FQ Source"
@@ -31292,148 +31266,155 @@ msgstr "Motley Fool"
 
 #: libgnucash/engine/gnc-commodity.cpp:211
 msgctxt "FQ Source"
+msgid "National Pension Scheme, IN"
+msgstr "National Pension Scheme, IN"
+
+#: libgnucash/engine/gnc-commodity.cpp:212
+msgctxt "FQ Source"
 msgid "New Zealand stock eXchange, NZ"
 msgstr "New Zealand stock eXchange, NZ"
 
-#: libgnucash/engine/gnc-commodity.cpp:212
+#: libgnucash/engine/gnc-commodity.cpp:213
 msgctxt "FQ Source"
 msgid "NSE (National Stock Exchange), IN"
 msgstr "NSE (National Stock Exchange), IN"
 
-#: libgnucash/engine/gnc-commodity.cpp:213
+#: libgnucash/engine/gnc-commodity.cpp:214
 msgctxt "FQ Source"
 msgid "OnVista, DE"
 msgstr "OnVista, DE"
 
-#: libgnucash/engine/gnc-commodity.cpp:214
+#: libgnucash/engine/gnc-commodity.cpp:215
 msgctxt "FQ Source"
 msgid "Paris Stock Exchange/Boursorama, FR"
 msgstr "Paris Stock Exchange/Boursorama, FR"
 
-#: libgnucash/engine/gnc-commodity.cpp:215
+#: libgnucash/engine/gnc-commodity.cpp:216
 msgctxt "FQ Source"
 msgid "S-Investor, DE"
 msgstr "S-Investor, DE"
 
-#: libgnucash/engine/gnc-commodity.cpp:216
+#: libgnucash/engine/gnc-commodity.cpp:217
 msgctxt "FQ Source"
 msgid "Sharenet, ZA"
 msgstr "Sharenet, ZA"
 
-#: libgnucash/engine/gnc-commodity.cpp:217
+#: libgnucash/engine/gnc-commodity.cpp:218
 msgctxt "FQ Source"
 msgid "SIX Swiss Exchange shares, CH"
 msgstr "SIX Swiss Exchange shares, CH"
 
-#: libgnucash/engine/gnc-commodity.cpp:218
+#: libgnucash/engine/gnc-commodity.cpp:219
 msgctxt "FQ Source"
 msgid "StockData"
 msgstr "StockData"
 
-#: libgnucash/engine/gnc-commodity.cpp:219
+#: libgnucash/engine/gnc-commodity.cpp:220
 msgctxt "FQ Source"
 msgid "Stooq, PL"
 msgstr "Stooq, PL"
 
-#: libgnucash/engine/gnc-commodity.cpp:220
+#: libgnucash/engine/gnc-commodity.cpp:221
 msgctxt "FQ Source"
 msgid "Swiss Fund Data AG, CH"
 msgstr "Swiss Fund Data AG, CH"
 
-#: libgnucash/engine/gnc-commodity.cpp:221
+#: libgnucash/engine/gnc-commodity.cpp:222
 msgctxt "FQ Source"
 msgid "Tesouro Direto bonds, BR"
 msgstr "Tesouro Direto bonds, BR"
 
-#: libgnucash/engine/gnc-commodity.cpp:222
+#: libgnucash/engine/gnc-commodity.cpp:223
 msgctxt "FQ Source"
 msgid "Toronto Stock eXchange, CA"
 msgstr "Toronto Stock eXchange, CA"
 
-#: libgnucash/engine/gnc-commodity.cpp:223
+#: libgnucash/engine/gnc-commodity.cpp:224
 msgctxt "FQ Source"
 msgid "Tradegate, DE"
 msgstr "Tradegate, DE"
 
-#: libgnucash/engine/gnc-commodity.cpp:224
+#: libgnucash/engine/gnc-commodity.cpp:225
 msgctxt "FQ Source"
 msgid "Treasury Direct bonds, US"
 msgstr "Treasury Direct bonds, US"
 
-#: libgnucash/engine/gnc-commodity.cpp:225
+#: libgnucash/engine/gnc-commodity.cpp:226
 msgctxt "FQ Source"
 msgid "Twelve Data"
 msgstr "Twelve Data"
 
-#: libgnucash/engine/gnc-commodity.cpp:226
+#: libgnucash/engine/gnc-commodity.cpp:227
 msgctxt "FQ Source"
 msgid "Union Investment, DE"
 msgstr "Union Investment, DE"
 
-#: libgnucash/engine/gnc-commodity.cpp:227
+#: libgnucash/engine/gnc-commodity.cpp:228
 msgctxt "FQ Source"
 msgid "US Savings Bonds, US"
 msgstr "US Savings Bonds, US"
 
-#: libgnucash/engine/gnc-commodity.cpp:228
+#: libgnucash/engine/gnc-commodity.cpp:229
 msgctxt "FQ Source"
 msgid "US Govt. Thrift Savings Plan"
 msgstr "US Govt. Thrift Savings Plan"
 
-#: libgnucash/engine/gnc-commodity.cpp:229
+#: libgnucash/engine/gnc-commodity.cpp:230
 msgctxt "FQ Source"
 msgid "XETRA, DE"
 msgstr "XETRA, DE"
 
-#: libgnucash/engine/gnc-commodity.cpp:230
+#: libgnucash/engine/gnc-commodity.cpp:231
 msgctxt "FQ Source"
 msgid "Yahoo as JSON"
 msgstr "Yahoo as JSON"
 
-#: libgnucash/engine/gnc-commodity.cpp:231
+#: libgnucash/engine/gnc-commodity.cpp:232
 msgctxt "FQ Source"
 msgid "Yahoo Web"
 msgstr "Yahoo Web"
 
-#: libgnucash/engine/gnc-commodity.cpp:232
+#: libgnucash/engine/gnc-commodity.cpp:233
 msgctxt "FQ Source"
 msgid "YH Finance (FinanceAPI)"
 msgstr "YH Finance (FinanceAPI)"
 
-#: libgnucash/engine/gnc-commodity.cpp:238
+#: libgnucash/engine/gnc-commodity.cpp:239
 msgctxt "FQ Source"
 msgid "Canada (Alphavantage, TMX)"
 msgstr "Canada (Alphavantage, TMX)"
 
-#: libgnucash/engine/gnc-commodity.cpp:239
+#: libgnucash/engine/gnc-commodity.cpp:240
 msgctxt "FQ Source"
 msgid "Europe (ASEGR, Bourso, …)"
 msgstr "Europe (ASEGR, Bourso, …)"
 
-#: libgnucash/engine/gnc-commodity.cpp:240
+#: libgnucash/engine/gnc-commodity.cpp:241
+msgctxt "FQ Source"
+msgid "Germany (Comdirect, Consorsbank, …)"
+msgstr "Germany (Comdirect, Consorsbank, …)"
+
+#: libgnucash/engine/gnc-commodity.cpp:242
 msgctxt "FQ Source"
 msgid "India (BSEIndia, NSEIndia)"
 msgstr "India (BSEIndia, NSEIndia)"
 
-#: libgnucash/engine/gnc-commodity.cpp:241
+#: libgnucash/engine/gnc-commodity.cpp:243
 msgctxt "FQ Source"
 msgid "Nasdaq (Alphavantage, FinanceAPI, …)"
 msgstr "Nasdaq (Alphavantage, FinanceAPI, …)"
 
-#: libgnucash/engine/gnc-commodity.cpp:242
+#: libgnucash/engine/gnc-commodity.cpp:244
 msgctxt "FQ Source"
 msgid "NYSE (Alphavantage, FinanceAPI, …)"
 msgstr "NYSE (Alphavantage, FinanceAPI, …)"
 
-#: libgnucash/engine/gnc-commodity.cpp:243
-#, fuzzy
-#| msgctxt "FQ Source"
-#| msgid "U.K. Funds (FTfunds, MorningstarUK)"
+#: libgnucash/engine/gnc-commodity.cpp:245
 msgctxt "FQ Source"
 msgid "U.K. Funds (FTfunds)"
-msgstr "U.K. Funds (FTfunds, MorningstarUK)"
+msgstr "U.K. Funds (FTfunds)"
 
-#: libgnucash/engine/gnc-commodity.cpp:244
+#: libgnucash/engine/gnc-commodity.cpp:246
 msgctxt "FQ Source"
 msgid "USA (Alphavantage, FinanceAPI, …)"
 msgstr "USA (Alphavantage, FinanceAPI, …)"
@@ -31513,7 +31494,7 @@ msgstr "Extra to Charge Card"
 msgid "Generated from an invoice. Try unposting the invoice."
 msgstr "Generated from an invoice. Try unposting the invoice."
 
-#: libgnucash/engine/gncInvoice.c:2143
+#: libgnucash/engine/gncInvoice.c:2149
 msgid " (posted)"
 msgstr " (posted)"
 
@@ -31938,7 +31919,7 @@ msgstr "The default date format used for fancy printed dates."
 msgid "The electronic tax number of your business"
 msgstr "The electronic tax number of your business"
 
-#: libgnucash/engine/gncOrder.c:546
+#: libgnucash/engine/gncOrder.c:549
 msgid " (closed)"
 msgstr " (closed)"
 
@@ -32063,27 +32044,27 @@ msgstr "Checking business lots in account %s: %u of %u"
 msgid "Checking business splits in account %s: %u of %u"
 msgstr "Checking business splits in account %s: %u of %u"
 
-#: libgnucash/engine/Scrub.cpp:146
+#: libgnucash/engine/Scrub.cpp:147
 #, c-format
 msgid "Looking for orphans in transaction: %u of %zu"
 msgstr "Looking for orphans in transaction: %u of %zu"
 
-#: libgnucash/engine/Scrub.cpp:357
+#: libgnucash/engine/Scrub.cpp:394
 #, c-format
 msgid "Looking for imbalances in transaction date %s: %u of %zu"
 msgstr "Looking for imbalances in transaction date %s: %u of %zu"
 
-#: libgnucash/engine/Split.cpp:1679
+#: libgnucash/engine/Split.cpp:1690
 msgctxt ""
 "Displayed account code of the other account in a multi-split transaction"
 msgid "Split"
 msgstr "Split"
 
-#: libgnucash/engine/Transaction.cpp:2522
+#: libgnucash/engine/Transaction.cpp:2525
 msgid "Voided transaction"
 msgstr "Voided transaction"
 
-#: libgnucash/engine/Transaction.cpp:2529
+#: libgnucash/engine/Transaction.cpp:2532
 msgid "Transaction Voided"
 msgstr "Transaction Voided"
 

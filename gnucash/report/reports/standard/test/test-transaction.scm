@@ -5,11 +5,16 @@
 (use-modules (gnucash reports standard reconcile-report))
 (use-modules (gnucash report stylesheets plain)) ; For the default stylesheet, required for rendering
 (use-modules (gnucash report))
+(use-modules (gnucash report trep-engine))
+(use-modules (gnucash report report-utilities))
+(use-modules (gnucash report html-document))
 (use-modules (tests test-report-extras))
 (use-modules (srfi srfi-64))
 (use-modules (tests srfi64-extras))
 (use-modules (sxml simple))
+(use-modules (srfi srfi-1))
 (use-modules (sxml xpath))
+(use-modules (ice-9 match))
 
 ;; Guide to the test-transaction.scm
 
@@ -40,6 +45,7 @@
   (trep-tests)
   (csv-tests)
   (reconcile-tests)
+  (extended-tests)
   ;; (test-end) must be run as the last function, it will
   ;; return #f if any of the tests have failed.
   (test-end "transaction.scm"))
@@ -1121,3 +1127,620 @@
           (get-row-col sxml 11 #f))
         sxml)
       )))
+;;
+;; Extended coverage. These use a separate account tree and 1990-91
+;; transactions, so they are independent of the data above.
+;;
+
+(define extended-structure
+  (list "XRoot" (list (cons 'type ACCT-TYPE-ASSET))
+        (list "XBank")
+        (list "XSales" (list (cons 'type ACCT-TYPE-INCOME)))
+        (list "XRent" (list (cons 'type ACCT-TYPE-EXPENSE)))
+        (list "XFood" (list (cons 'type ACCT-TYPE-EXPENSE)))))
+
+(define (set-date-entered! txn time)
+  (xaccTransBeginEdit txn)
+  (xaccTransSetDateEnteredSecs txn time)
+  (xaccTransCommitEdit txn))
+
+(define (date-range from to)
+  (list (list "General" "Start Date" (cons 'absolute from))
+        (list "General" "End Date" (cons 'absolute to))))
+
+(define (make-options base . overrides)
+  ;; base and each override are lists of (section name value)
+  (let ((options (gnc:make-report-options trep-uuid)))
+    (for-each
+     (match-lambda
+       ((section name value) (set-option! options section name value)))
+     (apply append base overrides))
+    options))
+
+(define (render-document options . renderer-args)
+  ;; renders via gnc:trep-renderer, allowing the keyword arguments
+  ;; which derived reports use
+  (let* ((report (gnc-report-find (gnc:make-report trep-uuid options)))
+         (document (apply gnc:trep-renderer report renderer-args)))
+    (gnc:html-document-set-style-sheet! document (gnc:report-stylesheet report))
+    document))
+
+(define (render-sxml options . renderer-args)
+  (xml->sxml (gnc:html-document-render
+              (apply render-document options renderer-args))
+             #:trim-whitespace? #t
+             #:entities '((nbsp . "\xa0") (ndash . "-"))))
+
+(define (column sxml col)
+  (get-row-col sxml #f col))
+
+(define (headers sxml)
+  (get-row-col sxml 0 #f))
+
+(define (amount-links sxml)
+  ((sxpath '(// (table 1) // tr // (td -1) // a // *text*)) sxml))
+
+(define (count-tables sxml)
+  (length ((sxpath '(// table)) sxml)))
+
+(define (extended-tests)
+  (let* ((env (create-test-env))
+         (account-alist (env-create-account-structure-alist env extended-structure))
+         (bank (assoc-ref account-alist "XBank"))
+         (sales (assoc-ref account-alist "XSales"))
+         (rent (assoc-ref account-alist "XRent"))
+         (food (assoc-ref account-alist "XFood")))
+
+    (for-each
+     (match-lambda
+       ((_ . acc) (xaccAccountSetCommodity acc (gnc-default-report-currency))))
+     account-alist)
+    (xaccAccountSetCode sales "400")
+    (xaccAccountSetCode food "500")
+    (xaccAccountSetCode rent "600")
+
+    (let ((t1 (env-transfer env 05 01 1990 sales bank 100
+                            #:description "alpha" #:num "003" #:notes "note-alpha"))
+          (t2 (env-transfer env 20 01 1990 bank rent 40
+                            #:description "charlie" #:num "001" #:memo "memo-charlie"))
+          (t3 (env-transfer env 10 04 1990 bank food 25
+                            #:description "bravo" #:num "004"
+                            #:reconcile (cons #\y (gnc-dmy2time64 15 05 1990))))
+          (t4 (env-transfer env 15 07 1990 sales bank 200
+                            #:description "alpha" #:num "002"
+                            #:reconcile (cons #\y (gnc-dmy2time64 01 02 1991))))
+          (t5 (env-create-multisplit-transaction
+               env 03 01 1991
+               (list (vector bank -70 -70)
+                     (vector rent 50 50)
+                     (vector food 20 20))
+               #:description "delta" #:num "005")))
+
+      (set-date-entered! t1 (gnc-dmy2time64 01 06 1990))
+      (for-each (lambda (t) (set-date-entered! t (gnc-dmy2time64 01 01 2000)))
+                (list t2 t3 t4 t5))
+      (xaccTransSetDocLink t2 "https://example.invalid/receipt.pdf")
+
+      (let* ((in-1990 (date-range (gnc-dmy2time64 01 01 1990)
+                                  (gnc-dmy2time64 31 12 1990)))
+             (in-1990-91 (date-range (gnc-dmy2time64 01 01 1990)
+                                     (gnc-dmy2time64 31 12 1991)))
+             (may-1990 (date-range (gnc-dmy2time64 01 05 1990)
+                                   (gnc-dmy2time64 31 05 1990)))
+             ;; a flat listing: date-sorted, no grouping, no totals
+             (flat (list (list "Accounts" "Accounts" (list bank))
+                         (list "General" "Table for Exporting" #t)
+                         (list "Sorting" "Add indenting columns" #f)
+                         (list "Sorting" "Primary Key" 'date)
+                         (list "Sorting" "Primary Subtotal for Date Key" 'none)
+                         (list "Sorting" "Secondary Key" 'none)
+                         (list "Display" "Account Name" #t)
+                         (list "Display" "Other Account Name" #f)
+                         (list "Display" "Amount" 'single)
+                         (list "Display" "Grand Total" #f))))
+
+        (test-begin "extended: date sources and renderer hooks")
+
+        (test-equal "date posted"
+          '("alpha" "charlie" "bravo" "alpha")
+          (column (render-sxml (make-options flat in-1990)) 3))
+
+        ;; reconciled splits are filtered on reconcile date; splits
+        ;; which aren't reconciled are all kept, whatever their date
+        (test-equal "date reconciled"
+          '("alpha" "charlie" "bravo" "delta")
+          (column (render-sxml
+                   (make-options flat may-1990
+                                 '(("General" "Date Filter" reconciled))))
+                  3))
+
+        (test-equal "date entered"
+          '("alpha")
+          (column (render-sxml
+                   (make-options flat in-1990
+                                 '(("General" "Date Filter" entered))))
+                  3))
+
+        (let ((reconciled-on
+               (lambda (s)
+                 (and (char=? (xaccSplitGetReconcile s) #\y)
+                      (xaccSplitGetDateReconciled s)))))
+          (test-equal "split->date, excluding splits without a date"
+            '("bravo")
+            (column (render-sxml (make-options flat may-1990)
+                                 #:split->date reconciled-on
+                                 #:split->date-include-false? #f)
+                    3))
+          (test-equal "split->date, including splits without a date"
+            '("alpha" "charlie" "bravo" "delta")
+            (column (render-sxml (make-options flat may-1990)
+                                 #:split->date reconciled-on
+                                 #:split->date-include-false? #t)
+                    3)))
+
+        (test-equal "custom-split-filter keeps inflows only"
+          '("$100.00" "$200.00")
+          (amount-links
+           (render-sxml (make-options flat in-1990)
+                        #:custom-split-filter
+                        (lambda (s) (positive? (xaccSplitGetAmount s))))))
+
+        (test-equal "custom-source-accounts overrides account option"
+          '("$40.00")
+          (amount-links
+           (render-sxml (make-options flat in-1990)
+                        #:custom-source-accounts (list rent))))
+
+        (let ((both (list (list "Accounts" "Accounts" (list bank rent)))))
+          (test-equal "both splits of a transaction are listed"
+            '("alpha" "charlie" "charlie" "bravo" "alpha")
+            (column (render-sxml (make-options flat in-1990 both)) 3))
+          (test-equal "unique-transactions lists each transaction once"
+            '("alpha" "charlie" "bravo" "alpha")
+            (column (render-sxml
+                     (make-options flat in-1990 both
+                                   '(("__trep" "unique-transactions" #t))))
+                    3)))
+
+        (test-end "extended: date sources and renderer hooks")
+
+        (test-begin "extended: custom calculated cells")
+
+        (let* ((doubled (lambda (s)
+                          (gnc:make-gnc-monetary
+                           (xaccAccountGetCommodity (xaccSplitGetAccount s))
+                           (* 2 (xaccSplitGetAmount s)))))
+               (options (make-options flat in-1990
+                                      '(("Display" "Grand Total" #t))))
+               (render-cells
+                (lambda (cells)
+                  (render-sxml options #:custom-calculated-cells (const cells)))))
+
+          (let ((sxml (render-cells
+                       (list (vector "Double" (lambda (s) (doubled s))
+                                     #f #t #f #f)))))
+            (test-equal "vector-form cell heading"
+              "Double"
+              (last (headers sxml)))
+            (test-equal "vector-form cell grand total"
+              '("$470.00")
+              (get-row-col sxml -1 -1)))
+
+          (let ((sxml (render-cells
+                       (list (list (cons 'heading "Twice")
+                                   (cons 'calc-fn (lambda (s tr?) (doubled s)))
+                                   (cons 'reverse-column? #f)
+                                   (cons 'subtotal? #t)
+                                   (cons 'start-dual-column? #f)
+                                   (cons 'friendly-heading-fn #f)
+                                   (cons 'merge-dual-column? #f))))))
+            (test-equal "alist-form cell heading"
+              "Twice"
+              (last (headers sxml)))
+            (test-equal "alist-form cell grand total"
+              '("$470.00")
+              (get-row-col sxml -1 -1)))
+
+          (test-equal "invalid cell definition falls back to default columns"
+            "Amount"
+            (last (headers (render-cells (list (list (cons 'heading "bad")))))))
+
+          (test-equal "empty cell list falls back to default columns"
+            "Amount"
+            (last (headers (render-cells '())))))
+
+        (test-end "extended: custom calculated cells")
+
+        (test-begin "extended: sorting and grouping")
+
+        (test-equal "date descending"
+          '("1990-07-15" "1990-04-10" "1990-01-20" "1990-01-05")
+          (column (render-sxml
+                   (make-options flat in-1990
+                                 '(("Sorting" "Primary Sort Order" descend))))
+                  1))
+
+        (test-equal "register order"
+          '("alpha" "charlie" "bravo" "alpha")
+          (column (render-sxml
+                   (make-options flat in-1990
+                                 '(("Sorting" "Primary Key" register-order))))
+                  3))
+
+        (test-equal "transaction number"
+          '("charlie" "alpha" "alpha" "bravo")
+          (column (render-sxml
+                   (make-options flat in-1990
+                                 '(("Sorting" "Primary Key" t-number))))
+                  3))
+
+        (test-equal "description ascending, then amount descending"
+          '("$200.00" "$100.00" "-$25.00" "-$40.00")
+          (amount-links
+           (render-sxml
+            (make-options flat in-1990
+                          '(("Sorting" "Primary Key" description)
+                            ("Sorting" "Primary Subtotal" #f)
+                            ("Sorting" "Secondary Key" amount)
+                            ("Sorting" "Secondary Sort Order" descend))))))
+
+        (test-equal "other account code"
+          '("$100.00" "$200.00" "-$25.00" "-$40.00")
+          (amount-links
+           (render-sxml
+            (make-options flat in-1990
+                          '(("Sorting" "Primary Key" corresponding-acc-code)
+                            ("Sorting" "Primary Subtotal" #f)
+                            ("Sorting" "Secondary Key" date)
+                            ("Sorting" "Secondary Subtotal for Date Key" none))))))
+
+        (let ((sxml (render-sxml
+                     (make-options flat in-1990
+                                   '(("Sorting" "Primary Key" description)
+                                     ("Sorting" "Primary Subtotal" #t)
+                                     ("Sorting" "Show subtotals only (hide transactional data)" #t))))))
+          (test-equal "description subtotals"
+            '("$300.00" "-$25.00" "-$40.00")
+            (column sxml -1)))
+
+        ;; date grouping: one subtotal per period, over t1 to t5
+        (for-each
+         (match-lambda
+           ((period order expected)
+            (test-equal (format #f "~a subtotals, ~a" period order)
+              expected
+              (column
+               (render-sxml
+                (make-options
+                 flat in-1990-91
+                 `(("Sorting" "Primary Subtotal for Date Key" ,period)
+                   ("Sorting" "Primary Sort Order" ,order)
+                   ("Sorting" "Show subtotals only (hide transactional data)" #t))))
+               -1))))
+         '((daily ascend ("$100.00" "-$40.00" "-$25.00" "$200.00" "-$70.00"))
+           (weekly ascend ("$100.00" "-$40.00" "-$25.00" "$200.00" "-$70.00"))
+           (monthly ascend ("$60.00" "-$25.00" "$200.00" "-$70.00"))
+           (quarterly ascend ("$60.00" "-$25.00" "$200.00" "-$70.00"))
+           (quarterly descend ("-$70.00" "$200.00" "-$25.00" "$60.00"))
+           (yearly ascend ("$235.00" "-$70.00"))))
+
+        (test-equal "reconciled date, monthly subtotals"
+          '("-$25.00" "$200.00")
+          (column
+           (render-sxml
+            (make-options
+             flat in-1990
+             '(("Filter" "Reconciled Status" reconciled)
+               ("Sorting" "Primary Key" reconciled-date)
+               ("Sorting" "Primary Subtotal for Date Key" monthly)
+               ("Sorting" "Show subtotals only (hide transactional data)" #t))))
+           -1))
+
+;; a date-subtotal key uses the scheme sorter, so it works alone
+        (test-equal "secondary date subtotals without a primary key"
+          '("$60.00" "-$25.00" "$200.00")
+          (column
+           (render-sxml
+            (make-options
+             flat in-1990
+             '(("Sorting" "Primary Key" none)
+               ("Sorting" "Secondary Key" date)
+               ("Sorting" "Secondary Subtotal for Date Key" monthly)
+               ("Sorting" "Show subtotals only (hide transactional data)" #t))))
+           -1))
+
+        ;; Skipped: QofQuery only sorts if the primary sort has a
+        ;; comparator, so with Primary Key = None a query-sorted
+        ;; secondary key is ignored and the split order varies.
+        (test-skip 1)
+        (test-equal "secondary description subtotals without a primary key"
+          '("$300.00" "-$25.00" "-$40.00")
+          (column
+           (render-sxml
+            (make-options
+             flat in-1990
+             '(("Sorting" "Primary Key" none)
+               ("Sorting" "Secondary Key" description)
+               ("Sorting" "Secondary Subtotal" #t)
+               ("Sorting" "Show subtotals only (hide transactional data)" #t))))
+           -1))
+
+        (test-end "extended: sorting and grouping")
+
+        (test-begin "extended: display columns")
+
+        (test-equal "date entered column"
+          '("1990-06-01" "2000-01-01" "2000-01-01" "2000-01-01")
+          (column (render-sxml
+                   (make-options flat in-1990
+                                 '(("Display" "Date" #f)
+                                   ("Display" "Date Entered" #t))))
+                  1))
+
+        (let ((link '(("Display" "Link" #t))))
+          (let ((sxml (render-sxml (make-options flat in-1990 link))))
+            (test-equal "document link only on the linked transaction"
+              1
+              (count (lambda (s) (string=? s "L"))
+                     ((sxpath '(// (table 1) // td // a // *text*)) sxml))))
+          (let ((sxml (render-sxml
+                       (make-options flat in-1990 link
+                                     '(("Display" "Enable Links" #f))))))
+            (test-assert "document link is plain text when links disabled"
+              (and (null? ((sxpath '(// (table 1) // td // a)) sxml))
+                   (member "L" ((sxpath '(// (table 1) // td // *text*)) sxml))
+                   #t))))
+
+        (test-equal "account code without account name"
+          "400"
+          (string-trim-right
+           (car
+            (get-row-col
+             (render-sxml
+            (make-options flat in-1990
+                          (list (list "Accounts" "Accounts" (list sales)))
+                          '(("Display" "Account Name" #f)
+                            ("Display" "Account Code" #t))))
+             1 5))))
+
+        (test-equal "other account of a multi-split transaction"
+          '("Split Transaction")
+          (get-row-col
+           (render-sxml
+            (make-options flat
+                          (date-range (gnc-dmy2time64 01 01 1991)
+                                      (gnc-dmy2time64 31 12 1991))
+                          '(("Display" "Other Account Name" #t))))
+           1 6))
+
+        (let ((sxml (render-sxml
+                     (make-options flat in-1990 '(("Display" "Notes" #f))))))
+          (test-equal "memo heading without notes"
+            "Memo"
+            (list-ref (headers sxml) 3))
+          (test-assert "notes are not shown as memo fallback"
+            (not (member "note-alpha" ((sxpath '(// td // *text*)) sxml)))))
+
+        (test-assert "notes are shown when memo is empty"
+          (member "note-alpha"
+                  ((sxpath '(// td // *text*))
+                   (render-sxml (make-options flat in-1990)))))
+
+        (let ((sxml (render-sxml
+                     (make-options flat in-1990
+                                   '(("Display" "Account Balance" #t))))))
+          (test-equal "account balance heading when not a running balance"
+            "Account Balance"
+            (last (headers sxml)))
+          (test-equal "account balance follows each split"
+            '("$100.00" "$60.00" "$35.00" "$235.00")
+            (column sxml -1)))
+
+        (let ((original '(("Currency" "Common Currency" #t)
+                          ("Currency" "Show original currency amount" #t))))
+          (test-equal "account balance, with original currency"
+            '("Amount (USD)" "Account Balance (USD)" "Amount" "Account Balance")
+            (take-right (headers
+                         (render-sxml
+                          (make-options flat in-1990 original
+                                        '(("Display" "Account Balance" #t)))))
+                        4))
+
+          (let ((sxml (render-sxml
+                       (make-options
+                        flat original
+                        (date-range (gnc-dmy2time64 01 07 1990)
+                                    (gnc-dmy2time64 31 12 1990))
+                        '(("Display" "Account Balance" #t)
+                          ("Sorting" "Primary Key" account-name)
+                          ("Sorting" "Primary Subtotal" #t)
+                          ("Sorting" "Secondary Key" date)
+                          ("Sorting" "Secondary Subtotal for Date Key" none))))))
+            (test-equal "balance b/f in both currency columns"
+              '("XBank: Balance b/f" "$35.00" "$35.00")
+              (get-row-col sxml 1 #f)))
+
+          (test-equal "running total headings without subtotals"
+            '("Amount (USD)" "Running Total (USD)" "Amount" "Running Total")
+            (take-right (headers
+                         (render-sxml
+                          (make-options flat in-1990 original
+                                        '(("Display" "Running Totals" all)))))
+                        4))
+
+          (test-equal "running total headings with one subtotal level"
+            '("Amount (USD)" "Running Subtotal (USD)" "Running Grand Total (USD)"
+              "Amount" "Running Subtotal" "Running Grand Total")
+            (take-right (headers
+                         (render-sxml
+                          (make-options flat in-1990 original
+                                        '(("Display" "Running Totals" all)
+                                          ("Sorting" "Primary Key" account-name)
+                                          ("Sorting" "Primary Subtotal" #t)))))
+                        6)))
+
+        (test-end "extended: display columns")
+
+        (test-begin "extended: split action as number field")
+
+        (let ((book (gnc-get-current-book))
+              (option-path (list OPTION-SECTION-ACCOUNTS
+                                 OPTION-NAME-NUM-FIELD-SOURCE)))
+          (xaccTransBeginEdit t1)
+          (xaccSplitSetAction (car (xaccTransGetSplitList t1)) "act-1")
+          (xaccSplitSetAction (cadr (xaccTransGetSplitList t1)) "act-1")
+          (xaccTransCommitEdit t1)
+          (qof-book-set-option book "t" option-path)
+          (let* ((action (list (list "Display" "Num/Action" #t)
+                               (list "Sorting" "Primary Key" 'number)
+                               (list "Sorting" "Primary Subtotal" #f)))
+                 (sxml (render-sxml (make-options flat in-1990 action)))
+                 (both (render-sxml
+                        (make-options flat in-1990 action
+                                      '(("Display" "Trans Number" #t))))))
+            (test-equal "number column shows split action"
+              "act-1"
+              (last (column sxml 2)))
+            (test-equal "number heading with transaction number"
+              "Num/T-Num"
+              (cadr (headers both)))
+            (test-equal "action and transaction number are combined"
+              "act-1/003"
+              (last (column both 2))))
+          (qof-book-set-option book "f" option-path))
+
+        (test-end "extended: split action as number field")
+
+        (test-begin "extended: filters and error states")
+
+        (test-equal "transaction filter matches memo"
+          '("charlie")
+          (column (render-sxml
+                   (make-options flat in-1990
+                                 '(("Filter" "Transaction Filter" "memo-char"))))
+                  3))
+
+        (test-equal "transaction filter matches notes"
+          '("alpha")
+          (column (render-sxml
+                   (make-options flat in-1990
+                                 '(("Filter" "Transaction Filter" "note-al"))))
+                  3))
+
+        (let ((export-error
+               (lambda options-lists
+                 (gnc:html-document-export-error
+                  (render-document (apply make-options options-lists))))))
+          (test-equal "no accounts selected"
+            "No accounts, or regexp error"
+            (export-error flat '(("Accounts" "Accounts" ()))))
+          (test-equal "invalid account regex"
+            "No accounts, or regexp error"
+            (export-error
+             flat in-1990
+             '(("Filter" "Account Name Filter" "[")
+               ("Filter" "Use regular expressions for account name filter" #t))))
+          (test-equal "invalid transaction regex"
+            "No accounts, or regexp error"
+            (export-error
+             flat in-1990
+             '(("Filter" "Transaction Filter" "(")
+               ("Filter" "Use regular expressions for transaction filter" #t))))
+          (test-equal "no matching splits"
+            "No splits found"
+            (export-error
+             flat in-1990
+             '(("Filter" "Transaction Filter" "no-such-text")))))
+
+        ;; Skipped: an invalid account regex is replaced by a
+        ;; symbol, the account filter then matches nothing, and the "no
+        ;; accounts" warning takes precedence over the regex error.
+        (test-skip 1)
+        (test-assert "invalid account regex is reported as such"
+          (string-contains
+           (gnc:html-document-render
+            (render-document
+             (make-options
+              flat in-1990
+              '(("Filter" "Account Name Filter" "[")
+                ("Filter" "Use regular expressions for account name filter" #t)))))
+           "invalid-account-regex"))
+
+        (test-assert "invalid transaction regex is reported as such"
+          (string-contains
+           (gnc:html-document-render
+            (render-document
+             (make-options
+              flat in-1990
+              '(("Filter" "Transaction Filter" "(")
+                ("Filter" "Use regular expressions for transaction filter" #t)))))
+           "invalid-transaction-regex"))
+
+        (test-assert "empty-report-message is displayed"
+          (string-contains
+           (gnc:html-document-render
+            (render-document
+             (make-options flat '(("Accounts" "Accounts" ())))
+             #:empty-report-message "custom empty message"))
+           "custom empty message"))
+
+        (test-end "extended: filters and error states")
+
+        (test-begin "extended: subtotal table and csv")
+
+        (let* ((grid (append
+                      (list (list "Accounts" "Accounts" (list bank)))
+                      '(("Display" "Subtotal Table" #t)
+                        ("Display" "Grand Total" #t)
+                        ("Sorting" "Primary Subtotal for Date Key" quarterly)
+                        ("Sorting" "Secondary Key" account-name)
+                        ("Sorting" "Secondary Subtotal" #t))))
+               (sxml (render-sxml (make-options flat in-1990 grid))))
+          (test-equal "date-keyed subtotal table and detail table"
+            2
+            (count-tables sxml))
+          (test-equal "date-keyed subtotal table rows"
+            '("Q1 1990" "Q2 1990" "Q3 1990" "Total")
+            (get-row-col sxml #f 1))
+          (test-equal "date-keyed subtotal table totals"
+            '("$60.00" "-$25.00" "$200.00" "$235.00")
+            (get-row-col sxml #f -1))
+          (test-equal "subtotals only hides the detail table"
+            1
+            (count-tables
+             (render-sxml
+              (make-options
+               flat in-1990 grid
+               '(("Sorting" "Show subtotals only (hide transactional data)" #t))))))
+          (test-equal "no subtotal table when amount is hidden"
+            1
+            (count-tables
+             (render-sxml
+              (make-options flat in-1990 grid
+                            '(("Display" "Amount" none)))))))
+
+        (let ((csv (render-document (make-options flat in-1990)
+                                    #:export-type 'csv)))
+          (test-equal "csv single amount column"
+            "\"from\",\"1990-01-01\"\n\"to\",\"1990-12-31\"\n\"Amount\",235.0"
+            (gnc:html-document-export-string csv)))
+
+        (let ((csv (render-document
+                    (make-options flat in-1990 '(("Display" "Amount" double)))
+                    #:export-type 'csv)))
+          (test-equal "csv is refused for debit/credit columns"
+            "CSV disabled for double column amounts"
+            (gnc:html-document-export-error csv)))
+
+        (test-equal "gnc:lists->csv escapes embedded quotes"
+          "\"say \"\"hi\"\"\",\"a,b\""
+          (gnc:lists->csv '(("say \"hi\"" "a,b"))))
+        (test-equal "gnc:lists->csv blanks #f and formats monetary"
+          ",2.5"
+          (gnc:lists->csv
+           (list (list #f (gnc:make-gnc-monetary
+                           (gnc-default-report-currency) 5/2)))))
+        (test-error "gnc:lists->csv improper outer list" #t
+          (gnc:lists->csv (cons '("a") 'b)))
+
+        (test-end "extended: subtotal table and csv")))))

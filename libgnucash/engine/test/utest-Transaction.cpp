@@ -28,6 +28,10 @@
 #include "../Account.h"
 #include "../gnc-lot.h"
 #include "../gnc-event.h"
+#include "../cap-gains.h"
+#include "../policy.h"
+#include "../gnc-pricedb.h"
+#include "../gnc-pricedb-p.h"
 #include <qof.h>
 
 #if defined(__clang__)
@@ -2052,6 +2056,190 @@ test_xaccTransScrubGainsDate_gains_dirty (GainsFixture *fixture,
                      ==, 0);
 }
 
+/* xaccTransSetDate
+void
+xaccTransSetDate (Transaction *trans, int day, int mon, int year)
+*/
+static void
+test_xaccTransSetDate_out_of_range (Fixture *fixture, gconstpointer pData)
+{
+    /* narrowing 257 to uint_8 truncates to day 1 and narrowing
+     * 67537 to uint_16 truncates to year 2001. */
+    const struct { int day, mon, year; } cases[] =
+        {
+            {257, 1, 2001},
+            {1, 1, 67537},
+            {1, 0, 2001},
+            {1, 13, 2001},
+            {1, 257, 2001},
+            {1, -1, 2001},
+        };
+    auto loglevel = static_cast<GLogLevelFlags>(G_LOG_LEVEL_WARNING |
+                                                G_LOG_FLAG_FATAL);
+    GDate today;
+    g_date_clear (&today, 1);
+    gnc_gdate_set_today (&today);
+
+    xaccTransBeginEdit (fixture->txn);
+    for (const auto& c : cases)
+    {
+        auto msg = g_strdup_printf ("[xaccTransSetDate()] Attempted to set "
+                                    "invalid date %d-%d-%d; set today's date "
+                                    "instead.", c.year, c.mon, c.day);
+        auto check = test_error_struct_new ("gnc.engine", loglevel, msg);
+        g_free (msg);
+        fixture->hdlrs = test_log_set_fatal_handler (fixture->hdlrs, check,
+                         (GLogFunc)test_checked_handler);
+
+        xaccTransSetDate (fixture->txn, c.day, c.mon, c.year);
+
+        auto posted = xaccTransGetDatePostedGDate (fixture->txn);
+        g_assert_cmpint (g_date_compare (&today, &posted), ==, 0);
+        g_assert_cmpint (check->hits, ==, 1);
+    }
+    xaccTransRollbackEdit (fixture->txn);
+}
+
+/* xaccSplitComputeCapGains marker/source switch-over regression.
+ *
+ * When a lot is scrubbed, every split in the lot is passed to
+ * xaccSplitComputeCapGains(). A gains "marker" split and the "source"
+ * split it records gains for are linked by a forward "gains-split" KVP
+ * (source->marker) and a backward "gains-source" KVP (marker->source).
+ *
+ * If the marker is processed before its source (which happens on SQL
+ * backends whose row-load order places the marker first -- reproducible
+ * on MySQL, masked on SQLite), xaccSplitComputeCapGains() switches over
+ * to the source but must resolve the source's in-memory gain status;
+ * otherwise the source is left with gains==UNKNOWN and gains_split==NULL
+ * and a brand-new gains transaction is created, orphaning the existing
+ * one. This test drives exactly that order: it leaves the source
+ * unresolved and computes gains on the marker, then asserts that the
+ * existing gains split is reused rather than a duplicate created.
+ */
+static void
+test_xaccSplitComputeCapGains_unresolved_source (void)
+{
+    QofBook *book = qof_book_new ();
+    gnc_commodity *usd = gnc_commodity_new (book, "US Dollar", "CURRENCY",
+                                            "USD", "", 100);
+    gnc_commodity *stk = gnc_commodity_new (book, "Some Stock", "NYSE",
+                                            "STK", "", 1);
+    Account *root = gnc_account_create_root (book);
+
+    Account *stock_acc = xaccMallocAccount (book);
+    xaccAccountSetType (stock_acc, ACCT_TYPE_STOCK);
+    xaccAccountSetCommodity (stock_acc, stk);
+    gnc_account_append_child (root, stock_acc);
+    gnc_account_set_policy (stock_acc, xaccGetFIFOPolicy ());
+
+    Account *bank_acc = xaccMallocAccount (book);
+    xaccAccountSetType (bank_acc, ACCT_TYPE_BANK);
+    xaccAccountSetCommodity (bank_acc, usd);
+    gnc_account_append_child (root, bank_acc);
+
+    Account *gains_acc = xaccMallocAccount (book);
+    xaccAccountSetType (gains_acc, ACCT_TYPE_INCOME);
+    xaccAccountSetCommodity (gains_acc, usd);
+    gnc_account_append_child (root, gains_acc);
+
+    time64 t_buy = gnc_dmy2time64 (1, 1, 2020);
+    time64 t_sell = gnc_dmy2time64 (1, 6, 2020);
+
+    GNCLot *lot = gnc_lot_new (book);
+
+    /* BUY: +100 shares for $1000 (lot opening split). */
+    Transaction *buy = xaccMallocTransaction (book);
+    xaccTransBeginEdit (buy);
+    xaccTransSetCurrency (buy, usd);
+    xaccTransSetDatePostedSecs (buy, t_buy);
+    Split *buy_stock = xaccMallocSplit (book);
+    xaccSplitSetParent (buy_stock, buy);
+    xaccSplitSetAccount (buy_stock, stock_acc);
+    xaccSplitSetAmount (buy_stock, gnc_numeric_create (100, 1));
+    xaccSplitSetValue (buy_stock, gnc_numeric_create (100000, 100));
+    Split *buy_bank = xaccMallocSplit (book);
+    xaccSplitSetParent (buy_bank, buy);
+    xaccSplitSetAccount (buy_bank, bank_acc);
+    xaccSplitSetAmount (buy_bank, gnc_numeric_create (-100000, 100));
+    xaccSplitSetValue (buy_bank, gnc_numeric_create (-100000, 100));
+    xaccTransCommitEdit (buy);
+
+    /* SELL: -100 shares for $1200 (the gains source split). */
+    Transaction *sell = xaccMallocTransaction (book);
+    xaccTransBeginEdit (sell);
+    xaccTransSetCurrency (sell, usd);
+    xaccTransSetDatePostedSecs (sell, t_sell);
+    Split *sell_stock = xaccMallocSplit (book);
+    xaccSplitSetParent (sell_stock, sell);
+    xaccSplitSetAccount (sell_stock, stock_acc);
+    xaccSplitSetAmount (sell_stock, gnc_numeric_create (-100, 1));
+    xaccSplitSetValue (sell_stock, gnc_numeric_create (-120000, 100));
+    Split *sell_bank = xaccMallocSplit (book);
+    xaccSplitSetParent (sell_bank, sell);
+    xaccSplitSetAccount (sell_bank, bank_acc);
+    xaccSplitSetAmount (sell_bank, gnc_numeric_create (120000, 100));
+    xaccSplitSetValue (sell_bank, gnc_numeric_create (120000, 100));
+    xaccTransCommitEdit (sell);
+
+    /* Pre-existing Realized Gain/Loss transaction (as a prior scrub made):
+     * a $200 marker split in the stock account and the income split. */
+    Transaction *gain = xaccMallocTransaction (book);
+    xaccTransBeginEdit (gain);
+    xaccTransSetCurrency (gain, usd);
+    xaccTransSetDatePostedSecs (gain, t_sell);
+    Split *marker = xaccMallocSplit (book);
+    xaccSplitSetParent (marker, gain);
+    xaccSplitSetAccount (marker, stock_acc);
+    xaccSplitSetAmount (marker, gnc_numeric_zero ());
+    xaccSplitSetValue (marker, gnc_numeric_create (20000, 100));
+    Split *gain_inc = xaccMallocSplit (book);
+    xaccSplitSetParent (gain_inc, gain);
+    xaccSplitSetAccount (gain_inc, gains_acc);
+    xaccSplitSetAmount (gain_inc, gnc_numeric_create (-20000, 100));
+    xaccSplitSetValue (gain_inc, gnc_numeric_create (-20000, 100));
+    xaccTransCommitEdit (gain);
+
+    /* Persisted cap-gains links (these survive a reload). */
+    xaccTransBeginEdit (sell);
+    qof_instance_set (QOF_INSTANCE (sell_stock),
+                      "gains-split", xaccSplitGetGUID (marker), nullptr);
+    xaccTransCommitEdit (sell);
+    xaccTransBeginEdit (gain);
+    qof_instance_set (QOF_INSTANCE (marker),
+                      "gains-source", xaccSplitGetGUID (sell_stock), nullptr);
+    xaccTransCommitEdit (gain);
+
+    /* The buy, sell and marker are all lot members. */
+    gnc_lot_add_split (lot, buy_stock);
+    gnc_lot_add_split (lot, sell_stock);
+    gnc_lot_add_split (lot, marker);
+
+    /* adjusted_amount == amount (no stock split in history). Setting it is
+     * what the 5.17 code path requires; leaving it unset reverts to the
+     * pre-5.17 behaviour that never exercised this path. */
+    xaccSplitSetAdjustedAmount (buy_stock, gnc_numeric_create (100, 1));
+    xaccSplitSetAdjustedAmount (sell_stock, gnc_numeric_create (-100, 1));
+
+    /* Simulate the just-loaded state: gain status unresolved for every
+     * split, and -- critically -- the marker reaching the computation
+     * before its source has been resolved. */
+    buy_stock->gains = GAINS_STATUS_UNKNOWN;  buy_stock->gains_split = nullptr;
+    sell_stock->gains = GAINS_STATUS_UNKNOWN; sell_stock->gains_split = nullptr;
+    marker->gains = GAINS_STATUS_UNKNOWN;     marker->gains_split = nullptr;
+    gain_inc->gains = GAINS_STATUS_UNKNOWN;   gain_inc->gains_split = nullptr;
+
+    g_assert_cmpint (xaccAccountGetSplitsSize (gains_acc), ==, 1);
+
+    /* Process the marker first, with the source still unresolved. */
+    xaccSplitComputeCapGains (marker, gains_acc);
+
+    /* The existing gains split must be reused, not duplicated/orphaned. */
+    g_assert_cmpint (xaccAccountGetSplitsSize (gains_acc), ==, 1);
+
+    qof_book_destroy (book);
+}
+
 /* xaccTransScrubGains Local: 1:0:0
  * Non-trivial, but it passes through selected splits to functions in
  * cap-gains.c and Scrub3.c that are beyond the scope of this test
@@ -2064,6 +2252,65 @@ test_xaccTransScrubGainsDate_gains_dirty (GainsFixture *fixture,
  * Trivial pass-through.
  */
 
+
+/* xaccTransRecordPrice
+void
+xaccTransRecordPrice (Transaction *trans, PriceSource source)
+*/
+static void
+test_xaccTransRecordPrice_large_fraction (void)
+{
+    gnc_pricedb_register ();
+    auto book = qof_book_new ();
+    /* A currency with nine decimal places makes the price denominator
+     * 10^13, which doesn't fit in an int. */
+    auto btc = gnc_commodity_new (book, "Bitcoin", "CURRENCY", "BTC", "", 1000000000);
+    auto curr = gnc_commodity_new (book, "Gnu Rand", "CURRENCY", "GNR", "", 100);
+    auto wallet = xaccMallocAccount (book);
+    auto cash = xaccMallocAccount (book);
+    xaccAccountBeginEdit (wallet);
+    xaccAccountSetType (wallet, ACCT_TYPE_ASSET);
+    xaccAccountSetCommodity (wallet, btc);
+    xaccAccountCommitEdit (wallet);
+
+    xaccAccountBeginEdit (cash);
+    xaccAccountSetType (cash, ACCT_TYPE_CURRENCY);
+    xaccAccountSetCommodity (cash, curr);
+    xaccAccountCommitEdit (cash);
+
+    auto txn = xaccMallocTransaction (book);
+    auto split1 = xaccMallocSplit (book);
+    auto split2 = xaccMallocSplit (book);
+    xaccTransBeginEdit (txn);
+    {
+        xaccTransSetCurrency (txn, btc);
+        xaccTransSetDatePostedSecs (txn, gnc_dmy2time64 (1, 6, 2026));
+        xaccSplitSetParent (split1, txn);
+        xaccSplitSetAccount (split1, cash);
+        xaccSplitSetAmount (split1, gnc_numeric_create (700000, 100));
+        xaccSplitSetValue (split1, gnc_numeric_create (1000000000, 1000000000));
+        xaccSplitSetParent (split2, txn);
+        xaccSplitSetAccount (split2, wallet);
+        xaccSplitSetAmount (split2, gnc_numeric_create (-1000000000, 1000000000));
+        xaccSplitSetValue (split2, gnc_numeric_create (-1000000000, 1000000000));
+    }
+    xaccTransCommitEdit (txn);
+    xaccTransRecordPrice (txn, PRICE_SOURCE_SPLIT_REG);
+
+    auto price = gnc_pricedb_lookup_day_t64 (gnc_pricedb_get_db (book), curr, btc, xaccTransGetDate (txn));
+    g_assert_nonnull (price);
+
+    auto value = gnc_price_get_value (price);
+    g_assert_cmpint (value.num, ==, INT64_C(1428571429));
+    g_assert_cmpint (value.denom, ==, INT64_C(10000000000000));
+
+    test_destroy (txn);
+    test_destroy (wallet);
+    test_destroy (cash);
+    test_destroy (btc);
+    test_destroy (curr);
+    qof_book_destroy (book);
+}
 
 void
 test_suite_transaction (void)
@@ -2115,8 +2362,11 @@ test_suite_transaction (void)
     GNC_TEST_ADD (suitename, "xaccTransSetNotes", Fixture, NULL, setup, test_xaccTransSetNotes, teardown);
     GNC_TEST_ADD (suitename, "xaccTransVoid", Fixture, NULL, setup, test_xaccTransVoid, teardown);
     GNC_TEST_ADD (suitename, "xaccTransReverse", Fixture, NULL, setup, test_xaccTransReverse, teardown);
+    GNC_TEST_ADD (suitename, "xaccTransSetDate out of range", Fixture, NULL, setup, test_xaccTransSetDate_out_of_range, teardown);
     GNC_TEST_ADD (suitename, "xaccTransScrubGainsDate_no_dirty", GainsFixture, NULL, setup_with_gains, test_xaccTransScrubGainsDate_no_dirty, teardown_with_gains);
     GNC_TEST_ADD (suitename, "xaccTransScrubGainsDate_base_dirty", GainsFixture, NULL, setup_with_gains, test_xaccTransScrubGainsDate_base_dirty, teardown_with_gains);
     GNC_TEST_ADD (suitename, "xaccTransScrubGainsDate_gains_dirty", GainsFixture, NULL, setup_with_gains, test_xaccTransScrubGainsDate_gains_dirty, teardown_with_gains);
+    GNC_TEST_ADD_FUNC (suitename, "xaccSplitComputeCapGains unresolved source", test_xaccSplitComputeCapGains_unresolved_source);
+    GNC_TEST_ADD_FUNC (suitename, "xaccTransRecordPrice large fraction", test_xaccTransRecordPrice_large_fraction);
 
 }

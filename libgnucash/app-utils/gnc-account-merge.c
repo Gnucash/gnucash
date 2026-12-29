@@ -60,11 +60,12 @@ account_trees_merge(Account *existing_root, Account *new_accts_root)
     for (node = accounts; node; node = g_list_next(node))
     {
         Account *existing_named, *new_acct;
-        const char *name;
+        gchar *full_name;
 
         new_acct = (Account*)node->data;
-        name = xaccAccountGetName(new_acct);
-        existing_named = gnc_account_lookup_by_name(existing_root, name);
+        full_name = gnc_account_get_full_name(new_acct);
+        existing_named = gnc_account_lookup_by_full_name(existing_root, full_name);
+        g_free(full_name);
         switch (determine_account_merge_disposition(existing_named, new_acct))
         {
         case GNC_ACCOUNT_MERGE_DISPOSITION_USE_EXISTING:

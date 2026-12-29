@@ -121,19 +121,6 @@ static GtkWindow *autosave_find_window(void)
     return parent;
 }
 
-static void autosave_dialog_destroyed(GtkWidget *dialog, QofBook *book)
-{
-    GtkWidget *parent = g_object_get_data(G_OBJECT(dialog), AUTOSAVE_PARENT);
-    autosave_forget_dialog(dialog, book);
-
-    /* Explicit cancellation and responses disconnect this handler first.
-       Losing only the parent must not leave a still-dirty book unscheduled. */
-    if (parent && gtk_widget_in_destruction(parent)
-        && !gnc_main_window_is_quitting(GNC_MAIN_WINDOW(parent))
-        && autosave_can_save(book) && autosave_find_window())
-        gnc_autosave_add_timer(book);
-}
-
 static void autosave_destroy_dialog(QofBook *book,
                                     [[maybe_unused]] gpointer key, gpointer data)
 {
@@ -151,8 +138,20 @@ static void autosave_retry(QofBook *book)
         return;
     if (qof_book_get_data(book, AUTOSAVE_PAUSED))
         qof_book_set_data_fin(book, AUTOSAVE_PAUSED, GINT_TO_POINTER(PAUSED_PENDING), NULL);
-    else if (!qof_book_get_data(book, AUTOSAVE_SOURCE_ID) && autosave_find_window())
+    else if (!qof_book_get_data(book, AUTOSAVE_SOURCE_ID))
         gnc_autosave_add_timer(book);
+}
+
+static void autosave_dialog_destroyed(GtkWidget *dialog, QofBook *book)
+{
+    GtkWidget *parent = g_object_get_data(G_OBJECT(dialog), AUTOSAVE_PARENT);
+    autosave_forget_dialog(dialog, book);
+
+    /* Explicit cancellation and responses disconnect this handler first.
+       Losing only the parent must not leave a still-dirty book unscheduled. */
+    if (parent && gtk_widget_in_destruction(parent)
+        && !gnc_main_window_is_quitting(GNC_MAIN_WINDOW(parent)))
+        autosave_retry(book);
 }
 
 static gboolean autosave_write_blocked(QofBook *book)
@@ -185,7 +184,7 @@ static void autosave_response(GtkDialog *dialog, gint response, QofBook *book)
     {
     case YES_ALWAYS:
     case YES_THIS_TIME:
-        if (!parent || !autosave_live_window(GTK_WIDGET(parent)) || autosave_write_blocked(book))
+        if (!autosave_live_window(GTK_WIDGET(parent)) || autosave_write_blocked(book))
             autosave_retry(book);
         else if (autosave_can_save(book))
             autosave_save(parent);
@@ -259,13 +258,17 @@ static gboolean autosave_timeout_cb(gpointer user_data)
     if (autosave_is_current(book) && autosave_write_blocked(book))
         return G_SOURCE_CONTINUE;
 
-    /* This is a one-shot timeout. Saving or opening the dialog may call
-       back into autosave before GLib removes the source. */
-    qof_book_set_data_fin(book, AUTOSAVE_SOURCE_ID, NULL, NULL);
-    if (!autosave_can_save(book) || qof_book_get_data(book, AUTOSAVE_DIALOG))
-        return G_SOURCE_REMOVE;
+    GtkWindow *parent = NULL;
+    if (autosave_can_save(book) && !qof_book_get_data(book, AUTOSAVE_DIALOG))
+    {
+        parent = autosave_find_window();
+        /* A temporarily hidden window must not cancel the pending save. */
+        if (!parent)
+            return G_SOURCE_CONTINUE;
+    }
 
-    GtkWindow *parent = autosave_find_window();
+    /* Saving or opening the dialog may call back into autosave. */
+    qof_book_set_data_fin(book, AUTOSAVE_SOURCE_ID, NULL, NULL);
     if (!parent)
         return G_SOURCE_REMOVE;
     if (gnc_prefs_get_bool(GNC_PREFS_GROUP_GENERAL, GNC_PREF_AUTOSAVE_SHOW_EXPLANATION))
@@ -338,8 +341,7 @@ void gnc_autosave_resume(QofBook *book, gboolean reschedule)
 {
     gboolean pending = GPOINTER_TO_INT(qof_book_get_data(book, AUTOSAVE_PAUSED)) == PAUSED_PENDING;
     qof_book_set_data_fin(book, AUTOSAVE_PAUSED, NULL, NULL);
-    if (reschedule && pending && autosave_is_current(book) && !qof_book_shutting_down(book)
-        && !qof_book_is_readonly(book) && qof_book_session_not_saved(book) && autosave_find_window())
+    if (reschedule && pending && autosave_can_save(book))
         gnc_autosave_add_timer(book);
 }
 

@@ -35,7 +35,7 @@ typedef struct
 static gboolean
 prepare_userpass_dialog (GtkBuilder *builder, UserpassDialog *prompt,
                          GtkWindow *parent, const char *heading,
-                         const char *initial_username, const char *initial_password)
+                         const char *initial_username)
 {
     if (parent && gtk_widget_in_destruction (GTK_WIDGET (parent)))
         return FALSE;
@@ -74,8 +74,6 @@ prepare_userpass_dialog (GtkBuilder *builder, UserpassDialog *prompt,
         gtk_entry_set_text (prompt->username, initial_username);
     gtk_editable_select_region (GTK_EDITABLE (prompt->username), 0, -1);
 
-    if (initial_password)
-        gtk_entry_set_text (prompt->password, initial_password);
     return TRUE;
 }
 
@@ -208,7 +206,7 @@ gnc_get_username_password_async (GtkWindow *owner, const char *heading,
 
     g_autoptr (GtkBuilder) builder = gtk_builder_new ();
     UserpassDialog prompt;
-    if (!prepare_userpass_dialog (builder, &prompt, owner, heading, initial_username, NULL))
+    if (!prepare_userpass_dialog (builder, &prompt, owner, heading, initial_username))
         return FALSE;
 
     UserpassRequest *request = g_new (UserpassRequest, 1);
