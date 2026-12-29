@@ -62,6 +62,12 @@
       <attribute name="tooltip" translatable="yes">Find transactions with a search</attribute>
       <attribute name="temp" translatable="no">yes</attribute>
     </item>
+    <item>
+      <attribute name="label" translatable="yes">Command _Palette…</attribute>
+      <attribute name="action">gnc-plugin-basic-commands-actions.EditCommandPaletteAction</attribute>
+      <attribute name="accel">&lt;Primary&gt;k</attribute>
+      <attribute name="tooltip" translatable="yes">Open an account, invoice or customer by typing its name</attribute>
+    </item>
   </menu>
 
   <menu id="EditPlaceholder5">

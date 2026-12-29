@@ -230,6 +230,19 @@ G_DEFINE_TYPE_WITH_PRIVATE(GncPluginPageBudget, gnc_plugin_page_budget, GNC_TYPE
 #define GNC_PLUGIN_PAGE_BUDGET_GET_PRIVATE(o)  \
    ((GncPluginPageBudgetPrivate*)gnc_plugin_page_budget_get_instance_private((GncPluginPageBudget*)o))
 
+Account *
+gnc_plugin_page_budget_get_current_account (GncPluginPage *plugin_page)
+{
+    g_return_val_if_fail (GNC_IS_PLUGIN_PAGE_BUDGET (plugin_page), nullptr);
+    auto priv = GNC_PLUGIN_PAGE_BUDGET_GET_PRIVATE (plugin_page);
+    if (!priv->budget_view)
+        return nullptr;
+    auto accounts = gnc_budget_view_get_selected_accounts (priv->budget_view);
+    auto account = accounts ? static_cast<Account*> (accounts->data) : nullptr;
+    g_list_free (accounts);
+    return account;
+}
+
 GncPluginPage *
 gnc_plugin_page_budget_new (GncBudget *budget)
 {

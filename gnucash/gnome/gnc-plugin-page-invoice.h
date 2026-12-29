@@ -113,6 +113,9 @@ void gnc_plugin_page_invoice_update_title (GncPluginPage *page);
  */
 InvoiceWindow * gnc_plugin_page_invoice_get_window (GncInvoice *invoice);
 
+/** The window shown on an invoice page, for the command palette. */
+InvoiceWindow *gnc_plugin_page_invoice_get_invoice_window (GncPluginPage *plugin_page);
+
 G_END_DECLS
 /** @} */
 /** @} */

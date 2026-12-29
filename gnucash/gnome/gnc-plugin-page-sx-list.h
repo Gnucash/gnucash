@@ -49,6 +49,7 @@
 #include <gtk/gtk.h>
 #include "SchedXaction.h"
 #include "gnc-plugin-page.h"
+#include "SchedXaction.h"
 
 
 G_BEGIN_DECLS
@@ -86,6 +87,9 @@ GType gnc_plugin_page_sx_list_get_type (void);
  * @return The newly created plugin page.
  **/
 GncPluginPage *gnc_plugin_page_sx_list_new (void);
+
+/** The first selected scheduled transaction on the page, or NULL. */
+SchedXaction *gnc_plugin_page_sx_list_get_current (GncPluginPage *plugin_page);
 
 G_END_DECLS
 

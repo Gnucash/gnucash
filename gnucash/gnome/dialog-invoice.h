@@ -87,6 +87,8 @@ gchar *gnc_invoice_get_help (InvoiceWindow *iw);
 
 gchar *gnc_invoice_get_title (InvoiceWindow *iw);
 
+/** The account of the line under the cursor, or NULL. */
+Account * gnc_invoice_window_get_entry_account (InvoiceWindow *iw);
 GncInvoice * gnc_invoice_window_get_invoice (InvoiceWindow *iw);
 
 GtkWidget * gnc_invoice_window_get_doclink_button (InvoiceWindow *iw);

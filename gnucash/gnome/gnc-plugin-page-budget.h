@@ -70,6 +70,9 @@ GncPluginPage *gnc_plugin_page_budget_new (GncBudget *budget);
 
 void gnc_budget_gui_delete_budget (GncBudget *budget);
 
+/** The selected account on a budget page, or NULL. */
+Account *gnc_plugin_page_budget_get_current_account (GncPluginPage *plugin_page);
+
 G_END_DECLS
 
 #endif /* __GNC_PLUGIN_PAGE_BUDGET_H */
