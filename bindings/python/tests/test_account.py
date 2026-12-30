@@ -2,6 +2,7 @@ from unittest import main
 from datetime import datetime
 from gnucash import Book, Account, Split, GncCommodity, GncNumeric, \
     Transaction
+from gnucash.gnucash_core import GUID
 
 from test_book import BookSession
 
@@ -11,6 +12,15 @@ class AccountSession(BookSession):
         self.account = Account(self.book)
 
 class TestAccount(AccountSession):
+    def test_lookup(self):
+        guid = self.account.GetGUID()
+        found = Account.Lookup(guid, self.book)
+        self.assertTrue( found.GetGUID().equal(guid) )
+        # Lookup must not pass self.account as an extra argument:
+        found = self.account.Lookup(guid, self.book)
+        self.assertTrue( found.GetGUID().equal(guid) )
+        self.assertIsNone( Account.Lookup(GUID(), self.book) )
+
     def test_name(self):
         NAME = "Money"
         self.assertEqual( '', self.account.GetName() )

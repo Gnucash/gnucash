@@ -1095,6 +1095,8 @@ gnclot_dict =   {
                     'make_default' : GncLot
                 }
 methods_return_instance(GncLot, gnclot_dict)
+# lookup takes (guid, book), not a lot, so it must not be passed self.
+GncLot.decorate_functions(staticmethod, 'lookup')
 methods_return_instance_lists(
     GncLot, { 'get_split_list': Split,
             })
@@ -1110,6 +1112,7 @@ trans_dict =    {
                     'GetSplit': Split,
                     'FindSplitByAccount': Split,
                     'Clone': Transaction,
+                    'Lookup': Transaction,
                     'Reverse': Transaction,
                     'GetReversedBy': Transaction,
                     'GetImbalanceValue': GncNumeric,
@@ -1122,6 +1125,7 @@ trans_dict =    {
                 }
 
 methods_return_instance(Transaction, trans_dict)
+Transaction.decorate_functions(staticmethod, 'Lookup')
 methods_return_instance_lists(
     Transaction, { 'GetSplitList': Split,
                        })
@@ -1154,6 +1158,7 @@ split_dict =    {
                     'GetGUID': GUID
                 }
 methods_return_instance(Split, split_dict)
+Split.decorate_functions(staticmethod, 'Lookup')
 
 Split.account = property( Split.GetAccount, Split.SetAccount )
 Split.parent = property( Split.GetParent, Split.SetParent )
@@ -1195,6 +1200,7 @@ account_dict =  {
                     'GetGUID': GUID
                 }
 methods_return_instance(Account, account_dict)
+Account.decorate_functions(staticmethod, 'Lookup')
 methods_return_instance_lists(
     Account, { 'GetSplitList': Split,
                'GetLotList': GncLot,
