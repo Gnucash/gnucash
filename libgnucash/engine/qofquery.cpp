@@ -789,9 +789,11 @@ static GList * qof_query_run_internal (QofQuery *q,
      */
     matching_objects = g_list_reverse(matching_objects);
 
+    auto can_sort = [q](const QofQuerySort& s)
+    { return s.comp_fcn || s.obj_cmp || (s.use_default && q->defaultSort); };
+
     /* Now sort the matching objects based on the search criteria */
-    if (q->primary_sort.comp_fcn || q->primary_sort.obj_cmp ||
-            (q->primary_sort.use_default && q->defaultSort))
+    if (can_sort (q->primary_sort) || can_sort (q->secondary_sort) || can_sort (q->tertiary_sort))
     {
         matching_objects = g_list_sort_with_data(matching_objects, sort_func, q);
     }

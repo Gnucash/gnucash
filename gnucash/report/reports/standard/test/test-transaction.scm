@@ -1449,10 +1449,6 @@
                ("Sorting" "Show subtotals only (hide transactional data)" #t))))
            -1))
 
-        ;; Skipped: QofQuery only sorts if the primary sort has a
-        ;; comparator, so with Primary Key = None a query-sorted
-        ;; secondary key is ignored and the split order varies.
-        (test-skip 1)
         (test-equal "secondary description subtotals without a primary key"
           '("$300.00" "-$25.00" "-$40.00")
           (column
