@@ -17,7 +17,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://bugs.gnucash.org/"
 "enter_bug.cgi?product=GnuCash&component=Translations\n"
 "POT-Creation-Date: 2026-12-13 09:49-0800\n"
-"PO-Revision-Date: 2026-12-30 08:46+0000\n"
+"PO-Revision-Date: 2026-12-30 08:56+0000\n"
 "Last-Translator: Zdenko Podobný "
 "<zdenkopodobn@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Slovak <https://hosted.weblate.org/projects/gnucash/gnucash/"
@@ -5957,7 +5957,7 @@ msgid ""
 "This may cause issues for future reconciliation actions on this account. "
 "Please double-check this is the date you intended."
 msgstr ""
-"To môže spôsobiť problémy pri budúcich akciách vyrovnania v tomto účte. "
+"To môže spôsobiť problémy pri budúcich akciách vysporiadania v tomto účte. "
 "Skontrolujte, či je to dátum, ktorý ste zamýšľali."
 
 #: gnucash/gnome/window-reconcile.cpp:576
@@ -9443,7 +9443,7 @@ msgstr ""
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.reconcile.gschema.xml.in:25
 msgid "Enable auto-clear tools in reconciliation"
-msgstr "Povolenie automatických účtovných nástrojov počas zosúlaďovania"
+msgstr "Povolenie automatických účtovných nástrojov počas vysporiadania"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.reconcile.gschema.xml.in:26
 msgid ""
@@ -10876,8 +10876,8 @@ msgid ""
 "and can make it hard to perform future reconciliations."
 msgstr ""
 "Toto dialógové okno sa zobrazí predtým, ako vám umožní označiť rozdelenie "
-"transakcie ako neodsúhlasené. Ak tak urobíte, stratí sa zosúladená hodnota "
-"registra a môže sa sťažiť vykonávanie budúcich zosúlaďovaní."
+"transakcie ako nevysporiadané. Ak tak urobíte, stratí sa vysporiadaná "
+"hodnota registra a môže sa sťažiť vykonávanie budúcich vysporiadaní."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.warnings.gschema.xml.in:69
 #: gnucash/gschemas/org.gnucash.GnuCash.warnings.gschema.xml.in:202
@@ -10905,9 +10905,9 @@ msgid ""
 "a transaction. Doing so will throw off the reconciled value of the register "
 "and can make it hard to perform future reconciliations."
 msgstr ""
-"Toto dialógové okno sa zobrazí predtým, ako vám umožní vystrihnúť zosúladené "
-"rozdelenie z transakcie. Ak tak urobíte, stratíte zosúladenú hodnotu "
-"pokladnice a môže to sťažiť vykonávanie budúcich zosúladení."
+"Toto dialógové okno sa zobrazí predtým, ako vám umožní vystrihnúť "
+"vysporiadané rozdelenie z transakcie. Ak tak urobíte, stratíte vysporiadanú "
+"hodnotu pokladnice a môže to sťažiť vykonávanie budúcich vysporiadaní."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.warnings.gschema.xml.in:79
 #: gnucash/gschemas/org.gnucash.GnuCash.warnings.gschema.xml.in:212
@@ -16031,8 +16031,8 @@ msgid ""
 "Always open the reconcile dialog using today's date for the statement date, "
 "regardless of previous reconciliations."
 msgstr ""
-"Vždy otvorte dialógové okno vyrovnania s použitím dnešného dátumu pre dátum "
-"výpisu, bez ohľadu na predchádzajúce vyrovnania."
+"Vždy otvorte dialógové okno vysporiadania s použitím dnešného dátumu pre "
+"dátum výpisu, bez ohľadu na predchádzajúce vysporiadania."
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2842
 msgid "Enable autoclear tools in reconciliation"
@@ -16049,15 +16049,15 @@ msgid ""
 "combinations are possible, auto-clear is not offered and the icon and its "
 "tooltip reflects the outcome."
 msgstr ""
-"V okne zosúlaďovania poskytuje nástroje na automatické zosúlaďovanie. "
-"Funkcia automatického zosúlaďovania prehľadá nezosúladené rozdelenia a hľadá "
-"jedinečnú kombináciu, ktorej zosúladený zostatok zodpovedá zadanému "
-"zosúlaďovaciemu zostatku. Funkcia automatického zosúlaďovania testuje všetky "
-"kombinácie rozdelení, preto je jej doba spustenia potenciálne dlhá; v rámci "
-"zosúlaďovania je však obmedzená na 1 sekundu. Ak nie je k dispozícii "
+"V okne vysporiadania poskytuje nástroje na automatické vysporiadania. "
+"Funkcia automatického vysporiadania prehľadá nevysporiadané rozdelenia a "
+"hľadá jedinečnú kombináciu, ktorej vysporiadaný zostatok zodpovedá zadanému "
+"vysporiadavanému zostatku. Funkcia automatického vysporiadania testuje "
+"všetky kombinácie rozdelení, preto je jej doba spustenia potenciálne dlhá; v "
+"rámci vysporiadania je však obmedzená na 1 sekundu. Ak nie je k dispozícii "
 "jedinečná zhoda, buď preto, že nie je možné dosiahnuť zostatok, alebo z "
 "dôvodu uplynutia časového limitu, alebo preto, že je možné viacero "
-"kombinácií, funkcia automatického zosúlaďovania sa neponúka a ikona a jej "
+"kombinácií, funkcia automatického vysporiadania sa neponúka a ikona a jej "
 "popisok odrážajú výsledok."
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2872
@@ -24784,7 +24784,7 @@ msgstr "Rozdelí prehľad do stĺpca príjmov a stĺpca výdavkov."
 #: gnucash/report/reports/standard/budget-income-statement.scm:122
 #: gnucash/report/reports/standard/income-statement.scm:127
 msgid "Display in standard, income first, order"
-msgstr "Zobraziť v štandardnom poradí, najprv príjem,"
+msgstr "Zobraziť v štandardnom poradí, podľa príjmu, poradie"
 
 #: gnucash/report/reports/standard/budget-income-statement.scm:124
 #: gnucash/report/reports/standard/income-statement.scm:129
@@ -31321,7 +31321,7 @@ msgstr "Talianska burza cenných papierov, IT"
 #: libgnucash/engine/gnc-commodity.cpp:196
 msgctxt "FQ Source"
 msgid "BSE India, IN"
-msgstr "Bombajská burza cenných papierov ( BSE ) India, IN"
+msgstr "BSE India, IN"
 
 #: libgnucash/engine/gnc-commodity.cpp:197
 msgctxt "FQ Source"
@@ -31526,7 +31526,7 @@ msgstr "Nemecko (Comdirect, Consorsbank, …)"
 #: libgnucash/engine/gnc-commodity.cpp:242
 msgctxt "FQ Source"
 msgid "India (BSEIndia, NSEIndia)"
-msgstr "Národná burza cenných papierov India (BSEIndia, NSEIndia)"
+msgstr "India (BSEIndia, NSEIndia)"
 
 #: libgnucash/engine/gnc-commodity.cpp:243
 msgctxt "FQ Source"
