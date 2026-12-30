@@ -321,6 +321,26 @@ static const GncGUID * gncEntryGetGUID(GncEntry *x);
 // Commodity prices includes and stuff
 %include <gnc-pricedb.h>
 
+%inline %{
+static GNCPrice *
+gnc_pricedb_nth_price (GNCPriceDB *db, const gnc_commodity *c, int n)
+{
+    if (!db || !c || n < 0)
+        return NULL;
+    g_warning ("deprecated nth_price. use get_prices and access its members");
+    PriceList *prices = gnc_pricedb_get_prices (db, c, NULL);
+    GNCPrice *price = g_list_nth_data (prices, n);
+    gnc_price_list_destroy (prices);
+    return price;
+}
+
+static void
+gnc_pricedb_nth_price_reset_cache (GNCPriceDB *db)
+{
+    g_warning ("price cache is deprecated. use get_prices and access its members");
+}
+%}
+
 %include <cap-gains.h>
 %include <Scrub3.h>
 

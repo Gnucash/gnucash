@@ -130,11 +130,48 @@ struct _GncTreeModelPrice
     GNCPriceDB *price_db;
     gint event_handler_id;
     GNCPrintAmountInfo print_info;
+
+    /* Prices of one commodity, newest first. The cache holds a ref on
+     * each, and is cleared whenever the price db changes. */
+    const gnc_commodity *cache_commodity;
+    GPtrArray *cache_prices;
 };
 
 G_DEFINE_TYPE_WITH_CODE(GncTreeModelPrice, gnc_tree_model_price, GNC_TYPE_TREE_MODEL,
                         G_IMPLEMENT_INTERFACE(GTK_TYPE_TREE_MODEL,
                                               gnc_tree_model_price_tree_model_init))
+
+static void
+price_cache_clear (GncTreeModelPrice *model)
+{
+    model->cache_commodity = NULL;
+    g_ptr_array_set_size (model->cache_prices, 0);
+}
+
+static void
+price_cache_fill (GncTreeModelPrice *model, const gnc_commodity *commodity)
+{
+    if (model->cache_commodity == commodity)
+        return;
+
+    price_cache_clear (model);
+
+    PriceList *list = gnc_pricedb_get_prices (model->price_db, commodity, NULL);
+    /* The array takes over the refs taken by get_prices. */
+    for (GList *node = list; node; node = g_list_next (node))
+        g_ptr_array_add (model->cache_prices, node->data);
+    g_list_free (list);
+    model->cache_commodity = commodity;
+}
+
+static GNCPrice *
+price_cache_nth (GncTreeModelPrice *model, const gnc_commodity *commodity, int n)
+{
+    price_cache_fill (model, commodity);
+    if (n < 0 || (guint)n >= model->cache_prices->len)
+        return NULL;
+    return g_ptr_array_index (model->cache_prices, n);
+}
 
 static void
 gnc_tree_model_price_class_init (GncTreeModelPriceClass *klass)
@@ -154,6 +191,7 @@ gnc_tree_model_price_init (GncTreeModelPrice *model)
     }
 
     model->print_info = gnc_default_price_print_info(NULL);
+    model->cache_prices = g_ptr_array_new_with_free_func ((GDestroyNotify)gnc_price_unref);
 }
 
 static void
@@ -170,6 +208,8 @@ gnc_tree_model_price_finalize (GObject *object)
 
     model->book = NULL;
     model->price_db = NULL;
+    g_ptr_array_free (model->cache_prices, TRUE);
+    model->cache_prices = NULL;
 
     G_OBJECT_CLASS (gnc_tree_model_price_parent_class)->finalize (object);
     LEAVE(" ");
@@ -191,6 +231,9 @@ gnc_tree_model_price_dispose (GObject *object)
         qof_event_unregister_handler (model->event_handler_id);
         model->event_handler_id = 0;
     }
+
+    /* Release the prices while the book is still alive. */
+    price_cache_clear (model);
 
     G_OBJECT_CLASS (gnc_tree_model_price_parent_class)->dispose (object);
     LEAVE(" ");
@@ -528,7 +571,7 @@ gnc_tree_model_price_get_iter (GtkTreeModel *tree_model,
 
     /* Verify the third part of the path: the price. */
     i = gtk_tree_path_get_indices (path)[2];
-    price = gnc_pricedb_nth_price(model->price_db, commodity, i);
+    price = price_cache_nth (model, commodity, i);
     /* There's a race condition here that I can't resolve.
      * Comment this check out for now, and we'll handle the
      * resulting problem elsewhere. */
@@ -794,7 +837,7 @@ gnc_tree_model_price_iter_next (GtkTreeModel *tree_model,
     {
         commodity = gnc_price_get_commodity((GNCPrice*)iter->user_data2);
         n = GPOINTER_TO_INT(iter->user_data3) + 1;
-        iter->user_data2 = gnc_pricedb_nth_price(model->price_db, commodity, n);
+        iter->user_data2 = price_cache_nth (model, commodity, n);
         if (iter->user_data2 == NULL)
         {
             LEAVE("no next iter");
@@ -870,7 +913,7 @@ gnc_tree_model_price_iter_children (GtkTreeModel *tree_model,
     {
         GNCPrice *price;
         commodity = (gnc_commodity *)parent->user_data2;
-        price = gnc_pricedb_nth_price(model->price_db, commodity, 0);
+        price = price_cache_nth (model, commodity, 0);
         if (price == NULL)
         {
             LEAVE("no prices");
@@ -1034,7 +1077,7 @@ gnc_tree_model_price_iter_nth_child (GtkTreeModel *tree_model,
 
         iter->stamp      = model->stamp;
         iter->user_data  = ITER_IS_PRICE;
-        iter->user_data2 = gnc_pricedb_nth_price(model->price_db, commodity, n);
+        iter->user_data2 = price_cache_nth (model, commodity, n);
         iter->user_data3 = GINT_TO_POINTER(n);
         LEAVE("price iter %p (%s)", iter, iter_to_string(model, iter));
         return iter->user_data2 != NULL;
@@ -1113,8 +1156,7 @@ gnc_tree_model_price_get_iter_from_price (GncTreeModelPrice *model,
         GtkTreeIter *iter)
 {
     gnc_commodity *commodity;
-    GList *list;
-    gint n;
+    guint n;
 
     ENTER("model %p, price %p, iter %p", model, price, iter);
     g_return_val_if_fail (GNC_IS_TREE_MODEL_PRICE (model), FALSE);
@@ -1128,17 +1170,9 @@ gnc_tree_model_price_get_iter_from_price (GncTreeModelPrice *model,
         return FALSE;
     }
 
-    list = gnc_pricedb_get_prices(model->price_db, commodity, NULL);
-    if (list == NULL)
+    price_cache_fill (model, commodity);
+    if (!g_ptr_array_find (model->cache_prices, price, &n))
     {
-        LEAVE("empty list");
-        return FALSE;
-    }
-
-    n = g_list_index(list, price);
-    if (n == -1)
-    {
-        gnc_price_list_destroy(list);
         LEAVE("not in list");
         return FALSE;
     }
@@ -1147,7 +1181,6 @@ gnc_tree_model_price_get_iter_from_price (GncTreeModelPrice *model,
     iter->user_data  = ITER_IS_PRICE;
     iter->user_data2 = price;
     iter->user_data3 = GINT_TO_POINTER(n);
-    gnc_price_list_destroy(list);
     LEAVE("iter %s", iter_to_string(model, iter));
     return TRUE;
 }
@@ -1467,8 +1500,8 @@ gnc_tree_model_price_do_deletions (gpointer price_db)
             debug_path(DEBUG, data->path);
 
             /* Remove the path. */
+            price_cache_clear (data->model);
             gnc_tree_model_price_row_delete(data->model, data->path);
-            gnc_pricedb_nth_price_reset_cache (price_db);
 
             gtk_tree_path_free(data->path);
             g_free(data);
@@ -1535,6 +1568,11 @@ gnc_tree_model_price_event_handler (QofInstance *entity,
     /* hard failures */
     g_return_if_fail(GNC_IS_TREE_MODEL_PRICE(model));
 
+    /* The cached list may be out of date. */
+    if (GNC_IS_PRICE(entity) || GNC_IS_COMMODITY(entity) ||
+        GNC_IS_COMMODITY_NAMESPACE(entity))
+        price_cache_clear (model);
+
     /* get type specific data */
     if (GNC_IS_COMMODITY(entity))
     {
@@ -1592,7 +1630,6 @@ gnc_tree_model_price_event_handler (QofInstance *entity,
     case QOF_EVENT_ADD:
         /* Tell the filters/views where the new price was added. */
         DEBUG("add %s", name);
-        gnc_pricedb_nth_price_reset_cache (model->price_db);
         gnc_tree_model_price_row_add (model, &iter);
         break;
 
@@ -1605,6 +1642,10 @@ gnc_tree_model_price_event_handler (QofInstance *entity,
             LEAVE("not in model");
             return;
         }
+
+        /* get_path refilled the cache with the price which is about to
+         * go, so drop it again. */
+        price_cache_clear (model);
 
         data = g_new0 (remove_data, 1);
         data->model = model;

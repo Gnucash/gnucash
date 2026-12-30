@@ -799,7 +799,6 @@ QOF_GOBJECT_IMPL(gnc_pricedb, GNCPriceDB, QOF_TYPE_INSTANCE)
 static void
 gnc_pricedb_init(GNCPriceDB* pdb)
 {
-    pdb->reset_nth_price_cache = FALSE;
 }
 
 static void
@@ -2100,85 +2099,6 @@ gnc_pricedb_num_prices(GNCPriceDB *db,
 
     LEAVE ("count=%d", result);
     return result;
-}
-
-/* Helper function for combining the price lists in gnc_pricedb_nth_price. */
-static void
-list_combine (gpointer element, gpointer data)
-{
-    GList *list = *(GList**)data;
-    auto lst = static_cast<GList*>(element);
-    if (list == nullptr)
-        *(GList**)data = g_list_copy (lst);
-    else
-    {
-        GList *new_list = g_list_concat (list, g_list_copy (lst));
-        *(GList**)data = new_list;
-    }
-}
-
-/* This function is used by gnc-tree-model-price.c for iterating through the
- * prices when building or filtering the pricedb dialog's
- * GtkTreeView. gtk-tree-view-price.c sorts the results after it has obtained
- * the values so there's nothing gained by sorting. However, for very large
- * collections of prices in multiple currencies (here commodity is the one being
- * priced and currency the one in which the price is denominated; note that they
- * may both be currencies or not) just concatenating the price lists together
- * can be expensive because the receiving list must be traversed to obtain its
- * end. To avoid that cost n times we cache the commodity and merged price list.
- * Since this is a GUI-driven function there is no concern about concurrency.
- */
-
-GNCPrice *
-gnc_pricedb_nth_price (GNCPriceDB *db,
-                       const gnc_commodity *c,
-                       const int n)
-{
-    static const gnc_commodity *last_c = nullptr;
-    static GList *prices = nullptr;
-
-    GNCPrice *result = nullptr;
-    GHashTable *currency_hash;
-    g_return_val_if_fail (GNC_IS_COMMODITY (c), nullptr);
-
-    if (!db || !c || n < 0) return nullptr;
-    ENTER ("db=%p commodity=%s index=%d", db, gnc_commodity_get_mnemonic(c), n);
-
-    if (last_c && prices && last_c == c && db->reset_nth_price_cache == FALSE)
-    {
-        result = static_cast<GNCPrice*>(g_list_nth_data (prices, n));
-        LEAVE ("price=%p", result);
-        return result;
-    }
-
-    last_c = c;
-
-    if (prices)
-    {
-        g_list_free (prices);
-        prices = nullptr;
-    }
-
-    db->reset_nth_price_cache = FALSE;
-
-    currency_hash = static_cast<GHashTable*>(g_hash_table_lookup (db->commodity_hash, c));
-    if (currency_hash)
-    {
-        GList *currencies = g_hash_table_get_values (currency_hash);
-        g_list_foreach (currencies, list_combine, &prices);
-        result = static_cast<GNCPrice*>(g_list_nth_data (prices, n));
-        g_list_free (currencies);
-    }
-
-    LEAVE ("price=%p", result);
-    return result;
-}
-
-void
-gnc_pricedb_nth_price_reset_cache (GNCPriceDB *db)
-{
-    if (db)
-        db->reset_nth_price_cache = TRUE;
 }
 
 GNCPrice *

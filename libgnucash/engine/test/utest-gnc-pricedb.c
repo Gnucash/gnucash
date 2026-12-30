@@ -1809,47 +1809,6 @@ test_price_sources (PriceDBFixture *fixture, gconstpointer data)
     gnc_price_unref (price);
 }
 
-static void
-test_indexed_prices (PriceDBFixture *fixture, gconstpointer data)
-{
-    GNCPriceDB *db = fixture->pricedb;
-    Commodities *c = fixture->com;
-    time64 t = gnc_dmy2time64 (12, 3, 2024);
-    gnc_pricedb_nth_price_reset_cache (db);
-    g_assert_null (gnc_pricedb_nth_price (db, c->amzn, 0));
-    GNCPrice *first = add_quote (db, c->amzn, c->usd, t, 10);
-    GNCPrice *last = add_quote (db, c->amzn, c->usd, t + 172800, 12);
-    GNCPrice *middle = add_quote (db, c->amzn, c->eur, t + 86400, 11);
-    GNCPrice *other = add_quote (db, c->gbp, c->usd, t, 2);
-    PriceList *all = gnc_pricedb_get_prices (db, c->amzn, NULL);
-    g_assert_cmpuint (g_list_length (all), ==, 3);
-    g_assert_true (all->data == last);
-    g_assert_true (all->next->data == middle);
-    g_assert_true (all->next->next->data == first);
-
-    /* Currency groups can appear in either order in the tree model. */
-    GList *remaining = g_list_copy (all);
-    gnc_pricedb_nth_price_reset_cache (db);
-    g_assert_null (gnc_pricedb_nth_price (db, c->amzn, -1));
-    for (int i = 2; i >= 0; --i)
-    {
-        GNCPrice *p = gnc_pricedb_nth_price (db, c->amzn, i);
-        g_assert_nonnull (g_list_find (remaining, p));
-        remaining = g_list_remove (remaining, p);
-        g_assert_true (gnc_pricedb_nth_price (db, c->amzn, i) == p);
-    }
-    g_assert_null (remaining);
-    g_assert_null (gnc_pricedb_nth_price (db, c->amzn, 3));
-    g_assert_true (gnc_pricedb_nth_price (db, c->gbp, 0) == other);
-    g_assert_nonnull (gnc_pricedb_nth_price (db, c->amzn, 0));
-    g_assert_true (gnc_pricedb_remove_price (db, middle));
-    gnc_pricedb_nth_price_reset_cache (db);
-    g_assert_true (gnc_pricedb_nth_price (db, c->amzn, 0) == last);
-    g_assert_true (gnc_pricedb_nth_price (db, c->amzn, 1) == first);
-    g_assert_null (gnc_pricedb_nth_price (db, c->amzn, 2));
-    g_assert_null (gnc_pricedb_nth_price (db, c->aud, 0));
-    gnc_price_list_destroy (all);
-}
 
 static void
 test_intraday_lookup (PriceDBFixture *fixture, gconstpointer data)
@@ -2303,11 +2262,6 @@ stress_verify (PriceDBFixture *fixture, GNCPrice **live)
     g_assert_cmpint (gnc_pricedb_num_prices (db, com), ==, count);
     g_assert_true (gnc_pricedb_has_prices (db, com, cur) == (count > 0));
     gnc_price_list_destroy (list);
-
-    gnc_pricedb_nth_price_reset_cache (db);
-    for (int n = 0; n < count; ++n)
-        g_assert_nonnull (gnc_pricedb_nth_price (db, com, n));
-    g_assert_null (gnc_pricedb_nth_price (db, com, count));
 }
 
 static void
@@ -2477,7 +2431,6 @@ test_suite_gnc_pricedb (void)
     GNC_TEST_ADD (suitename, "price identity", PriceDBFixture, NULL, setup_empty, test_price_identity, teardown);
     GNC_TEST_ADD (suitename, "price properties", PriceDBFixture, NULL, setup_empty, test_price_properties, teardown);
     GNC_TEST_ADD (suitename, "price sources", PriceDBFixture, NULL, setup_empty, test_price_sources, teardown);
-    GNC_TEST_ADD (suitename, "indexed prices", PriceDBFixture, NULL, setup_empty, test_indexed_prices, teardown);
     GNC_TEST_ADD (suitename, "intraday lookup", PriceDBFixture, NULL, setup_empty, test_intraday_lookup, teardown);
     GNC_TEST_ADD (suitename, "reindex price", PriceDBFixture, NULL, setup_empty, test_reindex_price, teardown);
     GNC_TEST_ADD (suitename, "source precedence", PriceDBFixture, NULL, setup_empty, test_source_precedence, teardown);
