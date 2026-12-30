@@ -199,7 +199,8 @@ date point, a projected minimum balance including scheduled transactions."))
                        (if b (min date b) date))))
                #f accounts))
              (sx-hash (if earliest
-                          (gnc-sx-all-instantiate-cashflow-all earliest from-date)
+                          (gnc-sx-all-instantiate-cashflow-all
+                           earliest (gnc:time64-previous-day from-date))
                           (make-hash-table))))
         (for-each
          (lambda (account)
