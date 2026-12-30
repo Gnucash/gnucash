@@ -156,6 +156,47 @@ run_test (void)
     qof_session_destroy (session);
 }
 
+static void
+test_query_sort_locale (void)
+{
+    auto book = qof_book_new ();
+    auto make_trans = [book](const char* description)
+    {
+        auto trans = xaccMallocTransaction (book);
+        xaccTransBeginEdit (trans);
+        xaccTransSetDescription (trans, description);
+        return trans;
+    };
+
+    // ICU treats both spellings of e-acute as equivalent, so the digit
+    // decides. Bytewise comparison puts the ASCII 'e' before UTF-8 é.
+    auto one = make_trans ("\xc3\xa9" "1");
+    auto two = make_trans ("e\xcc\x81" "2");
+
+    auto q = qof_query_create_for (GNC_ID_TRANS);
+    qof_query_set_book (q, book);
+    qof_query_set_sort_order (q, qof_query_build_param_list (TRANS_DESCRIPTION, nullptr),
+                              nullptr, nullptr);
+
+    auto rows = qof_query_run (q);
+    do_test (g_list_length (rows) == 2 && rows->data == two && rows->next->data == one, "description defaults to byte order");
+
+    qof_query_set_sort_options (q, QOF_STRING_SORT_LOCALE, 0, 0);
+    rows = qof_query_run (q);
+    do_test (g_list_length (rows) == 2 && rows->data == one && rows->next->data == two, "locale sort compares canonically equivalent prefixes");
+
+    qof_query_set_sort_options (q, 0, 0, 0);
+    rows = qof_query_run (q);
+    do_test (g_list_length (rows) == 2 && rows->data == two && rows->next->data == one, "clearing locale sort restores byte order");
+
+    qof_query_destroy (q);
+    xaccTransDestroy (one);
+    xaccTransCommitEdit (one);
+    xaccTransDestroy (two);
+    xaccTransCommitEdit (two);
+    qof_book_destroy (book);
+}
+
 int
 main (int argc, char **argv)
 {
@@ -181,6 +222,7 @@ main (int argc, char **argv)
     {
         run_test ();
     }
+    test_query_sort_locale ();
     success("queries seem to work");
 
 cleanup:

@@ -70,7 +70,8 @@ typedef enum
 typedef enum
 {
     QOF_STRING_MATCH_NORMAL = 1,
-    QOF_STRING_MATCH_CASEINSENSITIVE
+    QOF_STRING_MATCH_CASEINSENSITIVE,
+    QOF_STRING_SORT_LOCALE,  /**< Sorting only */
 } QofStringMatch;
 
 /** Comparisons for QOF_TYPE_DATE

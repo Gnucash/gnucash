@@ -1862,6 +1862,8 @@ qof_query_printStringMatch (QofStringMatch s)
         return "QOF_STRING_MATCH_NORMAL";
     case QOF_STRING_MATCH_CASEINSENSITIVE:
         return "QOF_STRING_MATCH_CASEINSENSITIVE";
+    case QOF_STRING_SORT_LOCALE:
+        return "QOF_STRING_SORT_LOCALE";
     }
     return "UNKNOWN MATCH TYPE";
 }           /* qof_query_printStringMatch */
