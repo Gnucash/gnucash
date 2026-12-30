@@ -1461,6 +1461,27 @@
                ("Sorting" "Show subtotals only (hide transactional data)" #t))))
            -1))
 
+        ;; All dates and statuses tie. Reconciled status forces Scheme sorting.
+        (let ((day (gnc-dmy2time64 1 5 1992)))
+          (define (ids primary secondary order)
+            (column
+             (render-sxml
+              (make-options flat (date-range day day)
+                            `(("Sorting" "Primary Key" ,primary)
+                              ("Sorting" "Primary Subtotal" #f)
+                              ("Sorting" "Secondary Key" ,secondary)
+                              ("Sorting" "Secondary Subtotal" #f)
+                              ("Sorting" "Secondary Sort Order" ,order))))
+             2))
+          (env-transfer env 1 5 1992 sales bank 1 #:num "001" #:notes "Zebra")
+          (env-transfer env 1 5 1992 sales bank 2 #:num "002" #:notes "apple")
+          (env-transfer env 1 5 1992 sales bank 3 #:num "003" #:notes "éclair")
+          (env-transfer env 1 5 1992 sales bank 4 #:num "004")
+          (let ((expected (ids 'notes 'reconciled-status 'ascend)))
+            (test-equal "all notes rows present" '("001" "002" "003" "004") (sort expected string<?))
+            (test-equal "primary notes use Scheme collation" expected (ids 'notes 'none 'ascend))
+            (test-equal "secondary notes use Scheme collation" (reverse expected) (ids 'date 'notes 'descend))))
+
         (test-end "extended: sorting and grouping")
 
         (test-begin "extended: display columns")
