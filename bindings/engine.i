@@ -580,6 +580,9 @@ void qof_book_set_string_option(QofBook* book, const char* opt_name, const char*
     SET_ENUM("PRICE-SOURCE-TEMP");
     SET_ENUM("PRICE-SOURCE-INVALID");
 
+    SET_ENUM("QOF-DATE-MATCH-NORMAL");
+    SET_ENUM("QOF-DATE-MATCH-DAY");
+
     SET_ENUM("QOF-DATE-FORMAT-US");
     SET_ENUM("QOF-DATE-FORMAT-UK");
     SET_ENUM("QOF-DATE-FORMAT-CE");

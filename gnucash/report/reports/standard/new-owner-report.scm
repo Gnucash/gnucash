@@ -1001,6 +1001,7 @@ and do not match the transaction."))))))))
                               (list SPLIT-TRANS TRANS-DATE-POSTED)
                               (list SPLIT-TRANS TRANS-TYPE)
                               (list SPLIT-TRANS INVOICE-FROM-TXN))
+    (qof-query-set-sort-options q QOF-DATE-MATCH-DAY 0 0)
     q))
 
 (define (make-owner-table owner)
