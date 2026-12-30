@@ -87,6 +87,182 @@
 #   @li gnucash_business.py.
 #   @li function_class.py contains helper functions for that.
 #
+#   @section python_object_identity Object identity and equality
+#
+#   A high-level Python wrapper and the native GnuCash object it represents
+#   are distinct objects. Multiple Python wrappers can refer to the same
+#   native engine instance.
+#
+#   The @c instance property of a high-level Python wrapper provides access to
+#   the underlying SWIG object, which in turn refers to the native GnuCash
+#   instance.
+#
+#   When comparing GnuCash objects in Python, distinguish between:
+#
+#   @li Python object identity: whether two references refer to the same Python object (\c is).
+#   @li Python equality: the meaning of \c == as defined by the corresponding Python class.
+#   @li SWIG proxy identity: whether two wrappers contain the same Python-level SWIG object.
+#   @li Native object identity: whether two wrappers refer to the same native engine instance.
+#   @li Entity identity: whether two objects have the same GnuCash identifier (GUID).
+#   @li Domain-specific equality: whether objects compare equal according to the engine's comparison functions.
+#
+#   These comparisons do not necessarily produce the same result. For example,
+#   retrieving the root account of a book twice can return two different Python
+#   wrappers for the same native account. The following example temporarily
+#   provides a custom representation of Account objects for diagnostic purposes.
+#   It is intended to be run as a standalone script.
+#
+#   @dot
+#   digraph RootAccountIdentity {
+#       graph [rankdir=TB, nodesep=0.30, ranksep=0.55, bgcolor="white"];
+#       node [shape=box, style="rounded,filled", fontname="Helvetica",
+#             fontsize=11, color="#64748b", fontcolor="#172033"];
+#       edge [fontname="Helvetica", fontsize=10, color="#64748b",
+#             fontcolor="#475569"];
+#
+#       lookup [label="book.get_root_account()", fillcolor="#f1f5f9"];
+#
+#       a [label="Python Account a\npy_id", fillcolor="#e2e8f0"];
+#       b [label="Python Account b\npy_id", fillcolor="#e2e8f0"];
+#
+#       swig_a [label="SWIG proxy\na.instance (swig_id)", fillcolor="#ffedd5",
+#               color="#d97706"];
+#       swig_b [label="SWIG proxy\nb.instance (swig_id)", fillcolor="#ffedd5",
+#               color="#d97706"];
+#
+#       native [label="Native Account instance\nRoot Account\nsame c_ptr",
+#               fillcolor="#dcfce7", color="#16a34a"];
+#       guid [label="Same GUID", fillcolor="#ede9fe", color="#7c3aed"];
+#
+#       node [shape=plain, style="", fontcolor="#172033"];
+#
+#       py_result [label=<
+#           <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+#               <TR>
+#                   <TD ALIGN="LEFT" WIDTH="150">Python identity (py_id):</TD>
+#                   <TD ALIGN="LEFT" WIDTH="40"><B>False</B></TD>
+#               </TR>
+#               <TR>
+#                   <TD ALIGN="LEFT" WIDTH="150">Python equality (==):</TD>
+#                   <TD ALIGN="LEFT" WIDTH="40"><B>False</B></TD>
+#               </TR>
+#           </TABLE>>];
+#       swig_result [label=<
+#           <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+#               <TR>
+#                   <TD ALIGN="LEFT" WIDTH="150">SWIG identity (swig_id):</TD>
+#                   <TD ALIGN="LEFT" WIDTH="40"><B>False</B></TD>
+#               </TR>
+#           </TABLE>>];
+#       native_result [label=<
+#           <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+#               <TR>
+#                   <TD ALIGN="LEFT" WIDTH="150">Native identity (c_ptr):</TD>
+#                   <TD ALIGN="LEFT" WIDTH="40"><B>True</B></TD>
+#               </TR>
+#           </TABLE>>];
+#       guid_result [label=<
+#           <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+#               <TR>
+#                   <TD ALIGN="LEFT" WIDTH="150">GUID equality (guid):</TD>
+#                   <TD ALIGN="LEFT" WIDTH="40"><B>True</B></TD>
+#               </TR>
+#           </TABLE>>];
+#
+#       caption [fontname="Helvetica-Bold", fontsize=10,
+#                label="Two calls to get_root_account() return different\nPython wrappers referring to the same native root account."];
+#
+#       center_py [shape=point, width=0, height=0, label="", style=invis];
+#       center_swig [shape=point, width=0, height=0, label="", style=invis];
+#
+#       { rank=same; a; center_py; b; py_result; }
+#       { rank=same; swig_a; center_swig; swig_b; swig_result; }
+#       { rank=same; native; native_result; }
+#       { rank=same; guid; guid_result; }
+#
+#       lookup -> a [label="First call"];
+#       lookup -> b [label="Second call"];
+#       a -> swig_a [label="   .instance"];
+#       b -> swig_b [label="   .instance"];
+#       swig_a -> native [color="#16a34a"];
+#       swig_b -> native [color="#16a34a"];
+#       native -> guid [label="   identifier", weight=100];
+#       // Invisible edges keep the object diagram and comparison results aligned.
+#       lookup -> center_py -> center_swig -> native [style=invis, weight=100];
+#       guid -> caption [style=invis, weight=100];
+#       a -> center_py -> b [style=invis, weight=10];
+#       swig_a -> center_swig -> swig_b [style=invis, weight=10];
+#
+#       b -> py_result [style=invis];
+#       swig_b -> swig_result [style=invis];
+#       native -> native_result [style=invis];
+#       guid -> guid_result [style=invis];
+#       py_result -> swig_result -> native_result -> guid_result [style=invis, weight=20];
+#   }
+#   @enddot
+#
+#   @code{.py}
+#   from gnucash import Book, Account
+#
+#
+#   def identity_repr(self):
+#       instance = self.instance
+#       pointer = getattr(instance, "this", instance)
+#       return (
+#           f"<{type(self).__name__} "
+#           f"py_id={id(self):#x} "
+#           f"swig_id={id(instance):#x} "
+#           f"c_ptr={int(pointer):#x} "
+#           f"guid={self.GetGUID().to_string()!r}>"
+#       )
+#
+#
+#   Account.__repr__ = identity_repr
+#
+#   book = Book()
+#   a = book.get_root_account()
+#   b = book.get_root_account()
+#
+#   print(f"Account a: {repr(a)}")
+#   print(f"Account b: {repr(b)}")
+#   print()
+#   print("Comparing Account a and b:")
+#   print("--------------------------")
+#   print("Python identity (py_id):", a is b)
+#   print("Python equality (==):", a == b)
+#   print("SWIG identity (swig_id):", a.instance is b.instance)
+#   print("Native identity (c_ptr):", a.instance == b.instance)
+#   print("GUID equality (guid):", a.GetGUID().equal(b.GetGUID()))
+#   print("Set size:", len({a, b}))
+#   @endcode
+#
+#   Example output (addresses and GUID values vary between runs):
+#   @verbatim
+#   Account a: <Account py_id=0x71abd7f013a0 swig_id=0x71abe4c644e0 c_ptr=0x599bfa175940 guid='a8d4774e65844e66b951be98f675c406'>
+#   Account b: <Account py_id=0x71abd7e6f230 swig_id=0x71ac6c08d9e0 c_ptr=0x599bfa175940 guid='a8d4774e65844e66b951be98f675c406'>
+#
+#   Comparing Account a and b:
+#   --------------------------
+#   Python identity (py_id): False
+#   Python equality (==): False
+#   SWIG identity (swig_id): False
+#   Native identity (c_ptr): True
+#   GUID equality (guid): True
+#   Set size: 2
+#   @endverbatim
+#
+#   The two wrappers have different Python and SWIG identities but refer to the
+#   same native account. In this example, Python equality is false and the set
+#   contains both wrappers. The meaning of Python equality depends on the
+#   wrapper class. The diagnostic addresses are specific to the running process
+#   and must not be used as persistent identifiers.
+#
+#   For further reading on the underlying C/C++ engine's concepts of entity
+#   identity and identifiers, see @ref Entity and @ref GncGUID.
+#   These references document the native engine API. Function names and
+#   signatures documented there are not necessarily available as such in
+#   Python.
+#
 #   @section howto How to use the Python bindings
 #   @subsection highlevel High level python wrapper classes
 #   If you
