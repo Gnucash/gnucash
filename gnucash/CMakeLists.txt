@@ -168,6 +168,12 @@ if (COVERAGE AND LCOV_VERSION VERSION_GREATER_EQUAL "2.0")
 endif()
 
 install(TARGETS gnucash gnucash-cli DESTINATION ${CMAKE_INSTALL_BINDIR})
+
+option(WITH_TUI "Build the read-only terminal book browser" OFF)
+if(WITH_TUI)
+  add_subdirectory(tui)
+endif()
+
 # No headers to install.
 
 
