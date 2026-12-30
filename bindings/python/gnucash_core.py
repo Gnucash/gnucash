@@ -825,6 +825,7 @@ PriceDB_dict =  {
                 'lookup_latest' : GncPrice,
                 'lookup_nearest_in_time64' : GncPrice,
                 'lookup_nearest_before_t64' : GncPrice,
+                'nth_price' : GncPrice,
                 'lookup_day_t64' : GncPrice,
                 'convert_balance_latest_price' : GncNumeric,
                 'convert_balance_nearest_price_t64' : GncNumeric,
