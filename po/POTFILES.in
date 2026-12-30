@@ -91,6 +91,10 @@ gnucash/gnome/dialog-sx-since-last-run.c
 gnucash/gnome/dialog-tax-info.c
 gnucash/gnome/dialog-vendor.c
 gnucash/gnome/gnc-budget-view.c
+gnucash/gnome/gnc-command-palette-context.cpp
+gnucash/gnome/gnc-command-palette.cpp
+gnucash/gnome/gnc-command-palette-links.cpp
+gnucash/gnome/gnc-command-palette-match.cpp
 gnucash/gnome/gnc-plugin-account-tree.c
 gnucash/gnome/gnc-plugin-basic-commands.c
 gnucash/gnome/gnc-plugin-budget.c

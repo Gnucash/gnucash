@@ -815,6 +815,22 @@ _argument_reorder_fn (GtkTreePath* list_path_data, GncTreeViewSxList* user_tree_
 }
 
 
+SchedXaction *
+gnc_plugin_page_sx_list_get_current (GncPluginPage *plugin_page)
+{
+    g_return_val_if_fail (GNC_IS_PLUGIN_PAGE_SX_LIST (plugin_page), nullptr);
+    auto priv = GNC_PLUGIN_PAGE_SX_LIST_GET_PRIVATE (plugin_page);
+    auto selection = gtk_tree_view_get_selection (priv->tree_view);
+    GtkTreeModel *model;
+    auto paths = gtk_tree_selection_get_selected_rows (selection, &model);
+    SchedXaction *sx = nullptr;
+    if (paths)
+        sx = _argument_reorder_fn (static_cast<GtkTreePath*> (paths->data),
+                                   GNC_TREE_VIEW_SX_LIST (priv->tree_view));
+    g_list_free_full (paths, reinterpret_cast<GDestroyNotify> (gtk_tree_path_free));
+    return sx;
+}
+
 static void
 gnc_plugin_page_sx_list_cmd_edit (GSimpleAction *simple,
                                   GVariant      *parameter,

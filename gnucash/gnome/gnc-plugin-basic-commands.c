@@ -38,6 +38,7 @@
 
 #include "gnc-plugin-basic-commands.h"
 #include "gnc-ui-util.h"
+#include "gnc-command-palette.h"
 #include "gnc-component-manager.h"
 
 #include "dialog-doclink.h"
@@ -87,6 +88,7 @@ static void gnc_main_window_cmd_actions_close_books (GSimpleAction *simple, GVar
 static void gnc_main_window_cmd_tools_financial_calculator (GSimpleAction *simple, GVariant *parameter, gpointer user_data);
 static void gnc_main_window_cmd_tools_close_book (GSimpleAction *simple, GVariant *parameter, gpointer user_data);
 static void gnc_main_window_cmd_tools_find_transactions (GSimpleAction *simple, GVariant *parameter, gpointer user_data);
+static void gnc_main_window_cmd_edit_command_palette (GSimpleAction *simple, GVariant *parameter, gpointer user_data);
 static void gnc_main_window_cmd_tools_price_editor (GSimpleAction *simple, GVariant *parameter, gpointer user_data);
 static void gnc_main_window_cmd_tools_imap_editor (GSimpleAction *simple, GVariant *parameter, gpointer user_data);
 static void gnc_main_window_cmd_tools_trans_doclink (GSimpleAction *simple, GVariant *parameter, gpointer user_data);
@@ -109,6 +111,7 @@ static GActionEntry gnc_plugin_actions [] =
     { "FileRevertAction", gnc_main_window_cmd_file_revert, NULL, NULL, NULL },
     { "FileExportAccountsAction", gnc_main_window_cmd_file_export_accounts, NULL, NULL, NULL },
     { "EditFindTransactionsAction", gnc_main_window_cmd_tools_find_transactions, NULL, NULL, NULL },
+    { "EditCommandPaletteAction", gnc_main_window_cmd_edit_command_palette, NULL, NULL, NULL },
     { "EditTaxOptionsAction", gnc_main_window_cmd_edit_tax_options, NULL, NULL, NULL },
     { "ActionsScheduledTransactionsAction", NULL, NULL, NULL, NULL },
     { "ActionsScheduledTransactionEditorAction", gnc_main_window_cmd_actions_scheduled_transaction_editor, NULL, NULL, NULL },
@@ -565,6 +568,16 @@ gnc_main_window_cmd_tools_find_transactions (GSimpleAction *simple,
     GncMainWindowActionData *data = user_data;
 
     gnc_ui_find_transactions_dialog_create (GTK_WINDOW(data->window), NULL);
+}
+
+static void
+gnc_main_window_cmd_edit_command_palette (GSimpleAction *simple,
+                                          GVariant      *parameter,
+                                          gpointer       user_data)
+{
+    GncMainWindowActionData *data = user_data;
+
+    gnc_command_palette_show (GTK_WINDOW(data->window));
 }
 
 static void

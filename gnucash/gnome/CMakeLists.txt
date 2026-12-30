@@ -36,6 +36,10 @@ set (gnc_gnome_noinst_HEADERS
   dialog-sx-since-last-run.h
   dialog-vendor.h
   gnc-budget-view.h
+  gnc-command-palette.h
+  gnc-command-palette-context.hpp
+  gnc-command-palette-links.hpp
+  gnc-command-palette-match.hpp
   gnc-plugin-account-tree.h
   gnc-plugin-basic-commands.h
   gnc-plugin-budget.h
@@ -105,6 +109,10 @@ set (gnc_gnome_SOURCES
   dialog-tax-info.c
   dialog-vendor.c
   gnc-budget-view.c
+  gnc-command-palette.cpp
+  gnc-command-palette-context.cpp
+  gnc-command-palette-links.cpp
+  gnc-command-palette-match.cpp
   gnc-plugin-account-tree.c
   gnc-plugin-basic-commands.c
   gnc-plugin-budget.c

@@ -336,6 +336,13 @@ gnc_plugin_page_invoice_get_window (GncInvoice *invoice)
     return NULL;
 }
 
+InvoiceWindow *
+gnc_plugin_page_invoice_get_invoice_window (GncPluginPage *plugin_page)
+{
+    g_return_val_if_fail (GNC_IS_PLUGIN_PAGE_INVOICE (plugin_page), NULL);
+    return GNC_PLUGIN_PAGE_INVOICE_GET_PRIVATE (plugin_page)->iw;
+}
+
 GncPluginPage *
 gnc_plugin_page_invoice_new (InvoiceWindow *iw)
 {

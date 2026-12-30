@@ -320,6 +320,21 @@ iw_get_invoice (InvoiceWindow *iw)
     return gncInvoiceLookup (iw->book, &iw->invoice_guid);
 }
 
+Account *
+gnc_invoice_window_get_entry_account (InvoiceWindow *iw)
+{
+    GncEntry *entry;
+
+    if (!iw || !iw->ledger)
+        return NULL;
+    entry = gnc_entry_ledger_get_current_entry (iw->ledger);
+    if (!entry)
+        return NULL;
+    if (gncOwnerGetType (gncOwnerGetEndOwner (&iw->owner)) == GNC_OWNER_CUSTOMER)
+        return gncEntryGetInvAccount (entry);
+    return gncEntryGetBillAccount (entry);
+}
+
 GncInvoice *
 gnc_invoice_window_get_invoice (InvoiceWindow *iw)
 {
