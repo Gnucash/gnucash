@@ -188,6 +188,7 @@ class TestGncLotSplitList(TestCase):
         s2.SetAccount(cash_acct)
         s2.SetAmount(GncNumeric(-100, 1))
         s2.SetValue(GncNumeric(-100, 1))
+        self.cash_split = s2
 
         # Sell 1.3 shares
         s3 = Split(self.book)
@@ -223,6 +224,22 @@ class TestGncLotSplitList(TestCase):
         self.assertGreater(len(splits), 0, "Lot has no splits")
         for s in splits:
             self.assertIsInstance(s, Split)
+
+    def test_split_get_lot_returns_gnc_lot(self):
+        lots = self.stock_acct.GetLotList()
+        self.assertGreater(len(lots), 0)
+
+        lot = lots[0]
+        splits = lot.get_split_list()
+        self.assertGreater(len(splits), 0)
+
+        for split in splits:
+            returned_lot = split.GetLot()
+            self.assertIsInstance(returned_lot, GncLot)
+            self.assertEqual(returned_lot.instance, lot.instance)
+
+    def test_split_get_lot_returns_none_without_lot(self):
+        self.assertIsNone(self.cash_split.GetLot())
 
 
 # ---------------------------------------------------------------------------
