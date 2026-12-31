@@ -52,6 +52,7 @@
 #include "gnc-commodity.h"
 #include "gnc-engine.h"
 #include "gnc-lot.h"
+#include "gnc-lot-p.h"
 #include "gnc-event.h"
 #include <gnc-date.h>
 #include "SchedXaction.h"
@@ -1650,7 +1651,7 @@ xaccTransRollbackEdit (Transaction *trans)
             s->reconciled = so->reconciled;
             s->amount = so->amount;
             s->value = so->value;
-            s->lot = so->lot;
+            gnc_lot_restore_split_membership (s, so->lot);
             s->gains_split = so->gains_split;
             //SET_GAINS_A_VDIRTY(s);
             s->date_reconciled = so->date_reconciled;

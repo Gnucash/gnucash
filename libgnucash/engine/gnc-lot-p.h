@@ -37,6 +37,8 @@
 #ifndef GNC_LOT_P_H
 #define GNC_LOT_P_H
 
+#include "gnc-lot.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -45,6 +47,10 @@ extern "C" {
 
 /* Register with the Query engine */
 gboolean gnc_lot_register (void);
+
+/* Restore lot membership during transaction rollback without opening
+ * or committing another transaction. */
+void gnc_lot_restore_split_membership (Split *split, GNCLot *lot);
 
 #ifdef __cplusplus
 }

@@ -1680,6 +1680,115 @@ test_xaccTransRollbackEdit (Fixture *fixture, gconstpointer pData)
     g_object_unref (orig);
 
 }
+static void
+test_xaccTransRollbackEdit_remove_split_from_lot (Fixture *fixture,
+                                                 gconstpointer pData)
+{
+    auto txn = fixture->txn;
+    auto book = qof_instance_get_book (txn);
+    auto split = xaccTransGetSplit (txn, 0);
+    auto account = xaccSplitGetAccount (split);
+    auto lot = gnc_lot_new (book);
+
+    gnc_lot_add_split (lot, split);
+    g_assert_true (xaccSplitGetLot (split) == lot);
+    g_assert_nonnull (g_list_find (gnc_lot_get_split_list (lot), split));
+
+    xaccTransBeginEdit (txn);
+    gnc_lot_remove_split (lot, split);
+    g_assert_null (xaccSplitGetLot (split));
+    g_assert_null (gnc_lot_get_split_list (lot));
+    xaccTransRollbackEdit (txn);
+
+    g_assert_true (xaccSplitGetLot (split) == lot);
+    g_assert_nonnull (g_list_find (gnc_lot_get_split_list (lot), split));
+    g_assert_true (gnc_lot_get_account (lot) == account);
+
+    gnc_lot_destroy (lot);
+}
+
+static void
+test_xaccTransRollbackEdit_add_split_to_lot (Fixture *fixture,
+                                            gconstpointer pData)
+{
+    auto txn = fixture->txn;
+    auto book = qof_instance_get_book (txn);
+    auto split = xaccTransGetSplit (txn, 0);
+    auto lot = gnc_lot_new (book);
+
+    g_assert_null (xaccSplitGetLot (split));
+
+    xaccTransBeginEdit (txn);
+    gnc_lot_add_split (lot, split);
+    g_assert_true (xaccSplitGetLot (split) == lot);
+    g_assert_nonnull (g_list_find (gnc_lot_get_split_list (lot), split));
+    xaccTransRollbackEdit (txn);
+
+    g_assert_null (xaccSplitGetLot (split));
+    g_assert_null (gnc_lot_get_split_list (lot));
+    g_assert_null (gnc_lot_get_account (lot));
+
+    gnc_lot_destroy (lot);
+}
+
+static void
+test_xaccTransRollbackEdit_move_split_between_lots (Fixture *fixture,
+                                                    gconstpointer pData)
+{
+    auto txn = fixture->txn;
+    auto book = qof_instance_get_book (txn);
+    auto split = xaccTransGetSplit (txn, 0);
+    auto account = xaccSplitGetAccount (split);
+    auto source = gnc_lot_new (book);
+    auto destination = gnc_lot_new (book);
+
+    gnc_lot_add_split (source, split);
+
+    xaccTransBeginEdit (txn);
+    gnc_lot_add_split (destination, split);
+    g_assert_true (xaccSplitGetLot (split) == destination);
+    g_assert_null (gnc_lot_get_split_list (source));
+    g_assert_nonnull (g_list_find (
+        gnc_lot_get_split_list (destination), split));
+    xaccTransRollbackEdit (txn);
+
+    g_assert_true (xaccSplitGetLot (split) == source);
+    g_assert_nonnull (g_list_find (
+        gnc_lot_get_split_list (source), split));
+    g_assert_true (gnc_lot_get_account (source) == account);
+    g_assert_null (gnc_lot_get_split_list (destination));
+    g_assert_null (gnc_lot_get_account (destination));
+
+    gnc_lot_destroy (destination);
+    gnc_lot_destroy (source);
+}
+
+static void
+test_xaccTransRollbackEdit_new_split_in_lot (Fixture *fixture,
+                                            gconstpointer pData)
+{
+    auto txn = fixture->txn;
+    auto book = qof_instance_get_book (txn);
+    auto lot = gnc_lot_new (book);
+
+    xaccTransBeginEdit (txn);
+
+    auto split = xaccMallocSplit (book);
+    xaccSplitSetParent (split, txn);
+    xaccSplitSetAccount (split, fixture->acc1);
+    gnc_lot_add_split (lot, split);
+
+    g_assert_true (xaccSplitGetLot (split) == lot);
+    g_assert_nonnull (gnc_lot_get_split_list (lot));
+
+    xaccTransRollbackEdit (txn);
+
+    g_assert_null (gnc_lot_get_split_list (lot));
+    g_assert_null (gnc_lot_get_account (lot));
+
+    gnc_lot_destroy (lot);
+}
+
 /* A second xaccTransRollbackEdit test to check the backend error handling */
 static void
 test_xaccTransRollbackEdit_BackendErrors (Fixture *fixture, gconstpointer pData)
@@ -2358,6 +2467,14 @@ test_suite_transaction (void)
     GNC_TEST_ADD (suitename, "trans cleanup commit", Fixture, NULL, setup, test_trans_cleanup_commit, teardown);
     GNC_TEST_ADD_FUNC (suitename, "xaccTransCommitEdit", test_xaccTransCommitEdit);
     GNC_TEST_ADD (suitename, "xaccTransRollbackEdit", Fixture, NULL, setup, test_xaccTransRollbackEdit, teardown);
+    GNC_TEST_ADD (suitename, "rollback_remove_split_from_lot", Fixture, NULL,
+                  setup, test_xaccTransRollbackEdit_remove_split_from_lot, teardown);
+    GNC_TEST_ADD (suitename, "rollback_add_split_to_lot", Fixture, NULL,
+                  setup, test_xaccTransRollbackEdit_add_split_to_lot, teardown);
+    GNC_TEST_ADD (suitename, "rollback_move_split_between_lots", Fixture, NULL,
+                  setup, test_xaccTransRollbackEdit_move_split_between_lots, teardown);
+    GNC_TEST_ADD (suitename, "rollback_new_split_in_lot", Fixture, NULL,
+                  setup, test_xaccTransRollbackEdit_new_split_in_lot, teardown);
     GNC_TEST_ADD (suitename, "xaccTransRollbackEdit - Backend Errors", Fixture, NULL, setup, test_xaccTransRollbackEdit_BackendErrors, teardown);
     GNC_TEST_ADD (suitename, "xaccTransOrder_num_action", Fixture, NULL, setup, test_xaccTransOrder_num_action, teardown);
     GNC_TEST_ADD (suitename, "xaccTransGetTxnType", Fixture, NULL, setup, test_xaccTransGetTxnType, teardown);
