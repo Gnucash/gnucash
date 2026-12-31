@@ -1,6 +1,9 @@
 set(account_DATA
 	bas_2019_k1.gnucash-xea
 	bas_2019_k2_grund.gnucash-xea
+	bas_2026.gnucash-xea
+	bas_2026_ab_k2.gnucash-xea
+	bas_2026_ef.gnucash-xea
 	acctchrt_common.gnucash-xea)
 
 set_dist_list(SV_SE_DIST ${account_DATA} CMakeLists.txt)
