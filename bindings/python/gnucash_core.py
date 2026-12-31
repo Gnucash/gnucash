@@ -1084,6 +1084,7 @@ GncCommodityNamespace.get_commodity_list = \
 
 # GncLot
 GncLot.add_constructor_and_methods_with_prefix('gnc_lot_', 'new')
+GncLot.add_method('gncLotGetGUID', 'GetGUID')
 
 gnclot_dict =   {
                     'get_account' : Account,
@@ -1092,7 +1093,8 @@ gnclot_dict =   {
                     'get_latest_split' : Split,
                     'get_balance' : GncNumeric,
                     'lookup' : GncLot,
-                    'make_default' : GncLot
+                    'make_default' : GncLot,
+                    'GetGUID': GUID
                 }
 methods_return_instance(GncLot, gnclot_dict)
 methods_return_instance_lists(

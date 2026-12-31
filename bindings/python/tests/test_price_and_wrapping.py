@@ -19,7 +19,8 @@ from gnucash import (
     Split,
     Transaction,
 )
-from gnucash.gnucash_core import GncCommodityNamespace, GncLot, GncPriceDB
+from gnucash.gnucash_core import GUID, GncCommodityNamespace, GncLot, GncPriceDB
+from gnucash.gnucash_core_c import gnc_lot_lookup
 
 
 # ---------------------------------------------------------------------------
@@ -223,6 +224,18 @@ class TestGncLotSplitList(TestCase):
         self.assertGreater(len(splits), 0, "Lot has no splits")
         for s in splits:
             self.assertIsInstance(s, Split)
+
+    def test_lot_get_guid(self):
+        lots = self.stock_acct.GetLotList()
+        self.assertGreater(len(lots), 0)
+
+        lot = lots[0]
+        guid = lot.GetGUID()
+        self.assertIsInstance(guid, GUID)
+
+        found = gnc_lot_lookup(guid.instance, self.book.instance)
+        self.assertIsNotNone(found)
+        self.assertEqual(found, lot.instance)
 
 
 # ---------------------------------------------------------------------------
