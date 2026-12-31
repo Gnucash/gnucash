@@ -184,7 +184,25 @@ GNC_ACCEPT_WRAPPER(GncEntry)
 /* SWIG doesn't like this macro, so redefine it to simply mean const */
 #define G_CONST_RETURN const
 %newobject guid_to_string;
+/* The GLib hash and equality callbacks take gconstpointer, but the
+ * Python API must accept typed GUID pointers. Keep the existing names. */
+%ignore guid_hash_to_guint;
+%ignore guid_g_hash_table_equal;
 %include <guid.h>
+%rename(guid_hash_to_guint) gnc_python_guid_hash_to_guint;
+%rename(guid_g_hash_table_equal) gnc_python_guid_g_hash_table_equal;
+%inline %{
+static guint gnc_python_guid_hash_to_guint(const GncGUID *ptr)
+{
+    return guid_hash_to_guint(ptr);
+}
+
+static gint gnc_python_guid_g_hash_table_equal(const GncGUID *guid_a,
+                                             const GncGUID *guid_b)
+{
+    return guid_g_hash_table_equal(guid_a, guid_b);
+}
+%}
 
 /* %include <Transaction.h>
 %include <Split.h>
