@@ -948,6 +948,24 @@ class Account(GnuCashCoreClass):
 class GUID(GnuCashCoreClass):
     _new_instance = 'guid_new_return'
 
+    @classmethod
+    def from_string(cls, guid_string: str):
+        """Create a GUID from a string representation.
+
+        Raise ValueError if the string is not a valid GUID,
+        or TypeError if the argument is not a string.
+        """
+        if not isinstance(guid_string, str):
+            raise TypeError("guid_string must be a string")
+        if "\x00" in guid_string:
+            raise ValueError("Invalid GUID string")
+
+        guid = cls()
+        if not gnucash_core_c.string_to_guid(
+                guid_string, guid.instance):
+            raise ValueError(f"Invalid GUID: {guid_string!r}")
+        return guid
+
 # Session
 Session.add_constructor_and_methods_with_prefix('qof_session_', 'new')
 
