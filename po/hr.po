@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://bugs.gnucash.org/"
 "enter_bug.cgi?product=GnuCash&component=Translations\n"
 "POT-Creation-Date: 2026-12-13 09:49-0800\n"
-"PO-Revision-Date: 2027-01-01 20:52+0000\n"
+"PO-Revision-Date: 2027-01-01 22:52+0000\n"
 "Last-Translator: Milo Ivir <milotype@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/gnucash/gnucash/"
 "hr/>\n"
@@ -11362,7 +11362,7 @@ msgstr "_Danas"
 
 #: gnucash/gtkbuilder/assistant-csv-export.glade:530
 msgid "_Latest"
-msgstr "_Zadnji"
+msgstr "N_ajnoviji"
 
 #. Filter By Dialog, Date Tab, End section
 #: gnucash/gtkbuilder/assistant-csv-export.glade:552
@@ -11375,11 +11375,11 @@ msgstr "Kraj"
 #: gnucash/gtkbuilder/assistant-csv-export.glade:561
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:214
 msgid "C_hoose Date"
-msgstr "_Odaberi datum"
+msgstr "Oda_beri datum"
 
 #: gnucash/gtkbuilder/assistant-csv-export.glade:578
 msgid "_Today"
-msgstr "_Danas"
+msgstr "Dana_s"
 
 #: gnucash/gtkbuilder/assistant-csv-export.glade:659
 msgid "Account Selection"
@@ -17763,10 +17763,8 @@ msgid "Show _All"
 msgstr "Prikaži _sve"
 
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:110
-#, fuzzy
-#| msgid "Show _number of days"
 msgid "Show _from days ago"
-msgstr "Prikaži _broj dana"
+msgstr "Prikaži broja _dana prije"
 
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:130
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:272
@@ -17779,43 +17777,33 @@ msgstr ""
 "Ako je 0, uključeni su svi prijašnji dani"
 
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:229
-#, fuzzy
-#| msgid "Days"
 msgid "_Days ago"
-msgstr "Dani"
+msgstr "_Broj dana prije"
 
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:274
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:361
 msgid "0"
-msgstr ""
+msgstr "0"
 
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:286
-#, fuzzy
-#| msgid "Relative"
 msgid "Rela_tive"
-msgstr "Relativno"
+msgstr "Rela_tivno"
 
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:301
 msgid "Choo_se Date"
 msgstr "Odaberi _datum"
 
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:316
-#, fuzzy
-#| msgid "Days"
 msgid "Days a_go"
-msgstr "Dani"
+msgstr "Broj _dana prije"
 
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:389
-#, fuzzy
-#| msgid "_Earliest"
 msgid "Earliest"
-msgstr "_Najraniji"
+msgstr "Najraniji"
 
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:402
-#, fuzzy
-#| msgid "_Latest"
 msgid "Latest"
-msgstr "_Zadnji"
+msgstr "Najnoviji"
 
 #. Filter By Dialog, State Tab
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:447
@@ -18607,10 +18595,8 @@ msgstr ""
 "upisati."
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:70
-#, fuzzy
-#| msgid "Enter notes for the transaction"
 msgid "Import noted or _pending transactions"
-msgstr "Upiši napomenu za transakciju"
+msgstr "_Uvezi zabilježene transakcije ili transakcije na čekanju"
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:76
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:31
@@ -19128,16 +19114,12 @@ msgid "_Online Banking Setup…"
 msgstr "Postavljanje _internetskog bankarstva …"
 
 #: gnucash/import-export/aqb/gnc-plugin-aqbanking.ui:65
-#, fuzzy
-#| msgid ""
-#| "Initial setup of Online Banking access (HBCI, or OFX DirectConnect, using "
-#| "AqBanking)"
 msgid ""
 "Initial setup of Online Banking access (FinTS or OFX DirectConnect) using "
 "AqBanking"
 msgstr ""
-"Izvorne postavke za pristup internet bankarstvu (HBCI ili OFX DirektKonekt, "
-"koristeći AqBanking)"
+"Izvorne postavke za pristup internetskom bankarstvu (FinTS ili OFX "
+"DirectConnect) AqBanking"
 
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:15
 msgid "Close window when finished"
@@ -19152,10 +19134,8 @@ msgid "Put the transaction text in front of the purpose of a transaction."
 msgstr "Postavi tekst transakcije ispred svrhe transakcije."
 
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:30
-#, fuzzy
-#| msgid "Enter notes for the transaction"
 msgid "Import noted or pending transactions"
-msgstr "Upiši napomenu za transakciju"
+msgstr "Uvezi zabilježene transakcije ili transakcije na čekanju"
 
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:35
 msgid "Verbose debug messages"
@@ -25085,10 +25065,8 @@ msgid "Daily Average"
 msgstr "Dnevni prosjek"
 
 #: gnucash/report/reports/standard/category-barchart.scm:513
-#, fuzzy
-#| msgid "Negative amount format"
 msgid "Negative amounts detected"
-msgstr "Format negativnih iznosa"
+msgstr "Otkriveni su negativni iznosi"
 
 #: gnucash/report/reports/standard/category-barchart.scm:514
 msgid ""
@@ -30591,10 +30569,8 @@ msgid "_Postpone"
 msgstr "_Odgodi"
 
 #: gnucash/ui/gnc-reconcile-window.ui:24
-#, fuzzy
-#| msgid "Auto-clear"
 msgid "_Auto-clear"
-msgstr "Automatska potvrda"
+msgstr "_Automatska potvrda"
 
 #: gnucash/ui/gnc-reconcile-window.ui:38
 msgid "_Open Account"
@@ -31228,12 +31204,9 @@ msgid "Motley Fool"
 msgstr "Motley Fool"
 
 #: libgnucash/engine/gnc-commodity.cpp:211
-#, fuzzy
-#| msgctxt "FQ Source"
-#| msgid "NSE (National Stock Exchange), IN"
 msgctxt "FQ Source"
 msgid "National Pension Scheme, IN"
-msgstr "NSE (Nacionalna burza), IN"
+msgstr "Nacionalni mirovinski sustav, IN"
 
 #: libgnucash/engine/gnc-commodity.cpp:212
 msgctxt "FQ Source"
