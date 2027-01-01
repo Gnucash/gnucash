@@ -167,6 +167,7 @@ from gnucash import _sw_core_utils
 
 from gnucash.function_class import \
      ClassFromFunctions, extract_attributes_with_prefix, \
+     bind_gnucash_method, \
      default_arguments_decorator, method_function_returns_instance, \
      methods_return_instance, process_list_convert_to_instance, \
      method_function_returns_instance_list, methods_return_instance_lists
@@ -449,6 +450,10 @@ class Book(GnuCashCoreClass):
     get_root_account -- Returns the root level Account
     get_table -- Returns a commodity lookup table, of type GncCommodityTable
     """
+    @bind_gnucash_method("gnc_book_set_root_account")
+    def set_root_account(self, account):
+        """Set the root account of this book."""
+
     def InvoiceLookup(self, guid):
         from gnucash.gnucash_business import Invoice
         return self.do_lookup_create_oo_instance(
@@ -1004,7 +1009,6 @@ from gnucash.gnucash_core_c import \
 #Book
 Book.add_constructor_and_methods_with_prefix('qof_book_', 'new')
 Book.add_method('gnc_book_get_root_account', 'get_root_account')
-Book.add_method('gnc_book_set_root_account', 'set_root_account')
 Book.add_method('gnc_commodity_table_get_table', 'get_table')
 Book.add_method('gnc_pricedb_get_db', 'get_price_db')
 Book.add_method('qof_book_increment_and_format_counter', 'increment_and_format_counter')
