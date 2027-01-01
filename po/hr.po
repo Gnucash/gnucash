@@ -2,14 +2,14 @@
 # Copyright (C) 2019 Free Software Foundation, Inc.
 # This file is distributed under the same license as the GnuCash package.
 # Milo Ivir <mail@milotype.de>, 2019., 2020, 2021, 2022, 2023, 2024, 2025, 2026.
-# Milo Ivir <milotype@users.noreply.hosted.weblate.org>, 2026.
+# Milo Ivir <milotype@users.noreply.hosted.weblate.org>, 2026, 2027.
 msgid ""
 msgstr ""
 "Project-Id-Version: GnuCash 5.18\n"
 "Report-Msgid-Bugs-To: https://bugs.gnucash.org/"
 "enter_bug.cgi?product=GnuCash&component=Translations\n"
 "POT-Creation-Date: 2026-12-13 09:49-0800\n"
-"PO-Revision-Date: 2026-12-23 15:51+0000\n"
+"PO-Revision-Date: 2027-01-01 20:52+0000\n"
 "Last-Translator: Milo Ivir <milotype@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/gnucash/gnucash/"
 "hr/>\n"
@@ -859,16 +859,12 @@ msgstr ""
 "povećavanje i smanjivanje brojeva čeka."
 
 #: doc/tip_of_the_day.list.c:79
-#, fuzzy
-#| msgid ""
-#| "To switch between multiple tabs in the main window, press Control+Page Up/"
-#| "Down."
 msgid ""
 "To switch between multiple tabs in the main window, press Ctrl+Alt+Page Up/"
 "Down."
 msgstr ""
-"Za prebacivanje između više kartica u glavnom prozoru, pritisni tipke "
-"„Ctrl+Page gore/dolje”."
+"Za prebacivanje između više kartica u glavnom prozoru, pritisni tipke „"
+"Ctrl+Stranica gore/dolje”."
 
 #: doc/tip_of_the_day.list.c:82
 msgid ""
@@ -904,19 +900,14 @@ msgstr ""
 "strelicu/trokutić i promijeni prikaz."
 
 #: doc/tip_of_the_day.list.c:96
-#, fuzzy
-#| msgid ""
-#| "You can pack multiple reports into a single window, providing all the "
-#| "financial information you want at a glance. To do so, use the Sample & "
-#| "Custom->\"Custom Multicolumn Report\" report."
 msgid ""
 "You can pack multiple reports into a single window, providing all the "
 "financial information you want at a glance. To do so, use the "
 "\"Multicolumn\"->\"Custom Multicolumn Report\" report."
 msgstr ""
 "Možeš prikazati višestruke izvještaje u jednom prozoru, prikazujući sve "
-"financijske podatke koje želiš najednom. U tom slučaju koristi izvještaj "
-"„Uzorak i prilagođeno”→„Prilagođen višestupčani izvještaj”."
+"financijske podatke koje želiš najednom. U tom slučaju koristi izvještaj „"
+"Višestupčano”→„Prilagođen višestupčani izvještaj”."
 
 #: doc/tip_of_the_day.list.c:101
 msgid ""
@@ -4518,8 +4509,6 @@ msgstr ""
 "kupca i knjižna odobrenja"
 
 #: gnucash/gnome/gnc-plugin-page-invoice.cpp:208
-#, fuzzy
-#| msgid "_Reset Default Layout for Customer business items"
 msgid "_Reset Default Layout for Customer Business items"
 msgstr "_Obnovi standardni raspored za poslovne stavke kupca"
 
@@ -5406,10 +5395,8 @@ msgstr "_Izbriši terminiranje"
 
 #: gnucash/gnome/gnc-plugin-page-sx-list.cpp:423
 #: gnucash/ui/gnc-plugin-page-sx-list.ui:71
-#, fuzzy
-#| msgid "_Schedule"
 msgid "_Run Schedule"
-msgstr "_Terminiranje"
+msgstr "_Pokreni terminiranje"
 
 #: gnucash/gnome/gnc-plugin-page-sx-list.cpp:505
 #: gnucash/gtkbuilder/dialog-account.glade:556
@@ -5715,13 +5702,6 @@ msgid "Manage your finances, accounts, and investments"
 msgstr "Upravljaj novčanim sredstvima, kontima i ulaganjima"
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:8
-#, fuzzy
-#| msgid ""
-#| "Designed to be easy to use, yet powerful and flexible, GnuCash allows you "
-#| "to track bank accounts, stocks, income and expenses. As quick and "
-#| "intuitive to use as a checkbook register, it is based on professional "
-#| "accounting principles like double-entry accounting to ensure balanced "
-#| "books and accurate reports."
 msgid ""
 "GnuCash is a program for personal and small-business financial-accounting. "
 "Designed to be easy to use, yet powerful and flexible, GnuCash allows you to "
@@ -5730,10 +5710,11 @@ msgid ""
 "principles like double-entry accounting to ensure balanced books and "
 "accurate reports."
 msgstr ""
-"Jednostavan, istovremeno moćan i prilagodljiv, GnuCash omogućava praćenje "
-"bankovnih računa, dionica, prihoda i rashoda. GnuCash se zasniva na "
-"profesionalnim računovodstvenim načelima kao što je dvojno knjigovodstvo, te "
-"osigurava saldirane knjige i točne izvještaje."
+"GnuCash je program za osobno financijsko računovodstvo i računovodstvo za "
+"mala poduzeća. Jednostavan, istovremeno moćan i prilagodljiv, GnuCash "
+"omogućava praćenje bankovnih računa, dionica, prihoda i rashoda. GnuCash se "
+"zasniva na profesionalnim računovodstvenim načelima kao što je dvojno "
+"knjigovodstvo, te osigurava saldirane knjige i točne izvještaje."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:16
 msgid "With GnuCash you can (but are not limited to):"
@@ -7793,10 +7774,8 @@ msgid "Select Children"
 msgstr "Odaberi podređene"
 
 #: gnucash/gnome-utils/gnc-option-gtk-ui.cpp:1010
-#, fuzzy
-#| msgid "Select all descendents of selected account."
 msgid "Select all descendents of selected accounts."
-msgstr "Odaberi sva podređena konta odabranog konta."
+msgstr "Odaberi sva podređena konta odabranih konta."
 
 #: gnucash/gnome-utils/gnc-option-gtk-ui.cpp:1016
 #: gnucash/gnome-utils/gnc-option-gtk-ui.cpp:1252
@@ -9405,10 +9384,8 @@ msgstr ""
 "datum za datum stanja, bez obzira na prethodna usklađivanja."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.reconcile.gschema.xml.in:25
-#, fuzzy
-#| msgid "Enable autoclear tools in reconciliation"
 msgid "Enable auto-clear tools in reconciliation"
-msgstr "Uključi alate za automatsko potvrđivanje prilikom usklađivanja"
+msgstr "Uključi automatsko potvrđivanje u usklađivanju"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.reconcile.gschema.xml.in:26
 msgid ""
@@ -9474,8 +9451,6 @@ msgid "Set the sort column in the \"since last run\" dialog."
 msgstr "Postavi stupac redoslijeda u dijalogu „Od zadnjeg pokretanja”."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:33
-#, fuzzy
-#| msgid "This settings sets the sort column in the \"since last run\" dialog."
 msgid "This setting sets the sort column in the \"since last run\" dialog."
 msgstr ""
 "Ova postavka postavlja stupac redoslijeda u dijalogu „Od zadnjeg pokretanja”."
@@ -9485,12 +9460,10 @@ msgid "Set the sort direction in the \"since last run\" dialog."
 msgstr "Postavi smjer razvrstavanja u dijalogu „Od zadnjeg pokretanja”."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:38
-#, fuzzy
-#| msgid ""
-#| "This settings sets the sort direction in the \"since last run\" dialog."
 msgid "This setting sets the sort direction in the \"since last run\" dialog."
 msgstr ""
-"Ova postavka određuje smjer razvrstavanja u dijalogu „Od zadnjeg pokretanja”."
+"Ova postavka postavlja smjer razvrstavanja u dijalogu „Od zadnjeg pokretanja"
+"”."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:42
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:43
@@ -9522,8 +9495,6 @@ msgstr "Koliko se dana unaprijed obaviještava korisnika."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:59
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:60
-#, fuzzy
-#| msgid "The number of months to be shown in editor."
 msgid "The number of months to be shown in the editor."
 msgstr "Broj prikazanih mjeseci u uređivaču."
 
@@ -11984,15 +11955,11 @@ msgid "Accounts in %s"
 msgstr "Konta u %s"
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:476
-#, fuzzy
-#| msgid ""
-#| "If not satisfied with the available templates, please read the wiki page "
-#| "linked below and share your new or improved template."
 msgid ""
 "If not satisfied with the available templates, please read the Wiki page "
 "linked below and share your new or improved template."
 msgstr ""
-"Ako ti se dostupni predlošci ne sviđaju, pročitaj dolje navedenu wiki "
+"Ako ti se dostupni predlošci ne sviđaju, pročitaj dolje navedenu Wiki "
 "stranicu i podijeli svoj novi ili poboljšani predložak."
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:489
@@ -16160,10 +16127,8 @@ msgid "Pointing arrow (caret) size"
 msgstr ""
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3668
-#, fuzzy
-#| msgid "Position of payee name"
 msgid "Position (for grouped only)"
-msgstr "Polje za ime primaoca"
+msgstr "Pozicija (samo za grupirane)"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3677
 msgid "average"
@@ -16176,10 +16141,8 @@ msgid ""
 msgstr ""
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3697
-#, fuzzy
-#| msgid "Interest"
 msgid "nearest"
-msgstr "Kamata"
+msgstr "najbliži"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3703
 msgid ""
@@ -30589,7 +30552,7 @@ msgstr ""
 
 #: gnucash/ui/gnc-plugin-page-sx-list.ui:214
 msgid "_Run"
-msgstr ""
+msgstr "_Pokreni"
 
 #: gnucash/ui/gnc-plugin-qif-import.ui:6
 msgid "Import _QIF…"
@@ -31395,7 +31358,7 @@ msgstr "Europa (ASEGR, Bourso, …)"
 #: libgnucash/engine/gnc-commodity.cpp:241
 msgctxt "FQ Source"
 msgid "Germany (Comdirect, Consorsbank, …)"
-msgstr ""
+msgstr "Njemačka (Comdirect, Consorsbank, …)"
 
 #: libgnucash/engine/gnc-commodity.cpp:242
 msgctxt "FQ Source"
