@@ -508,10 +508,12 @@ QofSessionImpl::swap_books (QofSessionImpl & other) noexcept
     // don't swap (that is, double-swap) read_only flags
     if (m_book && other.m_book)
         qof_book_swap_books_readonly (m_book, other.m_book);
+    // A Save As destination has no book to carry its session's backend.
+    auto backend = m_book ? qof_book_get_backend (m_book) : m_backend;
+    auto other_backend = other.m_book ? qof_book_get_backend (other.m_book) : other.m_backend;
     std::swap (m_book, other.m_book);
-    auto mybackend = qof_book_get_backend (m_book);
-    qof_book_set_backend (m_book, qof_book_get_backend (other.m_book));
-    qof_book_set_backend (other.m_book, mybackend);
+    qof_book_set_backend (m_book, backend);
+    qof_book_set_backend (other.m_book, other_backend);
     LEAVE (" ");
 }
 
