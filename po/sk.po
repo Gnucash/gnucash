@@ -10,14 +10,16 @@
 # Milan Šalka <salka.milan@googlemail.com>, 2023.
 # Robert Zelnik <rzelnik@tvorivo.sk>, 2024.
 # Warder <ciksa@seznam.cz>, 2025.
+# Zdenko Podobný <zdenkopodobn@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: GnuCash 5.18\n"
-"Report-Msgid-Bugs-To: https://bugs.gnucash.org/enter_bug.cgi?"
-"product=GnuCash&component=Translations\n"
+"Report-Msgid-Bugs-To: https://bugs.gnucash.org/"
+"enter_bug.cgi?product=GnuCash&component=Translations\n"
 "POT-Creation-Date: 2026-12-13 09:49-0800\n"
-"PO-Revision-Date: 2026-06-26 04:56+0000\n"
-"Last-Translator: Warder <ciksa@seznam.cz>\n"
+"PO-Revision-Date: 2026-12-30 08:56+0000\n"
+"Last-Translator: Zdenko Podobný "
+"<zdenkopodobn@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Slovak <https://hosted.weblate.org/projects/gnucash/gnucash/"
 "sk/>\n"
 "Language: sk\n"
@@ -25,7 +27,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.7.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "X-Bugs: Report translation errors to the Language-Team address.\n"
 "X-Poedit-Language: Slovak\n"
 "X-Poedit-Country: SLOVAKIA\n"
@@ -695,11 +697,6 @@ msgstr ""
 
 #. Translators: You can replace the link, if a translated page exists.
 #: doc/tip_of_the_day.list.c:7
-#, fuzzy
-#| msgid ""
-#| "Mailing lists are the preferred form of communication in the GnuCash "
-#| "community. For announcements of new releases, user groups etc. see the "
-#| "table at https://wiki.gnucash.org/wiki/Mailing_Lists"
 msgid ""
 "Mailing lists are the preferred form of communication in the GnuCash "
 "community. For announcements of new releases, user groups etc. see the table "
@@ -707,7 +704,7 @@ msgid ""
 msgstr ""
 "E-mailové konferencie sú preferovanou formou komunikácie v komunite GnuCash. "
 "Oznámenia o nových vydaniach, používateľských skupinách atď. nájdete v "
-"tabuľke na https://wiki.gnucash.org/wiki/Mailing_Lists"
+"tabuľke na https://wiki.gnucash.org/wiki/Mailing_Lists."
 
 #: doc/tip_of_the_day.list.c:11
 msgid ""
@@ -876,16 +873,12 @@ msgstr ""
 "'+' a '-'."
 
 #: doc/tip_of_the_day.list.c:79
-#, fuzzy
-#| msgid ""
-#| "To switch between multiple tabs in the main window, press Control+Page Up/"
-#| "Down."
 msgid ""
 "To switch between multiple tabs in the main window, press Ctrl+Alt+Page Up/"
 "Down."
 msgstr ""
 "Ak chcete prepínať medzi viacerými kartami v hlavnom okne, stlačte klávesy "
-"Control+Page Up/Down."
+"Ctrl+Alt+Page Up/Down."
 
 #: doc/tip_of_the_day.list.c:82
 msgid ""
@@ -921,19 +914,14 @@ msgstr ""
 "stĺpcov zmeníte zobrazenie."
 
 #: doc/tip_of_the_day.list.c:96
-#, fuzzy
-#| msgid ""
-#| "You can pack multiple reports into a single window, providing all the "
-#| "financial information you want at a glance. To do so, use the Sample & "
-#| "Custom->\"Custom Multicolumn Report\" report."
 msgid ""
 "You can pack multiple reports into a single window, providing all the "
 "financial information you want at a glance. To do so, use the "
 "\"Multicolumn\"->\"Custom Multicolumn Report\" report."
 msgstr ""
 "Môžete zaradiť viacero reportov do jedného okna a poskytnúť všetky "
-"požadované finančné informácie naraz. Ak to chcete urobiť, použite prehľad "
-"Ukážka & Vlastný -> \"Vlastný viacstĺpcový report\"."
+"požadované finančné informácie naraz. Ak to chcete urobiť, použite prehľad „"
+"Viacstĺpcový“->„Vlastný viacstĺpcový report“."
 
 #: doc/tip_of_the_day.list.c:101
 msgid ""
@@ -1538,15 +1526,6 @@ msgid "Stock split"
 msgstr "Rozdelenie akcií"
 
 #: gnucash/gnome/assistant-stock-transaction.cpp:274
-#, fuzzy
-#| msgid ""
-#| "Company issues additional units, thereby reducing the stock price by a "
-#| "divisor , while keeping the total monetary value of the overall "
-#| "investment constant. \n"
-#| "\n"
-#| "If the split results in a cash in lieu for remainder units, please record "
-#| "the sale using the Stock Transaction Assistant first, then record the "
-#| "split."
 msgid ""
 "Company issues additional units, thereby reducing the stock price by a "
 "divisor, while keeping the total monetary value of the overall investment "
@@ -1555,12 +1534,12 @@ msgid ""
 "If the split results in a cash in lieu for remainder units, please record "
 "the sale using the Stock Transaction Assistant first, then record the split."
 msgstr ""
-"Spoločnosť vydá ďalšie jednotky, čím zníži cenu akcií o deliteľa a zároveň "
-"zachová celkovú peňažnú hodnotu celkovej investície konštantnú.\n"
+"Spoločnosť vydáva ďalšie akcie, čím znižuje cenu akcie o deliteľ, pričom "
+"celková peňažná hodnota investície zostáva nezmenená.\n"
 "\n"
-"Ak rozdelenie povedie k hotovosti namiesto zostávajúcich jednotiek, "
-"zaznamenajte najskôr predaj pomocou Asistenta transakcií s akciami a potom "
-"zaznamenajte rozdelenie."
+"Ak je výsledkom rozdelenia akcií vyplatenie hotovosti za zvyšné akcie, "
+"najskôr zaznamenajte predaj pomocou Asistenta akciových transakcií a až "
+"potom zaznamenajte rozdelenie akcií."
 
 #. Translators: this is a stock transaction describing a reverse split
 #. Translators: this is a stock transaction describing a
@@ -1603,22 +1582,16 @@ msgid "Buy to cover short"
 msgstr "Nákup na pokrytie „krátkych“ pozícií"
 
 #: gnucash/gnome/assistant-stock-transaction.cpp:316
-#, fuzzy
-#| msgid ""
-#| "Buy back stock to cover short position, and record capital gain/loss. \n"
-#| "\n"
-#| "If you are unable to calculate capital gains you can enter a placeholder "
-#| "amount and correct it in the transaction later."
 msgid ""
 "Buy back stock to cover short position, and record capital gain/loss.\n"
 "\n"
 "If you are unable to calculate capital gains you can enter a placeholder "
 "amount and correct it in the transaction later."
 msgstr ""
-"Spätne odkúpte akcie na pokrytie krátkej pozície a zaznamenajte kapitálový "
-"zisk/stratu.\n"
+"Kúpte späť akcie na pokrytie krátkej pozície a zaúčtujte kapitálový zisk/"
+"stratu.\n"
 "\n"
-"Ak nedokážete vypočítať kapitálové zisky, môžete zadať zástupnú sumu a "
+"Ak nemôžete vypočítať kapitálové zisky, môžete zadať orientačnú sumu a "
 "neskôr ju v transakcii opraviť."
 
 #. Translators: this is a stock transaction describing
@@ -1659,14 +1632,6 @@ msgid "Compensatory return of capital (reclassification)"
 msgstr "Kompenzačná návratnosť kapitálu (reklasifikácia)"
 
 #: gnucash/gnome/assistant-stock-transaction.cpp:355
-#, fuzzy
-#| msgid ""
-#| "Company returns capital, and the short stock holder must make a "
-#| "compensatory payment for the returned capital. This reduces the cost "
-#| "basis (less negative, towards 0.00 value) without affecting # units. A "
-#| "distribution previously recorded as a compensatory dividend is "
-#| "reclassified to compensatory return of capital,often due to end-of-year "
-#| "tax information."
 msgid ""
 "Company returns capital, and the short stock holder must make a compensatory "
 "payment for the returned capital. This reduces the cost basis (less "
@@ -1674,12 +1639,12 @@ msgid ""
 "previously recorded as a compensatory dividend is reclassified to "
 "compensatory return of capital, often due to end-of-year tax information."
 msgstr ""
-"Spoločnosť vráti kapitál a držiteľ akcií s krátkou ponukou musí vykonať "
-"kompenzačnú platbu za vrátený kapitál. Tým sa znižuje nákladová základňa "
-"(menej záporná, smerom k hodnote 0,00) bez ovplyvnenia počtu jednotiek. "
-"Výnos predtým zaznamenaný ako kompenzačná dividenda sa preklasifikuje na "
-"kompenzačný vrátenie kapitálu, často z dôvodu daňových informácií na konci "
-"roka."
+"Spoločnosť vráti kapitál a držiteľ akcií v krátkej pozícii musí za vrátený "
+"kapitál uhradiť kompenzačnú platbu. Tým sa zníži nadobúdacia cena (menej "
+"záporná, smerom k hodnote 0,00), pričom sa nezmení počet jednotiek. Výplata, "
+"ktorá bola predtým zaúčtovaná ako kompenzačná dividenda, sa preklasifikuje "
+"na kompenzačné vrátenie kapitálu, často na základe daňových informácií na "
+"konci roka."
 
 #. Translators: this is a stock transaction describing a
 #. notional distribution recorded as dividend when shorting
@@ -1720,15 +1685,6 @@ msgstr ""
 "0,00) bez ovplyvnenia # jednotiek."
 
 #: gnucash/gnome/assistant-stock-transaction.cpp:400
-#, fuzzy
-#| msgid ""
-#| "Company issues additional units, thereby reducing the stock price by a "
-#| "divisor, while keeping the total monetary value of the overall investment "
-#| "constant. \n"
-#| "\n"
-#| "If the split results in a cash in lieu for remainder units, please record "
-#| "the cover buy using the Stock Transaction Assistant first, then record "
-#| "the split."
 msgid ""
 "Company issues additional units, thereby reducing the stock price by a "
 "divisor, while keeping the total monetary value of the overall investment "
@@ -1941,7 +1897,7 @@ msgstr "Zadajte počet akcií, ktoré ste získali alebo stratili v transakcii."
 #: gnucash/report/trep-engine.scm:1169 gnucash/report/trep-engine.scm:1170
 #: gnucash/report/trep-engine.scm:2332
 msgid "Memo"
-msgstr "Poznámka"
+msgstr "Memo"
 
 #: gnucash/gnome/assistant-stock-transaction.cpp:2340
 #: gnucash/gnome/gnc-plugin-page-register.cpp:2023
@@ -2284,13 +2240,11 @@ msgstr "O_dstrániť"
 
 #: gnucash/gnome/dialog-commodities.cpp:329
 msgid "Rename failed, possibly new name exists"
-msgstr ""
+msgstr "Pomenovanie sa nepodarilo, pravdepodobne už nový názov existuje"
 
 #: gnucash/gnome/dialog-commodities.cpp:332
-#, fuzzy
-#| msgid "<No name>"
 msgid "No new name"
-msgstr "<Bez mena>"
+msgstr "Bez mena"
 
 #: gnucash/gnome/dialog-customer.c:314 gnucash/gnome/dialog-vendor.c:205
 msgid ""
@@ -2970,10 +2924,8 @@ msgid "Online HBCI"
 msgstr "Online HBCI"
 
 #: gnucash/gnome/dialog-imap-editor.c:791
-#, fuzzy
-#| msgid "Income Account"
 msgid "OFX Income Account"
-msgstr "Príjmový účet"
+msgstr "OFX Príjmový účet"
 
 #. Translators: In this context,
 #. 'Billing information' maps to the
@@ -3326,7 +3278,7 @@ msgstr "Otvorené"
 #: gnucash/report/trep-engine.scm:912 gnucash/report/trep-engine.scm:1142
 #: gnucash/report/trep-engine.scm:2318
 msgid "Num"
-msgstr "Číslo"
+msgstr "Č."
 
 #: gnucash/gnome/dialog-invoice.c:3752
 msgid "Find Bill"
@@ -3375,14 +3327,12 @@ msgstr "Suma"
 #. Translators: %d is the number of bills/credit notes due. This is a
 #. ngettext(3) message.
 #: gnucash/gnome/dialog-invoice.c:3902
-#, fuzzy, c-format
-#| msgid "The following vendor document is due:"
-#| msgid_plural "The following %d vendor documents are due:"
+#, c-format
 msgid "The following vendor business item is due:"
 msgid_plural "The following %d vendor business items are due:"
-msgstr[0] "Nasledujúci dokument dodávateľa je splatný:"
-msgstr[1] "Nasledujúce %d dokumenty dodávateľa sú splatné:"
-msgstr[2] "Nasledujúcich %d dokumentov dodávateľa sú splatné:"
+msgstr[0] "Nasledujúca obchodná položka od dodávateľa je splatná:"
+msgstr[1] "Nasledujúce %d obchodné položky dodávateľa sú splatné:"
+msgstr[2] "Nasledujúcich %d obchodných položiek dodávateľa sú splatné:"
 
 #: gnucash/gnome/dialog-invoice.c:3906
 msgid "Due Bills Reminder"
@@ -3391,14 +3341,12 @@ msgstr "Pripomenutie splatnosti faktúry"
 #. Translators: %d is the number of invoices/credit notes due. This is a
 #. ngettext(3) message.
 #: gnucash/gnome/dialog-invoice.c:3914
-#, fuzzy, c-format
-#| msgid "The following customer document is due:"
-#| msgid_plural "The following %d customer documents are due:"
+#, c-format
 msgid "The following customer business item is due:"
 msgid_plural "The following %d customer business items are due:"
-msgstr[0] "Nasledujúci dokument zákazníka je splatný:"
-msgstr[1] "Nasledujúce %d dokumenty zákazníka sú splatné:"
-msgstr[2] "Nasledujúcich %d dokumentov zákazníka sú splatné:"
+msgstr[0] "Nasledujúci obchodná položka zákazníka je splatný:"
+msgstr[1] "Nasledujúce %d obchodné položky zákazníka sú splatné:"
+msgstr[2] "Nasledujúcich %d obchodných položiek zákazníka sú splatné:"
 
 #: gnucash/gnome/dialog-invoice.c:3918
 msgid "Due Invoices Reminder"
@@ -3580,16 +3528,12 @@ msgid "You must select a transfer account from the account tree."
 msgstr "Musíte zvoliť cieľový účet zo stromu účtov."
 
 #: gnucash/gnome/dialog-payment.c:293
-#, fuzzy
-#| msgid ""
-#| "No documents were selected to assign this payment to. This may create an "
-#| "unattached payment."
 msgid ""
 "No business items were selected to assign this payment to. This may create "
 "an unattached payment."
 msgstr ""
-"Neboli vybraté žiadne dokumenty na priradenie tejto platby. Môže to spôsobiť "
-"nepripojenie platbu."
+"Neboli vybrané žiadne obchodné položky, ku ktorým by sa táto platba mala "
+"priradiť. V dôsledku toho môže vzniknúť nepriradená platba."
 
 #: gnucash/gnome/dialog-payment.c:543 gnucash/gnome/dialog-payment.c:1368
 #: gnucash/report/reports/standard/new-aging.scm:182
@@ -3887,6 +3831,8 @@ msgid ""
 "Transaction with description '%s' can not be balanced.\n"
 "The difference is %s"
 msgstr ""
+"Transakciu s popisom „%s“ nie je možné zosúladiť.\n"
+"Rozdiel je %s"
 
 #: gnucash/gnome/dialog-sx-editor.c:512
 msgid "Please name the Scheduled Transaction."
@@ -3970,17 +3916,14 @@ msgid "Split with memo %s has an unparsable Debit Formula."
 msgstr "Rozdelenie s memom %s má nespracovateľný debetný vzorec."
 
 #: gnucash/gnome/dialog-sx-editor.c:892
-#, fuzzy
-#| msgid ""
-#| "The Scheduled Transaction Editor cannot automatically balance this "
-#| "transaction. Should it still be entered?"
 msgid ""
 "The Scheduled Transaction Editor cannot automatically balance all of the "
 "transactions in this Scheduled Transaction.\n"
 "Should it still be entered?"
 msgstr ""
-"Editor naplánovaných transakcií nemôže automaticky vyrovnať túto transakciu. "
-"Treba to ešte zadať?"
+"Editor naplánovaných transakcií nedokáže automaticky vyrovnať všetky "
+"transakcie v tejto naplánovanej transakcii.\n"
+"Má sa táto transakcia aj tak zaevidovať?"
 
 #: gnucash/gnome/dialog-sx-editor.c:1454
 msgid "(never)"
@@ -4599,10 +4542,8 @@ msgid "Open Linked Document"
 msgstr "Otvoriť prepojený dokument"
 
 #: gnucash/gnome/gnc-plugin-page-invoice.cpp:206
-#, fuzzy
-#| msgid "_Use as Default Layout for Customer Documents"
 msgid "_Use as Default Layout for Customer Business items"
-msgstr "Po_užiť ako predvolené rozloženie pre dokumenty zákazníka"
+msgstr "Po_užiť ako predvolené rozloženie pre položky zákazníckej firmy"
 
 #: gnucash/gnome/gnc-plugin-page-invoice.cpp:207
 #: gnucash/ui/gnc-plugin-page-invoice.ui:66
@@ -4613,10 +4554,8 @@ msgstr ""
 "dobropisy"
 
 #: gnucash/gnome/gnc-plugin-page-invoice.cpp:208
-#, fuzzy
-#| msgid "_Reset Default Layout for Customer Documents"
 msgid "_Reset Default Layout for Customer Business items"
-msgstr "_Resetovať predvolené rozloženie pre dokumenty zákazníka"
+msgstr "Obnoviť p_redvolené rozloženie položiek zákazníckej firmy"
 
 #: gnucash/gnome/gnc-plugin-page-invoice.cpp:209
 #: gnucash/ui/gnc-plugin-page-invoice.ui:72
@@ -4692,10 +4631,8 @@ msgid "Open a vendor report window for the owner of this bill"
 msgstr "Otvoriť okno reportu vlastníka tejto účtenky"
 
 #: gnucash/gnome/gnc-plugin-page-invoice.cpp:231
-#, fuzzy
-#| msgid "_Use as Default Layout for Vendor Documents"
 msgid "_Use as Default Layout for Vendor Business items"
-msgstr "_Použiť ako predvolené rozloženie pre dokumenty dodávateľa"
+msgstr "Po_užiť ako predvolené rozloženie pre položky dodávateľov"
 
 #: gnucash/gnome/gnc-plugin-page-invoice.cpp:232
 msgid "Use the current layout as default for all vendor bills and credit notes"
@@ -4704,10 +4641,8 @@ msgstr ""
 "dobropisy"
 
 #: gnucash/gnome/gnc-plugin-page-invoice.cpp:233
-#, fuzzy
-#| msgid "_Reset Default Layout for Vendor Documents"
 msgid "_Reset Default Layout for Vendor Business items"
-msgstr "_Obnoviť predvolené rozloženie pre dokumenty dodávateľa"
+msgstr "_Obnoviť predvolené rozloženie pre položky dodávateľa"
 
 #: gnucash/gnome/gnc-plugin-page-invoice.cpp:234
 msgid ""
@@ -4782,10 +4717,10 @@ msgid "Open a employee report window for the owner of this voucher"
 msgstr "Otvorte okno prehľadu zamestnanca pre vlastníka tejto poukážky"
 
 #: gnucash/gnome/gnc-plugin-page-invoice.cpp:256
-#, fuzzy
-#| msgid "_Use as Default Layout for Employee Documents"
 msgid "_Use as Default Layout for Employee Business items"
-msgstr "_Použiť ako predvolené rozloženie pre dokumenty zamestnancov"
+msgstr ""
+"Po_užiť ako predvolené rozloženie pre položky zamestnaneckých obchodných "
+"transakcií"
 
 #: gnucash/gnome/gnc-plugin-page-invoice.cpp:257
 msgid ""
@@ -4795,10 +4730,9 @@ msgstr ""
 "a dobropisy"
 
 #: gnucash/gnome/gnc-plugin-page-invoice.cpp:258
-#, fuzzy
-#| msgid "_Reset Default Layout for Employee Documents"
 msgid "_Reset Default Layout for Employee Business items"
-msgstr "_Obnoviť predvolené rozloženie pre dokumenty zamestnancov"
+msgstr ""
+"_Obnoviť predvolené rozloženie položiek zamestnaneckých obchodných transakcií"
 
 #: gnucash/gnome/gnc-plugin-page-invoice.cpp:259
 msgid ""
@@ -4986,10 +4920,8 @@ msgstr "O_dstrániť transakciu"
 #: gnucash/ui/gnc-plugin-page-register.ui:220
 #: gnucash/ui/gnc-plugin-page-register.ui:405
 #: gnucash/ui/gnc-plugin-page-register.ui:517
-#, fuzzy
-#| msgid "Jump to Invoice"
 msgid "Jump to Business item"
-msgstr "Prejsť na faktúru"
+msgstr "Prejsť na obchodnú položku"
 
 #: gnucash/gnome/gnc-plugin-page-register.cpp:226
 msgid "Cu_t Split"
@@ -5056,10 +4988,8 @@ msgid "Open the linked document for the current transaction"
 msgstr "Otvoriť prepojený dokument pre aktuálnu transakciu"
 
 #: gnucash/gnome/gnc-plugin-page-register.cpp:238
-#, fuzzy
-#| msgid "Jump to the linked bill, invoice, or voucher"
 msgid "Jump to the linked invoice, bill, expense or credit note"
-msgstr "Prejsť na prepojený účet, faktúru alebo poukážku"
+msgstr "Prejsť na prepojenú faktúru, výpis, výdavok alebo dobropis"
 
 #: gnucash/gnome/gnc-plugin-page-register.cpp:239
 msgid "Cut the selected split into clipboard"
@@ -5238,19 +5168,15 @@ msgid "%s %s from %s, posted %s, amount %s"
 msgstr "%s %s z %s, zaúčtované %s, suma %s"
 
 #: gnucash/gnome/gnc-plugin-page-register.cpp:3070
-#, fuzzy
-#| msgid "Select a Budget"
 msgid "Select Business Item"
-msgstr "Zvoliť rozpočet"
+msgstr "Vybrať obchodnú položku"
 
 #: gnucash/gnome/gnc-plugin-page-register.cpp:3071
-#, fuzzy
-#| msgid ""
-#| "Several documents are linked with this transaction. Please choose one:"
 msgid ""
 "Several business items are linked with this transaction. Please choose one:"
 msgstr ""
-"S touto transakciou súvisí viacero dokumentov. Vyberte jednu z možností:"
+"S touto transakciou súvisí viacero obchodných položiek. Vyberte jednu z "
+"možností:"
 
 #: gnucash/gnome/gnc-plugin-page-register.cpp:3072
 #: gnucash/gnome-search/dialog-search.c:323
@@ -5333,6 +5259,8 @@ msgid ""
 "The Start date is after the End date.\n"
 "Select Cancel to change dates.\n"
 msgstr ""
+"Dátum začiatku je neskôr ako dátum ukončenia.\n"
+"Ak chcete zmeniť dátumy, vyberte možnosť „Zrušiť“.\n"
 
 #. Translators: The %s is the name of the plugin page
 #: gnucash/gnome/gnc-plugin-page-register-filter.cpp:1475
@@ -5370,10 +5298,8 @@ msgid "Save Config As…"
 msgstr "Uložiť konfig. ako…"
 
 #: gnucash/gnome/gnc-plugin-page-report.cpp:243
-#, fuzzy
-#| msgid "Export as P_DF…"
 msgid "Export as PDF"
-msgstr "Exportovať ako P_DF…"
+msgstr "Exportovať ako PDF"
 
 #: gnucash/gnome/gnc-plugin-page-report.cpp:377
 #: gnucash/gnome/gnc-plugin-page-report.cpp:378
@@ -5451,15 +5377,13 @@ msgid "The file %s already exists. Are you sure you want to overwrite it?"
 msgstr "Súbor %s už existuje. Ste si istý, že ho chcete prepísať?"
 
 #: gnucash/gnome/gnc-plugin-page-report.cpp:1733
-#, fuzzy
-#| msgid "Overview"
 msgid "_Overwrite"
-msgstr "Prehľad"
+msgstr "P_repísať"
 
 #: gnucash/gnome/gnc-plugin-page-report.cpp:1733
 #, c-format
 msgid "This will update and overwrite the existing saved report named \"%s\"."
-msgstr ""
+msgstr "Týmto sa aktualizuje a prepíše existujúca uložená správa s názvom „%s“."
 
 #: gnucash/gnome/gnc-plugin-page-report.cpp:1798
 #: gnucash/gnome/gnc-plugin-page-report.cpp:1824
@@ -5520,10 +5444,8 @@ msgstr "_Odstrániť rozvrh"
 
 #: gnucash/gnome/gnc-plugin-page-sx-list.cpp:423
 #: gnucash/ui/gnc-plugin-page-sx-list.ui:71
-#, fuzzy
-#| msgid "_Schedule"
 msgid "_Run Schedule"
-msgstr "P_lánovať"
+msgstr "Spustenie _plánovania"
 
 #: gnucash/gnome/gnc-plugin-page-sx-list.cpp:505
 #: gnucash/gtkbuilder/dialog-account.glade:556
@@ -5828,13 +5750,6 @@ msgid "Manage your finances, accounts, and investments"
 msgstr "Spravujte svoje financie, účty a investície"
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:8
-#, fuzzy
-#| msgid ""
-#| "Designed to be easy to use, yet powerful and flexible, GnuCash allows you "
-#| "to track bank accounts, stocks, income and expenses. As quick and "
-#| "intuitive to use as a checkbook register, it is based on professional "
-#| "accounting principles like double-entry accounting to ensure balanced "
-#| "books and accurate reports."
 msgid ""
 "GnuCash is a program for personal and small-business financial-accounting. "
 "Designed to be easy to use, yet powerful and flexible, GnuCash allows you to "
@@ -5843,56 +5758,52 @@ msgid ""
 "principles like double-entry accounting to ensure balanced books and "
 "accurate reports."
 msgstr ""
-"GnuCash, navrhnutý tak, aby bol ľahko použiteľný, no zároveň výkonný a "
-"flexibilný, vám umožňuje sledovať bankové účty, akcie, príjmy a výdavky. Je "
-"rýchly a intuitívny na použitie ako register šekových knižiek a je založený "
-"na profesionálnych účtovných princípoch, ako je podvojné účtovníctvo, aby sa "
-"zabezpečili vyvážené účtovné knihy a presné výkazy."
+"GnuCash je program určený na finančné účtovníctvo pre súkromné osoby a malé "
+"podniky. Program GnuCash, navrhnutý tak, aby bol jednoduchý na používanie, a "
+"pritom výkonný a flexibilný, vám umožňuje sledovať bankové účty, akcie, "
+"príjmy a výdavky. Jeho používanie je rovnako rýchle a intuitívne ako vedenie "
+"šekovej knižky, pričom je založený na profesionálnych účtovných princípoch, "
+"ako je podvojné účtovníctvo, čím zabezpečuje vyrovnané účtovné knihy a "
+"presné výkazy."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:16
 msgid "With GnuCash you can (but are not limited to):"
 msgstr "S GnuCash môžete (ale nie len):"
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:18
-#, fuzzy
-#| msgid "Keep track of your day to day personal income and expenses"
 msgid "Keep track of your day to day personal income and expenses."
-msgstr "Sledujte svoje každodenné osobné príjmy a výdavky"
+msgstr "Sledujte svoje každodenné osobné príjmy a výdavky."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:19
-#, fuzzy
-#| msgid "Manage your stock, bond and mutual fund accounts with ease"
 msgid "Manage your stock, bond and mutual fund accounts with ease."
-msgstr "Spravujte svoje účty akcií, dlhopisov a podielových fondov jednoducho"
+msgstr "Spravujte svoje účty akcií, dlhopisov a podielových fondov jednoducho."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:20
-#, fuzzy
-#| msgid "Keep your small business' accounting up to date"
 msgid "Keep your small business' accounting up to date."
-msgstr "Udržujte účtovníctvo vašej malej firmy aktuálne"
+msgstr "Udržujte účtovníctvo vašej malej firmy aktuálne."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:21
-#, fuzzy
-#| msgid "Create accurate reports and graphs from your financial data"
 msgid "Create accurate reports and graphs from your financial data."
-msgstr "Vytvárajte presné správy a grafy z vašich finančných údajov"
+msgstr "Vytvárajte presné správy a grafy z vašich finančných údajov."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:22
-#, fuzzy
-#| msgid "Set up scheduled transactions to avoid repeated data entry"
 msgid "Set up scheduled transactions to avoid repeated data entry."
 msgstr ""
-"Nastaviť plánované transakcie pre vyhnutie sa opakovanému zadávaniu údajov"
+"Nastaviť plánované transakcie pre vyhnutie sa opakovanému zadávaniu údajov."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:23
 msgid "Process your bank data via online banking using FinTS."
 msgstr ""
+"Spracúvajte svoje bankové údaje prostredníctvom internetového bankovníctva s "
+"využitím služby FinTS."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:24
 msgid ""
 "Download Transactions and Balances and initiate various SEPA Actions using "
 "AqBanking."
 msgstr ""
+"Stiahnite si výpisy transakcií a zostatkov a vykonajte rôzne operácie v "
+"rámci SEPA prostredníctvom služby AqBanking."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:25
 msgid ""
@@ -5900,32 +5811,33 @@ msgid ""
 "transactions and balances from many formats including CAMT, SWIFT-MT9xx, and "
 "OFX."
 msgstr ""
+"Importujte účty, obchodné údaje, ceny a transakcie zo súborov CSV a "
+"transakcie a zostatky z mnohých formátov, vrátane CAMT, SWIFT-MT9xx a OFX."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:26
-#, fuzzy
-#| msgid "Export the Account Tree to a CSV file"
 msgid "Export the account tree or transactions as CSV."
-msgstr "Exportovať strom účtov do CSV súboru"
+msgstr "Exportovať strom účtov do CSV súboru."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:27
-#, fuzzy
-#| msgid "Perform financial calculations, such as a loan repayment"
 msgid "Perform financial calculations, such as a loan repayment."
-msgstr "Vykoná finančné výpočty, napr. splácanie pôžičky"
+msgstr "Vykoná finančné výpočty, napr. splácanie pôžičky."
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:50
 msgid ""
 "The account overview page is the starting point for managing your finances"
 msgstr ""
+"Stránka s prehľadom účtu je východiskovým bodom pre správu vašich financií"
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:54
 msgid "The checkbook-style register - used for entering financial transactions"
 msgstr ""
+"Kniha účtov v štýle šekovej knižky – slúži na zaznamenávanie finančných "
+"transakcií"
 
 #: gnucash/gnome/gnucash.appdata.xml.in.in:58
 msgid ""
 "Report sample: a bar chart report showing a breakdown of expenses over time"
-msgstr ""
+msgstr "Ukážka správy: stĺpcový graf znázorňujúci rozpis výdavkov v čase"
 
 #: gnucash/gnome/gnucash.desktop.in.in:6
 msgid "Finance Management"
@@ -6015,21 +5927,12 @@ msgid "Cleared Transactions"
 msgstr "Vysporiadané transakcie"
 
 #: gnucash/gnome/window-reconcile.cpp:262
-#, fuzzy, c-format
-#| msgid ""
-#| "Automatically clear individual transactions, so as to reach a certain "
-#| "cleared amount"
+#, c-format
 msgid "Automatically select %u transaction up to %s that clears to %s"
 msgid_plural "Automatically select %u transactions up to %s that clear to %s"
-msgstr[0] ""
-"Automaticky zúčtovať jednotlivé transakcie tak, aby sa dosiahla určitá "
-"zúčtovaná suma"
-msgstr[1] ""
-"Automaticky zúčtovať jednotlivé transakcie tak, aby sa dosiahla určitá "
-"zúčtovaná suma"
-msgstr[2] ""
-"Automaticky zúčtovať jednotlivé transakcie tak, aby sa dosiahla určitá "
-"zúčtovaná suma"
+msgstr[0] "Automaticky vybrať transakciu %u do výšky %s, ktorá sa zúčtuje na %s"
+msgstr[1] "Automaticky vybrať %u transakcie do sumy %s, ktoré sa zúčtujú na %s"
+msgstr[2] "Automaticky vybrať %u transakcií do sumy %s, ktoré sa zúčtujú na %s"
 
 #. Translators: %d is the number of days in the future
 #: gnucash/gnome/window-reconcile.cpp:474
@@ -6054,7 +5957,7 @@ msgid ""
 "This may cause issues for future reconciliation actions on this account. "
 "Please double-check this is the date you intended."
 msgstr ""
-"To môže spôsobiť problémy pri budúcich akciách vyrovnania v tomto účte. "
+"To môže spôsobiť problémy pri budúcich akciách vysporiadania v tomto účte. "
 "Skontrolujte, či je to dátum, ktorý ste zamýšľali."
 
 #: gnucash/gnome/window-reconcile.cpp:576
@@ -6856,16 +6759,12 @@ msgid "Action/Number"
 msgstr "_Číslo"
 
 #: gnucash/gnome-utils/dialog-file-access.c:224
-#, fuzzy
-#| msgid "Default"
 msgid "Default: 3306"
-msgstr "Prednastavený"
+msgstr "Predvolené: 3306"
 
 #: gnucash/gnome-utils/dialog-file-access.c:224
-#, fuzzy
-#| msgid "Default"
 msgid "Default: 5432"
-msgstr "Prednastavený"
+msgstr "Predvolené: 5432"
 
 #: gnucash/gnome-utils/dialog-file-access.c:345
 msgid "Open…"
@@ -7863,10 +7762,8 @@ msgstr ""
 "pridané."
 
 #: gnucash/gnome-utils/gnc-main-window.cpp:5490
-#, fuzzy
-#| msgid "(user modifiable)"
 msgid "(User modifiable)"
-msgstr "(upraviteľné používateľom)"
+msgstr "(Upraviteľné používateľom)"
 
 #. Translators: %s will be replaced with the current year
 #: gnucash/gnome-utils/gnc-main-window.cpp:5517
@@ -7897,15 +7794,7 @@ msgstr "Účtovníctvo pre súkromné osoby a malé podniky."
 #.
 #: gnucash/gnome-utils/gnc-main-window.cpp:5547
 msgid "translator-credits\n"
-msgstr ""
-"Dullus: 2022.\n"
-" Juraj Korec: 2008.\n"
-" Milan Šalka: 2023.\n"
-"Robert Zelnik: 2024.\n"
-" Warder: 2025.\n"
-" ZdPo Ster: 2023.\n"
-" 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008., 2009, 2010, 2011, 2018\n"
-"Zdenko Podobný: 2022, 2023, 2024.\n"
+msgstr "Údaje o prekladateľoch\n"
 
 #: gnucash/gnome-utils/gnc-main-window.cpp:5550
 msgid "Visit the GnuCash website."
@@ -7934,8 +7823,6 @@ msgid "Select Children"
 msgstr "Vybrať podúčty"
 
 #: gnucash/gnome-utils/gnc-option-gtk-ui.cpp:1010
-#, fuzzy
-#| msgid "Select all descendents of selected account."
 msgid "Select all descendents of selected accounts."
 msgstr "Vybrať všetkých potomkov vybratého účtu."
 
@@ -7983,7 +7870,7 @@ msgstr "Vybrať súbor s obrázkom."
 
 #: gnucash/gnome-utils/gnc-option-gtk-ui.cpp:1752
 msgid "Pixels"
-msgstr "Body"
+msgstr "Pixely"
 
 #: gnucash/gnome-utils/gnc-option-gtk-ui.cpp:1753
 msgid "Percent"
@@ -8105,10 +7992,8 @@ msgid "Reconciled (Report)"
 msgstr "Vysporiadané (report)"
 
 #: gnucash/gnome-utils/gnc-tree-view-account.c:901
-#, fuzzy
-#| msgid "_Earliest"
 msgid "Earliest Date"
-msgstr "Naj_starší"
+msgstr "Najskorší dátum"
 
 #: gnucash/gnome-utils/gnc-tree-view-account.c:907
 msgid "Last Reconcile Date"
@@ -8829,14 +8714,6 @@ msgstr "Automatická platba pri úštovaní."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.business.gschema.xml.in:113
 #: gnucash/gtkbuilder/business-prefs.glade:170
-#, fuzzy
-#| msgid ""
-#| "At post time, automatically attempt to pay customer documents with "
-#| "outstanding pre-payments and counter documents. The pre-payments and "
-#| "documents obviously have to be against the same customer. Counter "
-#| "documents are documents with opposite sign. For example for an invoice, "
-#| "customer credit notes and negative invoices are considered counter "
-#| "documents."
 msgid ""
 "At post time, automatically attempt to pay customer items with outstanding "
 "pre-payments and counter items. The pre-payments and items obviously have to "
@@ -8844,11 +8721,11 @@ msgid ""
 "For example for an invoice, customer credit notes and negative invoices are "
 "considered counter items."
 msgstr ""
-"V čase účtovania sa automaticky pokúste zaplatiť zákaznícke dokumenty s "
-"neuhradenými zálohovými platbami a pokladničnými dokladmi. Predbežné platby "
-"a dokumenty musia byť zjavne voči tomu istému zákazníkovi. Pokladničné "
-"dokumenty sú dokumenty s opačným znamienkom. Napríklad pri faktúre sa "
-"dobropisy odberateľa a záporné faktúry považujú za pokladničné doklady."
+"Pri zaúčtovaní sa automaticky pokúsi systém uhradiť položky zákazníka "
+"pomocou nevyčerpaných preddavkov a protipoložiek. Preddavky a položky musia "
+"samozrejme patriť k tomu istému zákazníkovi. Protipoložky sú položky s "
+"opačným znamienkom. Napríklad v prípade faktúry sa za protipoložky považujú "
+"dobropisy zákazníka a záporné faktúry."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.business.gschema.xml.in:117
 msgid "Show invoices due reminder at startup"
@@ -8930,13 +8807,6 @@ msgstr ""
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.business.gschema.xml.in:155
 #: gnucash/gtkbuilder/business-prefs.glade:250
-#, fuzzy
-#| msgid ""
-#| "At post time, automatically attempt to pay vendor documents with "
-#| "outstanding pre-payments and counter documents. The pre-payments and "
-#| "documents obviously have to be against the same vendor. Counter documents "
-#| "are documents with opposite sign. For example for a bill, vendor credit "
-#| "notes and negative bills are considered counter documents."
 msgid ""
 "At post time, automatically attempt to pay vendor items with outstanding pre-"
 "payments and counter items. The pre-payments and items obviously have to be "
@@ -8944,11 +8814,11 @@ msgid ""
 "example for a bill, vendor credit notes and negative bills are considered "
 "counter items."
 msgstr ""
-"V čase vystavenia sa automaticky pokúste zaplatiť dokumenty dodávateľa s "
-"neuhradenými zálohovými platbami a pokladničnými dokladmi. Predbežné platby "
-"a doklady musia byť zjavne proti tomu istému predajcovi. Pokladničné "
-"dokumenty sú dokumenty s opačným znamienkom. Napríklad pri účtenke, sa "
-"dobropisy predajcu a záporné účtenky považujú za protidoklady."
+"Pri zaúčtovaní sa automaticky pokúsi uhradiť položky dodávateľa pomocou "
+"nevyrovnaných preddavkov a protipoložiek. Preddavky a položky sa samozrejme "
+"musia týkať toho istého dodávateľa. Protipoložky sú položky s opačným "
+"znamienkom. Napríklad v prípade faktúry sa za protipoložky považujú "
+"dobropisy dodávateľa a záporné faktúry."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.business.gschema.xml.in:159
 msgid "Show bills due reminder at startup"
@@ -9572,16 +9442,16 @@ msgstr ""
 "dátumu pre dátum výpisu, bez ohľadu na predchádzajúce vyrovnania."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.reconcile.gschema.xml.in:25
-#, fuzzy
-#| msgid "Balancing entry from reconciliation"
 msgid "Enable auto-clear tools in reconciliation"
-msgstr "Saldová položka z vysporiadania"
+msgstr "Povolenie automatických účtovných nástrojov počas vysporiadania"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.reconcile.gschema.xml.in:26
 msgid ""
 "If active, suggests transactions to clear based on amounts summing to the "
 "statement balance"
 msgstr ""
+"Ak je táto funkcia zapnutá, navrhuje transakcie na vyrovnanie na základe "
+"súčtu čiastok, ktoré zodpovedajú zostatku na výpise"
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:17
 msgid "Run \"since last run\" dialog when a file is opened."
@@ -9643,8 +9513,6 @@ msgstr ""
 "Nastavte stĺpec zoraďovania v dialógovom okne „od posledného spustenia“."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:33
-#, fuzzy
-#| msgid "This settings sets the sort column in the \"since last run\" dialog."
 msgid "This setting sets the sort column in the \"since last run\" dialog."
 msgstr ""
 "Toto nastavenie určuje stĺpec triedenia v dialógovom okne „od posledného "
@@ -9655,9 +9523,6 @@ msgid "Set the sort direction in the \"since last run\" dialog."
 msgstr "Nastavte smer zoraďovania v dialógovom okne „od posledného spustenia“."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:38
-#, fuzzy
-#| msgid ""
-#| "This settings sets the sort direction in the \"since last run\" dialog."
 msgid "This setting sets the sort direction in the \"since last run\" dialog."
 msgstr ""
 "Toto nastavenie určuje smer triedenia v dialógovom okne „od posledného "
@@ -9693,8 +9558,6 @@ msgstr "O koľko dní skôr upozorniť používateľa."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:59
 #: gnucash/gschemas/org.gnucash.GnuCash.dialogs.sxs.gschema.xml.in:60
-#, fuzzy
-#| msgid "The number of months to be shown in editor."
 msgid "The number of months to be shown in the editor."
 msgstr "Počet mesiacov, ktoré sa majú zobraziť v editore."
 
@@ -10665,7 +10528,7 @@ msgstr ""
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:387
 msgid "A chart's point style."
-msgstr ""
+msgstr "Štýl bodov v grafe."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:388
 #: gnucash/gtkbuilder/dialog-preferences.glade:3511
@@ -10673,10 +10536,12 @@ msgid ""
 "Select the symbol type used to indicate a point in line charts. Only "
 "applicable to line charts."
 msgstr ""
+"Vyberte typ symbolu, ktorý sa používa na označenie bodu v líniových grafoch. "
+"Platí len pre líniové grafy."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:392
 msgid "A chart's point size."
-msgstr ""
+msgstr "Veľkosť bodov v grafe."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:393
 #: gnucash/gtkbuilder/dialog-preferences.glade:3542
@@ -10684,10 +10549,13 @@ msgid ""
 "Set the symbol size in pixels for default (when the pointer is not within "
 "the hover radius of the point) display. Only applicable to line charts."
 msgstr ""
+"Nastavte veľkosť symbolu v pixeloch pre predvolené zobrazenie (keď sa kurzor "
+"nenachádza v polomere pre zobrazenie pri prechode kurzorom). Platí len pre "
+"čiarové grafy."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:397
 msgid "A chart's hovered-point size."
-msgstr ""
+msgstr "Veľkosť bodu pri prechode kurzorom nad grafom."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:398
 #: gnucash/gtkbuilder/dialog-preferences.glade:3570
@@ -10695,10 +10563,12 @@ msgid ""
 "Set the symbol size in pixels when the pointer is within the hover-radius of "
 "the point. Only applicable to line charts."
 msgstr ""
+"Nastavte veľkosť symbolu v pixeloch, keď sa kurzor nachádza v polomere "
+"preletu nad bodom. Platí len pre čiarové grafy."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:402
 msgid "A hover radius that would engage a tooltip."
-msgstr ""
+msgstr "Polomer, pri ktorom sa pri prechode kurzorom nad prvkom zobrazí popis."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:403
 #: gnucash/gtkbuilder/dialog-preferences.glade:3623
@@ -10706,10 +10576,12 @@ msgid ""
 "Set the distance in pixels from the point that activates the hover symbol "
 "display for that point."
 msgstr ""
+"Nastavte vzdialenosť v pixeloch od bodu, pri ktorej sa pre daný bod aktivuje "
+"zobrazenie symbolu pri prechode kurzorom."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:407
 msgid "An arrow size (caret) coming out of a tooltip's body."
-msgstr ""
+msgstr "Veľkosť šípky (kurzora), ktorá vychádza z tela popisu nástroja."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:408
 #: gnucash/gtkbuilder/dialog-preferences.glade:3651
@@ -10718,10 +10590,12 @@ msgid ""
 "from a tooltip's body toward the data point. On a regular basis, a very "
 "small value."
 msgstr ""
+"Toto nastavenie určuje veľkosť (v pixeloch) šípky (kurzora), ktorá smeruje z "
+"tela popisu smerom k dátovému bodu. Zvyčajne ide o veľmi malú hodnotu."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:412
 msgid "A choice of two locations for a grouped tooltip."
-msgstr ""
+msgstr "Možnosť výberu dvoch umiestnení pre zoskupený popisok."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:413
 msgid ""
@@ -10732,6 +10606,13 @@ msgid ""
 "tooltips. The average setting places it in the middle of the values on the "
 "day, nearest places it at the point nearest to the cursor position."
 msgstr ""
+"Niektoré čiarové a stĺpcové grafy zobrazujú popisný text s číselnými "
+"hodnotami bodov v konkrétny deň. Popisný text môže byť zoskupený, pričom "
+"zobrazuje všetky body v daný deň, alebo nezoskupený, pričom zobrazuje iba "
+"hodnotu najbližšieho bodu. Toto nastavenie určuje polohu zoskupených "
+"popisných textov. Pri nastavení „priemer“ sa umiestni uprostred hodnôt "
+"daného dňa, pri nastavení „najbližšie“ sa umiestni na bod najbližšie k "
+"polohe kurzora."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.gschema.xml.in:420
 msgid "PDF export file name format"
@@ -10995,8 +10876,8 @@ msgid ""
 "and can make it hard to perform future reconciliations."
 msgstr ""
 "Toto dialógové okno sa zobrazí predtým, ako vám umožní označiť rozdelenie "
-"transakcie ako neodsúhlasené. Ak tak urobíte, stratí sa zosúladená hodnota "
-"registra a môže sa sťažiť vykonávanie budúcich zosúlaďovaní."
+"transakcie ako nevysporiadané. Ak tak urobíte, stratí sa vysporiadaná "
+"hodnota registra a môže sa sťažiť vykonávanie budúcich vysporiadaní."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.warnings.gschema.xml.in:69
 #: gnucash/gschemas/org.gnucash.GnuCash.warnings.gschema.xml.in:202
@@ -11024,9 +10905,9 @@ msgid ""
 "a transaction. Doing so will throw off the reconciled value of the register "
 "and can make it hard to perform future reconciliations."
 msgstr ""
-"Toto dialógové okno sa zobrazí predtým, ako vám umožní vystrihnúť zosúladené "
-"rozdelenie z transakcie. Ak tak urobíte, stratíte zosúladenú hodnotu "
-"pokladnice a môže to sťažiť vykonávanie budúcich zosúladení."
+"Toto dialógové okno sa zobrazí predtým, ako vám umožní vystrihnúť "
+"vysporiadané rozdelenie z transakcie. Ak tak urobíte, stratíte vysporiadanú "
+"hodnotu pokladnice a môže to sťažiť vykonávanie budúcich vysporiadaní."
 
 #: gnucash/gschemas/org.gnucash.GnuCash.warnings.gschema.xml.in:79
 #: gnucash/gschemas/org.gnucash.GnuCash.warnings.gschema.xml.in:212
@@ -11561,7 +11442,7 @@ msgstr "Vybrať _rozsah"
 #: gnucash/gtkbuilder/assistant-csv-export.glade:470
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:190
 msgid "Start"
-msgstr "Začiatok"
+msgstr "Štart"
 
 #: gnucash/gtkbuilder/assistant-csv-export.glade:479
 msgid "_Earliest"
@@ -11740,10 +11621,8 @@ msgstr ""
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:193
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:183
-#, fuzzy
-#| msgid "<b>Load and Save Settings</b>"
 msgid "Load and Save Settings"
-msgstr "<b>Načítať a uložiť nastavenia</b>"
+msgstr "Načítať a uložiť nastavenia"
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:228
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:217
@@ -11772,10 +11651,8 @@ msgstr "Pomlčka (-)"
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:415
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:405
-#, fuzzy
-#| msgid "Enable chart"
 msgid "Enable escape character (\\)"
-msgstr "Povoliť graf"
+msgstr "Povoliť únikový znak (\\)"
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:419
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:409
@@ -11786,6 +11663,12 @@ msgid ""
 "character; a backslash followed by any other character is treated literally: "
 "both the backslash and the following character become part of the data field."
 msgstr ""
+"Ak je táto voľba zapnutá, únikový znak, spätné lomítko (\\), sa spracúva "
+"osobitne: spätné lomítko s úvodzovkou (\\„) sa zmení na jednoduchú úvodzovku "
+"(“); dve spätné lomítka (\\\\) sa zmenia na jedno spätné lomítko (\\); "
+"spätné lomítko so znakom nového riadka (\\n) sa zmení na znak nového riadka; "
+"spätné lomítko nasledované akýmkoľvek iným znakom sa spracúva doslovne: tak "
+"spätné lomítko, ako aj nasledujúci znak sa stanú súčasťou dátového poľa."
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:483
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:473
@@ -11872,16 +11755,12 @@ msgstr ""
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:806
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:813
-#, fuzzy
-#| msgid "<b>Miscellaneous</b>"
 msgid "Miscellaneous"
-msgstr "<b>Rôzne</b>"
+msgstr "Rôzne"
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:869
-#, fuzzy
-#| msgid "<b>Commodity From</b>"
 msgid "Commodity From"
-msgstr "<b>Komodity dd</b>"
+msgstr "Komodity z"
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:917
 #: gnucash/import-export/csv-imp/gnc-imp-props-price.cpp:57
@@ -11904,16 +11783,12 @@ msgid "Import Preview"
 msgstr "Náhľad importu"
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:1045
-#, fuzzy
-#| msgid ""
-#| "<b>Press \"Apply\" to add the Prices.\n"
-#| "\"Cancel\" to abort.</b>"
 msgid ""
 "Press \"Apply\" to add the Prices.\n"
 "\"Cancel\" to abort."
 msgstr ""
-"<b>Stlačte „Použiť“ na pridanie cien,\n"
-"„Zrušiť“ pre zrušenie.</b>"
+"Stlačte „Použiť“ na pridanie cien,\n"
+"„Zrušiť“ pre zrušenie."
 
 #: gnucash/gtkbuilder/assistant-csv-price-import.glade:1063
 msgid "Import Prices Now"
@@ -12028,6 +11903,10 @@ msgid ""
 "Choices are displayed with a Hyphen (-) separator, but will also match Dot "
 "(.) and Slash (/) as separator."
 msgstr ""
+"Zvoľte poradie dňa, mesiaca a roka tak, aby zodpovedalo formátovaniu v "
+"importovanom súbore.\n"
+"Možnosti sú zobrazené s oddeľovačom v podobe pomlčky (-), ale zhodujú sa aj "
+"s bodkou (.) a lomítkom (/) ako oddeľovačmi."
 
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:775
 msgid ""
@@ -12081,28 +11960,6 @@ msgid "Match Import and GnuCash accounts"
 msgstr "Párovanie importu a GnuCash účtov"
 
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:1095
-#, fuzzy
-#| msgid ""
-#| "If you click \"Next\" Gnucash will perform a number of checks.\n"
-#| "\n"
-#| "If one of those <i>checks fails</i> you'll be automatically redirected to "
-#| "the preview page to try and correct.\n"
-#| "\n"
-#| "On the following page you will be able to associate each transaction to a "
-#| "category.\n"
-#| "\n"
-#| "If this is your <i>initial import into a new file</i>, you will first see "
-#| "a dialog for setting book options, since these can affect how imported "
-#| "data are converted to GnuCash transactions. If this is an existing file, "
-#| "the dialog will not be shown.\n"
-#| "\n"
-#| "If this is the <i>first time importing</i>, you will find that all lines "
-#| "may need to be associated. On subsequent imports, the importer will try "
-#| "to associate the transactions based on previous imports.\n"
-#| "\n"
-#| "The confidence of a correct association is displayed as a colored bar.\n"
-#| "\n"
-#| "More information can be displayed by using the help button."
 msgid ""
 "If you click \"Next\" Gnucash will perform a number of checks.\n"
 "\n"
@@ -12125,25 +11982,27 @@ msgid ""
 "\n"
 "More information can be displayed by using the help button."
 msgstr ""
-"Ak kliknete na „Nasledujúca“, Gnucash vykoná niekoľko kontrol.\n"
+"Ak kliknete na „Ďalej“, program Gnucash vykoná niekoľko kontrol.\n"
 "\n"
-"Ak jedna z týchto <i>kontrol zlyhá</i>, budete automaticky presmerovaní na "
-"stránku s ukážkou, kde sa môžete pokúsiť to opraviť.\n"
+"Ak niektorá z týchto „kontrol zlyhá“, budete automaticky presmerovaní na "
+"stránku s náhľadom, kde budete môcť chybu opraviť.\n"
 "\n"
-"Na nasledujúcej stránke budete môcť priradiť každú transakciu ku kategórii.\n"
+"Na nasledujúcej stránke budete môcť každú transakciu priradiť k určitej "
+"kategórii.\n"
 "\n"
-"Ak je toto váš <i>počiatočný import do nového súboru</i>, najprv uvidíte "
-"dialógové okno pre nastavenie možností knihy, pretože tieto môžu ovplyvniť "
-"spôsob, akým sa importované údaje prevedú na transakcie GnuCash. Ak ide o "
-"existujúci súbor, dialógové okno sa nezobrazí.\n"
+"Ak ide o váš „prvý import do nového súboru“, najskôr sa zobrazí dialógové "
+"okno na nastavenie možností účtovnej knihy, pretože tieto nastavenia môžu "
+"ovplyvniť spôsob, akým sa importované údaje prevádzajú na transakcie v "
+"programe GnuCash. Ak ide o existujúci súbor, toto dialógové okno sa "
+"nezobrazí.\n"
 "\n"
-"Ak ide o <i>prvý import</i>, zistíte, že možno bude potrebné priradiť všetky "
-"riadky. Pri následných importoch sa import pokúsi priradiť transakcie na "
-"základe predchádzajúcich pokusov.\n"
+"Ak ide o „prvý import“, zistíte, že bude pravdepodobne potrebné priradiť "
+"všetky riadky. Pri nasledujúcich importoch sa importér pokúsi priradiť "
+"transakcie na základe predchádzajúcich importov.\n"
 "\n"
-"Spoľahlivosť správnej asociácie sa zobrazuje ako farebný pruh.\n"
+"Istota správneho priradenia sa zobrazuje vo forme farebného pruhu.\n"
 "\n"
-"Ďalšie informácie je možné zobraziť pomocou tlačidla pomocníka."
+"Ďalšie informácie si môžete zobraziť pomocou tlačidla pomocníka."
 
 #: gnucash/gtkbuilder/assistant-csv-trans-import.glade:1120
 msgid "Transaction Information"
@@ -12197,20 +12056,16 @@ msgstr ""
 "vyberiete, spôsobí vytvorenie niekoľkých účtov."
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:162
-#, fuzzy
-#| msgid "<b>Categories</b>"
 msgid "Categories"
-msgstr "<b>Kategórie</b>"
+msgstr "Kategórie"
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:275
 msgid "C_lear All"
 msgstr "V_šetko odznačiť"
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:313
-#, fuzzy
-#| msgid "<b>Category Description</b>"
 msgid "Category Description"
-msgstr "<b>Popis kategórie</b>"
+msgstr "Popis kategórie"
 
 #. %s is an account template
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:382
@@ -12218,16 +12073,12 @@ msgid "Accounts in %s"
 msgstr "Účty v %s"
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:476
-#, fuzzy
-#| msgid ""
-#| "If not satisfied with the available templates, please read the wiki page "
-#| "linked below and share your new or improved template."
 msgid ""
 "If not satisfied with the available templates, please read the Wiki page "
 "linked below and share your new or improved template."
 msgstr ""
-"Ak nie ste spokojní s dostupnými šablónami, prečítajte si wiki stránku "
-"prepojenú nižšie a zdieľajte svoju novú alebo vylepšenú šablónu."
+"Ak vám dostupné šablóny nevyhovujú, prečítajte si prosím stránku na Wiki, na "
+"ktorú odkazujeme nižšie, a zdieľajte svoju novú alebo vylepšenú šablónu."
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:489
 msgid ""
@@ -12248,22 +12099,6 @@ msgid "Choose accounts to create"
 msgstr "Zvoľte účty, ktoré sa majú vytvoriť"
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:536
-#, fuzzy
-#| msgid ""
-#| "If you would like to change an account's name, click on the row "
-#| "containing the account, then click on the account name and change it.\n"
-#| "\n"
-#| "Some accounts are marked as \"Placeholder\". Placeholder accounts are "
-#| "used to create a hierarchy of accounts and normally do not have "
-#| "transactions or opening balances. If you would like an account to be a "
-#| "placeholder account, click the checkbox for that account.\n"
-#| "\n"
-#| "If you would like an account to have an opening balance, click on the row "
-#| "containing the account, then click on the opening balance field and enter "
-#| "the starting balance.\n"
-#| "\n"
-#| "<b>Note:</b> all accounts except Equity and placeholder accounts may have "
-#| "an opening balance."
 msgid ""
 "If you would like to change an account's name, click on the row containing "
 "the account, then click on the account name and change it.\n"
@@ -12277,32 +12112,29 @@ msgid ""
 "containing the account, then click on the opening balance field and enter "
 "the starting balance."
 msgstr ""
-"Ak chcete zmeniť názov účtu, kliknite na riadok obsahujúci účet, potom "
+"Ak chcete zmeniť názov účtu, kliknite na riadok obsahujúci daný účet, potom "
 "kliknite na názov účtu a zmeňte ho.\n"
 "\n"
-"Niektoré účty sú označené ako „Zástupca“ (syntetický účet). Zástupné účty sa "
-"používajú na vytvorenie hierarchie účtov a zvyčajne nemajú transakcie ani "
-"počiatočné zostatky. Ak chcete, aby bol účet zástupným účtom, kliknite na "
-"začiarkavacie políčko daného účtu.\n"
+"Niektoré účty sú označené ako „Zástupný“. Zástupné účty sa používajú na "
+"vytvorenie hierarchie účtov a zvyčajne nemajú žiadne transakcie ani "
+"počiatočné zostatky. Ak chcete, aby bol určitý účet záložným účtom, "
+"zaškrtnite políčko pri danom účte.\n"
 "\n"
-"Ak chcete, aby mal účet počiatočný zostatok, kliknite na riadok obsahujúci "
-"účet, potom kliknite na pole počiatočného zostatku a zadajte počiatočný "
-"zostatok.\n"
-"\n"
-"<b>Poznámka:</b> všetky účty okrem majetkových a zástupných účtov môžu mať "
-"počiatočný zostatok."
+"Ak chcete, aby účet mal počiatočný zostatok, kliknite na riadok obsahujúci "
+"daný účet, potom kliknite na pole počiatočného zostatku a zadajte počiatočný "
+"zostatok."
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:559
-#, fuzzy
-#| msgid "Note"
 msgid "Note:"
-msgstr "Poznámka"
+msgstr "Poznámka:"
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:577
 msgid ""
 "All accounts except Equity and placeholder accounts may have an opening "
 "balance."
 msgstr ""
+"Všetky účty s výnimkou vlastného kapitálu a dočasných účtov môžu mať "
+"počiatočný stav."
 
 #: gnucash/gtkbuilder/assistant-hierarchy.glade:602
 msgid "Setup selected accounts"
@@ -12465,16 +12297,12 @@ msgid "Loan Account"
 msgstr "Účet úveru"
 
 #: gnucash/gtkbuilder/assistant-loan.glade:222
-#, fuzzy
-#| msgid ""
-#| "Enter the number of months still to be paid off. This determines both the "
-#| "remaining principle and the duration of the scheduled transaction."
 msgid ""
 "Enter the number of months still to be paid off. This determines both the "
 "remaining principal and the duration of the scheduled transaction."
 msgstr ""
-"Zadajte počet mesiacov, ktoré je ešte potrebné splatiť. Toto určuje "
-"zostávajúcu istinu aj trvanie plánovanej transakcie."
+"Zadajte počet mesiacov, ktoré ešte zostávajú do splatenia. Tým sa určí "
+"jednak zostatková istina, jednak dĺžka trvania plánovanej transakcie."
 
 #: gnucash/gtkbuilder/assistant-loan.glade:291
 msgid "Months Remaining"
@@ -12581,10 +12409,6 @@ msgid "Loan Payment"
 msgstr "Splátka pôžičky"
 
 #: gnucash/gtkbuilder/assistant-loan.glade:1084
-#, fuzzy
-#| msgid ""
-#| "Review the details below and if correct press \"Apply\"\" to create the "
-#| "schedule."
 msgid ""
 "Review the details below and if correct press \"Apply\" to create the "
 "schedule."
@@ -13164,16 +12988,12 @@ msgid "Cash in lieu"
 msgstr "V hotovosti"
 
 #: gnucash/gtkbuilder/assistant-stock-split.glade:346
-#, fuzzy
-#| msgid "Income Account"
 msgid "_Income Account"
-msgstr "Príjmový účet"
+msgstr "Prí_jmový účet"
 
 #: gnucash/gtkbuilder/assistant-stock-split.glade:362
-#, fuzzy
-#| msgid "Assets Accounts"
 msgid "A_sset Account"
-msgstr "Účty aktív"
+msgstr "Účty _aktív"
 
 #. Dialog title for the remains of a stock split
 #: gnucash/gtkbuilder/assistant-stock-split.glade:409
@@ -13253,10 +13073,8 @@ msgid "Enter the value of the shares."
 msgstr "Zadajte hodnotu akcií."
 
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:379
-#, fuzzy
-#| msgid "Gross Sales"
 msgid "Gross value"
-msgstr "Hrubý tržby"
+msgstr "Hrubá hodnota"
 
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:405
 msgid "_Stock Value"
@@ -13277,10 +13095,8 @@ msgstr ""
 "spojené sprostredkovateľské poplatky."
 
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:493
-#, fuzzy
-#| msgid "Net Sales"
 msgid "Net value"
-msgstr "Čistý predaj"
+msgstr "Čistá hodnota"
 
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:516
 msgid "Cash Account"
@@ -13342,10 +13158,8 @@ msgstr ""
 "príjmový účet. Kapitálové zisky sú kladné a kapitálové straty záporné."
 
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:843
-#, fuzzy
-#| msgid "Capital Gains"
 msgid "Capital Gain/Loss"
-msgstr "Kapitálové výnosy"
+msgstr "Kapitálové výnosy/straty"
 
 #: gnucash/gtkbuilder/assistant-stock-transaction.glade:866
 msgid "Capital Gains Account"
@@ -13403,22 +13217,16 @@ msgid "Edit the list of encodings"
 msgstr "Upraviť zoznam kódovaní"
 
 #: gnucash/gtkbuilder/assistant-xml-encoding.glade:239
-#, fuzzy
-#| msgid "<b>S_ystem input encodings</b>"
 msgid "S_ystem input encodings"
-msgstr "<b>_Systémové kódovanie vstupu</b>"
+msgstr "_Systémové kódovanie vstupu"
 
 #: gnucash/gtkbuilder/assistant-xml-encoding.glade:328
-#, fuzzy
-#| msgid "<b>_Custom encoding</b>"
 msgid "_Custom encoding"
-msgstr "<b>V_lastné kódovanie</b>"
+msgstr "V_lastné kódovanie"
 
 #: gnucash/gtkbuilder/assistant-xml-encoding.glade:414
-#, fuzzy
-#| msgid "<b>_Selected encodings</b>"
 msgid "_Selected encodings"
-msgstr "<b>_Zvolené kódovanie</b>"
+msgstr "_Zvolené kódovanie"
 
 #: gnucash/gtkbuilder/business-prefs.glade:22
 #: gnucash/gtkbuilder/dialog-account-picker.glade:8
@@ -13495,10 +13303,8 @@ msgstr ""
 "Vystaviť."
 
 #: gnucash/gtkbuilder/business-prefs.glade:115
-#, fuzzy
-#| msgid "_Invoices"
 msgid "Invoices"
-msgstr "Fa_ktúry"
+msgstr "Faktúry"
 
 #: gnucash/gtkbuilder/business-prefs.glade:128
 msgid "Not_ify when due"
@@ -13527,10 +13333,8 @@ msgid "_Process payments on posting"
 msgstr "_Spracovanie platby pri vystavení"
 
 #: gnucash/gtkbuilder/business-prefs.glade:195
-#, fuzzy
-#| msgid "Bill"
 msgid "Bills"
-msgstr "Účtenka"
+msgstr "Účtenky"
 
 #: gnucash/gtkbuilder/business-prefs.glade:208
 msgid "_Notify when due"
@@ -13613,10 +13417,8 @@ msgid "Delete Account"
 msgstr "Odstrániť účet"
 
 #: gnucash/gtkbuilder/dialog-account.glade:447
-#, fuzzy
-#| msgid "<b>Sub-accounts</b>"
 msgid "Sub-accounts"
-msgstr "<b>Pod-účty</b>"
+msgstr "Pod-účty"
 
 #: gnucash/gtkbuilder/dialog-account.glade:472
 msgid "This account has a sub-account. What would you like to do with it?"
@@ -13653,10 +13455,8 @@ msgstr ""
 "Tento účet obsahuje transakcie iba na čítanie, ktoré nemôžu byť odstránené."
 
 #: gnucash/gtkbuilder/dialog-account.glade:677
-#, fuzzy
-#| msgid "<b>Sub-account Transactions</b>"
 msgid "Sub-account Transactions"
-msgstr "<b>Transakcie podúčtov</b>"
+msgstr "Transakcie podúčtov"
 
 #: gnucash/gtkbuilder/dialog-account.glade:736
 msgid ""
@@ -13910,16 +13710,12 @@ msgid "More Properties"
 msgstr "Viac vlastností"
 
 #: gnucash/gtkbuilder/dialog-account.glade:1787
-#, fuzzy
-#| msgid "<b>Balance Information</b>"
 msgid "Balance Information"
-msgstr "<b>Bilančné informácie</b>"
+msgstr "Údaje o zostatku"
 
 #: gnucash/gtkbuilder/dialog-account.glade:1804
-#, fuzzy
-#| msgid "<b>Initial Balance Transfer</b>"
 msgid "Initial Balance Transfer"
-msgstr "<b>Prevod počiatočného stavu</b>"
+msgstr "Prevod počiatočného stavu"
 
 #: gnucash/gtkbuilder/dialog-account.glade:1849
 msgctxt "field label"
@@ -14066,22 +13862,16 @@ msgid "4. Preview"
 msgstr "4. Náhľad"
 
 #: gnucash/gtkbuilder/dialog-bi-import-gui.glade:374
-#, fuzzy
-#| msgid "Open imported documents in tabs"
 msgid "Open imported business items in tabs"
-msgstr "Otvoriť importované dokumenty v kartách"
+msgstr "Otvoriť importované obchodné položky v kartách"
 
 #: gnucash/gtkbuilder/dialog-bi-import-gui.glade:392
-#, fuzzy
-#| msgid "Open not yet posted documents in tabs"
 msgid "Open not yet posted business items in tabs"
-msgstr "Otvoriť ešte nevystavené dokumenty v kartách"
+msgstr "Otvoriť zatiaľ nevystavené obchodné položky v záložkách"
 
 #: gnucash/gtkbuilder/dialog-bi-import-gui.glade:410
-#, fuzzy
-#| msgid "Don't open imported documents in tabs"
 msgid "Don't open imported business items in tabs"
-msgstr "Neotvárať importované dokumenty v kartách"
+msgstr "Neotvárať importované obchodné položky v kartách"
 
 #: gnucash/gtkbuilder/dialog-bi-import-gui.glade:432
 msgid "5. Afterwards"
@@ -14187,10 +13977,8 @@ msgstr "Vytvoriť nové platobné podmienky"
 #: gnucash/gtkbuilder/dialog-billterms.glade:546
 #: gnucash/gtkbuilder/dialog-billterms.glade:847
 #: gnucash/gtkbuilder/dialog-billterms.glade:1096
-#, fuzzy
-#| msgid "<b>Term Definition</b>"
 msgid "Term Definition"
-msgstr "<b>Definícia podmienok</b>"
+msgstr "Určenie podmienok"
 
 #: gnucash/gtkbuilder/dialog-billterms.glade:577
 #: gnucash/gtkbuilder/dialog-billterms.glade:915
@@ -14248,10 +14036,8 @@ msgid "The internal name of the Billing Term."
 msgstr "Interný názov platobných podmienok."
 
 #: gnucash/gtkbuilder/dialog-billterms.glade:1078
-#, fuzzy
-#| msgid "Billing Terms"
 msgid "New Billing Term"
-msgstr "Fakturačné podmienky"
+msgstr "Nová fakturačná podmienka"
 
 #: gnucash/gtkbuilder/dialog-billterms.glade:1132
 #: gnucash/gtkbuilder/dialog-report.glade:795
@@ -14272,10 +14058,8 @@ msgid "Choose Owner Dialog"
 msgstr "Vyberte dialóg vlastníka"
 
 #: gnucash/gtkbuilder/dialog-commodities.glade:64
-#, fuzzy
-#| msgid "From Namespace"
 msgid "Rename Namespace"
-msgstr "Z menného priestoru"
+msgstr "Premenovať menný priestor"
 
 #: gnucash/gtkbuilder/dialog-commodities.glade:114
 #: gnucash/gtkbuilder/dialog-commodities.glade:133
@@ -14288,16 +14072,12 @@ msgid "Show National Currencies"
 msgstr "Zobraziť národné meny"
 
 #: gnucash/gtkbuilder/dialog-commodities.glade:227
-#, fuzzy
-#| msgid "From Namespace"
 msgid "Rename _Namespace"
-msgstr "Z menného priestoru"
+msgstr "Preme_novať menný priestor"
 
 #: gnucash/gtkbuilder/dialog-commodities.glade:231
-#, fuzzy
-#| msgid "Remove the current price."
 msgid "Rename the current namespace."
-msgstr "Odobrať aktuálnu cenu."
+msgstr "Premenovať aktuálny menný priestor."
 
 #: gnucash/gtkbuilder/dialog-commodities.glade:249
 msgid "Add a new commodity."
@@ -14346,10 +14126,8 @@ msgstr ""
 "sa obchodujú v celých kusoch, vložte 1."
 
 #: gnucash/gtkbuilder/dialog-commodity.glade:215
-#, fuzzy
-#| msgid "<b>Quote Source Information</b>"
 msgid "Quote Source Information"
-msgstr "<b>Informácie o zdroji cien</b>"
+msgstr "Informácie o zdroji cien"
 
 #: gnucash/gtkbuilder/dialog-commodity.glade:299
 msgid ""
@@ -14545,8 +14323,6 @@ msgid "For importing vendor lists."
 msgstr "Na import zoznamov dodávateľov."
 
 #: gnucash/gtkbuilder/dialog-customer-import-gui.glade:192
-#, fuzzy
-#| msgid "2. Select import type"
 msgid "2. Select Import Type"
 msgstr "2. Vyberte typ importu"
 
@@ -14705,16 +14481,12 @@ msgid "Access Control"
 msgstr "Kontrola prístupu"
 
 #: gnucash/gtkbuilder/dialog-file-access.glade:72
-#, fuzzy
-#| msgid "Date Format"
 msgid "Data Format"
-msgstr "Formát dátumu"
+msgstr "Formát dát"
 
 #: gnucash/gtkbuilder/dialog-file-access.glade:143
-#, fuzzy
-#| msgid "_File"
 msgid "File"
-msgstr "_Súbor"
+msgstr "Súbor"
 
 #: gnucash/gtkbuilder/dialog-file-access.glade:177
 msgid "Host"
@@ -14730,16 +14502,12 @@ msgstr "Heslo"
 
 #. The TCP port number for database connection
 #: gnucash/gtkbuilder/dialog-file-access.glade:286
-#, fuzzy
-#| msgid "Portfolio"
 msgid "Port"
-msgstr "Portfólio"
+msgstr "Port"
 
 #: gnucash/gtkbuilder/dialog-file-access.glade:313
-#, fuzzy
-#| msgid "<b>Database Connection</b>"
 msgid "Database Connection"
-msgstr "<b>Pripojenie k databáze</b>"
+msgstr "Pripojenie k databáze"
 
 #: gnucash/gtkbuilder/dialog-fincalc.glade:12
 #: gnucash/gtkbuilder/dialog-fincalc.glade:53
@@ -14820,10 +14588,8 @@ msgid "_Schedule"
 msgstr "P_lánovať"
 
 #: gnucash/gtkbuilder/dialog-fincalc.glade:186
-#, fuzzy
-#| msgid "<b>Calculations</b>"
 msgid "Calculations"
-msgstr "<b>Výpočty</b>"
+msgstr "Kalkulácie"
 
 #: gnucash/gtkbuilder/dialog-fincalc.glade:210
 msgid "Payment periods"
@@ -14866,10 +14632,8 @@ msgid "Recalculate the (single) blank entry in the above fields."
 msgstr "Prepočítať (jednu) prázdnu položku z polí uvedených vyššie."
 
 #: gnucash/gtkbuilder/dialog-fincalc.glade:517
-#, fuzzy
-#| msgid "<b>Payment Options</b>"
 msgid "Payment Options"
-msgstr "<b>Možnosti platby:</b>"
+msgstr "Platobné podmienky"
 
 #: gnucash/gtkbuilder/dialog-fincalc.glade:541
 msgid "Payment Total"
@@ -14888,10 +14652,8 @@ msgid "Beginning"
 msgstr "Začiatok"
 
 #: gnucash/gtkbuilder/dialog-fincalc.glade:640
-#, fuzzy
-#| msgid "<b>Compounding</b>"
 msgid "Compounding"
-msgstr "<b>Zločené</b>"
+msgstr "Zložené úročenie"
 
 #: gnucash/gtkbuilder/dialog-fincalc.glade:789
 msgid "When paid"
@@ -14951,10 +14713,8 @@ msgid "_Remove Invalid Mappings"
 msgstr "Odst_rániť neplatné mapovanie"
 
 #: gnucash/gtkbuilder/dialog-imap-editor.glade:106
-#, fuzzy
-#| msgid "<b>What type of information to display?</b>"
 msgid "What type of information to display?"
-msgstr "<b>Aký typ informácií sa má zobraziť?</b>"
+msgstr "Aký typ informácií sa má zobraziť?"
 
 #: gnucash/gtkbuilder/dialog-imap-editor.glade:142
 msgid "Non-Bayesian"
@@ -15125,10 +14885,8 @@ msgstr "Farby"
 
 #: gnucash/gtkbuilder/dialog-import.glade:636
 #: gnucash/gtkbuilder/dialog-preferences.glade:2611
-#, fuzzy
-#| msgid "_Actions"
 msgid "Actions"
-msgstr "Ú_kony"
+msgstr "Úkony"
 
 #: gnucash/gtkbuilder/dialog-import.glade:651
 msgid "\"A\""
@@ -15232,7 +14990,7 @@ msgstr "Vystavené na účet"
 #: gnucash/gtkbuilder/dialog-invoice.glade:224
 #: gnucash/gtkbuilder/dialog-invoice.glade:1009
 msgid "Invoice Information"
-msgstr "Fakturačné informácie"
+msgstr "Údaje o faktúre"
 
 #: gnucash/gtkbuilder/dialog-invoice.glade:252
 msgid "(owner)"
@@ -15343,10 +15101,8 @@ msgid "Delete the highlighted lot"
 msgstr "Odstrániť zvýraznenú položku"
 
 #: gnucash/gtkbuilder/dialog-lot-viewer.glade:112
-#, fuzzy
-#| msgid "Gross adjustment accounts."
 msgid "Show stock split adjusted amounts"
-msgstr "Hrubé opravné účty."
+msgstr "Zobraziť upravené sumy pri rozdelení akcií"
 
 #: gnucash/gtkbuilder/dialog-lot-viewer.glade:152
 msgid "Enter a name for the highlighted lot."
@@ -15357,32 +15113,24 @@ msgid "Enter any notes you want to make about this lot."
 msgstr "Zadajte akékoľvek poznámky, ktoré si chcete o tejto šarži urobiť."
 
 #: gnucash/gtkbuilder/dialog-lot-viewer.glade:209
-#, fuzzy
-#| msgid "Title"
 msgid "_Title"
-msgstr "Titul"
+msgstr "_Titul"
 
 #: gnucash/gtkbuilder/dialog-lot-viewer.glade:242
-#, fuzzy
-#| msgid "<b>_Lots in This Account</b>"
 msgid "_Lots in This Account"
-msgstr "<b>_Veľa položiek v tomto účte</b>"
+msgstr "Po_ložky na tomto účte"
 
 #: gnucash/gtkbuilder/dialog-lot-viewer.glade:280
 msgid "Show only open lots"
 msgstr "Zobrazovať iba otvorené položky"
 
 #: gnucash/gtkbuilder/dialog-lot-viewer.glade:324
-#, fuzzy
-#| msgid "<b>Splits _free</b>"
 msgid "Splits _free"
-msgstr "<b>Rozdelenia _voľné</b>"
+msgstr "_Voľné rozdelenia"
 
 #: gnucash/gtkbuilder/dialog-lot-viewer.glade:382
-#, fuzzy
-#| msgid "<b>Splits _in lot</b>"
 msgid "Splits _in lot"
-msgstr "<b>Rozdelenia _v zásielke</b>"
+msgstr "Rozdelenie _v lote"
 
 #: gnucash/gtkbuilder/dialog-new-user.glade:25
 msgid "_No"
@@ -15393,49 +15141,34 @@ msgid "_Yes"
 msgstr "_Áno"
 
 #: gnucash/gtkbuilder/dialog-new-user.glade:87
-#, fuzzy
-#| msgid "Display document link?"
 msgid "Display Welcome Dialog Again?"
-msgstr "Zobraziť odkaz na dokument?"
+msgstr "Zobraziť opäť uvítacie okno?"
 
 #: gnucash/gtkbuilder/dialog-new-user.glade:104
-#, fuzzy
-#| msgid ""
-#| "If you press the <i>Yes</i> button, the <i>Welcome to GnuCash</i> dialog "
-#| "will be displayed again next time you start GnuCash. If you press the "
-#| "<i>No</i> button, it will not be displayed again."
 msgid ""
 "If you press the \"Yes\" button, the \"Welcome to GnuCash\" dialog will be "
 "displayed again next time you start GnuCash. If you press the \"No\" button, "
 "it will not be displayed again."
 msgstr ""
-"Ak stlačíte tlačidlo <i>Áno</i>, dialógové okno <i>Vitajte v GnuCash</i> sa "
-"zobrazí znova pri ďalšom spustení GnuCash. Ak stlačíte tlačidlo <i>Nie</i>, "
-"znova sa nezobrazí."
+"Ak kliknete na tlačidlo „Áno“, pri ďalšom spustení programu GnuCash sa opäť "
+"zobrazí dialógové okno „Vitajte v programe GnuCash“. Ak kliknete na tlačidlo "
+"„Nie“, toto okno sa už viac nezobrazí."
 
 #: gnucash/gtkbuilder/dialog-new-user.glade:213
-#, fuzzy
-#| msgid "Welcome to GnuCash"
 msgid "Welcome to GnuCash!"
-msgstr "Vitajte v GnuCash"
+msgstr "Vitajte v GnuCash!"
 
 #: gnucash/gtkbuilder/dialog-new-user.glade:236
-#, fuzzy
-#| msgid ""
-#| "There are some predefined actions available that most new users prefer to "
-#| "get started with GnuCash. Select one of these actions from below and "
-#| "click the <i>OK</i> button or press the <i>Cancel</i> button if you don't "
-#| "want to perform any of them."
 msgid ""
 "There are some predefined actions available that most new users prefer to "
 "get started with GnuCash. Select one of these actions from below and click "
 "the \"OK\" button or press the \"Cancel\" button if you don't want to "
 "perform any of them."
 msgstr ""
-"Existuje niekoľko preddefinovaných akcií, ktoré väčšina nových používateľov "
-"uprednostňuje v začiatkoch používania GnuCash. Vyberte jednu z týchto akcií "
-"nižšie a kliknite na tlačidlo <i>OK</i> alebo stlačte tlačidlo <i>Zrušiť</"
-"i>, ak nechcete vykonať žiadnu z nich."
+"K dispozícii je niekoľko preddefinovaných akcií, s ktorými väčšina nových "
+"používateľov najradšej začína pracovať s programom GnuCash. Vyberte si jednu "
+"z týchto akcií z nižšie uvedeného zoznamu a kliknite na tlačidlo „OK“, alebo "
+"stlačte tlačidlo „Zrušiť“, ak nechcete vykonať žiadnu z nich."
 
 #: gnucash/gtkbuilder/dialog-new-user.glade:250
 msgid "C_reate a new set of accounts"
@@ -15518,10 +15251,8 @@ msgid "Post To"
 msgstr "Vystaviť na"
 
 #: gnucash/gtkbuilder/dialog-payment.glade:335
-#, fuzzy
-#| msgid "Business"
 msgid "Business items"
-msgstr "Podnikanie"
+msgstr "Obchodné položky"
 
 #: gnucash/gtkbuilder/dialog-payment.glade:412
 #: gnucash/gtkbuilder/dialog-payment.glade:439
@@ -15610,7 +15341,7 @@ msgstr "Kríž"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:163
 msgid "Cross - rotated"
-msgstr ""
+msgstr "Kríž - otočený"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:166
 #: gnucash/report/options-utilities.scm:181
@@ -15624,30 +15355,24 @@ msgid "Line"
 msgstr "Riadok"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:172
-#, fuzzy
-#| msgid "Rotation angle"
 msgid "Rectangle"
-msgstr "Uhol otočenia"
+msgstr "Obdĺžnik"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:175
 msgid "Rectangle - rounded"
-msgstr ""
+msgstr "Obdĺžnik – zaoblený"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:178
 msgid "Rectangle - rotated"
-msgstr ""
+msgstr "Obdĺžnik – otočený"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:181
-#, fuzzy
-#| msgid "Start"
 msgid "Star"
-msgstr "Začiatok"
+msgstr "Hviezda"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:184
-#, fuzzy
-#| msgid "Si_ngle"
 msgid "Triangle"
-msgstr "Jede_n"
+msgstr "Trojuholník"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:205
 msgid "_Reset"
@@ -15655,10 +15380,8 @@ msgstr "_Resetovať"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:250
 #: gnucash/gtkbuilder/dialog-preferences.glade:670
-#, fuzzy
-#| msgid "Select Separator Character"
 msgid "Separator Character"
-msgstr "Vyberte Oddeľovací znak"
+msgstr "Oddeľovací znak"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:279
 msgid ""
@@ -15675,10 +15398,8 @@ msgid "GnuCash Preferences"
 msgstr "GnuCash Nastavenia"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:397
-#, fuzzy
-#| msgid "<b>Summarybar Content</b>"
 msgid "Summary Bar Content"
-msgstr "<b>Obsah sumárneho panela</b>"
+msgstr "Obsah súhrnného panela"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:410
 msgid "Include _grand total"
@@ -15758,10 +15479,8 @@ msgid "Use only 'debit' and 'credit' instead of informal synonyms."
 msgstr "Používať iba 'debet' a 'kredit' namiesto neformálnych synoným."
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:704
-#, fuzzy
-#| msgid "<b>Labels</b>"
 msgid "Labels"
-msgstr "<b>Označenia</b>"
+msgstr "Označenia"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:727
 #: gnucash/gtkbuilder/dialog-price.glade:470
@@ -15777,16 +15496,12 @@ msgid "_Income & expense"
 msgstr "Príj_my & výdavky"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:787
-#, fuzzy
-#| msgid "<b>Reverse Balanced Accounts</b>"
 msgid "Reverse Balanced Accounts"
-msgstr "<b>Protiúčty</b>"
+msgstr "Účty s opačným zostatkom"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:823
-#, fuzzy
-#| msgid "<b>Default Currency</b>"
 msgid "Default Currency"
-msgstr "<b>Štandardná mena</b>"
+msgstr "Štandardná mena"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:839
 #: gnucash/gtkbuilder/dialog-preferences.glade:3296
@@ -15841,10 +15556,8 @@ msgid "Loc_ale"
 msgstr "Loc_ale"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:1144
-#, fuzzy
-#| msgid "File Format"
 msgid "Time Format"
-msgstr "Formát súboru"
+msgstr "Formát času"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:1167
 msgid "U_se 24-hour clock"
@@ -15855,10 +15568,8 @@ msgid "Use a 24 hour (instead of a 12 hour) time format."
 msgstr "Použiť 24 hodinový časový formát (namiesto 12 hodinového)."
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:1188
-#, fuzzy
-#| msgid "<b>Date Completion</b>"
 msgid "Date Completion"
-msgstr "<b>Dopĺňanie dátumov</b>"
+msgstr "Dopĺňanie dátumov"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:1204
 msgid "When a date is entered without year, it should be taken"
@@ -15887,10 +15598,8 @@ msgid "Use the date format specified by the system locale."
 msgstr "Použite formát dátumu určený lokálnymi nastaveniami systému."
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:1304
-#, fuzzy
-#| msgid "Number"
 msgid "Numbers"
-msgstr "Číslo"
+msgstr "Čísla"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:1317
 msgid "Force P_rices to display as decimals"
@@ -15957,10 +15666,8 @@ msgid "days"
 msgstr "dní"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:1615
-#, fuzzy
-#| msgid "<b>_Retain log/backup files</b>"
 msgid "_Retain log/backup files"
-msgstr "<b>_Uchovávanie protokolových/záložných súborov</b>"
+msgstr "_Uchovávanie protokolových/záložných súborov"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:1630
 msgid "Com_press files"
@@ -15971,16 +15678,12 @@ msgid "Compress the data file with gzip when saving it to disk."
 msgstr "Pri ukladaní súboru na disk komprimovať súbor pomocou gzip."
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:1651
-#, fuzzy
-#| msgid "_File"
 msgid "Files"
-msgstr "_Súbor"
+msgstr "Súbory"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:1687
-#, fuzzy
-#| msgid "Test Search Dialog"
 msgid "Search Dialog"
-msgstr "Testovací vyhľadávací dialóg"
+msgstr "Vyhľadávací dialóg"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:1703
 msgid "New search _limit"
@@ -16066,10 +15769,8 @@ msgstr ""
 "zobrazenia, ako je stránka Účty."
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2062
-#, fuzzy
-#| msgid "Linked _File"
 msgid "Linked Files"
-msgstr "Prepojený _súbor"
+msgstr "Prepojené súbory"
 
 #. Preferences->Online Banking:Generic
 #: gnucash/gtkbuilder/dialog-preferences.glade:2161
@@ -16199,10 +15900,8 @@ msgstr ""
 "nezhoduje. Predvolená doba je 14 dní."
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2495
-#, fuzzy
-#| msgid "Check"
 msgid "Checks"
-msgstr "Šek"
+msgstr "Šeky"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2513
 msgid "The default check printing font."
@@ -16298,10 +15997,8 @@ msgid ""
 msgstr "Na určenie druhého účtu použite prvé rozdelenie s najmenšou hodnotou."
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2775
-#, fuzzy
-#| msgid "Reconcile"
 msgid "Reconciling"
-msgstr "Vysporiadať"
+msgstr "Vysporiadanie"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2788
 msgid "Check cleared _transactions"
@@ -16334,14 +16031,12 @@ msgid ""
 "Always open the reconcile dialog using today's date for the statement date, "
 "regardless of previous reconciliations."
 msgstr ""
-"Vždy otvorte dialógové okno vyrovnania s použitím dnešného dátumu pre dátum "
-"výpisu, bez ohľadu na predchádzajúce vyrovnania."
+"Vždy otvorte dialógové okno vysporiadania s použitím dnešného dátumu pre "
+"dátum výpisu, bez ohľadu na predchádzajúce vysporiadania."
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2842
-#, fuzzy
-#| msgid "Balancing entry from reconciliation"
 msgid "Enable autoclear tools in reconciliation"
-msgstr "Saldová položka z vysporiadania"
+msgstr "Povolenie automatického zúčtovania počas vysporiadania"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2847
 msgid ""
@@ -16354,6 +16049,16 @@ msgid ""
 "combinations are possible, auto-clear is not offered and the icon and its "
 "tooltip reflects the outcome."
 msgstr ""
+"V okne vysporiadania poskytuje nástroje na automatické vysporiadania. "
+"Funkcia automatického vysporiadania prehľadá nevysporiadané rozdelenia a "
+"hľadá jedinečnú kombináciu, ktorej vysporiadaný zostatok zodpovedá zadanému "
+"vysporiadavanému zostatku. Funkcia automatického vysporiadania testuje "
+"všetky kombinácie rozdelení, preto je jej doba spustenia potenciálne dlhá; v "
+"rámci vysporiadania je však obmedzená na 1 sekundu. Ak nie je k dispozícii "
+"jedinečná zhoda, buď preto, že nie je možné dosiahnuť zostatok, alebo z "
+"dôvodu uplynutia časového limitu, alebo preto, že je možné viacero "
+"kombinácií, funkcia automatického vysporiadania sa neponúka a ikona a jej "
+"popisok odrážajú výsledok."
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:2872
 msgid "<b>Graphics</b>"
@@ -16430,16 +16135,12 @@ msgstr ""
 "pokiaľ nebude v opačnom poradí, kedy bude navrchu."
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3025
-#, fuzzy
-#| msgid "Default Rate"
 msgid "Default Style"
-msgstr "Štandardná sadzba"
+msgstr "Predvolený štýl"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3051
-#, fuzzy
-#| msgid "<b>Other Defaults</b>"
 msgid "Other Defaults"
-msgstr "<b>Ostatné štandardy</b>"
+msgstr "Ďalšie predvolené nastavenia"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3064
 msgid "_Basic ledger"
@@ -16506,16 +16207,12 @@ msgid "Register Defaults"
 msgstr "Štandardy registra"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3308
-#, fuzzy
-#| msgid "<b>Default Report Currency</b>"
 msgid "Default Report Currency"
-msgstr "<b>Štandardná mena reportu</b>"
+msgstr "Štandardná mena reportu"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3334
-#, fuzzy
-#| msgid "Action"
 msgid "Location"
-msgstr "Úkon"
+msgstr "Poloha"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3347
 msgid "Report opens in a new _window"
@@ -16535,78 +16232,66 @@ msgid "Default zoom level"
 msgstr "Predvolená úroveň priblíženia"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3483
-#, fuzzy
-#| msgid "Line Chart"
 msgid "Line Charts"
-msgstr "Líniový graf"
+msgstr "Čiarové grafy"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3498
-#, fuzzy
-#| msgid "Points"
 msgid "Point style"
-msgstr "Body"
+msgstr "Štýl bodiek"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3531
-#, fuzzy
-#| msgid "Font size"
 msgid "Point size"
-msgstr "Veľkosť písma"
+msgstr "Veľkosť bodky"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3559
 msgid "Point hovered size"
-msgstr ""
+msgstr "Veľkosť pri prechode kurzorom"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3597
-#, fuzzy
-#| msgid "_Tools"
 msgid "Tooltip"
-msgstr "_Nástroje"
+msgstr "Popisok"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3612
 msgid "Engage within this radius"
-msgstr ""
+msgstr "Zapojiť sa v tomto rádiuse"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3640
 msgid "Pointing arrow (caret) size"
-msgstr ""
+msgstr "Veľkosť ukazovacej šípky (karet)"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3668
-#, fuzzy
-#| msgid "Position of payee name"
 msgid "Position (for grouped only)"
-msgstr "Pozícia mena príjemcu platby"
+msgstr "Pozícia (len pre zoskupené položky)"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3677
-#, fuzzy
-#| msgid "Average"
 msgid "average"
-msgstr "Priemer"
+msgstr "priemer"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3683
 msgid ""
 "Show tooltip at the AVERAGE value (i.e. in between) of engaged entry/"
 "entries. Only applicable to the grouped/indexed type of a tooltip."
 msgstr ""
+"Zobraziť popis pri hodnote PRIEMER (t. j. uprostred) vybraného záznamu/"
+"záznamov. Platí len pre zoskupené/indexované typy popisov."
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3697
-#, fuzzy
-#| msgid "Interest"
 msgid "nearest"
-msgstr "Úrok"
+msgstr "najbližší"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3703
 msgid ""
 "Show tooltip NEAREST to value of engaged entry/entries. Only applicable to "
 "the grouped/indexed type of a tooltip."
 msgstr ""
+"Zobraziť popisok, ktorý sa najviac približuje hodnote vybraného záznamu/"
+"záznamov. Platí len pre zoskupené/indexované typy popiskov."
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3743
 msgid "Reports"
 msgstr "Reporty"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3763
-#, fuzzy
-#| msgid "Window geometry"
 msgid "Window Geometry"
 msgstr "Geometria okna"
 
@@ -16623,10 +16308,8 @@ msgid "Bring the most _recent tab to the front"
 msgstr "Presunúť _naposledy použitú kartu dopredu"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3837
-#, fuzzy
-#| msgid "Tab P_osition"
 msgid "Tab Position"
-msgstr "P_ozícia karty"
+msgstr "Pozícia karty"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3850
 #: gnucash/ui/gnc-main-window.ui:195
@@ -16649,10 +16332,8 @@ msgid "_Right"
 msgstr "Vp_ravo"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3929
-#, fuzzy
-#| msgid "<b>Summary Bar Position</b>"
 msgid "Summary Bar Position"
-msgstr "<b>Pozícia sumárneho panela</b>"
+msgstr "Pozícia sumárneho panela"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3961
 #: gnucash/gtkbuilder/dialog-print-check.glade:267
@@ -16662,7 +16343,7 @@ msgstr "Dole"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:3993
 msgid "Tabs"
-msgstr ""
+msgstr "Karty"
 
 #: gnucash/gtkbuilder/dialog-preferences.glade:4006
 msgid "Show close button on _notebook tabs"
@@ -16731,10 +16412,8 @@ msgstr "Editor cien"
 
 #: gnucash/gtkbuilder/dialog-price.glade:139
 #: gnucash/gtkbuilder/dialog-price.glade:814
-#, fuzzy
-#| msgid "Namespace"
 msgid "_Namespace"
-msgstr "Menný priestor"
+msgstr "_Menný priestor"
 
 #: gnucash/gtkbuilder/dialog-price.glade:196
 msgid "S_ource"
@@ -16845,10 +16524,8 @@ msgid "If activated, include manually entered prices."
 msgstr "Ak je aktivovaný, zahrnúť ručne zadané ceny."
 
 #: gnucash/gtkbuilder/dialog-price.glade:736
-#, fuzzy
-#| msgid "_Added by the application"
 msgid "Added _by the application"
-msgstr "_Pridané aplikáciou"
+msgstr "Pridané aplikáciou"
 
 #: gnucash/gtkbuilder/dialog-price.glade:740
 msgid ""
@@ -17058,16 +16735,12 @@ msgid "Working…"
 msgstr "Pracujem…"
 
 #: gnucash/gtkbuilder/dialog-report.glade:55
-#, fuzzy
-#| msgid "<b>A_vailable reports</b>"
 msgid "A_vailable reports"
-msgstr "<b>Dostupné _reporty</b>"
+msgstr "Dostupné _reporty"
 
 #: gnucash/gtkbuilder/dialog-report.glade:74
-#, fuzzy
-#| msgid "<b>_Selected Reports</b>"
 msgid "_Selected Reports"
-msgstr "<b>_Zvolené reporty</b>"
+msgstr "_Zvolené reporty"
 
 #: gnucash/gtkbuilder/dialog-report.glade:107
 msgid "A_dd >>"
@@ -17094,16 +16767,12 @@ msgid "HTML Style Sheets"
 msgstr "HTML štýl"
 
 #: gnucash/gtkbuilder/dialog-report.glade:308
-#, fuzzy
-#| msgid "<b>Available style sheets</b>"
 msgid "Available style sheets"
-msgstr "<b>Dostupné štýly</b>"
+msgstr "Dostupné štýly"
 
 #: gnucash/gtkbuilder/dialog-report.glade:391
-#, fuzzy
-#| msgid "<b>Style sheet options</b>"
 msgid "Style sheet options"
-msgstr "<b>Nastavenia štýlu</b>"
+msgstr "Nastavenia štýlu"
 
 #: gnucash/gtkbuilder/dialog-report.glade:445
 msgid "Report Size"
@@ -17130,10 +16799,8 @@ msgid "New Style Sheet"
 msgstr "Nový štýl"
 
 #: gnucash/gtkbuilder/dialog-report.glade:771
-#, fuzzy
-#| msgid "<b>New style sheet info</b>"
 msgid "New style sheet info"
-msgstr "<b>Informácia o novom štýle</b>"
+msgstr "Informácia o novom štýle"
 
 #: gnucash/gtkbuilder/dialog-report.glade:810
 msgid "_Template"
@@ -17186,10 +16853,8 @@ msgid "Search for items where"
 msgstr "Hľadať položky, pre ktoré"
 
 #: gnucash/gtkbuilder/dialog-search.glade:228
-#, fuzzy
-#| msgid "<b>Match all entries</b>"
 msgid "Match all entries"
-msgstr "<b>Priradiť všetky záznamy</b>"
+msgstr "Priradiť všetky záznamy"
 
 #: gnucash/gtkbuilder/dialog-search.glade:284
 msgid "Search Criteria"
@@ -17273,16 +16938,12 @@ msgid "Number of Occurrences"
 msgstr "Počet výskytov"
 
 #: gnucash/gtkbuilder/dialog-sx.glade:508
-#, fuzzy
-#| msgid "Since Last Run…"
 msgid "Since Last Run"
-msgstr "Od posledného spustenia…"
+msgstr "Od posledného spustenia"
 
 #: gnucash/gtkbuilder/dialog-sx.glade:534
-#, fuzzy
-#| msgid "<b>Transaction Editor Defaults</b>"
 msgid "Transaction Editor Defaults"
-msgstr "<b>Štandardy editora transakcií</b>"
+msgstr "Predvolené nastavenia editora transakcií"
 
 #: gnucash/gtkbuilder/dialog-sx.glade:547
 msgid "_Run when data file opened"
@@ -17375,10 +17036,8 @@ msgid "Notify me when created"
 msgstr "Upozorni ma po vytvorení"
 
 #: gnucash/gtkbuilder/dialog-sx.glade:1157
-#, fuzzy
-#| msgid "occurrences"
 msgid "Occurrences"
-msgstr "výskyty"
+msgstr "Výskyty"
 
 #: gnucash/gtkbuilder/dialog-sx.glade:1183
 msgid "Last Occurred: "
@@ -17430,10 +17089,8 @@ msgid "Click to change Tax Name and/or Tax Type."
 msgstr "Kliknutím zmeníte názov dane a/alebo typ dane."
 
 #: gnucash/gtkbuilder/dialog-tax-info.glade:246
-#, fuzzy
-#| msgid "Accounts"
 msgid "_Accounts"
-msgstr "Účty"
+msgstr "Úč_ty"
 
 #: gnucash/gtkbuilder/dialog-tax-info.glade:273
 msgid "_Income"
@@ -17452,36 +17109,28 @@ msgid "_Liability/Equity"
 msgstr "_Pasíva/Vlastný kapitál"
 
 #: gnucash/gtkbuilder/dialog-tax-info.glade:461
-#, fuzzy
-#| msgid "<b>Account Tax Information</b>"
 msgid "Account Tax Information"
-msgstr "<b>Informácie daňovom účte</b>"
+msgstr "Daňové informácie k účtu"
 
 #: gnucash/gtkbuilder/dialog-tax-info.glade:475
 msgid "Tax _Related"
 msgstr "Súvisiaci s _daňami"
 
 #: gnucash/gtkbuilder/dialog-tax-info.glade:507
-#, fuzzy
-#| msgid "<b>_TXF Categories</b>"
 msgid "_TXF Categories"
-msgstr "<b>_TXF kategórie</b>"
+msgstr "_TXF kategórie"
 
 #: gnucash/gtkbuilder/dialog-tax-info.glade:613
-#, fuzzy
-#| msgid "<b>Payer Name Source</b>"
 msgid "Payer Name Source"
-msgstr "<b>Zdroj mena platcu</b>"
+msgstr "Zdroj mena platcu"
 
 #: gnucash/gtkbuilder/dialog-tax-info.glade:627
 msgid "C_urrent Account"
 msgstr "A_ktuálny účet"
 
 #: gnucash/gtkbuilder/dialog-tax-info.glade:677
-#, fuzzy
-#| msgid "Job Number"
 msgid "Copy Number"
-msgstr "Číslo úlohy"
+msgstr "Kopírovať číslo"
 
 #: gnucash/gtkbuilder/dialog-tax-table.glade:7
 #: gnucash/gtkbuilder/dialog-tax-table.glade:31
@@ -17489,10 +17138,8 @@ msgid "Tax Tables"
 msgstr "Daňové tabuľky"
 
 #: gnucash/gtkbuilder/dialog-tax-table.glade:142
-#, fuzzy
-#| msgid "<b>Tax Table Entries</b>"
 msgid "Tax Table Entries"
-msgstr "<b>Položky daňovej tabuľky</b>"
+msgstr "Položky daňovej tabuľky"
 
 #: gnucash/gtkbuilder/dialog-tax-table.glade:200
 msgid "De_lete"
@@ -17511,10 +17158,8 @@ msgid "Percent %"
 msgstr "Percentá %"
 
 #: gnucash/gtkbuilder/dialog-tax-table.glade:388
-#, fuzzy
-#| msgid "<b>Tax Table Entry</b>"
 msgid "Tax Table Entry"
-msgstr "<b>Položka daňovej tabuľky</b>"
+msgstr "Položka daňovej tabuľky"
 
 #: gnucash/gtkbuilder/dialog-tax-table.glade:497
 #: gnucash/register/ledger-core/split-register.c:2180
@@ -17540,10 +17185,8 @@ msgid "_Next"
 msgstr "Ď_alej"
 
 #: gnucash/gtkbuilder/dialog-totd.glade:95
-#, fuzzy
-#| msgid "<b>Tip of the Day</b>"
 msgid "Tip of the Day"
-msgstr "<b>Tip dňa:</b>"
+msgstr "Tip dňa"
 
 #: gnucash/gtkbuilder/dialog-totd.glade:148
 msgid "_Show tips at startup"
@@ -17554,10 +17197,8 @@ msgid "Transfer Funds"
 msgstr "Prevod fondov"
 
 #: gnucash/gtkbuilder/dialog-transfer.glade:80
-#, fuzzy
-#| msgid "Bill Information"
 msgid "Basic Information"
-msgstr "Fakturačné informácie"
+msgstr "Základné informácie"
 
 #: gnucash/gtkbuilder/dialog-transfer.glade:444
 #: gnucash/gtkbuilder/dialog-transfer.glade:460
@@ -17566,10 +17207,8 @@ msgid "Show Income/Expense"
 msgstr "Zobraziť príjmy/výdavky"
 
 #: gnucash/gtkbuilder/dialog-transfer.glade:494
-#, fuzzy
-#| msgid "<b>Currency Transfer</b>"
 msgid "Currency Transfer"
-msgstr "<b>Prevod meny</b>"
+msgstr "Prevod meny"
 
 #: gnucash/gtkbuilder/dialog-transfer.glade:526
 msgid "Exchange Rate"
@@ -18263,10 +17902,8 @@ msgid "Show _All"
 msgstr "Zobraz _všetko"
 
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:110
-#, fuzzy
-#| msgid "Show _number of days"
 msgid "Show _from days ago"
-msgstr "Zobraziť počet d_ní"
+msgstr "Zobraziť _zpred dní"
 
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:130
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:272
@@ -18279,43 +17916,33 @@ msgstr ""
 "Ak je 0, zahŕňajú všetky predchádzajúce dni"
 
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:229
-#, fuzzy
-#| msgid "Days"
 msgid "_Days ago"
-msgstr "Dni"
+msgstr "Pred niekoľkými _dňami"
 
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:274
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:361
 msgid "0"
-msgstr ""
+msgstr "0"
 
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:286
-#, fuzzy
-#| msgid "Relative"
 msgid "Rela_tive"
-msgstr "Relatívne"
+msgstr "Rela_tívne"
 
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:301
 msgid "Choo_se Date"
 msgstr "_Vyberte dátum"
 
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:316
-#, fuzzy
-#| msgid "Days"
 msgid "Days a_go"
-msgstr "Dni"
+msgstr "P_red niekoľkými dňami"
 
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:389
-#, fuzzy
-#| msgid "_Earliest"
 msgid "Earliest"
-msgstr "Naj_starší"
+msgstr "Najstarší"
 
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:402
-#, fuzzy
-#| msgid "_Latest"
 msgid "Latest"
-msgstr "Naj_novší"
+msgstr "Najnovší"
 
 #. Filter By Dialog, State Tab
 #: gnucash/gtkbuilder/gnc-plugin-page-register.glade:447
@@ -18564,10 +18191,8 @@ msgstr ""
 "rozdeleniami."
 
 #: gnucash/gtkbuilder/window-reconcile.glade:71
-#, fuzzy
-#| msgid "_Reconcile Information…"
 msgid "Reconcile Information"
-msgstr "_Informácie o vysporiadaní…"
+msgstr "Informácie o vysporiadaní"
 
 #: gnucash/gtkbuilder/window-reconcile.glade:96
 msgid "Statement _Date"
@@ -18827,10 +18452,8 @@ msgid "Current _Action"
 msgstr "_Aktuálny úkon"
 
 #: gnucash/import-export/aqb/dialog-ab.glade:211
-#, fuzzy
-#| msgid "<b>_Log Messages</b>"
 msgid "_Log Messages"
-msgstr "<b>Protoko_l správ</b>"
+msgstr "Protoko_l správ"
 
 #: gnucash/import-export/aqb/dialog-ab.glade:257
 msgid "Close when _finished"
@@ -19060,19 +18683,14 @@ msgid "Select File Import Format and Template"
 msgstr "Zvoliť súbor importný formát súboru a šablónu"
 
 #: gnucash/import-export/aqb/dialog-ab.glade:1733
-#, fuzzy
-#| msgid ""
-#| "This list contains the file formats that AQBanking knows how to import. "
-#| "The profile list contains specializations and is populated according to "
-#| "which format you select in this list."
 msgid ""
 "This list contains the file formats that AqBanking knows how to import. The "
 "profile list contains specializations and is populated according to which "
 "format you select in this list."
 msgstr ""
-"Tento zoznam obsahuje formáty súborov, ktoré AQBanking vie importovať. "
-"Zoznam profilov obsahuje špecializácie a je vyplnený podľa formátu, ktorý v "
-"tomto zozname vyberiete."
+"Tento zoznam obsahuje formáty súborov, ktoré AqBanking dokáže importovať. "
+"Zoznam profilov obsahuje špecializácie a vyplňuje sa podľa toho, ktorý "
+"formát v tomto zozname vyberiete."
 
 #: gnucash/import-export/aqb/dialog-ab.glade:1782
 msgid ""
@@ -19097,16 +18715,12 @@ msgstr "_Po ukončení zatvoriť okno záznamu"
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:40
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:16
-#, fuzzy
-#| msgid ""
-#| "If active, the window will be closed automatically when you finish the "
-#| "HBCI/AqBanking import process. Otherwise it will stay open."
 msgid ""
 "If active, the window will be closed automatically when you finish the "
 "AqBanking import process. Otherwise it will stay open."
 msgstr ""
-"Ak je aktívne, okno sa automaticky zatvorí po dokončení procesu importu HBCI/"
-"AqBanking. V opačnom prípade zostane otvorené."
+"Ak je táto funkcia zapnutá, okno sa automaticky zatvorí po dokončení importu "
+"z AqBanking. V opačnom prípade zostane otvorené."
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:52
 msgid "Remember the _PIN in memory"
@@ -19114,25 +18728,18 @@ msgstr "Zapamätať si _PIN v pamäti"
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:58
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:21
-#, fuzzy
-#| msgid ""
-#| "If active, the PIN for HBCI/AqBanking actions will be remembered in "
-#| "memory during a session. Otherwise it will have to be entered again each "
-#| "time during a session when it is needed."
 msgid ""
 "If active, the PIN for AqBanking actions will be remembered in memory during "
 "a session. Otherwise it will have to be entered again each time during a "
 "session when it is needed."
 msgstr ""
-"Ak je aktívny, PIN pre akcie HBCI/AqBanking sa počas relácie uloží do "
-"pamäte. V opačnom prípade ho bude potrebné zadať znova počas každej relácie, "
-"keď to bude potrebné."
+"Ak je aktívny, PIN pre akcie AqBanking sa počas relácie uloží do pamäte. V "
+"opačnom prípade ho bude potrebné zadať znova počas každej relácie, keď to "
+"bude potrebné."
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:70
-#, fuzzy
-#| msgid "Enter notes for the transaction"
 msgid "Import noted or _pending transactions"
-msgstr "Vložiť poznámky pre rozdelenie"
+msgstr "Načítať zaznamenané alebo _nevybavené transakcie"
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:76
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:31
@@ -19141,18 +18748,21 @@ msgid ""
 "These transactions are not final and may later appear again as booked "
 "transactions."
 msgstr ""
+"Ak je táto funkcia zapnutá, GnuCash načíta zaznamenané alebo nevybavené "
+"transakcie z AqBankingu. Tieto transakcie nie sú konečné a môžu sa neskôr "
+"opäť zobraziť ako zaúčtované transakcie."
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:88
 msgid "_Verbose debug messages"
 msgstr "Podrobné ladiace sprá_vy"
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:94
-#, fuzzy
-#| msgid "Enables verbose debug messages for HBCI/AqBanking Online Banking."
 msgid ""
 "Enables verbose debug messages for AqBanking. See the Wiki for more "
 "information."
-msgstr "Umožňuje podrobné ladiace správy pre HBCI/AqBanking Online Banking."
+msgstr ""
+"Zapne podrobné ladiace správy pre AqBanking. Ďalšie informácie nájdete na "
+"Wiki."
 
 #: gnucash/import-export/aqb/dialog-ab-pref.glade:106
 msgid "Use Non-SWIFT _transaction text"
@@ -19486,15 +19096,6 @@ msgstr ""
 #. in your country, you may safely ignore strings from the
 #. import-export/hbci subdirectory.
 #: gnucash/import-export/aqb/gnc-ab-utils.c:1040
-#, fuzzy
-#| msgid ""
-#| "The downloaded Online Banking Balance was zero.\n"
-#| "\n"
-#| "Either this is the correct balance, or your bank does not support Balance "
-#| "download in this Online Banking version. In the latter case you should "
-#| "choose a different Online Banking version number in the Online Banking "
-#| "(AqBanking or HBCI) Setup. After that, try again to download the Online "
-#| "Banking Balance."
 msgid ""
 "The downloaded Online Banking Balance was zero.\n"
 "\n"
@@ -19504,12 +19105,13 @@ msgid ""
 "Banking (AqBanking) Setup. After that, try again to download the Online "
 "Banking Balance."
 msgstr ""
-"Stiahnutý zostatok v online bankovníctve bol nulový.\n"
+"Stiahnutý zostatok z internetového bankovníctva bol nulový.\n"
 "\n"
-"Buď je to správny zostatok, alebo vaša banka nepodporuje sťahovanie zostatku "
-"v tejto verzii online bankovníctva. V druhom prípade by ste mali v nastavení "
-"online bankovníctva (AqBanking alebo HBCI) zvoliť iné číslo verzie online "
-"bankovníctva. Potom skúste znova stiahnuť zostatok v online bankovníctve."
+"Buď ide o správny zostatok, alebo vaša banka nepodporuje stiahnutie zostatku "
+"s parametrami, ktoré ste zvolili. V druhom prípade by ste mali skontrolovať "
+"podrobnosti vášho pripojenia, ako napríklad URL adresu servera, v "
+"nastaveniach internetového bankovníctva (AqBanking). Potom skúste zostatok z "
+"internetového bankovníctva stiahnuť znovu."
 
 #: gnucash/import-export/aqb/gnc-ab-utils.c:1058
 #, c-format
@@ -19563,16 +19165,12 @@ msgid ""
 msgstr "Úloha Online Banking stále prebieha; ste si istý, že chcete skončiť?"
 
 #: gnucash/import-export/aqb/gnc-plugin-aqbanking.ui:6
-#, fuzzy
-#| msgid "Import using AQBanking"
 msgid "Import using AqBanking"
-msgstr "Import pomocou AQBanking"
+msgstr "Import pomocou AqBanking"
 
 #: gnucash/import-export/aqb/gnc-plugin-aqbanking.ui:8
-#, fuzzy
-#| msgid "Import into GnuCash any file format supported by AQBanking"
 msgid "Import into GnuCash any file format supported by AqBanking"
-msgstr "Importujte do GnuCash akýkoľvek formát súboru podporovaný AQBankingom"
+msgstr "Importujte do GnuCash akýkoľvek formát súboru podporovaný AqBanking"
 
 #: gnucash/import-export/aqb/gnc-plugin-aqbanking.ui:14
 msgid "_Online Actions"
@@ -19652,16 +19250,12 @@ msgid "_Online Banking Setup…"
 msgstr "Nastavenie _Online Bankovníctva…"
 
 #: gnucash/import-export/aqb/gnc-plugin-aqbanking.ui:65
-#, fuzzy
-#| msgid ""
-#| "Initial setup of Online Banking access (HBCI, or OFX DirectConnect, using "
-#| "AqBanking)"
 msgid ""
 "Initial setup of Online Banking access (FinTS or OFX DirectConnect) using "
 "AqBanking"
 msgstr ""
-"Počiatočné nastavenie prístupu k online bankovníctvu (HBCI alebo OFX "
-"DirectConnect pomocou AqBanking)"
+"Počiatočné nastavenie prístupu k online bankovníctvu (FinTS alebo OFX "
+"DirectConnect) pomocou AqBanking"
 
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:15
 msgid "Close window when finished"
@@ -19676,22 +19270,16 @@ msgid "Put the transaction text in front of the purpose of a transaction."
 msgstr "Text transakcie umiestnite pred účel transakcie."
 
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:30
-#, fuzzy
-#| msgid "Enter notes for the transaction"
 msgid "Import noted or pending transactions"
-msgstr "Vložiť poznámky pre rozdelenie"
+msgstr "Načítať zaznamenané alebo nevybavené transakcie"
 
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:35
-#, fuzzy
-#| msgid "_Verbose debug messages"
 msgid "Verbose debug messages"
-msgstr "Podrobné ladiace sprá_vy"
+msgstr "Podrobné ladiace správy"
 
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:36
-#, fuzzy
-#| msgid "Enables verbose debug messages for HBCI/AqBanking Online Banking."
 msgid "Enables verbose debug messages for AqBanking."
-msgstr "Umožňuje podrobné ladiace správy pre HBCI/AqBanking Online Banking."
+msgstr "Zapne podrobné ladiace správy pre AqBanking."
 
 #: gnucash/import-export/aqb/gschemas/org.gnucash.GnuCash.dialogs.import.hbci.gschema.xml.in:40
 msgid "DTAUS import data format"
@@ -19815,7 +19403,8 @@ msgstr "Chyby vo faktúre %s, všetky riadky tejto faktúry sú ignorované.\n"
 #, c-format
 msgid "Error(s) in invoice without id, all rows of this invoice ignored.\n"
 msgstr ""
-"Chyba(y) vo faktúre bez ID, všetky riadky tejto faktúry boli ignorované.\n"
+"Chyba(y) vo faktúre bez identifikačného čísla; všetky riadky tejto faktúry "
+"boli ignorované.\n"
 
 #: gnucash/import-export/bi-import/dialog-bi-import.c:653
 msgid "Processing…"
@@ -19920,10 +19509,8 @@ msgid "Accu-splits"
 msgstr "Akum-rozdelenia"
 
 #: gnucash/import-export/bi-import/dialog-bi-import-gui.c:194
-#, fuzzy
-#| msgid "Import Bills or Invoices from csv"
 msgid "Import Bills or Invoices from CSV"
-msgstr "Importovať účtenky alebo faktúry z csv"
+msgstr "Importovať účtenky alebo faktúry z CSV"
 
 #: gnucash/import-export/bi-import/dialog-bi-import-gui.c:222
 #, c-format
@@ -20784,10 +20371,8 @@ msgid "Shipping Email"
 msgstr "Dodací kontakt - e-mail"
 
 #: gnucash/import-export/customer-import/dialog-customer-import-gui.c:172
-#, fuzzy
-#| msgid "Import Customers from csv"
 msgid "Import Customers from CSV"
-msgstr "Importovať odberateľov z csv"
+msgstr "Importovať zákazníkov z CSV"
 
 #: gnucash/import-export/customer-import/dialog-customer-import-gui.c:188
 msgid "customers"
@@ -21982,11 +21567,8 @@ msgstr ""
 "Chystáte sa prepísať existujúcu transakciu. Ste si istý, že to chcete urobiť?"
 
 #: gnucash/register/ledger-core/split-register.c:1081
-#, fuzzy
-#| msgid "Set up scheduled transactions to avoid repeated data entry"
 msgid "Scheduled transactions can only be pasted to the General Journal"
-msgstr ""
-"Nastaviť plánované transakcie pre vyhnutie sa opakovanému zadávaniu údajov"
+msgstr "Naplánované transakcie je možné vložiť iba do hlavnej knihy"
 
 #: gnucash/register/ledger-core/split-register.c:2159
 msgid "Recalculate Transaction"
@@ -22147,7 +21729,7 @@ msgstr "Vy_rovnať"
 #: gnucash/register/ledger-core/split-register-control.cpp:1370
 #: gnucash/register/ledger-core/split-register-control.cpp:1383
 msgid "Edit prices/exchange rates directly in the split line."
-msgstr ""
+msgstr "Ceny/výmenné kurzy môžete upravovať priamo v riadku rozdelenia."
 
 #: gnucash/register/ledger-core/split-register-control.cpp:1409
 msgid "You need to select a split in order to modify its exchange rate."
@@ -23683,7 +23265,7 @@ msgstr "Daňový report/TXF export"
 
 #: gnucash/report/reports/locale-specific/us/taxtxf.scm:204
 msgid "$0.00 valued Tax codes won't be printed."
-msgstr "Daňové kódy pre hodnoty 0,00 EUR nebudú vytlačené."
+msgstr "Daňové kódy s hodnotou 0,00 € sa nevytlačia."
 
 #: gnucash/report/reports/locale-specific/us/taxtxf.scm:207
 msgid "Do not print full account names"
@@ -25202,7 +24784,7 @@ msgstr "Rozdelí prehľad do stĺpca príjmov a stĺpca výdavkov."
 #: gnucash/report/reports/standard/budget-income-statement.scm:122
 #: gnucash/report/reports/standard/income-statement.scm:127
 msgid "Display in standard, income first, order"
-msgstr "Zobraziť v štandardnom poradí, najprv príjem,"
+msgstr "Zobraziť v štandardnom poradí, podľa príjmu, poradie"
 
 #: gnucash/report/reports/standard/budget-income-statement.scm:124
 #: gnucash/report/reports/standard/income-statement.scm:129
@@ -25472,20 +25054,16 @@ msgid "Show Full Account Names"
 msgstr "Zobrazovať úplné názvy účtov"
 
 #: gnucash/report/reports/standard/cash-flow.scm:53
-#, fuzzy
-#| msgid "Selected Accounts"
 msgid "Show Selected Accounts"
-msgstr "Zvolené účty"
+msgstr "Zobraziť zvolené účty"
 
 #: gnucash/report/reports/standard/cash-flow.scm:80
 msgid "Show full account names (including parent accounts)."
 msgstr "Zobrazovať úplné názvy účtov (vrátane rodičovských účtov)."
 
 #: gnucash/report/reports/standard/cash-flow.scm:84
-#, fuzzy
-#| msgid "Money out of selected accounts goes to"
 msgid "Show the list of selected accounts on the top of this report."
-msgstr "Peniaze zo zvolených účtov sú použité na"
+msgstr "V hornej časti tejto správy zobrazte zoznam vybraných účtov."
 
 #: gnucash/report/reports/standard/cash-flow.scm:204
 #, scheme-format
@@ -25566,12 +25144,12 @@ msgstr "Zobraziť dlhé názvy účtov"
 #: gnucash/report/reports/standard/category-barchart.scm:85
 #: gnucash/report/reports/standard/net-charts.scm:59
 msgid "Show a grouped (indexed) tooltip"
-msgstr ""
+msgstr "Zobraziť zoskupený (indexovaný) popisný text"
 
 #: gnucash/report/reports/standard/category-barchart.scm:86
 #: gnucash/report/reports/standard/net-charts.scm:60
 msgid "Show only non-zero values in a tooltip"
-msgstr ""
+msgstr "Zobraziť v popise iba hodnoty odlišné od nuly"
 
 #: gnucash/report/reports/standard/category-barchart.scm:88
 msgid "Use Stacked Charts"
@@ -25607,11 +25185,13 @@ msgid ""
 "Show all items, along the x-axis, in a grouped tooltip. Otherwise - only a "
 "single entry of the item nearest the cursor."
 msgstr ""
+"Zobraziť všetky položky pozdĺž osi x v zoskupenom popisnom okienku. V "
+"opačnom prípade – iba jednu položku, ktorá je najbližšie k kurzoru."
 
 #: gnucash/report/reports/standard/category-barchart.scm:194
 #: gnucash/report/reports/standard/net-charts.scm:153
 msgid "Show only non-zero values in a tooltip."
-msgstr ""
+msgstr "V popise zobraziť len hodnoty odlišné od nuly."
 
 #: gnucash/report/reports/standard/category-barchart.scm:288
 msgid "Invalid dates"
@@ -25626,22 +25206,21 @@ msgid "Daily Average"
 msgstr "Denný priemer"
 
 #: gnucash/report/reports/standard/category-barchart.scm:513
-#, fuzzy
-#| msgid "Negative amount format"
 msgid "Negative amounts detected"
-msgstr "Formát záporného čísla"
+msgstr "Zistené záporné číslo"
 
 #: gnucash/report/reports/standard/category-barchart.scm:514
 msgid ""
 "Charting ratios cannot occur on accounts with negative balances. Please "
 "deselect the accounts with negative balances."
 msgstr ""
+"Na účtoch so záporným zostatkom nie je možné vytvárať grafy pomerov. "
+"Odznačte prosím účty so záporným zostatkom."
 
 #: gnucash/report/reports/standard/category-barchart.scm:533
-#, fuzzy, scheme-format
-#| msgid "Balance at ~a"
+#, scheme-format
 msgid "Balances ~a"
-msgstr "Saldokonto v ~a"
+msgstr "Saldo ~a"
 
 #: gnucash/report/reports/standard/category-barchart.scm:668
 #: gnucash/report/reports/standard/category-barchart.scm:688
@@ -26258,14 +25837,10 @@ msgid "Show end columns"
 msgstr "Zobraziť stĺpce koncov"
 
 #: gnucash/report/reports/standard/investment-lots.scm:63
-#, fuzzy
-#| msgid "Show realized gain column(s)"
 msgid "Show realized gain columns"
 msgstr "Zobraziť stĺpce realizovaného zisku"
 
 #: gnucash/report/reports/standard/investment-lots.scm:65
-#, fuzzy
-#| msgid "Show unrealized gain column(s)"
 msgid "Show unrealized gain columns"
 msgstr "Zobraziť stĺpce nerealizovaných ziskov"
 
@@ -26278,16 +25853,12 @@ msgid "Long term gains age (years)"
 msgstr "Obdobie dlhodobých ziskov (roky)"
 
 #: gnucash/report/reports/standard/investment-lots.scm:69
-#, fuzzy
-#| msgid "Show end columns"
 msgid "Show ROI columns"
-msgstr "Zobraziť stĺpce koncov"
+msgstr "Zobraziť stĺpce ROI"
 
 #: gnucash/report/reports/standard/investment-lots.scm:70
-#, fuzzy
-#| msgid "Show end columns"
 msgid "Show CAGR columns"
-msgstr "Zobraziť stĺpce koncov"
+msgstr "Zobraziť stĺpce CAGR"
 
 #: gnucash/report/reports/standard/investment-lots.scm:74
 msgid "Show mnemonic in amounts"
@@ -26445,10 +26016,8 @@ msgid "Realized ROI"
 msgstr "Realizovaný ROI"
 
 #: gnucash/report/reports/standard/investment-lots.scm:128
-#, fuzzy
-#| msgid "Realized ROI"
 msgid "Realized CAGR"
-msgstr "Realizovaný ROI"
+msgstr "Realizovaný CAGR"
 
 #: gnucash/report/reports/standard/investment-lots.scm:130
 msgid "ST Unrealized Gain"
@@ -26463,10 +26032,8 @@ msgid "Unrealized ROI"
 msgstr "Nerealizované ROI"
 
 #: gnucash/report/reports/standard/investment-lots.scm:133
-#, fuzzy
-#| msgid "Unrealized ROI"
 msgid "Unrealized CAGR"
-msgstr "Nerealizované ROI"
+msgstr "Nerealizované CAGR"
 
 #: gnucash/report/reports/standard/investment-lots.scm:135
 msgid "Account Lots Total"
@@ -26538,11 +26105,11 @@ msgstr ""
 
 #: gnucash/report/reports/standard/investment-lots.scm:317
 msgid "Show Return On Investment (ROI) columns"
-msgstr ""
+msgstr "Zobraziť stĺpce s návratnosťou investícií (ROI)"
 
 #: gnucash/report/reports/standard/investment-lots.scm:324
 msgid "Show Compound Annual Growth Rate (CAGR) columns"
-msgstr ""
+msgstr "Zobraziť stĺpce s ročnou zloženou mierou rastu (CAGR)"
 
 #: gnucash/report/reports/standard/investment-lots.scm:332
 msgid "Show long (instead of short) account names"
@@ -26697,10 +26264,9 @@ msgstr ""
 "Rozdiel: ~a. Je potrebné vyčistiť položky?"
 
 #: gnucash/report/reports/standard/investment-lots.scm:2271
-#, fuzzy, scheme-format
-#| msgid "~a, ~a to ~a"
+#, scheme-format
 msgid "~a, ~a"
-msgstr "~a, ~a po ~a"
+msgstr "~a, ~a"
 
 #: gnucash/report/reports/standard/investment-lots.scm:2296
 msgid "Account Lot Gains"
@@ -26927,16 +26493,12 @@ msgid "Use Detailed Tax Summary"
 msgstr "Použite podrobný súhrn daní"
 
 #: gnucash/report/reports/standard/invoice.scm:483
-#, fuzzy
-#| msgid ""
-#| "Display all tax categories separately (one per line) instead of one "
-#| "single tax line.?"
 msgid ""
 "Display all tax categories separately (one per line) instead of one single "
 "tax line?"
 msgstr ""
-"Zobraziť všetky daňové kategórie oddelene (jednu na riadok) namiesto jedného "
-"daňového riadku?"
+"Zobraziť všetky daňové kategórie samostatne (každú v jednom riadku) namiesto "
+"jedného spoločného daňového riadku?"
 
 #: gnucash/report/reports/standard/invoice.scm:486
 msgid "References"
@@ -26956,7 +26518,7 @@ msgstr "Zobrazovať platobné podmienky faktúry?"
 
 #: gnucash/report/reports/standard/invoice.scm:495
 msgid "Display the billing id?"
-msgstr "Zobraziť fakturačné ID?"
+msgstr "Zobraziť identifikačné číslo faktúry?"
 
 #: gnucash/report/reports/standard/invoice.scm:498
 msgid "Invoice owner ID"
@@ -26964,7 +26526,7 @@ msgstr "ID vlastníka faktúry"
 
 #: gnucash/report/reports/standard/invoice.scm:499
 msgid "Display the customer/vendor id?"
-msgstr "Zobraziť ID zákazníka/dodávateľa?"
+msgstr "Zobraziť identifikačné číslo zákazníka/dodávateľa?"
 
 #: gnucash/report/reports/standard/invoice.scm:503
 msgid "Display the invoice notes?"
@@ -27126,7 +26688,7 @@ msgstr "Čistý zisk"
 #: gnucash/report/reports/standard/net-charts.scm:380
 #: gnucash/report/reports/standard/net-charts.scm:411
 msgid "Net Worth"
-msgstr "Čistá hodnota"
+msgstr "Čisté imanie"
 
 #: gnucash/report/reports/standard/net-charts.scm:475
 msgid "Net Worth Barchart"
@@ -27158,10 +26720,8 @@ msgid "Show zero balance items"
 msgstr "Vynechať položky s nulovým zostatkom"
 
 #: gnucash/report/reports/standard/new-aging.scm:43
-#, fuzzy
-#| msgid "Show full account names (including parent accounts)."
 msgid "Show all owners including inactive"
-msgstr "Zobrazovať úplné názvy účtov (vrátane rodičovských účtov)."
+msgstr "Zobraziť všetkých vlastníkov vrátane neaktívnych"
 
 #: gnucash/report/reports/standard/new-aging.scm:44
 #: gnucash/report/reports/standard/new-owner-report.scm:46
@@ -27264,10 +26824,8 @@ msgid "Show all vendors/customers even if they have a zero balance."
 msgstr "Zobraziť všetkých dodávateľov/odberateľov aj keď majú nulový zostatok."
 
 #: gnucash/report/reports/standard/new-aging.scm:111
-#, fuzzy
-#| msgid "Show all vendors/customers even if they have a zero balance."
 msgid "Show all vendors/customers including inactive ones"
-msgstr "Zobraziť všetkých dodávateľov/odberateľov aj keď majú nulový zostatok."
+msgstr "Zobraziť všetkých dodávateľov/zákazníkov vrátane neaktívnych"
 
 #: gnucash/report/reports/standard/new-aging.scm:114
 #: gnucash/report/reports/standard/new-owner-report.scm:976
@@ -27442,10 +27000,8 @@ msgid "Display the transaction date?"
 msgstr "Zobraziť dátum transakcie?"
 
 #: gnucash/report/reports/standard/new-owner-report.scm:916
-#, fuzzy
-#| msgid "Display the invoice notes?"
 msgid "Display the invoice due date?"
-msgstr "Zobraziť poznámky k faktúre?"
+msgstr "Zobraziť dátum splatnosti faktúry?"
 
 #: gnucash/report/reports/standard/new-owner-report.scm:920
 msgid "Display the transaction reference?"
@@ -27456,10 +27012,8 @@ msgid "Display the transaction type?"
 msgstr "Zobraziť typ transakcie?"
 
 #: gnucash/report/reports/standard/new-owner-report.scm:929
-#, fuzzy
-#| msgid "Display the action?"
 msgid "Display the associated job?"
-msgstr "Zobraziť úkon?"
+msgstr "Zobraziť asociovanú úlohu?"
 
 #: gnucash/report/reports/standard/new-owner-report.scm:933
 msgid "Display the transaction description?"
@@ -28155,16 +27709,12 @@ msgid "Amount Due (inc GST)"
 msgstr "Splatná suma (vrátane GST)"
 
 #: gnucash/report/reports/standard/taxinvoice.scm:320
-#, fuzzy
-#| msgid "Invoice #: "
 msgid "Invoice #:"
-msgstr "Faktúra #: "
+msgstr "Faktúra #:"
 
 #: gnucash/report/reports/standard/taxinvoice.scm:322
-#, fuzzy
-#| msgid "Engagement: "
 msgid "Engagement:"
-msgstr "Záväzok: "
+msgstr "Záväzok:"
 
 #: gnucash/report/reports/standard/taxinvoice.scm:328
 #: gnucash/report/reports/standard/taxinvoice.scm:330
@@ -28418,7 +27968,7 @@ msgstr "Cenné papiere"
 
 #: gnucash/report/report-utilities.scm:224
 msgid "Checking"
-msgstr "Šek"
+msgstr "Kontrolovanie"
 
 #: gnucash/report/report-utilities.scm:225
 msgid "Savings"
@@ -29221,10 +28771,8 @@ msgid "Display the trans number?"
 msgstr "Zobraziť číslo trans?"
 
 #: gnucash/report/trep-engine.scm:946
-#, fuzzy
-#| msgid "Display the invoice notes?"
 msgid "Display invoice details"
-msgstr "Zobraziť poznámky k faktúre?"
+msgstr "Zobraziť podrobnosti faktúry"
 
 #: gnucash/report/trep-engine.scm:951
 msgid "Display the account name?"
@@ -30408,10 +29956,8 @@ msgstr "Filtrovať účty"
 
 #: gnucash/ui/gnc-plugin-page-account-tree.ui:217
 #: gnucash/ui/gnc-plugin-page-account-tree.ui:387
-#, fuzzy
-#| msgid "Edit _Account"
 msgid "Edit _Account…"
-msgstr "Upr_aviť účet"
+msgstr "Upr_aviť účet…"
 
 #: gnucash/ui/gnc-plugin-page-account-tree.ui:241
 msgid "Automatically clear individual transactions, given a cleared amount"
@@ -30663,16 +30209,16 @@ msgid "Create a new invoice"
 msgstr "Vytvorí novú faktúru"
 
 #: gnucash/ui/gnc-plugin-page-owner-tree.ui:164
-#, fuzzy
-#| msgid "Customer's Invoices"
 msgid "Find Customer Invoices…"
-msgstr "Odberateľské faktúry"
+msgstr "Nájsť odberateľské faktúry…"
 
 #: gnucash/ui/gnc-plugin-page-owner-tree.ui:166
 msgid ""
 "Open the Find Invoice Dialog with the invoices already filtered for this "
 "customer"
 msgstr ""
+"Otvorte dialógové okno „Nájsť faktúru“ s faktúrami, ktoré sú už filtrované "
+"podľa tohto zákazníka"
 
 #: gnucash/ui/gnc-plugin-page-owner-tree.ui:200
 #: gnucash/ui/gnc-plugin-page-owner-tree.ui:529
@@ -30680,15 +30226,15 @@ msgid "Create a new bill"
 msgstr "Vytvorí novú účtenku"
 
 #: gnucash/ui/gnc-plugin-page-owner-tree.ui:203
-#, fuzzy
-#| msgid "_Find Vendor…"
 msgid "Find Vendor Bills…"
-msgstr "_Hľadať dodávateľa…"
+msgstr "Nájsť faktúry od dodávateľov…"
 
 #: gnucash/ui/gnc-plugin-page-owner-tree.ui:205
 msgid ""
 "Open the Find Bill Dialog with the bills already filtered for this vendor"
 msgstr ""
+"Otvorte dialógové okno „Nájsť faktúru“, v ktorom sú faktúry už filtrované "
+"podľa tohto dodávateľa"
 
 #: gnucash/ui/gnc-plugin-page-owner-tree.ui:237
 #: gnucash/ui/gnc-plugin-page-owner-tree.ui:682
@@ -30701,16 +30247,16 @@ msgid "Create a new voucher"
 msgstr "Vytvoriť novú poukážku"
 
 #: gnucash/ui/gnc-plugin-page-owner-tree.ui:242
-#, fuzzy
-#| msgid "Find Expense _Voucher…"
 msgid "Find Employee Vouchers…"
-msgstr "Hľadať _výdavkovú poukážku…"
+msgstr "Nájsť poukážky pre zamestnancov…"
 
 #: gnucash/ui/gnc-plugin-page-owner-tree.ui:244
 msgid ""
 "Open the Find Employee Voucher Dialog with the vouchers already filtered for "
 "this employee"
 msgstr ""
+"Otvorte dialógové okno „Vyhľadať zamestnanecký poukaz“ s poukazmi, ktoré sú "
+"už filtrované podľa tohto zamestnanca"
 
 #: gnucash/ui/gnc-plugin-page-register.ui:6
 msgid "_Print Checks…"
@@ -30886,10 +30432,8 @@ msgstr "Otvoriť prepojený dokument pre aktuálnu transakciu."
 #: gnucash/ui/gnc-plugin-page-register.ui:222
 #: gnucash/ui/gnc-plugin-page-register.ui:407
 #: gnucash/ui/gnc-plugin-page-register.ui:519
-#, fuzzy
-#| msgid "Jump to the linked bill, invoice, or voucher."
 msgid "Jump to the linked invoice, bill, expense or credit note."
-msgstr "Prejsť na prepojený účet, faktúru alebo poukážku."
+msgstr "Prejsť na prepojenú faktúru, výpis, výdavok alebo dobropis."
 
 #: gnucash/ui/gnc-plugin-page-register.ui:232
 #: gnucash/ui/gnc-plugin-page-register.ui:874
@@ -30975,16 +30519,13 @@ msgstr "N_aplánovať…"
 #: gnucash/ui/gnc-plugin-page-register.ui:434
 #: gnucash/ui/gnc-plugin-page-register.ui:546
 #: gnucash/ui/gnc-plugin-page-register.ui:849
-#, fuzzy
-#| msgid ""
-#| "Create a Scheduled Transaction with the current transaction as a template "
-#| "or edit the Scheduled Transaction that current transaction was created by."
 msgid ""
 "Create a Scheduled Transaction with the current transaction as a template or "
 "edit the Scheduled Transaction that created the current transaction."
 msgstr ""
-"Vytvoriť plánovanú transakciu s aktuálnou transakciou ako šablónou alebo "
-"upraviť plánovanú transakciu, ktorou bola aktuálna transakcia vytvorená."
+"Vytvorte naplánovanú transakciu s aktuálnou transakciou ako šablónou alebo "
+"upravte naplánovanú transakciu, na základe ktorej bola vytvorená aktuálna "
+"transakcia."
 
 #. Translators: This is a menu item that will open a register tab for the
 #. account of the first other account in the current transaction's split list
@@ -31045,22 +30586,16 @@ msgid "Delete the current split."
 msgstr "Odstrániť aktuálne rozdelenie."
 
 #: gnucash/ui/gnc-plugin-page-register.ui:659
-#, fuzzy
-#| msgid "Save the current file"
 msgid "Save the current file."
-msgstr "Uloženie aktuálneho súboru"
+msgstr "Uložte aktuálny súbor."
 
 #: gnucash/ui/gnc-plugin-page-register.ui:674
-#, fuzzy
-#| msgid "Close the currently active page"
 msgid "Close the currently active page."
-msgstr "Zavrie aktívnu stránku"
+msgstr "Zatvoriť aktuálne otvorenú stránku."
 
 #: gnucash/ui/gnc-plugin-page-register.ui:699
-#, fuzzy
-#| msgid "Open the New Invoice dialog"
 msgid "Open the New Invoice dialog."
-msgstr "Otvoriť nový dialóg faktúry"
+msgstr "Otvoriť nový dialóg faktúry."
 
 #: gnucash/ui/gnc-plugin-page-report.ui:6
 #: gnucash/ui/gnc-plugin-page-report.ui:300
@@ -31180,10 +30715,12 @@ msgid ""
 "Run the selected scheduled transaction. If no transactions are scheduled to "
 "be entered, the next occurrence is used."
 msgstr ""
+"Spustiť vybranú naplánovanú transakciu. Ak nie je naplánované zadanie "
+"žiadnej transakcie, použije sa nasledujúci výskyt."
 
 #: gnucash/ui/gnc-plugin-page-sx-list.ui:214
 msgid "_Run"
-msgstr ""
+msgstr "Sp_ustiť"
 
 #: gnucash/ui/gnc-plugin-qif-import.ui:6
 msgid "Import _QIF…"
@@ -31222,10 +30759,8 @@ msgid "_Postpone"
 msgstr "Od_ložiť"
 
 #: gnucash/ui/gnc-reconcile-window.ui:24
-#, fuzzy
-#| msgid "Auto-clear"
 msgid "_Auto-clear"
-msgstr "Auto-čistenie"
+msgstr "_Auto-čistenie"
 
 #: gnucash/ui/gnc-reconcile-window.ui:38
 msgid "_Open Account"
@@ -31246,10 +30781,8 @@ msgid "_Unreconcile Selection"
 msgstr "Zr_ušiť odsúhlasenie výberu"
 
 #: gnucash/ui/gnc-reconcile-window.ui:134
-#, fuzzy
-#| msgid "Auto-clear"
 msgid "Auto Clear"
-msgstr "Auto-čistenie"
+msgstr "Auto čistenie"
 
 #: gnucash/ui/gnc-reconcile-window.ui:144
 msgid "Add a new balancing entry to the account"
@@ -31298,20 +30831,20 @@ msgstr "Prerušiť vysporiadavanie tohoto účtu"
 #: libgnucash/app-utils/gnc-autoclear.cpp:130
 msgid "Cannot uniquely clear splits. Found multiple possibilities."
 msgstr ""
+"Rozdelenia nie je možné jednoznačne odstrániť. Bolo zistených viacero "
+"možností."
 
 #: libgnucash/app-utils/gnc-autoclear.cpp:149
 msgid "Auto-clear exceeds allocated time"
-msgstr ""
+msgstr "Funkcia automatického vymazania prekročila pridelený čas"
 
 #: libgnucash/app-utils/gnc-autoclear.cpp:205
 msgid "Account is already at Auto-Clear Balance."
-msgstr ""
+msgstr "Účet je už nastavený na automatické vyrovnanie zostatku."
 
 #: libgnucash/app-utils/gnc-autoclear.cpp:239
-#, fuzzy
-#| msgid "The interest rate cannot be zero."
 msgid "The selected amount cannot be cleared."
-msgstr "Úroková miera nemôže byť nulová."
+msgstr "Vybranú sumu nie je možné uhradiť."
 
 #: libgnucash/app-utils/gnc-exp-parser.c:615
 msgid "Illegal variable in expression."
@@ -31788,7 +31321,7 @@ msgstr "Talianska burza cenných papierov, IT"
 #: libgnucash/engine/gnc-commodity.cpp:196
 msgctxt "FQ Source"
 msgid "BSE India, IN"
-msgstr "Bombajská burza cenných papierov ( BSE ) India, IN"
+msgstr "BSE India, IN"
 
 #: libgnucash/engine/gnc-commodity.cpp:197
 msgctxt "FQ Source"
@@ -31828,7 +31361,7 @@ msgstr "Finančnýpartner, Nemecko"
 #: libgnucash/engine/gnc-commodity.cpp:204
 msgctxt "FQ Source"
 msgid "Finnhub, US"
-msgstr ""
+msgstr "Finnhub, US"
 
 #: libgnucash/engine/gnc-commodity.cpp:205
 msgctxt "FQ Source"
@@ -31861,12 +31394,9 @@ msgid "Motley Fool"
 msgstr "The Motley Fool"
 
 #: libgnucash/engine/gnc-commodity.cpp:211
-#, fuzzy
-#| msgctxt "FQ Source"
-#| msgid "NSE (National Stock Exchange), IN"
 msgctxt "FQ Source"
 msgid "National Pension Scheme, IN"
-msgstr "NSE (Národná burza cenných papierov), India"
+msgstr "Národný dôchodkový systém, IN"
 
 #: libgnucash/engine/gnc-commodity.cpp:212
 msgctxt "FQ Source"
@@ -31916,7 +31446,7 @@ msgstr "Stooq, Polsko"
 #: libgnucash/engine/gnc-commodity.cpp:221
 msgctxt "FQ Source"
 msgid "Swiss Fund Data AG, CH"
-msgstr ""
+msgstr "Swiss Fund Data AG, CH"
 
 #: libgnucash/engine/gnc-commodity.cpp:222
 msgctxt "FQ Source"
@@ -31951,7 +31481,7 @@ msgstr "Union Investment, Nemecko"
 #: libgnucash/engine/gnc-commodity.cpp:228
 msgctxt "FQ Source"
 msgid "US Savings Bonds, US"
-msgstr ""
+msgstr "US Savings Bonds, US"
 
 #: libgnucash/engine/gnc-commodity.cpp:229
 msgctxt "FQ Source"
@@ -31991,12 +31521,12 @@ msgstr "Európa (ASEGR, Bourso atď.)"
 #: libgnucash/engine/gnc-commodity.cpp:241
 msgctxt "FQ Source"
 msgid "Germany (Comdirect, Consorsbank, …)"
-msgstr ""
+msgstr "Nemecko (Comdirect, Consorsbank, …)"
 
 #: libgnucash/engine/gnc-commodity.cpp:242
 msgctxt "FQ Source"
 msgid "India (BSEIndia, NSEIndia)"
-msgstr "Národná burza cenných papierov India (BSEIndia, NSEIndia)"
+msgstr "India (BSEIndia, NSEIndia)"
 
 #: libgnucash/engine/gnc-commodity.cpp:243
 msgctxt "FQ Source"
@@ -32009,12 +31539,9 @@ msgid "NYSE (Alphavantage, FinanceAPI, …)"
 msgstr "NYSE (Alphavantage, FinanceAPI, ...)"
 
 #: libgnucash/engine/gnc-commodity.cpp:245
-#, fuzzy
-#| msgctxt "FQ Source"
-#| msgid "U.K. Funds (FTfunds, MorningstarUK)"
 msgctxt "FQ Source"
 msgid "U.K. Funds (FTfunds)"
-msgstr "Britské fondy (FTfunds, MorningstarUK)"
+msgstr "Britské fondy (FTfunds)"
 
 #: libgnucash/engine/gnc-commodity.cpp:246
 msgctxt "FQ Source"
@@ -32041,10 +31568,9 @@ msgid "%B %e, %Y"
 msgstr "%B %e, %Y"
 
 #: libgnucash/engine/gnc-date.cpp:677
-#, fuzzy, c-format
-#| msgid " to "
+#, c-format
 msgid "%s to %s"
-msgstr " do "
+msgstr "%s do %s"
 
 #: libgnucash/engine/gnc-datetime.cpp:97
 msgid "y-m-d"
@@ -32497,8 +32023,6 @@ msgstr ""
 "Dĺžka času na zmenu použitého prehľadu faktúr. Hodnota 0 znamená vypnuté."
 
 #: libgnucash/engine/gnc-optiondb.cpp:1339
-#, fuzzy
-#| msgid "Default Customer TaxTable"
 msgid "Default Customer Tax Table"
 msgstr "Štandardná Daňová tabuľka zákazníka"
 
@@ -32507,8 +32031,6 @@ msgid "The default tax table to apply to customers."
 msgstr "Štandardná daňová tabuľka, ktorú používať pre odberateľov."
 
 #: libgnucash/engine/gnc-optiondb.cpp:1343
-#, fuzzy
-#| msgid "Default Vendor TaxTable"
 msgid "Default Vendor Tax Table"
 msgstr "Štandardná daňová tabuľka dodávateľa"
 
@@ -32529,10 +32051,8 @@ msgid " (closed)"
 msgstr " (uzatvorené)"
 
 #: libgnucash/engine/gncOwner.c:1012
-#, fuzzy
-#| msgid "Offset between documents: "
 msgid "Offset between business items: "
-msgstr "Posun (offset) medzi dokumentmi: "
+msgstr "Posun (offset) medzi obchodnými položkami: "
 
 #: libgnucash/engine/gncOwner.c:1124
 msgid "Lot Link"

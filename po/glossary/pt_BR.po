@@ -11,14 +11,16 @@
 # Wellington Terumi Uemura <wellingtonuemura@gmail.com>, 2021, 2022, 2023, 2024, 2026.
 # Jose Delvani <jsdelvani@users.noreply.hosted.weblate.org>, 2024.
 # Fabio Lima <fabiolimace@gmail.com>, 2024.
+# Ricardo Canani <ricardo.canani@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: GnuCash 5.6\n"
-"Report-Msgid-Bugs-To: https://bugs.gnucash.org/enter_bug.cgi?"
-"product=GnuCash&component=Translations\n"
+"Report-Msgid-Bugs-To: https://bugs.gnucash.org/"
+"enter_bug.cgi?product=GnuCash&component=Translations\n"
 "POT-Creation-Date: 2026-09-08 20:22+0800\n"
-"PO-Revision-Date: 2026-06-26 04:36+0000\n"
-"Last-Translator: Wellington Terumi Uemura <wellingtonuemura@gmail.com>\n"
+"PO-Revision-Date: 2026-12-28 03:52+0000\n"
+"Last-Translator: Ricardo Canani "
+"<ricardo.canani@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "gnucash/glossary/pt_BR/>\n"
 "Language: pt_BR\n"
@@ -26,11 +28,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.7.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #. "Opening and closing quote symbols and optionally their key combos like [altgr]+[Y]/[X]. Define the preferred style of quotation, see https://en.wikipedia.org/wiki/Quotation_mark#Summary_table"
-#, fuzzy
-#| msgid "\"\""
 msgctxt "quoting convention"
 msgid "\"\""
 msgstr "\"\""
@@ -52,29 +52,21 @@ msgid "account name"
 msgstr "nome da conta"
 
 #. "The grouping of accounts whose balance increases with a debit (left side of the balance sheet in T account form). Complement: Passive. See also: Report Form"
-#, fuzzy
-#| msgid "account type: Active"
 msgctxt "account type"
 msgid "active"
-msgstr "Ativa"
+msgstr "ativa"
 
 #. "A thing, esp. owned by a person or company, that has value and can be used or sold to pay debts. Dependent on the context you might use 'account type: Active' instead."
-#, fuzzy
-#| msgid "account type: Asset"
 msgctxt "account type"
 msgid "asset"
-msgstr "Ativo"
+msgstr "ativo"
 
 #. "in fact: 'Active & Passive', group aka 'Balance Sheet accounts'; complement of 'Profit & Loss'"
-#, fuzzy
-#| msgid "account type: Assets & Liabilities"
 msgctxt "account type"
 msgid "assets & liabilities"
-msgstr "Ativos & Passivos"
+msgstr "ativos & passivos"
 
 #. "(esp. US) (Brit = current account) a bank account from which money can be withdrawn without previous notice"
-#, fuzzy
-#| msgid "account type: checking"
 msgctxt "account type"
 msgid "checking"
 msgstr "corrente"
@@ -87,25 +79,19 @@ msgid "currency"
 msgstr "moeda"
 
 #. "see: Equity, but see also 'account type: Passive'"
-#, fuzzy
-#| msgid "account type: Equity"
 msgctxt "account type"
 msgid "equity"
-msgstr "Patrimônio Líquido"
+msgstr "patrimônio líquido"
 
 #. "-"
-#, fuzzy
-#| msgid "account type: Expense"
 msgctxt "account type"
 msgid "expense"
-msgstr "Despesa"
+msgstr "despesa"
 
 #. "-"
-#, fuzzy
-#| msgid "account type: Income"
 msgctxt "account type"
 msgid "income"
-msgstr "Receita"
+msgstr "receita"
 
 #. "A debt, a financial obligation, but see also 'account type: Passive'"
 #, fuzzy
@@ -122,46 +108,34 @@ msgid "money-market"
 msgstr "mercado monetário"
 
 #. "-"
-#, fuzzy
-#| msgid "account type: Mutual fund"
 msgctxt "account type"
 msgid "mutual fund"
-msgstr "Fundo mútuo"
+msgstr "fundo mútuo"
 
 #. "The right side of the balance sheet in T account form shows the source of funds and contains equity & liability. While not common in english, most languages would translate 'equity & liability' with 'passive'. Complement: Active. See also: Report Form Implementation: https://bugs.gnucash.org/show_bug.cgi?id=421766"
-#, fuzzy
-#| msgid "account type: Passive"
 msgctxt "account type"
 msgid "passive"
-msgstr "Passivo"
+msgstr "passivo"
 
 #. "Group of accounts tracking your success, complement of 'Assets & Liabilities'"
-#, fuzzy
-#| msgid "account type: Profit & Loss"
 msgctxt "account type"
 msgid "profit & loss"
-msgstr "Lucro & Prejuízo"
+msgstr "lucro & prejuízo"
 
 #. "1. (US) any type of account that earns interest 2. (Brit) any type of bank account that earns a higher level of interest than a current account or deposit account"
-#, fuzzy
-#| msgid "account type: saving"
 msgctxt "account type"
 msgid "saving"
-msgstr "Poupança"
+msgstr "poupança"
 
 #. "-"
-#, fuzzy
-#| msgid "account type: Stock"
 msgctxt "account type"
 msgid "stock"
-msgstr "Ações"
+msgstr "ações"
 
 #. "This account type is used when exchanging or trading amounts from one currency into another"
-#, fuzzy
-#| msgid "account type: trading"
 msgctxt "account type"
 msgid "trading"
-msgstr "Negociação"
+msgstr "negociação"
 
 #. "-"
 #, fuzzy
@@ -171,8 +145,6 @@ msgid "parent account"
 msgstr "Origem da conta"
 
 #. "-"
-#, fuzzy
-#| msgid "account: subaccount"
 msgctxt "account"
 msgid "subaccount"
 msgstr "subconta"
@@ -185,25 +157,19 @@ msgid "top level account"
 msgstr "conta principal"
 
 #. "The process of doing something that caused a transaction to happen"
-#, fuzzy
-#| msgid "Action (register)"
 msgctxt "register"
 msgid "action"
-msgstr "Ação"
+msgstr "ação"
 
 #. "Automated teller machine"
-#, fuzzy
-#| msgid "action: ATM"
 msgctxt "action"
 msgid "ATM"
-msgstr "Caixa automático"
+msgstr "caixa eletrônico"
 
 #. "Transaction was an auto deposit"
-#, fuzzy
-#| msgid "action: autoDep"
 msgctxt "action"
 msgid "autoDep"
-msgstr "Depósito automático"
+msgstr "depósito automático"
 
 #. "-"
 #, fuzzy
@@ -213,15 +179,11 @@ msgid "buy"
 msgstr "compra"
 
 #. "-"
-#, fuzzy
-#| msgid "action: deposit"
 msgctxt "action"
 msgid "deposit"
 msgstr "depósito"
 
 #. "When people can automatically deduct money straight from your account. The reverse of Direct Deposit."
-#, fuzzy
-#| msgid "action: direct debit"
 msgctxt "action"
 msgid "direct debit"
 msgstr "débito automático"
@@ -241,8 +203,6 @@ msgid "div"
 msgstr "dividendos"
 
 #. "-"
-#, fuzzy
-#| msgid "action: fee"
 msgctxt "action"
 msgid "fee"
 msgstr "taxa"
@@ -255,29 +215,21 @@ msgid "int"
 msgstr "juros"
 
 #. "-"
-#, fuzzy
-#| msgid "action: loan"
 msgctxt "action"
 msgid "loan"
 msgstr "empréstimo"
 
 #. "see: payment 1."
-#, fuzzy
-#| msgid "action: payment"
 msgctxt "action"
 msgid "payment"
 msgstr "pagamento"
 
 #. "Point of sale"
-#, fuzzy
-#| msgid "action: POS"
 msgctxt "action"
 msgid "POS"
-msgstr "Pontos de venda"
+msgstr "Ponto de venda"
 
 #. "-"
-#, fuzzy
-#| msgid "action: rebate"
 msgctxt "action"
 msgid "rebate"
 msgstr "desconto"
@@ -290,29 +242,21 @@ msgid "sell"
 msgstr "venda"
 
 #. "-"
-#, fuzzy
-#| msgid "action: Teller"
 msgctxt "action"
 msgid "teller"
-msgstr "Caixa"
+msgstr "caixa"
 
 #. "see: transfer 2. (=credit transfer)"
-#, fuzzy
-#| msgid "action: transfer"
 msgctxt "action"
 msgid "transfer"
 msgstr "transferência"
 
 #. "-"
-#, fuzzy
-#| msgid "action: wire"
 msgctxt "action"
 msgid "wire"
 msgstr "transferência eletrônica"
 
 #. "-"
-#, fuzzy
-#| msgid "action: withdraw"
 msgctxt "action"
 msgid "withdraw"
 msgstr "saque"
@@ -334,8 +278,6 @@ msgid "average"
 msgstr "média"
 
 #. "The amount of money that is in one's account"
-#, fuzzy
-#| msgid "balance (noun)"
 msgctxt "noun"
 msgid "balance"
 msgstr "saldo"
@@ -447,22 +389,18 @@ msgid "fraction"
 msgstr "fração"
 
 #. "e.g. USD, EUR"
-#, fuzzy
-#| msgid "commodity option: Symbol"
 msgctxt "commodity option"
 msgid "symbol"
-msgstr "Símbolo"
+msgstr "símbolo"
 
 #. "interest which is earned on both the initial deposit and on any interest that has already been earned but left on deposit."
 msgid "compound interests"
 msgstr "juros compostos"
 
 #. "(a) A sum of money paid into an account. (b) A record of such a payment. (c) The state of having money in one's bank account."
-#, fuzzy
-#| msgid "Credit (column in register)"
 msgctxt "column in register"
 msgid "credit"
-msgstr "Crédito"
+msgstr "crédito"
 
 #. "-"
 msgid "Credit Card"
@@ -505,19 +443,15 @@ msgid "date range"
 msgstr "intervalo das datas"
 
 #. "(a) A written note in an account of a sum owed or paid out. (b) A sum withdrawn from an account."
-#, fuzzy
-#| msgid "Debit (column in register)"
 msgctxt "column in register"
 msgid "debit"
-msgstr "Débito"
+msgstr "débito"
 
 #. "Each option has a default setting that it is shipped with, until the user changes the setting."
 msgid "default"
 msgstr "padrão"
 
 #. "see credit"
-#, fuzzy
-#| msgid "deposit (in the reconcile dialog)"
 msgctxt "reconcile dialog"
 msgid "deposit"
 msgstr "depósito"
@@ -527,11 +461,9 @@ msgid "depreciation"
 msgstr "depreciação"
 
 #. "1. One textfield per transaction. The text in it should describe what the transaction was about. A short descriptive phrase (up to 40 chars) 2. One textfield per account. It is intended to be a longer, 1-5 sentence description of what this account is all about."
-#, fuzzy
-#| msgid "Description (column in register)"
 msgctxt "column in register"
 msgid "description"
-msgstr "Descrição"
+msgstr "descrição"
 
 #. "Reductions to a basic price of goods or services. Your language might distinguish between discounts dealing with payments (billing terms) and others (invoice)."
 msgid "discount"
@@ -596,8 +528,6 @@ msgid "interest rate"
 msgstr "taxa de juros"
 
 #. "see: payment"
-#, fuzzy
-#| msgid "financial calculator: payments"
 msgctxt "financial calculator"
 msgid "payments"
 msgstr "pagamentos"
@@ -731,18 +661,14 @@ msgid "net worth"
 msgstr "patrimônio"
 
 #. "One textfield per transaction that can hold explanatory text about the transaction."
-#, fuzzy
-#| msgid "notes (register)"
 msgctxt "column in register"
 msgid "notes"
-msgstr "comentário"
+msgstr "comentários"
 
 #. "Abbreviation for: number; Field in a transaction. If this transaction was done by check, then the check number should be noted in this field."
-#, fuzzy
-#| msgid "Num (column in register)"
 msgctxt "column in register"
 msgid "num"
-msgstr "N°"
+msgstr "nº"
 
 #. "to make accessible"
 #, fuzzy
@@ -862,8 +788,6 @@ msgid "rebalance"
 msgstr "refazer o balanço"
 
 #. "reconcile an account, a reconciled split. To find a way to make the bank's account statement agree with the user's recorded transactions in an account."
-#, fuzzy
-#| msgid "reconcile, to"
 msgctxt "verb"
 msgid "reconcile"
 msgstr "reconciliar"
@@ -877,11 +801,9 @@ msgid "register"
 msgstr "registro"
 
 #. "A transaction that is divided into two or more parts"
-#, fuzzy
-#| msgid "register entry: split transaction"
 msgctxt "register entry"
 msgid "split transaction"
-msgstr "transação dividida"
+msgstr "transação desdobrada"
 
 #. "-"
 #, fuzzy
@@ -926,18 +848,14 @@ msgid "reload"
 msgstr "recarregue"
 
 #. "aka 'two-sided form' is in Europe often used for the balance sheet. Complement: report form: Vertical Form"
-#, fuzzy
-#| msgid "report form: T Account Form"
 msgctxt "report form"
 msgid "T account form"
-msgstr "Formulário da Conta"
+msgstr "formulário da conta"
 
 #. "aka 'running form' is in english speaking countries usually used for the balance sheet in one column. Complement: report form: T Account Form"
-#, fuzzy
-#| msgid "report form: Vertical Form"
 msgctxt "report form"
 msgid "vertical form"
-msgstr "Formulário Vertical"
+msgstr "formulário vertical"
 
 #. "name of an equity account (?); to be distinguished from the opening balance."
 msgid "Retained Earnings"
