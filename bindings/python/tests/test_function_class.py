@@ -5,7 +5,9 @@
 
 import sys
 from unittest import TestCase, main
-from gnucash.function_class import ClassFromFunctions, default_arguments_decorator
+from gnucash.function_class import (
+    ClassFromFunctions, bind_gnucash_method, default_arguments_decorator
+)
 
 
 class Instance:
@@ -66,6 +68,41 @@ class TestFunctionClass(TestCase):
         self.assertIsInstance(arg, Instance)
         obj, arg = self.t.other_method(arg=self.t)
         self.assertIsInstance(arg, Instance)
+
+    def test_bind_gnucash_method(self):
+        class DocumentedClass(ClassFromFunctions):
+            _module = sys.modules[__name__]
+            _new_instance = "prefix_new_function"
+
+            @bind_gnucash_method("other_function")
+            def documented_method(self, arg=None):
+                """A declaratively documented method."""
+                raise AssertionError("The declaration must not be called")
+
+        obj = DocumentedClass()
+        self.assertEqual(DocumentedClass.documented_method.__doc__,
+                         "A declaratively documented method.")
+        self.assertEqual(obj.documented_method(), (obj.instance, None))
+        self.assertEqual(obj.documented_method(obj), (obj.instance, obj.instance))
+        self.assertEqual(obj.documented_method(arg=obj),
+                         (obj.instance, obj.instance))
+
+    def test_bind_gnucash_method_without_docstring(self):
+        class BindingOnlyClass(ClassFromFunctions):
+            _module = sys.modules[__name__]
+            _new_instance = "prefix_new_function"
+
+            @bind_gnucash_method("other_function", copy_docstring=False)
+            def binding_only(self, arg=None):
+                """This docstring must not be copied."""
+                raise AssertionError("The declaration must not be called")
+
+        regular_method = BindingOnlyClass.add_method("other_function", "regular_method")
+        obj = BindingOnlyClass()
+        self.assertEqual(obj.binding_only.__doc__, regular_method.__doc__)
+        self.assertNotEqual(obj.binding_only.__doc__,
+                            "This docstring must not be copied.")
+        self.assertEqual(obj.binding_only(arg=obj), (obj.instance, obj.instance))
 
     def test_ya_add_method(self):
         """test if ya_add_method adds method and if in case of FunctionClass

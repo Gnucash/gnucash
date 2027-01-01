@@ -28,6 +28,26 @@
 
 INSTANCE_ARGUMENT = "instance"
 
+
+def bind_gnucash_method(function_name, *, copy_docstring=True):
+    """Bind an instance method using add_method.
+
+    Optionally copy the docstring from the method declaration.
+    The function body is not executed.
+    """
+
+    def decorate(declaration):
+        class Binding:
+            def __set_name__(self, owner, name):
+                method = owner.add_method(function_name, name)
+                if copy_docstring:
+                    method.__doc__ = declaration.__doc__
+
+        return Binding()
+
+    return decorate
+
+
 class ClassFromFunctions(object):
     """Inherit this class to give yourself a python class that wraps a set of
     functions that together constitute the methods of the class.

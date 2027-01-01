@@ -10,6 +10,10 @@ class BookSession(TestCase):
         self.currency = self.table.lookup('CURRENCY', 'EUR')
 
 class TestBook(BookSession):
+    def test_set_root_account_docstring(self):
+        self.assertEqual(self.book.set_root_account.__doc__,
+                         "Set the root account of this book.")
+
     def test_markclosed(self):
         self.ses.end()
 
