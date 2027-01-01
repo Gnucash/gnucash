@@ -438,15 +438,17 @@ QofSessionImpl::save (QofPercentageFunc percentage_func) noexcept
 {
     if (!qof_book_session_not_saved (m_book)) //Clean book, nothing to do.
         return;
+    save_as (percentage_func);
+}
+
+void
+QofSessionImpl::save_as (QofPercentageFunc percentage_func) noexcept
+{
+    if (qof_book_empty (m_book)) return;
     m_saving = true;
     ENTER ("sess=%p uri=%s", this, m_uri.c_str ());
 
-    /* If there is a backend, the book is dirty, and the backend is reachable
-     * (i.e. we can communicate with it), then synchronize with the backend.  If
-     * we cannot contact the backend (e.g.  because we've gone offline, the
-     * network has crashed, etc.)  then raise an error so that the controlling
-     * dialog can offer the user a chance to save in a different way.
-     */
+    /* Save As must also synchronize a clean book with its new store. */
     if (m_backend)
     {
         /* if invoked as SaveAs(), then backend not yet set */
@@ -627,6 +629,13 @@ qof_session_save (QofSession *session,
 {
     if (!session) return;
     session->save (percentage_func);
+}
+
+void
+qof_session_save_as (QofSession *session, QofPercentageFunc percentage_func)
+{
+    if (!session) return;
+    session->save_as (percentage_func);
 }
 
 void

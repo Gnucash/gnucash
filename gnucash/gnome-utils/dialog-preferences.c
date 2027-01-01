@@ -190,61 +190,6 @@ gnc_account_separator_pref_changed_cb (GtkEntry *entry, GtkWidget *dialog)
 }
 
 
-/** Called when the 'Close' button pressed or preference dialog closes
- *  to check if the account separator is valid.
- *  Offers two choices, to reset separator to original value and exit
- *  or go back to the 'Accounts' page to change separator
- *
- *  @internal
- *
- *  @param dialog the prefs dialog.
- */
-static gboolean
-gnc_account_separator_validate (GtkWidget *dialog)
-{
-    GtkWidget *entry = g_object_get_data (G_OBJECT(dialog), "account-separator");
-    gboolean ret = TRUE;
-    gchar *separator = NULL;
-    gchar *conflict_msg = gnc_account_separator_is_valid (gtk_entry_get_text (GTK_ENTRY(entry)), &separator);
-
-    /* Check if the new separator clashes with existing account names */
-    if (conflict_msg)
-    {
-        GtkWidget   *msg_dialog, *msg_label;
-        GtkBuilder  *builder;
-        gint         response;
-
-        builder = gtk_builder_new ();
-        gnc_builder_add_from_file (builder, "dialog-preferences.glade", "separator_validation_dialog");
-
-        msg_dialog = GTK_WIDGET(gtk_builder_get_object (builder, "separator_validation_dialog"));
-
-        msg_label = GTK_WIDGET(gtk_builder_get_object (builder, "conflict_message"));
-
-        gtk_label_set_text (GTK_LABEL(msg_label), conflict_msg);
-
-        g_object_unref (G_OBJECT(builder));
-        gtk_widget_show_all (msg_dialog);
-
-        response = gtk_dialog_run (GTK_DIALOG(msg_dialog));
-        if (response == GTK_RESPONSE_ACCEPT) // reset to original
-        {
-            gchar *original_sep = g_object_get_data (G_OBJECT(entry), "original_text");
-
-            if (original_sep != NULL)
-                gtk_entry_set_text (GTK_ENTRY(entry), original_sep);
-        }
-        else
-            ret = FALSE;
-
-        g_free (conflict_msg);
-        gtk_widget_destroy (msg_dialog);
-    }
-    g_free (separator);
-    return ret;
-}
-
-
 /** Used to select the 'Accounts' page when the user wants
  *  to return from the account separator validation dialog
  *  to the preference dialog.
@@ -1188,6 +1133,80 @@ gnc_preferences_delete_event_cb (GtkWidget *widget,
     return TRUE;
 }
 
+static void
+gnc_preferences_finish_close (GtkDialog *dialog)
+{
+    gnc_save_window_size (GNC_PREFS_GROUP, GTK_WINDOW(dialog));
+    gnc_unregister_gui_component_by_data (DIALOG_PREFERENCES_CM_CLASS, dialog);
+    gtk_widget_destroy (GTK_WIDGET(dialog));
+}
+
+static void
+separator_warning_destroy_cb (GtkWidget *warning, GtkDialog *dialog)
+{
+    g_object_set_data (G_OBJECT(dialog), "separator-warning", NULL);
+}
+
+static void
+separator_warning_response_cb (GtkDialog *warning, gint response, GtkDialog *dialog)
+{
+    gtk_widget_destroy (GTK_WIDGET(warning));
+    if (response == GTK_RESPONSE_ACCEPT)
+    {
+        GtkEntry *entry = g_object_get_data (G_OBJECT(dialog), "account-separator");
+        const gchar *original_sep = g_object_get_data (G_OBJECT(entry), "original_text");
+
+        if (original_sep)
+            gtk_entry_set_text (entry, original_sep);
+        gnc_preferences_finish_close (dialog);
+    }
+    else
+        gnc_preferences_select_account_page (dialog);
+}
+
+static void
+show_separator_warning (GtkDialog *dialog, const gchar *conflict_msg)
+{
+    g_autoptr(GtkBuilder) builder = gtk_builder_new ();
+    GtkWidget *warning = NULL;
+
+    gboolean loaded = gnc_builder_add_from_file (builder, "dialog-preferences.glade", "separator_validation_dialog");
+    GObject *candidate = gtk_builder_get_object (builder, "separator_validation_dialog");
+    GObject *label = gtk_builder_get_object (builder, "conflict_message");
+
+    if (loaded && GTK_IS_DIALOG(candidate) && GTK_IS_LABEL(label) &&
+        GTK_IS_BUTTON(gtk_dialog_get_widget_for_response (GTK_DIALOG(candidate), GTK_RESPONSE_ACCEPT)) &&
+        GTK_IS_BUTTON(gtk_dialog_get_widget_for_response (GTK_DIALOG(candidate), GTK_RESPONSE_CLOSE)))
+    {
+        warning = GTK_WIDGET(candidate);
+        gtk_label_set_text (GTK_LABEL(label), conflict_msg);
+    }
+    else
+    {
+        /* A failed load can leave windows alive after the builder is released. */
+        g_autoptr(GSList) objects = gtk_builder_get_objects (builder);
+        for (GSList *node = objects; node; node = node->next)
+            if (GTK_IS_WINDOW(node->data))
+                gtk_widget_destroy (GTK_WIDGET(node->data));
+
+        g_warning ("Could not construct the account separator warning dialog");
+        warning = gtk_message_dialog_new (GTK_WINDOW(dialog), 0,
+                                          GTK_MESSAGE_WARNING, GTK_BUTTONS_NONE,
+                                          "%s", conflict_msg);
+        gtk_dialog_add_buttons (GTK_DIALOG(warning), _("_Reset"), GTK_RESPONSE_ACCEPT,
+                                _("_Close"), GTK_RESPONSE_CLOSE, NULL);
+        gtk_dialog_set_default_response (GTK_DIALOG(warning), GTK_RESPONSE_CLOSE);
+    }
+
+    gtk_window_set_transient_for (GTK_WINDOW(warning), GTK_WINDOW(dialog));
+    gtk_window_set_modal (GTK_WINDOW(warning), TRUE);
+    gtk_window_set_destroy_with_parent (GTK_WINDOW(warning), TRUE);
+    g_object_set_data (G_OBJECT(dialog), "separator-warning", warning);
+    g_signal_connect_object (warning, "destroy", G_CALLBACK(separator_warning_destroy_cb), dialog, 0);
+    g_signal_connect_object (warning, "response", G_CALLBACK(separator_warning_response_cb), dialog, 0);
+    gtk_window_present (GTK_WINDOW(warning));
+}
+
 /** Handle a user click on one of the buttons at the bottom of the
  *  preference dialog.  Also handles delete_window events, which have
  *  conveniently converted to a response by GtkDialog.
@@ -1212,16 +1231,23 @@ gnc_preferences_response_cb (GtkDialog *dialog, gint response, GtkDialog *unused
 
     case GTK_RESPONSE_DELETE_EVENT:
     default:
-        if (gnc_account_separator_validate (GTK_WIDGET(dialog)))
+    {
+        GtkWindow *warning = g_object_get_data (G_OBJECT(dialog), "separator-warning");
+        if (warning)
         {
-            gnc_save_window_size (GNC_PREFS_GROUP, GTK_WINDOW(dialog));
-            gnc_unregister_gui_component_by_data (DIALOG_PREFERENCES_CM_CLASS,
-                                                  dialog);
-            gtk_widget_destroy (GTK_WIDGET(dialog));
+            gtk_window_present (warning);
+            return;
         }
+
+        GtkEntry *entry = g_object_get_data (G_OBJECT(dialog), "account-separator");
+        g_autofree gchar *separator = NULL;
+        g_autofree gchar *conflict_msg = gnc_account_separator_is_valid (gtk_entry_get_text (entry), &separator);
+        if (conflict_msg)
+            show_separator_warning (dialog, conflict_msg);
         else
-            gnc_preferences_select_account_page (dialog);
+            gnc_preferences_finish_close (dialog);
         break;
+    }
     }
 }
 

@@ -109,8 +109,10 @@ set (gnome_utils_SOURCES
 )
 
 set(gnome_utils_noinst_HEADERS
+  assistant-xml-encoding-private.h
   dialog-tax-table.h
   dialog-options.hpp
+  dialog-userpass-private.h
   gnc-autosave.h
   gnc-gobject-utils.h
   gnc-gtk-utils.h

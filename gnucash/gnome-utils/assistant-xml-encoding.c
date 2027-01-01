@@ -25,6 +25,7 @@
 
 #include "TransLog.h"
 #include "assistant-xml-encoding.h"
+#include "assistant-xml-encoding-private.h"
 #include "dialog-utils.h"
 #include "gnc-backend-xml.h"
 #include "gnc-component-manager.h"
@@ -63,6 +64,10 @@ typedef struct
 {
     GtkWidget *assistant;               /* assistant */
     gboolean  canceled;                 /* we are canceled */
+    gboolean  confirmed;
+    GMainLoop *owned_loop;               /* only for the guarded caller */
+    GSourceFunc can_continue;
+    gpointer continuation_data;
     GtkWidget *default_encoding_combo;  /* top combo on conversion page */
     GtkWidget *default_encoding_hbox;   /* Encoding Hbox */
     GtkWidget *summary_label;           /* label on conversion page */
@@ -152,7 +157,7 @@ static void gxi_session_destroy (GncXmlImportData *data);
 static void gxi_check_file (GncXmlImportData *data);
 static void gxi_sort_ambiguous_list (GncXmlImportData *data);
 static gboolean gxi_parse_file (GncXmlImportData *data);
-static gboolean gxi_save_file (GncXmlImportData *data);
+static gboolean gxi_save_file (GncXmlImportData *data, GSourceFunc can_write, gpointer user_data);
 static void gxi_update_progress_bar (const gchar *message, double percentage);
 static void gxi_update_default_enc_combo (GncXmlImportData *data);
 static void gxi_update_summary_label (GncXmlImportData *data);
@@ -245,6 +250,12 @@ static guint n_system_encodings = G_N_ELEMENTS (system_encodings);
 void gxi_prepare_cb (GtkAssistant  *assistant, GtkWidget *page,
                      GncXmlImportData  *data)
 {
+    if (data->can_continue && !data->can_continue (data->continuation_data))
+    {
+        data->canceled = TRUE;
+        g_main_loop_quit (data->owned_loop);
+        return;
+    }
     switch (gtk_assistant_get_current_page(assistant))
     {
     case 1:
@@ -261,7 +272,13 @@ void gxi_prepare_cb (GtkAssistant  *assistant, GtkWidget *page,
 void
 gxi_finish_cb (GtkAssistant *assistant, GncXmlImportData *data)
 {
-    gtk_main_quit();
+    if (data->owned_loop)
+    {
+        data->confirmed = data->can_continue (data->continuation_data);
+        g_main_loop_quit (data->owned_loop);
+    }
+    else
+        gtk_main_quit ();
 }
 
 static void
@@ -283,7 +300,19 @@ gxi_cancel_cb (GtkAssistant *gtkassistant, GncXmlImportData *data)
     gnc_suspend_gui_refresh ();
     data->canceled = TRUE;
     gnc_resume_gui_refresh ();
-    gtk_main_quit();
+    if (data->owned_loop)
+        g_main_loop_quit (data->owned_loop);
+    else
+        gtk_main_quit ();
+}
+
+static void
+gxi_owned_assistant_destroyed (GtkWidget *assistant, GncXmlImportData *data)
+{
+    data->assistant = NULL;
+    data->string_box = NULL;
+    data->canceled = TRUE;
+    g_main_loop_quit (data->owned_loop);
 }
 
 /***************************************************/
@@ -291,10 +320,18 @@ gxi_cancel_cb (GtkAssistant *gtkassistant, GncXmlImportData *data)
 gboolean
 gnc_xml_convert_single_file (const gchar *filename)
 {
+    return gnc_xml_convert_single_file_guarded (filename, NULL, NULL, NULL);
+}
+
+gboolean
+gnc_xml_convert_single_file_guarded (const gchar *filename, GtkWindow *owner,
+                                     GSourceFunc can_write, gpointer user_data)
+{
+    g_autoptr(GMainLoop) owned_loop = NULL;
     GncXmlImportData *data;
     GtkWidget *widget;
     GtkBuilder *builder;
-    gboolean success;
+    gboolean success = FALSE;
 
     data = g_new0 (GncXmlImportData, 1);
     data->filename = gnc_uri_get_path (filename);
@@ -303,15 +340,19 @@ gnc_xml_convert_single_file (const gchar *filename)
     /* gather ambiguous info */
     gxi_check_file (data);
     if (data->n_impossible == -1)
+    {
+        if (can_write)
+            goto done;
         return FALSE;
+    }
 
     if (!g_hash_table_size (data->ambiguous_ht))
     {
         /* no ambiguous strings */
         success = gxi_parse_file (data) &&
-                  gxi_save_file (data);
-
-        gxi_data_destroy (data);
+                  gxi_save_file (data, can_write, user_data);
+        if (!can_write)
+            gxi_data_destroy (data);
     }
     else
     {
@@ -319,6 +360,22 @@ gnc_xml_convert_single_file (const gchar *filename)
         builder = gtk_builder_new();
         gnc_builder_add_from_file  (builder , "assistant-xml-encoding.glade", "assistant_xml_encoding");
         data->assistant = GTK_WIDGET(gtk_builder_get_object (builder, "assistant_xml_encoding"));
+        if (can_write)
+        {
+            if (!data->assistant)
+            {
+                g_object_unref (builder);
+                goto done;
+            }
+            owned_loop = g_main_loop_new (NULL, FALSE);
+            data->owned_loop = owned_loop;
+            data->can_continue = can_write;
+            data->continuation_data = user_data;
+            gtk_window_set_transient_for (GTK_WINDOW (data->assistant), owner);
+            gtk_window_set_modal (GTK_WINDOW (data->assistant), TRUE);
+            gtk_window_set_destroy_with_parent (GTK_WINDOW (data->assistant), TRUE);
+            g_signal_connect (data->assistant, "destroy", G_CALLBACK (gxi_owned_assistant_destroyed), data);
+        }
 
         /* Enable buttons on all pages. */
         gtk_assistant_set_page_complete (GTK_ASSISTANT (data->assistant),
@@ -352,20 +409,31 @@ gnc_xml_convert_single_file (const gchar *filename)
 
         gtk_widget_show_all (data->assistant);
 
-        gxi_update_default_enc_combo (data);
-        gxi_update_string_box (data);
+        if (data->assistant)
+        {
+            gxi_update_default_enc_combo (data);
+            gxi_update_string_box (data);
+        }
 
-        g_object_unref(G_OBJECT(builder));
+        g_object_unref (builder);
 
-        /* This won't return until the assistant is finished */
-        gtk_main();
-
-        if (data->canceled)
-            success = FALSE;
+        /* The owned loop can be quit even while the encoding editor has its
+         * own dialog loop. Destroy-with-parent also unwinds that dialog. */
+        if (owned_loop)
+        {
+            if (!data->canceled && !data->confirmed)
+                g_main_loop_run (owned_loop);
+            success = !data->canceled && data->confirmed && data->session &&
+                gxi_save_file (data, can_write, user_data);
+        }
         else
-            success = gxi_save_file (data);
+        {
+            gtk_main ();
+            success = !data->canceled && gxi_save_file (data, NULL, NULL);
+        }
     }
 
+done:
     /* destroy all the data variables */
     gxi_data_destroy (data);
     g_free (data);
@@ -1126,7 +1194,8 @@ cleanup_parse_file:
         g_hash_table_destroy (data->subst);
         data->subst = NULL;
     }
-    if (message)
+    if (message && (!data->can_continue ||
+                    (!data->canceled && data->can_continue (data->continuation_data))))
     {
         gnc_error_dialog (GTK_WINDOW (data->assistant), "%s", message);
     }
@@ -1137,13 +1206,23 @@ cleanup_parse_file:
 }
 
 static gboolean
-gxi_save_file (GncXmlImportData *data)
+gxi_save_file (GncXmlImportData *data, GSourceFunc can_write, gpointer user_data)
 {
     QofBackendError io_err;
     g_return_val_if_fail (data && data->session, FALSE);
 
+    if (can_write && !can_write (user_data))
+        return FALSE;
     gxi_update_progress_bar (_("Writing file…"), 0.0);
-    qof_session_save (data->session, gxi_update_progress_bar);
+    if (can_write && (data->canceled || !can_write (user_data)))
+    {
+        gxi_update_progress_bar (NULL, -1.0);
+        return FALSE;
+    }
+
+    /* GTK progress emits signals during serialization, after authorization
+     * but before the backend replaces the file. */
+    qof_session_save (data->session, can_write ? NULL : gxi_update_progress_bar);
     gxi_update_progress_bar (NULL, -1.0);
 
     io_err = qof_session_get_error (data->session);
@@ -1190,6 +1269,8 @@ gxi_edit_encodings_clicked_cb (GtkButton *button, GncXmlImportData *data)
     gtk_builder_connect_signals_full (builder, gnc_builder_connect_full_func, data);
 
     gtk_window_set_transient_for (GTK_WINDOW (dialog), GTK_WINDOW (data->assistant));
+    if (data->owned_loop)
+        gtk_window_set_destroy_with_parent (GTK_WINDOW (dialog), TRUE);
 
     data->available_encs_view = GTK_TREE_VIEW (gtk_builder_get_object (builder, "available_encs_view"));
 
@@ -1258,7 +1339,8 @@ gxi_edit_encodings_clicked_cb (GtkButton *button, GncXmlImportData *data)
 
     /* run the dialog */
     encodings_bak = g_list_copy (data->encodings);
-    if (gtk_dialog_run (GTK_DIALOG (dialog)) == GTK_RESPONSE_OK)
+    if (gtk_dialog_run (GTK_DIALOG (dialog)) == GTK_RESPONSE_OK &&
+        (!data->owned_loop || !data->canceled))
     {
         g_list_free (encodings_bak);
         if (data->encodings && !g_list_find (data->encodings,
@@ -1279,9 +1361,11 @@ gxi_edit_encodings_clicked_cb (GtkButton *button, GncXmlImportData *data)
         g_list_free (data->encodings);
         data->encodings = encodings_bak;
     }
-    g_object_unref(G_OBJECT(builder));
-
-    gtk_widget_destroy (dialog);
+    if (data->owned_loop)
+        gtk_widget_destroy (dialog);
+    g_object_unref (builder);
+    if (!data->owned_loop)
+        gtk_widget_destroy (dialog);
     data->encodings_dialog = NULL;
 }
 

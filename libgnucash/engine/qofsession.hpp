@@ -45,6 +45,7 @@ struct QofSessionImpl
     void ensure_all_data_loaded () noexcept;
     void load (QofPercentageFunc) noexcept;
     void save (QofPercentageFunc) noexcept;
+    void save_as (QofPercentageFunc) noexcept;
     void safe_save (QofPercentageFunc) noexcept;
     bool save_in_progress () const noexcept;
     bool export_session (QofSessionImpl & real_session, QofPercentageFunc) noexcept;

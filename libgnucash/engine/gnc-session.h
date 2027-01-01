@@ -27,6 +27,14 @@ void gnc_clear_current_session(void);
 void gnc_set_current_session (QofSession *session);
 gboolean gnc_current_session_exist(void);
 
+/** Return the current-session generation without creating a session.
+ *  It changes whenever the current session is installed or cleared.
+ */
+guint64 gnc_get_current_session_generation (void);
+
+/** Detach and transfer ownership of the current session, without destroying it. */
+QofSession *gnc_steal_current_session (void);
+
 #ifdef __cplusplus
 }
 #endif

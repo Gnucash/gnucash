@@ -64,6 +64,26 @@ void gnc_keyring_set_password ( const gchar *access_method,
                                 const gchar *user,
                                 const gchar* password );
 
+/** Look up a password using the current and legacy key formats without
+ *  storing, clearing or migrating entries, or showing a GnuCash prompt.
+ *  The platform keystore may present its own unlock UI. This does not use
+ *  the legacy dummy-write unlock workaround; NULL is not proof the entry
+ *  does not exist. The regular synchronous getter is unchanged.
+ *
+ *  @param access_method Service type (for example, mysql or postgres).
+ *  @param server Server to connect to.
+ *  @param port Service port, or 0 if not specified.
+ *  @param service Database name or path.
+ *  @param user Nonempty user name; never look up arbitrary users.
+ *  @return Newly allocated password (free with g_free), or NULL on miss,
+ *          unavailable keyring, incomplete identity or lookup failure.
+ */
+gchar *gnc_keyring_lookup_password (const gchar *access_method,
+                                    const gchar *server,
+                                    guint32 port,
+                                    const gchar *service,
+                                    const gchar *user);
+
 /** Attempt to retrieve a password to connect to
  *  a remote service. This is deliberately generic: the remote
  *  service can be a database, website, anything.

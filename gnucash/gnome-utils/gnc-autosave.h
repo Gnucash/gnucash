@@ -31,8 +31,16 @@ extern "C" {
     QofBook changed its dirty state. */
 void gnc_autosave_dirty_handler (QofBook *book, gboolean dirty);
 
-/** Removes any still existing autosave timer from the event loop. */
+/** Cancels any pending autosave timer or confirmation for the book. */
 void gnc_autosave_remove_timer(QofBook *book);
+
+/** Pause the book's autosave, taking ownership only on TRUE. */
+gboolean gnc_autosave_pause(QofBook *book);
+/** Release an owned pause and optionally rearm its pending work. */
+void gnc_autosave_resume(QofBook *book, gboolean reschedule);
+
+/** Whether the current book has a pending autosave question, not a write. */
+gboolean gnc_autosave_confirmation_active (void);
 
 #ifdef __cplusplus
 }

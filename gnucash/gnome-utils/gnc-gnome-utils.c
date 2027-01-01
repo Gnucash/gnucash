@@ -725,8 +725,8 @@ gnc_gui_destroy (void)
     gnc_extensions_shutdown ();
 }
 
-static void
-gnc_gui_shutdown (void)
+void
+gnc_ui_shutdown (void)
 {
 //    gchar *map;
 
@@ -736,6 +736,7 @@ gnc_gui_shutdown (void)
 //        map = gnc_build_userdata_path(ACCEL_MAP_NAME);
 //        gtk_accel_map_save(map);
 //        g_free(map);
+        gnc_hook_run (HOOK_UI_SHUTDOWN, NULL);
         gnc_component_manager_shutdown ();
         gtk_main_quit();
     }
@@ -752,10 +753,7 @@ gnc_shutdown (int exit_status)
         if (!gnome_is_terminating)
         {
             if (gnc_file_query_save (gnc_ui_get_main_window (NULL), FALSE))
-            {
-                gnc_hook_run(HOOK_UI_SHUTDOWN, NULL);
-                gnc_gui_shutdown();
-            }
+                gnc_ui_shutdown ();
         }
     }
     else

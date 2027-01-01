@@ -260,6 +260,12 @@ QofBackend * qof_session_get_backend(const QofSession *session);
 void     qof_session_save (QofSession *session,
                            QofPercentageFunc percentage_func);
 
+/** Write a non-empty book to a new store after qof_session_swap_data(),
+ *  even if it has no unsaved changes. Do not mark the book dirty to do so.
+ */
+void     qof_session_save_as (QofSession *session,
+                              QofPercentageFunc percentage_func);
+
 /**
  * A special version of save used in the sql backend which moves the
  * existing tables aside, then saves everything to new tables, then

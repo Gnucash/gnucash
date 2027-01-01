@@ -161,6 +161,14 @@ void gnc_main_window_foreach_page (GncMainWindowPageFunc fn,
  */
 GncPluginPage *gnc_main_window_get_current_page (GncMainWindow *window);
 
+/** During an authorized book switch, exempt the given window from automatic
+ * closure when its last page is removed. Pass NULL after old-book teardown.
+ * Explicit window destruction is unaffected. */
+void gnc_main_window_set_book_switch_owner (GncMainWindow *window);
+
+/** True if a mapped, non-quitting main window can display a recovered book. */
+gboolean gnc_main_window_has_book_switch_survivor (void);
+
 /** Update the name of the page in the main window.
  *
  *  @param page The page to be updated.
@@ -446,6 +454,15 @@ gboolean gnc_main_window_is_restoring_pages (GncMainWindow *window);
  *  @return TRUE if window is quitting
  */
 gboolean gnc_main_window_is_quitting (GncMainWindow *window);
+
+/** Record the outcome of a complete save request for a pending Quit. */
+void gnc_main_window_save_completed (QofBook *book, gboolean saved, gboolean was_dirty);
+
+/** Whether a main-window Close or Quit request is being handled. */
+gboolean gnc_main_window_close_request_active (void);
+
+/** True while a secondary-window close owns the shared book. */
+gboolean gnc_main_window_secondary_close_active (void);
 
 /** Save the persistent state of all windows.
  *

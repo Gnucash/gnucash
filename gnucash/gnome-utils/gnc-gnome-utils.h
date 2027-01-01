@@ -96,6 +96,9 @@ GdkPixbuf * gnc_gnome_get_gdkpixbuf (const char *name);
  */
 void gnc_shutdown (int exit_status);
 
+/** @internal Finish UI shutdown after the caller has resolved unsaved changes. */
+void gnc_ui_shutdown (void);
+
 
 /** Initialize the gnucash gui */
 GncMainWindow *gnc_gui_init (void);

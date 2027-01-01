@@ -30,6 +30,7 @@
 #include "dialog-utils.h"
 #include "dialog-file-access.h"
 #include "gnc-file.h"
+#include "gnc-main-window.h"
 #include "gnc-plugin-file-history.h"
 #include "gnc-session.h"
 
@@ -49,6 +50,11 @@ typedef struct FileAccessWindow
 {
     /* Parts of the dialog */
     int type;
+    gboolean responding;
+    gboolean destroyed;
+    GtkWindow *open_parent;
+    GWeakRef open_book;
+    guint64 open_generation;
 
     GtkWidget           *dialog;
     GtkWidget           *frame_file;
@@ -124,6 +130,44 @@ gnc_ui_file_access_file_activated_cb( GtkFileChooser *chooser, FileAccessWindow 
     gnc_ui_file_access_response_cb( GTK_DIALOG(faw->dialog), GTK_RESPONSE_OK, NULL );
 }
 
+static void
+file_access_release_request (FileAccessWindow *faw)
+{
+    if (faw->type == FILE_ACCESS_OPEN)
+        gnc_file_open_request_end ();
+    else if (faw->type == FILE_ACCESS_SAVE_AS)
+        gnc_file_save_request_leave ();
+}
+
+static void
+file_access_destroyed (GtkWidget *widget G_GNUC_UNUSED, FileAccessWindow *faw)
+{
+    faw->destroyed = TRUE;
+    if (!faw->responding)
+        file_access_release_request (faw);
+}
+
+static QofBook *
+file_access_current_book (void)
+{
+    return gnc_current_session_exist () ? qof_session_get_book (gnc_get_current_session ()) : NULL;
+}
+
+static gboolean
+file_access_open_is_current (FileAccessWindow *faw)
+{
+    GtkWindow *parent = gtk_window_get_transient_for (GTK_WINDOW (faw->dialog));
+    if (!gnc_file_open_request_active () || gnc_main_window_close_request_active () ||
+        gnc_file_save_request_active () ||
+        parent != faw->open_parent || (parent && gtk_widget_in_destruction (GTK_WIDGET (parent))) ||
+        faw->open_generation != gnc_get_current_session_generation ())
+        return FALSE;
+
+    g_autoptr(GObject) original = g_weak_ref_get (&faw->open_book);
+    QofBook *current = file_access_current_book ();
+    return original == (GObject *) current && (!current || !qof_book_shutting_down (current));
+}
+
 void
 gnc_ui_file_access_response_cb(GtkDialog *dialog, gint response, GtkDialog *unused)
 {
@@ -134,6 +178,9 @@ gnc_ui_file_access_response_cb(GtkDialog *dialog, gint response, GtkDialog *unus
 
     faw = g_object_get_data( G_OBJECT(dialog), "FileAccessWindow" );
     g_return_if_fail( faw != NULL );
+    if (faw->responding || faw->destroyed)
+        return;
+    g_autoptr(GtkDialog) keep_dialog = g_object_ref (dialog);
 
     switch ( response )
     {
@@ -142,6 +189,9 @@ gnc_ui_file_access_response_cb(GtkDialog *dialog, gint response, GtkDialog *unus
         break;
 
     case GTK_RESPONSE_OK:
+        if (faw->type == FILE_ACCESS_OPEN && !file_access_open_is_current (faw))
+            break;
+
         url = geturl( faw );
         if ( url == NULL )
         {
@@ -155,12 +205,13 @@ gnc_ui_file_access_response_cb(GtkDialog *dialog, gint response, GtkDialog *unus
                 return;
             }
         }
+        faw->responding = TRUE;
         if ( faw->type == FILE_ACCESS_OPEN )
         {
             gboolean open_readonly = faw->readonly_checkbutton
                                      ? gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(faw->readonly_checkbutton))
                                      : FALSE;
-            gnc_file_open_file (GTK_WINDOW(dialog), url, open_readonly);
+            gnc_file_open_file_in_request (GTK_WINDOW(dialog), url, open_readonly);
         }
         else if ( faw->type == FILE_ACCESS_SAVE_AS )
         {
@@ -183,7 +234,13 @@ gnc_ui_file_access_response_cb(GtkDialog *dialog, gint response, GtkDialog *unus
 
     if ( response != GTK_RESPONSE_HELP )
     {
-        gtk_widget_destroy( GTK_WIDGET(dialog) );
+        if (!faw->destroyed)
+            gtk_widget_destroy (GTK_WIDGET (dialog));
+        if (faw->responding)
+        {
+            faw->responding = FALSE;
+            file_access_release_request (faw);
+        }
     }
 }
 
@@ -274,6 +331,8 @@ get_default_database( void )
 
 static void free_file_access_window (FileAccessWindow *faw)
 {
+    if (faw->type == FILE_ACCESS_OPEN)
+        g_weak_ref_clear (&faw->open_book);
     g_free (faw->starting_dir);
     g_free (faw);
 }
@@ -309,12 +368,28 @@ gnc_ui_file_access (GtkWindow *parent, int type)
 
     faw->type = type;
     faw->starting_dir = NULL;
+    if (type == FILE_ACCESS_OPEN)
+    {
+        faw->open_parent = parent;
+        g_weak_ref_init (&faw->open_book, (GObject *) file_access_current_book ());
+        faw->open_generation = gnc_get_current_session_generation ();
+    }
 
     /* Open the dialog */
     builder = gtk_builder_new();
     gnc_builder_add_from_file (builder, "dialog-file-access.glade", "file_access_dialog" );
     faw->dialog = GTK_WIDGET(gtk_builder_get_object (builder, "file_access_dialog" ));
+    if (!faw->dialog)
+    {
+        file_access_release_request (faw);
+        free_file_access_window (faw);
+        g_object_unref (builder);
+        return;
+    }
     gtk_window_set_transient_for (GTK_WINDOW (faw->dialog), parent);
+    if (type != FILE_ACCESS_EXPORT)
+        gtk_window_set_destroy_with_parent (GTK_WINDOW (faw->dialog), TRUE);
+    g_signal_connect (faw->dialog, "destroy", G_CALLBACK (file_access_destroyed), faw);
     g_object_set_data_full (G_OBJECT(faw->dialog), "FileAccessWindow", faw,
                             (GDestroyNotify)free_file_access_window);
 
@@ -497,6 +572,19 @@ gnc_ui_file_access (GtkWindow *parent, int type)
 void
 gnc_ui_file_access_for_open (GtkWindow *parent)
 {
+    if (!gnc_file_open_request_begin ())
+        return;
+    g_autoptr(GtkWindow) owner = parent ? g_object_ref (parent) : NULL;
+    guint64 generation = gnc_get_current_session_generation ();
+    QofBook *book = file_access_current_book ();
+    if (!gnc_main_window_all_finish_pending () ||
+        generation != gnc_get_current_session_generation () || book != file_access_current_book () ||
+        (owner && !gtk_widget_get_realized (GTK_WIDGET (owner))))
+    {
+        gnc_file_open_request_end ();
+        return;
+    }
+    gnc_account_reset_convert_bayes_to_flat ();
     gnc_ui_file_access (parent, FILE_ACCESS_OPEN);
 }
 
@@ -504,6 +592,9 @@ gnc_ui_file_access_for_open (GtkWindow *parent)
 void
 gnc_ui_file_access_for_save_as (GtkWindow *parent)
 {
+    if (gnc_file_open_request_active () || gnc_main_window_secondary_close_active ())
+        return;
+    gnc_file_save_request_enter ();
     gnc_ui_file_access (parent, FILE_ACCESS_SAVE_AS);
 }
 
