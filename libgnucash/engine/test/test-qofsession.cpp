@@ -116,9 +116,43 @@ TEST (QofSessionTest, swap_books)
     QofBook * b1 {s1.get_book ()};
     QofBook * b2 {s2.get_book ()};
     ASSERT_NE (b1, b2);
+    auto backend1 = s1.get_backend ();
+    auto backend2 = s2.get_backend ();
+    EXPECT_NE (backend1, nullptr);
+    EXPECT_NE (backend2, nullptr);
+    EXPECT_NE (backend1, backend2);
+    qof_book_set_backend (b1, backend1);
+    qof_book_set_backend (b2, backend2);
+    qof_book_mark_readonly (b1);
+
     s1.swap_books (s2);
     EXPECT_EQ (s1.get_book (), b2);
     EXPECT_EQ (s2.get_book (), b1);
+    EXPECT_EQ (qof_book_get_backend (b2), backend1);
+    EXPECT_EQ (qof_book_get_backend (b1), backend2);
+    EXPECT_TRUE (qof_book_is_readonly (b2));
+    EXPECT_FALSE (qof_book_is_readonly (b1));
+    qof_backend_unregister_all_providers ();
+}
+
+TEST (QofSessionTest, swap_with_bookless_session)
+{
+    qof_backend_register_provider (get_provider ());
+    QofSession source(qof_book_new());
+    source.begin ("book1", SESSION_NORMAL_OPEN);
+    QofSession target(nullptr);
+    target.begin ("book2", SESSION_NEW_STORE);
+    auto book = source.get_book ();
+    qof_book_set_backend (book, source.get_backend ());
+    EXPECT_NE (source.get_backend (), nullptr);
+    EXPECT_NE (target.get_backend (), nullptr);
+
+    source.swap_books (target);
+    EXPECT_EQ (target.get_book (), book);
+    EXPECT_EQ (qof_book_get_backend (book), target.get_backend ());
+    target.swap_books (source);
+    EXPECT_EQ (source.get_book (), book);
+    EXPECT_EQ (qof_book_get_backend (book), source.get_backend ());
     qof_backend_unregister_all_providers ();
 }
 

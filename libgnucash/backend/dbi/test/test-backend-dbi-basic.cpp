@@ -444,6 +444,50 @@ test_dbi_store_and_reload (Fixture* fixture, gconstpointer pData)
 }
 
 static void
+test_dbi_edit_after_save_as_rollback (Fixture* fixture, gconstpointer)
+{
+    auto store = qof_session_new (qof_book_new ());
+    qof_session_begin (store, fixture->filename, SESSION_NEW_OVERWRITE);
+    g_assert_cmpint (qof_session_get_error (store), ==, ERR_BACKEND_NO_ERR);
+    qof_session_swap_data (fixture->session, store);
+    qof_book_mark_session_dirty (qof_session_get_book (store));
+    qof_session_save (store, nullptr);
+    g_assert_cmpint (qof_session_get_error (store), ==, ERR_BACKEND_NO_ERR);
+    qof_session_end (store);
+    qof_session_destroy (store);
+
+    auto session = fixture->session;
+    qof_session_begin (session, fixture->filename, SESSION_NORMAL_OPEN);
+    g_assert_cmpint (qof_session_get_error (session), ==, ERR_BACKEND_NO_ERR);
+    qof_session_load (session, nullptr);
+    g_assert_cmpint (qof_session_get_error (session), ==, ERR_BACKEND_NO_ERR);
+
+    // A failed Save As returns the book from a previously bookless session.
+    auto target = qof_session_new (nullptr);
+    qof_session_swap_data (session, target);
+    qof_session_swap_data (target, session);
+    qof_session_destroy (target);
+
+    auto root = gnc_book_get_root_account (qof_session_get_book (session));
+    auto account = gnc_account_lookup_by_name (root, "Bank 1");
+    g_assert_nonnull (account);
+    xaccAccountSetName (account, "Renamed");
+
+    // SQLite must commit the edit without another session save.
+    auto reader = qof_session_new (qof_book_new ());
+    qof_session_begin (reader, fixture->filename, SESSION_READ_ONLY);
+    g_assert_cmpint (qof_session_get_error (reader), ==, ERR_BACKEND_NO_ERR);
+    qof_session_load (reader, nullptr);
+    g_assert_cmpint (qof_session_get_error (reader), ==, ERR_BACKEND_NO_ERR);
+    auto stored = xaccAccountLookup (xaccAccountGetGUID (account),
+                                     qof_session_get_book (reader));
+    g_assert_nonnull (stored);
+    g_assert_cmpstr (xaccAccountGetName (stored), ==, "Renamed");
+    qof_session_end (reader);
+    qof_session_destroy (reader);
+}
+
+static void
 test_dbi_new_store_end_releases_lock (Fixture* fixture, gconstpointer pData)
 {
     const gchar* url = (const gchar*)pData;
@@ -817,6 +861,9 @@ create_dbi_test_suite (const char* dbm_name, const char* url)
     auto subsuite = g_strdup_printf ("%s/%s", suitename, dbm_name);
     GNC_TEST_ADD (subsuite, "store_and_reload", Fixture, url, setup,
                   test_dbi_store_and_reload, teardown);
+    if (g_strcmp0 (dbm_name, "sqlite3") == 0)
+        GNC_TEST_ADD (subsuite, "edit_after_save_as_rollback", Fixture, url,
+                      setup_memory, test_dbi_edit_after_save_as_rollback, teardown);
     GNC_TEST_ADD (subsuite, "new_store_end_releases_lock", Fixture, url,
                   setup_memory, test_dbi_new_store_end_releases_lock, teardown);
     GNC_TEST_ADD (subsuite, "reparent_split_keeps_slots", Fixture, url,
