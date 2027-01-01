@@ -32,6 +32,7 @@
 static QofBook * exported_book {nullptr};
 static bool safe_sync_called {false};
 static bool sync_called {false};
+static bool sync_error {false};
 static bool load_error {true};
 static bool data_loaded {false};
 
@@ -79,6 +80,8 @@ void QofSessionMockBackend::safe_sync (QofBook *)
 void QofSessionMockBackend::sync (QofBook *)
 {
     sync_called = true;
+    if (sync_error)
+        set_error (ERR_FILEIO_WRITE_ERROR);
 }
 
 void QofSessionMockBackend::export_coa(QofBook * book)
@@ -216,6 +219,42 @@ TEST (QofSessionTest, save)
     qof_book_mark_session_dirty (s.get_book ());
     s.save (nullptr);
     EXPECT_EQ (sync_called, true);
+    qof_backend_unregister_all_providers ();
+    sync_called = false;
+    load_error = true;
+}
+
+TEST (QofSessionTest, save_as_clean_book)
+{
+    qof_backend_register_provider (get_provider ());
+    bool marked_dirty = false;
+    QofSession s(qof_book_new());
+    s.begin ("book1", SESSION_NORMAL_OPEN);
+    load_error = false;
+    s.load (nullptr);
+    auto book = s.get_book ();
+    qof_book_mark_session_saved (book);
+    EXPECT_FALSE (qof_book_empty (book));
+    sync_called = false;
+    qof_session_save (&s, nullptr);
+    EXPECT_FALSE (sync_called);
+
+    qof_book_set_dirty_cb (book, [](QofBook*, gboolean dirty, gpointer data) {
+        if (dirty)
+            *static_cast<bool*>(data) = true;
+    }, &marked_dirty);
+    QofSession target(nullptr);
+    target.begin ("book2", SESSION_NEW_STORE);
+    qof_session_swap_data (&s, &target);
+    sync_error = true;
+    qof_session_save_as (&target, nullptr);
+    sync_error = false;
+    EXPECT_TRUE (sync_called);
+    EXPECT_EQ (target.get_error (), ERR_FILEIO_WRITE_ERROR);
+    qof_session_swap_data (&target, &s);
+    EXPECT_EQ (s.get_book (), book);
+    EXPECT_FALSE (marked_dirty);
+    EXPECT_FALSE (qof_book_session_not_saved (book));
     qof_backend_unregister_all_providers ();
     sync_called = false;
     load_error = true;

@@ -2560,9 +2560,6 @@ do_save_file_as (GtkWindow *parent, const char *filename, SaveQuery *query)
 
     if (!save_query_can_write (query, session))
         goto abort_save_as;
-    qof_book_mark_session_dirty (qof_session_get_book (session));
-    if (!save_query_can_write (query, session))
-        goto abort_save_as;
 
     /* Prevent race condition between swapping the contents of the two
      * sessions, and actually installing the new session as the current
@@ -2578,7 +2575,7 @@ do_save_file_as (GtkWindow *parent, const char *filename, SaveQuery *query)
 
     /* The selected action owns its continuation, not just the chooser. Do
      * not reenter GTK while the backend writes with the book between sessions. */
-    qof_session_save (new_session, native ? NULL : gnc_window_show_progress);
+    qof_session_save_as (new_session, native ? NULL : gnc_window_show_progress);
     if (!native)
     {
         gnc_window_show_progress (NULL, -1.0);
