@@ -502,6 +502,8 @@ void qof_book_set_string_option(QofBook* book, const char* opt_name, const char*
     SET_ENUM("QOF-LOG-MESSAGE");
     SET_ENUM("QOF-LOG-INFO");
 
+    SET_ENUM("QOF-STRING-SORT-LOCALE");
+
     SET_ENUM("QOF-NUMERIC-MATCH-ANY");
     SET_ENUM("QOF-NUMERIC-MATCH-CREDIT");
     SET_ENUM("QOF-NUMERIC-MATCH-DEBIT");

@@ -28,6 +28,7 @@
 #include <stdlib.h>
 
 #include "gnc-glib-utils.h"
+#include "gnc-unicode.h"
 #include "qof.h"
 #include "qofquerycore-p.h"
 
@@ -202,6 +203,12 @@ string_compare_func (gpointer a, gpointer b, gint options,
 
     if (options == QOF_STRING_MATCH_CASEINSENSITIVE)
         return safe_strcasecmp (s1, s2);
+
+    if (options == QOF_STRING_SORT_LOCALE)
+    {
+        auto res = gnc_unicode_compare_accented_case_sensitive (s1 ? s1 : "", s2 ? s2 : "");
+        if (res != -99) return res;
+    }
 
     return g_strcmp0 (s1, s2);
 }

@@ -32,55 +32,49 @@
 
 constexpr const char *logdomain{"gnc.locale"};
 
-enum class CompareStrength {
-  PRIMARY,
-  SECONDARY,
-  TERTIARY,
-  QUATERNARY,
-  IDENTICAL
-};
-
-static void
-collator_set_strength(icu::Collator* collator, CompareStrength strength)
+static const icu::Locale&
+compare_locale()
 {
-    switch (strength)
+    static const icu::Locale locale = []
     {
-        case CompareStrength::PRIMARY:
-            collator->setStrength(icu::Collator::PRIMARY);
-            break;
-        case CompareStrength::SECONDARY:
-            collator->setStrength(icu::Collator::SECONDARY);
-            break;
-        case CompareStrength::TERTIARY:
-            collator->setStrength(icu::Collator::TERTIARY);
-            break;
-        case CompareStrength::QUATERNARY:
-            collator->setStrength(icu::Collator::QUATERNARY);
-            break;
-        case CompareStrength::IDENTICAL:
-            collator->setStrength(icu::Collator::IDENTICAL);
-            break;
+        std::unique_ptr<gchar, decltype(&g_free)> name{gnc_locale_name(), g_free};
+        return icu::Locale{name.get()};
+    }();
+    return locale;
+}
+
+static std::unique_ptr<icu::RuleBasedCollator>
+make_collator(icu::Collator::ECollationStrength strength)
+{
+    UErrorCode status{U_ZERO_ERROR};
+    std::unique_ptr<icu::Collator> coll{
+        icu::Collator::createInstance(compare_locale(), status)};
+    auto* rules = dynamic_cast<icu::RuleBasedCollator*>(coll.get());
+    if (U_FAILURE(status) || !rules)
+    {
+        g_log(logdomain, G_LOG_LEVEL_ERROR,
+              "Failed to create collator for locale %s: %s",
+              compare_locale().getName(),
+              U_FAILURE(status) ? u_errorName(status) : "Expected a RuleBasedCollator");
+        return nullptr;
     }
+    rules->setStrength(strength);
+    coll.release();
+    return std::unique_ptr<icu::RuleBasedCollator>{rules};
 }
 
 static bool
-unicode_has_substring_internal(const char* needle, const char* haystack,
-                       int* position, int* length,
-                       CompareStrength strength)
+unicode_has_substring_internal(icu::RuleBasedCollator* coll,
+                               const char* needle, const char* haystack,
+                               int* position, int* length)
 {
+    if (!coll)
+        return false;
+
     UErrorCode status{U_ZERO_ERROR};
-    auto locale{gnc_locale_name()};
     auto u_needle{icu::UnicodeString::fromUTF8(needle)};
     auto u_haystack{icu::UnicodeString::fromUTF8(haystack)};
-    icu::StringSearch search(u_needle, u_haystack, locale, nullptr, status);
-    g_free(locale);
-
-    if (U_SUCCESS(status))
-    {
-        auto collator = search.getCollator();
-        collator_set_strength(collator, strength);
-        search.reset();
-    }
+    icu::StringSearch search(u_needle, u_haystack, coll, nullptr, status);
 
     if (U_FAILURE(status))
     {
@@ -121,8 +115,8 @@ gnc_unicode_has_substring_base_chars(const char* needle,
                                      int* position,
                                      int* length)
 {
-    return unicode_has_substring_internal(needle, haystack, position, length,
-                                          CompareStrength::PRIMARY);
+    static const auto coll{make_collator(icu::Collator::PRIMARY)};
+    return unicode_has_substring_internal(coll.get(), needle, haystack, position, length);
 }
 
 bool
@@ -131,8 +125,8 @@ gnc_unicode_has_substring_accented_chars(const char* needle,
                                          int* position,
                                          int* length)
 {
-    return unicode_has_substring_internal(needle, haystack, position, length,
-                                          CompareStrength::SECONDARY);
+    static const auto coll{make_collator(icu::Collator::SECONDARY)};
+    return unicode_has_substring_internal(coll.get(), needle, haystack, position, length);
 }
 
 bool
@@ -141,8 +135,8 @@ gnc_unicode_has_substring_accented_case_sensitive(const char* needle,
                                                   int* position,
                                                   int* length)
 {
-    return unicode_has_substring_internal(needle, haystack, position, length,
-                                          CompareStrength::TERTIARY);
+    static const auto coll{make_collator(icu::Collator::TERTIARY)};
+    return unicode_has_substring_internal(coll.get(), needle, haystack, position, length);
 }
 
 bool
@@ -162,62 +156,50 @@ gnc_unicode_has_substring_identical(const char* needle,
 }
 
 static int
-unicode_compare_internal(const char* one, const char* two,
-                         CompareStrength strength)
+unicode_compare_internal(const icu::RuleBasedCollator* coll,
+                         const char* one, const char* two)
 {
-    UErrorCode status{U_ZERO_ERROR};
-    auto locale{gnc_locale_name()};
-    std::unique_ptr<icu::Collator> coll(
-        icu::Collator::createInstance(icu::Locale(locale), status));
-
-    if (U_SUCCESS(status))
-        collator_set_strength(coll.get(), strength);
-
-    if (U_FAILURE(status))
-    {
-        g_log(logdomain, G_LOG_LEVEL_ERROR,
-              "Failed to create collator for locale %s: %s",
-              locale, u_errorName(status));
-        g_free(locale);
+    if (!coll)
         return -99;
-    }
 
-    auto result = coll->compare(one, two, status);
-
+    UErrorCode status{U_ZERO_ERROR};
+    auto result{coll->compareUTF8(one, two, status)};
     if (U_FAILURE(status))
     {
         g_log(logdomain, G_LOG_LEVEL_ERROR,
               "Comparison of %s and %s in locale %s failed: %s",
-              one, two, locale, u_errorName(status));
-        g_free(locale);
+              one, two, compare_locale().getName(), u_errorName(status));
         return -99;
     }
 
-    g_free(locale);
-    return result == UCOL_LESS ? -1 : result == UCOL_EQUAL ? 0 : 1;
+    return result;
 }
 
 int
 gnc_unicode_compare_base_chars(const char* one, const char* two)
 {
-    return unicode_compare_internal(one, two, CompareStrength::PRIMARY);
+    static const auto coll{make_collator(icu::Collator::PRIMARY)};
+    return unicode_compare_internal(coll.get(), one, two);
 }
 
 int
 gnc_unicode_compare_accented_chars(const char* one, const char* two)
 {
-    return unicode_compare_internal(one, two, CompareStrength::SECONDARY);
+    static const auto coll{make_collator(icu::Collator::SECONDARY)};
+    return unicode_compare_internal(coll.get(), one, two);
 }
 
 int
 gnc_unicode_compare_accented_case_sensitive(const char* one, const char* two)
 {
-    return unicode_compare_internal(one, two, CompareStrength::TERTIARY);
+    static const auto coll{make_collator(icu::Collator::TERTIARY)};
+    return unicode_compare_internal(coll.get(), one, two);
 }
 
 int
 gnc_unicode_compare_identical(const char* one, const char* two)
 {
-    return unicode_compare_internal(one, two, CompareStrength::IDENTICAL);
+    static const auto coll{make_collator(icu::Collator::IDENTICAL)};
+    return unicode_compare_internal(coll.get(), one, two);
 
 }

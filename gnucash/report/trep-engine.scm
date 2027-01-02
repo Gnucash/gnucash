@@ -168,6 +168,7 @@ in the Options panel."))
   ;; Defines the different sorting keys, as an association-list
   ;; together with the subtotal functions. Each entry:
   ;;  'sortkey             - sort parameter sent via qof-query
+  ;;  'sort-option         - optional QOF comparison mode for this key
   ;;  'split-sortvalue     - function retrieves number/string for comparing splits
   ;;  'text                - text displayed in Display tab
   ;;  'renderer-fn         - helper function to select subtotal/subheading renderer
@@ -178,6 +179,7 @@ in the Options panel."))
   ;;
   (list (list 'account-name
               (cons 'sortkey (list SPLIT-ACCT-FULLNAME))
+              (cons 'sort-option QOF-STRING-SORT-LOCALE)
               (cons 'split-sortvalue
                     (compose gnc-account-get-full-name xaccSplitGetAccount))
               (cons 'text (G_ "Account Name"))
@@ -219,6 +221,7 @@ in the Options panel."))
 
         (list 'corresponding-acc-name
               (cons 'sortkey (list SPLIT-CORR-ACCT-NAME))
+              (cons 'sort-option QOF-STRING-SORT-LOCALE)
               (cons 'split-sortvalue xaccSplitGetCorrAccountFullName)
               (cons 'text (G_ "Other Account Name"))
               (cons 'renderer-fn (compose xaccSplitGetAccount xaccSplitGetOtherSplit)))
@@ -237,6 +240,7 @@ in the Options panel."))
 
         (list 'description
               (cons 'sortkey (list SPLIT-TRANS TRANS-DESCRIPTION))
+              (cons 'sort-option QOF-STRING-SORT-LOCALE)
               (cons 'split-sortvalue (compose xaccTransGetDescription
                                               xaccSplitGetParent))
               (cons 'text (G_ "Description"))
@@ -263,12 +267,14 @@ in the Options panel."))
 
         (list 'memo
               (cons 'sortkey (list SPLIT-MEMO))
+              (cons 'sort-option QOF-STRING-SORT-LOCALE)
               (cons 'split-sortvalue xaccSplitGetMemo)
               (cons 'text (G_ "Memo"))
               (cons 'renderer-fn xaccSplitGetMemo))
 
         (list 'notes
               (cons 'sortkey (list SPLIT-TRANS TRANS-NOTES))
+              (cons 'sort-option QOF-STRING-SORT-LOCALE)
               (cons 'split-sortvalue (compose xaccTransGetNotes xaccSplitGetParent))
               (cons 'text (G_ "Notes"))
               (cons 'renderer-fn (compose xaccTransGetNotes xaccSplitGetParent)))
@@ -2564,14 +2570,21 @@ be excluded from periodic reporting.")
       (when (boolean? closing-match)
         (xaccQueryAddClosingTransMatch query closing-match QOF-QUERY-AND))
       (unless custom-sort?
-        (qof-query-set-sort-order
-         query
-         (keylist-get-info (sortkey-list parameters) primary-key 'sortkey)
-         (keylist-get-info (sortkey-list parameters) secondary-key 'sortkey)
-         (list QUERY-DEFAULT-SORT))
-        (qof-query-set-sort-increasing
-         query (eq? primary-order 'ascend) (eq? secondary-order 'ascend)
-         #t))
+        (let* ((keys (sortkey-list parameters))
+               (primary (assq-ref keys primary-key))
+               (secondary (assq-ref keys secondary-key)))
+          (qof-query-set-sort-order query
+                                    (assq-ref primary 'sortkey)
+                                    (assq-ref secondary 'sortkey)
+                                    (list QUERY-DEFAULT-SORT))
+          (qof-query-set-sort-options query
+                                      (or (assq-ref primary 'sort-option) 0)
+                                      (or (assq-ref secondary 'sort-option) 0)
+                                      0)
+          (qof-query-set-sort-increasing query
+                                         (eq? primary-order 'ascend)
+                                         (eq? secondary-order 'ascend)
+                                         #t)))
 
       (if (opt-val "__trep" "unique-transactions")
           (set! splits (xaccQueryGetSplitsUniqueTrans query))

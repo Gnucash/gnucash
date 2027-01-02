@@ -140,3 +140,15 @@ TEST (GncUnicode, test_simple_identical)
     EXPECT_EQ (gnc_unicode_compare_identical ("alice", "bob"), -1);
     EXPECT_EQ (gnc_unicode_compare_identical ("bob", "alice"), 1);
 }
+
+TEST (GncUnicode, compare_strengths_are_independent)
+{
+    for (int i = 0; i < 2; ++i)
+    {
+        EXPECT_EQ (0, gnc_unicode_compare_base_chars ("e", "\xc3\xa9"));
+        EXPECT_NE (0, gnc_unicode_compare_accented_chars ("e", "\xc3\xa9"));
+        EXPECT_EQ (0, gnc_unicode_compare_accented_chars ("e", "E"));
+        EXPECT_NE (0, gnc_unicode_compare_accented_case_sensitive ("e", "E"));
+        EXPECT_NE (0, gnc_unicode_compare_identical ("e", "E"));
+    }
+}
